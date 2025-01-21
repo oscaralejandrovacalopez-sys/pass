@@ -2,10 +2,24 @@
 body{
   font-family: "Roboto", serif;
 }
+.imagenPrincipal{
+  margin-top: 5px;
+  width:80px; 
+  height:80px;
+  margin-left: 100px;
+
+}
+.imagenMenu{
+  padding: 25px;
+  width:40px; 
+  height:40px;
+
+}
 .encabezado{
     display: flex;
     flex-direction: row;
     background-color: #2b96c8;
+    font-size: 14px;
   }
 
   .barra_operaciones{
@@ -21,8 +35,7 @@ background-color: #2b96c8;
 .menu_operaciones{
 
   background-color: #2b96c8;
-  width: 50px;
-  height: 50px;
+  
 position: relative;
   
   /* position: absolute; */
@@ -30,10 +43,12 @@ position: relative;
 }
 .barra_operaciones li{
     float:none;
-    width:150px;
+    width:120px;
     background-color: #6aa9c7;
     padding: 10px;
     margin: 0px;
+}.menu_operaciones:hover{
+  filter: brightness(80%);
 }
 
 .barra_operaciones :hover{
@@ -53,6 +68,7 @@ position: relative;
   width: 90%;
   align-items: center;
   padding: 10px;
+  padding-top: 30px;
 }
 table {
 
@@ -112,9 +128,11 @@ tfoot{
   border:2px  solid black;
 }
 
-#Unidades{
+.Unidades{
 display: flex;
+flex-direction: row;
 padding: 10px;
+
 }
 .button_menos{
   background-color: #2b96c8;
@@ -133,6 +151,28 @@ padding: 10px;
   max-height: 30px;
   padding: 5px;
 }
+.button_eliminar{
+  background-color: rgb(221, 68, 68);
+  width: 30%;
+  margin: 5px;
+  font-size: 18px;
+  max-height: 20px;
+  padding: 5px;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.button_mas:hover{
+  background-color: rgb(192, 50, 50);
+}
+.button_menos:hover{
+  background-color: #4aaddb;
+}
+.button_eliminar:hover{
+  background-color: rgb(192, 50, 50);
+}
 .numero_unidad{
   min-width: 20px;
   max-width: 20px;
@@ -148,3 +188,71 @@ padding: 10px;
   margin: 0px;
   margin-bottom: 5px;
 }
+.button_eliminar p{
+  margin: 0px;
+  margin-bottom: 10px;
+}
+.eliminar_P{
+  padding: 10px;
+  
+}
+.eliminar_P button{
+  width: 80%;
+  font-size: 12px;
+  background-color: rgb(165, 0, 0);
+}
+.eliminar_P button p{
+  margin: 0;
+  margin-bottom: 10px;
+  color: white;
+}
+.botonesAccion{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 50px;
+  width: 90%;
+}
+.añadirProduct{
+width: 20%;
+/* background-color: rgb(158, 209, 137); */
+}
+
+.confirmarSalida{
+  width: 20%;
+  /* background-color: rgb(122, 179, 99); */
+}
+
+#cancel{
+  background-color: rgb(236, 92, 92);
+  margin-right: 40px;
+}
+.dialogo_user{
+  
+ 
+  width: 250px;
+  height: 120px;
+}
+.user_salida{
+  display: flex;
+  width: 100%;
+
+
+}
+.imagenUser{
+  width: 25px;
+  height: 25px;
+  margin-top: 10px;
+  margin-right: 20px;
+}
+.userlabel p{
+  width: 100%;
+}
+.userlabel{
+  width: 100%;
+}
+#user{
+  width: 90%;
+}
+
