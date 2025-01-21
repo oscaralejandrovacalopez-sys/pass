@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <link rel="stylesheet" type="text/css" href="./styles/style_salidas.css"></link>
+    <link
+  href="https://fonts.googleapis.com/css?family=Rock+Salt"
+  rel="stylesheet"
+  type="text/css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="contenedor">
+    <div class="encabezado">
+        
+       <nav class="menu_operaciones">
+        
+        <ul class="barra_operaciones">
+            <li>
+                <p>Salidas</p>
+            </li>
+            <li>
+                <p>Ajuste de inventario</p>
+            </li>
+            <li>
+                <p>Entradas</p>
+            </li>
+            <li>
+                <p>Reportes</p>
+            </li>
+            <li>
+                <p>Salir</p>
+            </li>
+        </ul>
+       </nav>
+       <img src="" alt="pass_image">
+       <h1 class="pestaña">
+        <p>Salida de inventario</p>
+        </h1>
+
+    </div>
+    <div class="tabla">
+      
+        <table>
+       
+            <thead>
+              <tr class="titulos_tabla">
+                <th scope="col">Descripcion</th>
+                <th scope="col">Marca</th>
+                <th scope="col">Modelo</th>
+                <th scope="col">Ubicacion</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Consumo</th>
+                <th scope="col">Costo</th>
+                <th scope="col">Unidades</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">None</th>
+                <td>None</td>
+                <td>None</td>
+                <td>None</td>
+                <td>None</td>
+                <td>None</td>
+                <td>None</td>
+                <td id="Unidades">
+                    <button class="button_menos">
+                        <p>-</p>
+                    </button>
+                    <input type="number" value="1" min="1" class="numero_unidad">
+                    <button class="button_mas">
+                        <p>+</p>
+                    </button>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="2">Número total de álbumes</th>
+                <td colspan="2">77</td>
+              </tr>
+            </tfoot>
+          </table>
+          
+    </div>
+</div>
+<script src="./js/menu_Operaciones.js"></script>
+</body>
+</html>

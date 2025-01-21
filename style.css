@@ -1,0 +1,67 @@
+.formularioIn{
+    display: flex;
+   background-color: #2b96c8;
+   width: 60%;
+    align-items: center;
+    flex-direction: column;
+    height:auto;
+}
+.inputs{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: auto;
+    
+    
+}
+.contenedor{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+.imagenPrincipal{
+    height: 10rem;
+    
+}
+body{
+    background-color: white;
+}
+.inputs input{
+    margin: 10px;
+    margin-bottom: 30px;
+    -moz-border-radius: 30px;
+    -webkit-border-radius: 30px;
+    border-radius: 30px;
+    border: 1px solid #000000;
+    padding: 0 4px 0 4px;
+    width: 400px;
+    font-size: 20px;
+
+}
+.buttonInicio{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    cursor: auto;
+    margin-bottom: 3rem;
+    
+}
+.botonIniciarSesion{
+    background-color: white;
+   border-radius: 10px;
+}
+.buttonInicio :hover{
+
+background-color: rgb(231, 231, 231);
+}
+.botonIniciarSesion:active {
+    background-color: #85c8e7;
+    box-shadow: 0 5px #666;
+   
+  }
+
+  

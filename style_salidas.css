@@ -1,0 +1,150 @@
+
+body{
+  font-family: "Roboto", serif;
+}
+.encabezado{
+    display: flex;
+    flex-direction: row;
+    background-color: #2b96c8;
+  }
+
+  .barra_operaciones{
+    display:none ;
+    list-style: none;
+position: absolute;
+top: 100%;
+padding: 0px;
+left: 0%;
+background-color: #2b96c8;
+   }
+
+.menu_operaciones{
+
+  background-color: #2b96c8;
+  width: 50px;
+  height: 50px;
+position: relative;
+  
+  /* position: absolute; */
+
+}
+.barra_operaciones li{
+    float:none;
+    width:150px;
+    background-color: #6aa9c7;
+    padding: 10px;
+    margin: 0px;
+}
+
+.barra_operaciones :hover{
+
+  background-color: rgb(231, 231, 231);
+  }
+.pestaña{
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding-right: 15%;
+}
+/* ----- */
+.tabla{
+  width: 90%;
+  align-items: center;
+  padding: 10px;
+}
+table {
+
+  width: 100%;
+  border-collapse: collapse;
+  border: 3px solid rgb(8, 8, 8);
+  
+}
+
+thead th:nth-child(1) {
+  width: 20%;
+}
+
+thead th:nth-child(2) {
+  width: 15%;
+}
+
+thead th:nth-child(3) {
+  width: 15%;
+}
+
+thead th:nth-child(4) {
+  width: 8%;
+}
+thead th:nth-child(5) {
+  width: 8%;
+}
+thead th:nth-child(6) {
+  width: 8%;
+}
+thead th:nth-child(7) {
+  width: 8%;
+}
+thead th:nth-child(8) {
+  width: 18%;
+}
+
+th,
+td {
+  padding: 20px;
+}
+.titulos_tabla th{
+  border:2px  solid black;
+}
+/* ----- */
+
+
+tbody td {
+  text-align: center;
+}
+
+tfoot th {
+  text-align: right;
+ 
+}
+tfoot{
+  border:2px  solid black;
+}
+
+#Unidades{
+display: flex;
+padding: 10px;
+}
+.button_menos{
+  background-color: #2b96c8;
+  width: 30%;
+  margin: 5px;
+  font-size: 18px;
+  max-height: 30px;
+  font-style: italic;
+  padding: 5px;
+}
+.button_mas{
+  background-color: rgb(221, 68, 68);
+  width: 30%;
+  margin: 5px;
+  font-size: 18px;
+  max-height: 30px;
+  padding: 5px;
+}
+.numero_unidad{
+  min-width: 20px;
+  max-width: 20px;
+  padding: 5px;
+  margin: 5px;
+}
+
+.button_mas p{
+  margin: 0px;
+  margin-bottom: 5px;
+}
+.button_menos p{
+  margin: 0px;
+  margin-bottom: 5px;
+}
