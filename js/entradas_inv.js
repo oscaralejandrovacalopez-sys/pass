@@ -1,0 +1,111 @@
+const form = document.querySelector("body");
+const menu= form.querySelector(".menu_operaciones");
+const barra= menu.querySelector(".barra_operaciones");
+var tabla=form.querySelector(".tabla_cuerpo");
+var N_piezas=2;
+
+
+
+// Evento que revela el menu desplegable de pestañas
+menu.addEventListener("click",()=>{
+   if (barra.style.display=="block")
+      barra.style.display="none"
+   else (barra.style.display="block")
+
+})
+
+function sum_rest(index){
+   
+    // if (arr.includes(index)){
+    //    continue
+    // }
+    const filas = tabla.children[index];
+    form.querySelector(".valorp").innerHTML=N_piezas;
+    var btn_disminuir=filas.querySelector(".button_menos");
+    var btn_añadir=filas.querySelector(".button_mas");
+    var btn_eliminar=filas.querySelector(".button_eliminar");
+    //eliminar producto
+    btn_eliminar.addEventListener("click",()=>{
+      
+       let numero=filas.querySelector(".numero_unidad").value;
+       N_piezas=N_piezas-numero;
+       form.querySelector(".valorp").innerHTML=N_piezas;
+       filas.remove()
+    })
+    
+    btn_añadir.addEventListener("click",()=>{
+       filas.querySelector(".numero_unidad").value++;
+       N_piezas++;
+       form.querySelector(".valorp").innerHTML=N_piezas;
+     })
+    
+    btn_disminuir.addEventListener("click",()=>{
+       if (filas.querySelector(".numero_unidad").value>1){
+          filas.querySelector(".numero_unidad").value--;
+          N_piezas--;
+          form.querySelector(".valorp").innerHTML=N_piezas;
+       }
+
+       else {} 
+     })
+
+    }
+var cancelButton_añadir = document.getElementById("cancel_añadir");
+   var añadirDialog = document.getElementById("añadirDialog");
+    var boton_crear_reporte=document.querySelector(".btn_ajuste")
+
+   boton_crear_reporte.addEventListener("click",()=>{
+      añadirDialog.showModal();
+   })
+   //cancelar modal añadir
+   cancelButton_añadir.addEventListener("click", function () {
+      añadirDialog.close();
+    });
+   var reporteButton = document.getElementById("conf_Prod");
+   reporteButton.addEventListener("click",()=>{
+      window.alert("Ajuste realizado exitosamente")
+      location.reload()
+   })
+
+   var añadirButton = document.getElementById("Agregar");
+
+   
+
+   const fila_a=`
+   <th scope="row">None</th>
+                <td>None</td>
+                <td>None</td>
+                <td>None</td>
+                <td>None</td>
+                <td>None</td>
+                <td>None</td>
+                <td class="Unidades" id="1">
+                    <button class="button_menos">
+                        <p>-</p>
+                    </button>
+                    <input type="number" value="1" min="1" class="numero_unidad">
+                    <button class="button_mas">
+                        <p>+</p>
+                    </button>
+                </td>
+                <td class="eliminar_P"> 
+                    <button class="button_eliminar">
+                        <p>X</p>
+                    </button>
+                </td>`
+   añadirButton.addEventListener("click",()=>{
+     
+      // fila_añadir.id=tabla.children.length
+      try{
+         var añadir=document.createElement("tr");
+         añadir.innerHTML=fila_a;
+         tabla.append(añadir)
+         
+         N_piezas++;
+         sum_rest(tabla.children.length-1)
+      }catch(error){
+         console.log(error)
+      }
+      
+    
+   })
