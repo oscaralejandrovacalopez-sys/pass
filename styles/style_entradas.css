@@ -1,0 +1,318 @@
+body{
+    font-family: "Roboto", serif;
+  }
+  .imagenPrincipal{
+    margin-top: 5px;
+    width:80px; 
+    height:80px;
+    margin-left: 100px;
+  
+  }
+  .imagenMenu{
+    padding: 25px;
+    width:40px; 
+    height:40px;
+  
+  }
+  .encabezado{
+      display: flex;
+      flex-direction: row;
+      background-color: #2b96c8;
+      font-size: 14px;
+    }
+  
+    .barra_operaciones{
+      display:none ;
+      list-style: none;
+  position: absolute;
+  top: 100%;
+  padding: 0px;
+  left: 0%;
+  background-color: #2b96c8;
+     }
+  
+  .menu_operaciones{
+  
+    background-color: #2b96c8;
+    
+  position: relative;
+    
+    /* position: absolute; */
+  
+  }
+  a{
+    color: black;
+   text-decoration: none;
+  }
+  .barra_operaciones li{
+      float:none;
+      width:120px;
+      background-color: #6aa9c7;
+      
+      margin: 0px;
+  }
+  .barra_operaciones li p{
+    margin-top: 0px;
+    margin-bottom: 0px;
+    padding: 12px;
+    text-decoration: none;
+  }
+  
+  .menu_operaciones:hover{
+    filter: brightness(80%);
+  }
+  
+  .barra_operaciones :hover{
+  
+    background-color: rgb(231, 231, 231);
+    }
+  .pestaña{
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding-right: 15%;
+  }
+
+  .formulario_ajus{
+    width: 80%;
+    margin-left: 10%;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+    
+  }
+  .formulario_ajus div{
+    /* display: flex; */
+    /* flex-direction: column; */
+    margin: 50px 0px;
+  }
+  #añadir_input{
+    margin-left: 10px;
+    width: 70%;
+    
+  }
+ 
+  .cantidad, .movimiento{
+    width: 70%;
+    margin-left: 10%;
+    display: flex;
+    justify-content: space-between;
+    /* flex-wrap: wrap;
+    flex-direction: row; */
+  }
+ 
+  .user_salida{
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+ 
+  .observaciones{
+    width: 80%;
+    height: 130px;
+  }
+  #cancel_añadir{
+    background-color: rgb(236, 92, 92);
+    margin-right: 25px;
+  }
+  .button_form{
+    margin-top: 40px;
+  }
+
+
+  /*  */
+  .tabla{
+    width: 80%;
+    align-items: center;
+    padding: 10px;
+    padding-top: 30px;
+  }
+  table {
+  
+    width: 100%;
+    border-collapse: collapse;
+    border: 3px solid rgb(8, 8, 8);
+    
+  }
+  
+  thead th:nth-child(1) {
+    width: 20%;
+  }
+  
+  thead th:nth-child(2) {
+    width: 15%;
+  }
+  
+  thead th:nth-child(3) {
+    width: 15%;
+  }
+  
+  thead th:nth-child(4) {
+    width: 8%;
+  }
+  thead th:nth-child(5) {
+    width: 8%;
+  }
+  thead th:nth-child(6) {
+    width: 8%;
+  }
+  thead th:nth-child(7) {
+    width: 8%;
+  }
+  thead th:nth-child(8) {
+    width: 18%;
+  }
+  
+  th,
+  td {
+    padding: 20px;
+  }
+  .titulos_tabla th{
+    border:2px  solid black;
+  }
+  /* ----- */
+  
+  
+  tbody td {
+    text-align: center;
+  }
+  
+  tfoot th {
+    text-align: right;
+   
+  }
+  tfoot{
+    border:2px  solid black;
+  }
+  
+  .Unidades{
+  display: flex;
+  flex-direction: row;
+  padding: 10px;
+  
+  }
+  .button_menos{
+    background-color: #2b96c8;
+    width: 30%;
+    margin: 5px;
+    font-size: 18px;
+    max-height: 30px;
+    font-style: italic;
+    padding: 5px;
+  }
+  .button_mas{
+    background-color: rgb(221, 68, 68);
+    width: 30%;
+    margin: 5px;
+    font-size: 18px;
+    max-height: 30px;
+    padding: 5px;
+  }
+  .button_eliminar{
+    background-color: rgb(221, 68, 68);
+    width: 30%;
+    margin: 5px;
+    font-size: 18px;
+    max-height: 20px;
+    padding: 5px;
+  }
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .button_mas:hover{
+    background-color: rgb(192, 50, 50);
+  }
+  .button_menos:hover{
+    background-color: #4aaddb;
+  }
+  .button_eliminar:hover{
+    background-color: rgb(192, 50, 50);
+  }
+  .numero_unidad{
+    min-width: 20px;
+    max-width: 20px;
+    padding: 5px;
+    margin: 5px;
+  }
+  
+  .button_mas p{
+    margin: 0px;
+    margin-bottom: 5px;
+  }
+  .button_menos p{
+    margin: 0px;
+    margin-bottom: 5px;
+  }
+  .button_eliminar p{
+    margin: 0px;
+    margin-bottom: 10px;
+  }
+  .eliminar_P{
+    padding: 10px;
+    
+  }
+  .eliminar_P button{
+    width: 80%;
+    font-size: 12px;
+    background-color: rgb(165, 0, 0);
+  }
+  .eliminar_P button p{
+    margin: 0;
+    margin-bottom: 10px;
+    color: white;
+  }
+  .botonesAccion{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    margin-top: 50px;
+    width: 90%;
+  }
+  .añadirProduct{
+  width: 20%;
+  /* background-color: rgb(158, 209, 137); */
+  }
+  
+  .confirmarSalida{
+    width: 20%;
+    /* background-color: rgb(122, 179, 99); */
+  }
+  
+  #cancel{
+    background-color: rgb(236, 92, 92);
+    margin-right: 40px;
+  }
+  #cancel_añadir{
+    background-color: rgb(236, 92, 92);
+    margin-right: 25px;
+    
+  }
+ 
+  .dialogo_user{
+    margin-top: 10px;
+   
+    width: 250px;
+    height: 120px;
+  }
+ 
+  .imagenUser{
+    width: 25px;
+    height: 25px;
+    margin-top: 10px;
+    margin-right: 20px;
+  }
+  
+  .button_form{
+    margin-top: 40px;
+  }
+  

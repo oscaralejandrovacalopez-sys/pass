@@ -1,0 +1,117 @@
+body{
+    font-family: "Roboto", serif;
+  }
+  .imagenPrincipal{
+    margin-top: 5px;
+    width:80px; 
+    height:80px;
+    margin-left: 100px;
+  
+  }
+  .imagenMenu{
+    padding: 25px;
+    width:40px; 
+    height:40px;
+  
+  }
+  .encabezado{
+      display: flex;
+      flex-direction: row;
+      background-color: #2b96c8;
+      font-size: 14px;
+    }
+  
+    .barra_operaciones{
+      display:none ;
+      list-style: none;
+  position: absolute;
+  top: 100%;
+  padding: 0px;
+  left: 0%;
+  background-color: #2b96c8;
+     }
+  
+  .menu_operaciones{
+  
+    background-color: #2b96c8;
+    
+  position: relative;
+    
+    /* position: absolute; */
+  
+  }
+  a{
+    color: black;
+   text-decoration: none;
+  }
+  .barra_operaciones li{
+      float:none;
+      width:120px;
+      background-color: #6aa9c7;
+      
+      margin: 0px;
+  }
+  .barra_operaciones li p{
+    margin-top: 0px;
+    margin-bottom: 0px;
+    padding: 12px;
+    text-decoration: none;
+  }
+  
+  .menu_operaciones:hover{
+    filter: brightness(80%);
+  }
+  
+  .barra_operaciones :hover{
+  
+    background-color: rgb(231, 231, 231);
+    }
+  .pestaña{
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding-right: 15%;
+  }
+
+  .formulario_ajus{
+    width: 60%;
+    margin-left: 20%;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #2b96c8;
+    
+  }
+  .formulario_ajus div{
+    margin: 50px 0px;
+  }
+
+  #añadir_input{
+    width: 80%;
+    
+  }
+  .cantidad, .movimiento{
+    width: 80%;
+    margin-left: 10%;
+    display: flex;
+    justify-content: space-between;
+  }
+  .user_salida{
+    width: 60%;
+    
+  }
+ 
+  .observaciones{
+    width: 80%;
+    height: 130px;
+  }
+  #cancel_añadir{
+    background-color: rgb(236, 92, 92);
+    margin-right: 25px;
+  }
+  .button_form{
+    margin-top: 40px;
+  }
