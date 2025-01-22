@@ -23,19 +23,39 @@
         <img src="images/Menu.png" alt="pass_image" class="imagenMenu">
         <ul class="barra_operaciones">
             <li>
-                <p>Salidas</p>
+              <a href="./salidas.html">
+                <p>
+                salidas
+              </p>
+            </a>
             </li>
             <li>
-                <p>Ajuste de inventario</p>
+              <a href="./ajustes_inv.html">
+                <p>
+                Ajuste de inventario
+              </p>
+            </a>
             </li>
             <li>
-                <p>Entradas</p>
+              <a href="./entradas.html">
+                <p>
+                Entradas
+              </p>
+            </a>
             </li>
             <li>
-                <p>Reportes</p>
+              <a href="./reportes.html">
+                <p>
+                Reportes
+              </p>
+            </a>
             </li>
             <li>
-                <p>Salir</p>
+              <a href="./index.html">
+                <p>
+                Salir
+              </p>
+            </a>
             </li>
         </ul>
        </nav>
@@ -132,25 +152,40 @@
         <form method="dialog" class="dialogo_user">
             <div class="user_salida">
                 <img src="images/user.png" alt="Imagen Usuario" class="imagenUser">
+                <input type="text" list="lista_user" id="user_input" placeholder="Usuario o N.nomina">
+                <datalist id="lista_user">
+              <option value="Juan" style="height: 100px; width: 400px;"></option>
+              <option value="Pepe"></option>
+              <option value="Antonio"></option>
+              <option value="Pedro"></option>
+                </datalist>
               
-          <section class="userlabel">
-            <p>
-              <select id="user" style="font-size: 12px;">
-                <option></option>
-                <option>Brine shrimp</option>
-                <option>Red panda</option>
-                <option>Spider monkey</option>
-              </select>
-            </p>
-          </section>
         </div>
-          <menu>
+          <menu class="button_form">
             <button id="cancel" type="reset">Cancel</button>
-            <button type="submit">Confirm</button>
+            <button id="conf_S"type="submit">Confirmar</button>
           </menu>
         </form>
       </dialog>
-      
+      <dialog id="añadirDialog">
+        <form method="dialog" class="dialogo_añadir">
+            <div class="user_salida">
+                <input type="text" list="lista_añadir" id="añadir_input" placeholder="Selecc. o escriba el producto" >
+                <datalist id="lista_añadir">
+              <option value="Juan" style="height: 100px; width: 400px;"></option>
+              <option value="Pepe"></option>
+              <option value="Antonio"></option>
+              <option value="Pedro"></option>
+                </datalist>
+              
+        </div>
+          <menu class="button_form" style="padding-left: 20px;">
+            <button id="cancel_añadir" type="reset">Cancel</button>
+            <button id="conf_Prod"type="submit">Añadir</button>
+          </menu>
+        </form>
+      </dialog>
+   
       
       
 </div>
