@@ -41,13 +41,25 @@ position: relative;
   /* position: absolute; */
 
 }
+a{
+  color: black;
+ text-decoration: none;
+}
 .barra_operaciones li{
     float:none;
     width:120px;
     background-color: #6aa9c7;
-    padding: 10px;
+    
     margin: 0px;
-}.menu_operaciones:hover{
+}
+.barra_operaciones li p{
+  margin-top: 0px;
+  margin-bottom: 0px;
+  padding: 12px;
+  text-decoration: none;
+}
+
+.menu_operaciones:hover{
   filter: brightness(80%);
 }
 
@@ -228,8 +240,18 @@ width: 20%;
   background-color: rgb(236, 92, 92);
   margin-right: 40px;
 }
-.dialogo_user{
+#cancel_añadir{
+  background-color: rgb(236, 92, 92);
+  margin-right: 25px;
   
+}
+#añadir_input{
+  margin-left: 10px;
+  width: 90%;
+  
+}
+.dialogo_user{
+  margin-top: 10px;
  
   width: 250px;
   height: 120px;
@@ -246,13 +268,7 @@ width: 20%;
   margin-top: 10px;
   margin-right: 20px;
 }
-.userlabel p{
-  width: 100%;
-}
-.userlabel{
-  width: 100%;
-}
-#user{
-  width: 90%;
-}
 
+.button_form{
+  margin-top: 40px;
+}
