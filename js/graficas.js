@@ -10,8 +10,10 @@ menu.addEventListener("click",()=>{
    else (barra.style.display="block")
 
 })
+//obtener los datos de la fecha de la url
 const params = new URLSearchParams(window.location.search);
 const fecha_fin = params.get("fechaf");
 const fecha_in= params.get("fechai");
 
+//colocar en el titulo la fecha
 titulo.children[0].textContent="Reportes de fecha: "+ fecha_in+"  a la fecha: "+fecha_fin

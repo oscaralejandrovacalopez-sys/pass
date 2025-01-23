@@ -13,12 +13,9 @@ menu.addEventListener("click",()=>{
    else (barra.style.display="block")
 
 })
-
+//Funcion para añadir la funcionalidad de los botones de sumar y restar
 function sum_rest(index){
    
-    // if (arr.includes(index)){
-    //    continue
-    // }
     const filas = tabla.children[index];
     form.querySelector(".valorp").innerHTML=N_piezas;
     var btn_disminuir=filas.querySelector(".button_menos");
@@ -32,13 +29,13 @@ function sum_rest(index){
        form.querySelector(".valorp").innerHTML=N_piezas;
        filas.remove()
     })
-    
+    //sumar producto
     btn_añadir.addEventListener("click",()=>{
        filas.querySelector(".numero_unidad").value++;
        N_piezas++;
        form.querySelector(".valorp").innerHTML=N_piezas;
      })
-    
+    //disminuir producto
     btn_disminuir.addEventListener("click",()=>{
        if (filas.querySelector(".numero_unidad").value>1){
           filas.querySelector(".numero_unidad").value--;
@@ -50,14 +47,14 @@ function sum_rest(index){
      })
 
     }
-
+//inicializar las filas por defecto
     for (let index = 0; index < tabla.children.length; index++) {
       sum_rest(index)
       }
 var cancelButton_añadir = document.getElementById("cancel_añadir");
    var añadirDialog = document.getElementById("añadirDialog");
     var boton_crear_reporte=document.querySelector(".btn_ajuste")
-
+//modal para generar ajuste
    boton_crear_reporte.addEventListener("click",()=>{
       añadirDialog.showModal();
    })
@@ -65,6 +62,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    cancelButton_añadir.addEventListener("click", function () {
       añadirDialog.close();
     });
+    //recargar la pagina al realizar el cambio del modal
    var reporteButton = document.getElementById("conf_Prod");
    reporteButton.addEventListener("click",()=>{
       window.alert("Ajuste realizado exitosamente")
@@ -74,7 +72,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    var añadirButton = document.getElementById("Agregar");
 
    
-
+   //diseño de la fila para cargar
    const fila_a=`
    <th scope="row">None</th>
                 <td>None</td>
@@ -98,14 +96,14 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                     </button>
                 </td>`
 
-   
+   //funcionalidad del boton para añadir mas filas
    añadirButton.addEventListener("click",()=>{
-     
-      // fila_añadir.id=tabla.children.length
+   
       try{
          var añadir=document.createElement("tr");
          añadir.innerHTML=fila_a;
          tabla.append(añadir);
+         //try para identificar si es un numero el que se agrega en el input
          try{
          var numero_s=parseInt(form.querySelector(".numero_ajus").value);
          if (numero_s.toString()=="NaN"){
@@ -114,6 +112,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
          }catch(error){
             location.reload()
          }
+         //actualizar el numero de unidades segun el input
          tabla.children[tabla.children.length-1].querySelector(".numero_unidad").value=numero_s;
          N_piezas=N_piezas+numero_s;
          sum_rest(tabla.children.length-1);

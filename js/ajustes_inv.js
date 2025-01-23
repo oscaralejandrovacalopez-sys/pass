@@ -11,7 +11,7 @@ menu.addEventListener("click",()=>{
    else (barra.style.display="block")
 
 })
-
+//Abrir el modal para aceptar el ajuste de los datos
 var cancelButton_añadir = document.getElementById("cancel_añadir");
    var añadirDialog = document.getElementById("añadirDialog");
     var boton_crear_reporte=document.querySelector(".btn_ajuste")
@@ -24,6 +24,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
       añadirDialog.close();
     });
    var reporteButton = document.getElementById("conf_Prod");
+   //Recargar la pagina cuando se realiza el ajuste
    reporteButton.addEventListener("click",()=>{
       window.alert("Ajuste realizado exitosamente")
       location.reload()

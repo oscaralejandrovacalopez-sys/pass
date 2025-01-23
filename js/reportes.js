@@ -6,6 +6,7 @@ const seleccion_in =form.querySelector(".checkbox_list");
 const button_reporte=form.querySelector(".btn_ajuste");
 var fecha_fin=document.getElementById("fecha_fn");
 var fecha_in=document.getElementById("fecha_in");
+//obtener la fecha de hoy
 const fecha=new Date();
 var año=fecha.getFullYear();
 var mes=fecha.getMonth();
@@ -19,6 +20,7 @@ menu.addEventListener("click",()=>{
    else (barra.style.display="block")
 
 })
+//asignar una fecha
 var fecha_lugar=año+"-"+mes+"-"+dia
 fecha_fin.value==fecha_lugar;
 año--;

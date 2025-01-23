@@ -13,12 +13,9 @@ menu.addEventListener("click",()=>{
    else (barra.style.display="block")
 
 })
-// ciclo para declarar los botones que disminuiran o 
+// ciclo para declarar los botones que disminuiran o aumentaran los productos
 function sum_rest(index){
-   
-      // if (arr.includes(index)){
-      //    continue
-      // }
+
       const filas = tabla.children[index];
       form.querySelector(".valorp").innerHTML=N_piezas;
       var btn_disminuir=filas.querySelector(".button_menos");
@@ -29,20 +26,23 @@ function sum_rest(index){
         
          let numero=filas.querySelector(".numero_unidad").value;
          N_piezas=N_piezas-numero;
+         //colocar el valor final de las piezas
          form.querySelector(".valorp").innerHTML=N_piezas;
          filas.remove()
       })
-      
+      //añadir 1 pieza con el boton con el mas
       btn_añadir.addEventListener("click",()=>{
          filas.querySelector(".numero_unidad").value++;
          N_piezas++;
+         //colocar el valor final de las piezas
          form.querySelector(".valorp").innerHTML=N_piezas;
        })
-      
+       //añadir 1 pieza con el boton con el menos
       btn_disminuir.addEventListener("click",()=>{
          if (filas.querySelector(".numero_unidad").value>1){
             filas.querySelector(".numero_unidad").value--;
             N_piezas--;
+            //colocar el valor final de las piezas
             form.querySelector(".valorp").innerHTML=N_piezas;
          }
 
@@ -53,7 +53,7 @@ function sum_rest(index){
       
     
    
-
+// ciclo para la funcionalidad de las filas pre cargadas
 for (let index = 0; index < tabla.children.length; index++) {
 sum_rest(index)
 }
@@ -62,7 +62,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    var añadirButton = document.getElementById("conf_Prod");
 
    
-
+   //fila pre diseñada
    const fila_a=`
    <th scope="row">None</th>
                 <td>None</td>
@@ -85,15 +85,15 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                         <p>X</p>
                     </button>
                 </td>`
+   //añadir fila al dar click en añadir
    añadirButton.addEventListener("click",()=>{
-     
-      // fila_añadir.id=tabla.children.length
       try{
          var añadir=document.createElement("tr");
          añadir.innerHTML=fila_a;
          tabla.append(añadir)
          
          N_piezas++;
+         //inicializar la funcionalidad de los botones
          sum_rest(tabla.children.length-1)
       }catch(error){
          console.log(error)
@@ -102,7 +102,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
     
    })
    
-
+   //mostrar el modal de el boton añadir
    boton_añadir.addEventListener("click",()=>{
       añadirDialog.showModal();
    })
@@ -111,7 +111,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    var cancelButton = document.getElementById("cancel");
    var favDialog = document.getElementById("favDialog");
 
-   // Update button opens a modal dialog
+   // modal de los usuarios
    updateButton.addEventListener("click", function () {
      favDialog.showModal();
    });
@@ -119,11 +119,12 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    cancelButton_añadir.addEventListener("click", function () {
       añadirDialog.close();
     });
-   // Form cancel button closes the dialog box
+   // Cerrar el modal
    cancelButton.addEventListener("click", function () {
      favDialog.close();
      añadirDialog.close();
    });
+   //Recargar pantalla cuando se realice la salida
    var salidaButton = document.getElementById("conf_S");
    salidaButton.addEventListener("click",()=>{
       
