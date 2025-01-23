@@ -50,6 +50,10 @@ function sum_rest(index){
      })
 
     }
+
+    for (let index = 0; index < tabla.children.length; index++) {
+      sum_rest(index)
+      }
 var cancelButton_añadir = document.getElementById("cancel_añadir");
    var añadirDialog = document.getElementById("añadirDialog");
     var boton_crear_reporte=document.querySelector(".btn_ajuste")
@@ -93,16 +97,26 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                         <p>X</p>
                     </button>
                 </td>`
+
+   
    añadirButton.addEventListener("click",()=>{
      
       // fila_añadir.id=tabla.children.length
       try{
          var añadir=document.createElement("tr");
          añadir.innerHTML=fila_a;
-         tabla.append(añadir)
-         
-         N_piezas++;
-         sum_rest(tabla.children.length-1)
+         tabla.append(añadir);
+         try{
+         var numero_s=parseInt(form.querySelector(".numero_ajus").value);
+         if (numero_s.toString()=="NaN"){
+            window.reload()
+         }
+         }catch(error){
+            location.reload()
+         }
+         tabla.children[tabla.children.length-1].querySelector(".numero_unidad").value=numero_s;
+         N_piezas=N_piezas+numero_s;
+         sum_rest(tabla.children.length-1);
       }catch(error){
          console.log(error)
       }
