@@ -4,7 +4,9 @@
    width: 60%;
     align-items: center;
     flex-direction: column;
+    justify-content: space-around;
     height:auto;
+    height: 550px;
 }
 .inputs{
     display: flex;
