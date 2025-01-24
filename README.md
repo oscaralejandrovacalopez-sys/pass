@@ -1,1 +1,1 @@
-# pass
+#Carpeta raíz donde se encuentra el proyecto de gestión de inventario para almacén en el departamento de mantenimiento. En este archivo, agregar comentarios pertinentes para mantener comunicación entre el equipo. 
