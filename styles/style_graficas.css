@@ -11,14 +11,19 @@ body{
   .imagenMenu{
     padding: 25px;
     width:40px; 
+
+    
     height:40px;
   
   }
   .encabezado{
       display: flex;
       flex-direction: row;
-      background-color: #2b96c8;
+      background-color: #002855;
       font-size: 14px;
+      color:#eee;
+      border-radius: 15px;
+  
     }
   
     .barra_operaciones{
@@ -28,15 +33,15 @@ body{
   top: 100%;
   padding: 0px;
   left: 0%;
-  background-color: #2b96c8;
+  background-color: #002855;
      }
   
   .menu_operaciones{
   
-    background-color: #2b96c8;
+    background-color: #002855;
     
   position: relative;
-    
+  border-radius: 15px;
     /* position: absolute; */
   
   }

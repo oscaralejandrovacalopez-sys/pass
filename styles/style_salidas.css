@@ -18,8 +18,10 @@ body{
 .encabezado{
     display: flex;
     flex-direction: row;
-    background-color: #2b96c8;
+    background-color: #002855;
     font-size: 14px;
+    color:#eee;
+    border-radius: 15px;
   }
 
   .barra_operaciones{
@@ -29,12 +31,12 @@ position: absolute;
 top: 100%;
 padding: 0px;
 left: 0%;
-background-color: #2b96c8;
+background-color: #002855;
    }
 
 .menu_operaciones{
-
-  background-color: #2b96c8;
+  border-radius: 15px;
+  background-color: #002855;
   
 position: relative;
   
@@ -147,7 +149,8 @@ padding: 10px;
 
 }
 .button_menos{
-  background-color: #2b96c8;
+  background-color: rgb(221, 68, 68);
+
   width: 30%;
   margin: 5px;
   font-size: 18px;
@@ -156,7 +159,7 @@ padding: 10px;
   padding: 5px;
 }
 .button_mas{
-  background-color: rgb(221, 68, 68);
+  background-color: #2b96c8;
   width: 30%;
   margin: 5px;
   font-size: 18px;
@@ -177,10 +180,11 @@ input::-webkit-inner-spin-button {
   margin: 0;
 }
 .button_mas:hover{
-  background-color: rgb(192, 50, 50);
+  background-color: #4aaddb;
+  
 }
 .button_menos:hover{
-  background-color: #4aaddb;
+  background-color: rgb(192, 50, 50);
 }
 .button_eliminar:hover{
   background-color: rgb(192, 50, 50);
@@ -226,30 +230,62 @@ input::-webkit-inner-spin-button {
   margin-top: 50px;
   width: 90%;
 }
+.botonesAccion :hover{
+  background-color:#394d64;
+}
 .añadirProduct{
 width: 20%;
-/* background-color: rgb(158, 209, 137); */
+background-color:#003470;
+border-radius: 10px;
+cursor:pointer;
 }
 
 .confirmarSalida{
   width: 20%;
-  /* background-color: rgb(122, 179, 99); */
+  background-color:#003470;
+  border-radius: 10px;
+  cursor:pointer;
+}
+.botonesAccion p{
+  color:  #fff;
 }
 
 #cancel{
   background-color: rgb(236, 92, 92);
-  margin-right: 40px;
+  margin-right: 15px;
+  border-radius: 5px;
+}
+#conf_S:hover{
+  background-color:#5b92d0;
+
+}
+.button_form button{
+  border-radius: 5px;
+  width: 90px;
+  cursor: pointer;
+}
+#cancel:hover{
+  background-color: rgb(199, 65, 65) ;
+
 }
 #cancel_añadir{
   background-color: rgb(236, 92, 92);
-  margin-right: 25px;
-  
+  margin-right: 15px;
+  border-radius: 5px;
+}
+#cancel_añadir:hover{
+  background-color: rgb(199, 65, 65) ;
+}
+#conf_Prod:hover{
+  background-color:#5b92d0;
+
 }
 #añadir_input{
   margin-left: 10px;
-  width: 90%;
-  
+  width: 100%;
+  border-radius: 5px;
 }
+
 .dialogo_user{
   margin-top: 10px;
  
@@ -259,6 +295,7 @@ width: 20%;
 .user_salida{
   display: flex;
   width: 100%;
+
 
 
 }
@@ -271,4 +308,9 @@ width: 20%;
 
 .button_form{
   margin-top: 40px;
+  padding-left: 10%;
 }
+#user_input{
+  border-radius: 5px;
+}
+

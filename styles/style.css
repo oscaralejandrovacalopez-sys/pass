@@ -1,12 +1,20 @@
 .formularioIn{
     display: flex;
-   background-color: #2b96c8;
-   width: 60%;
+   background-color: #004189;
+   width: 40%;
     align-items: center;
     flex-direction: column;
     justify-content: space-around;
     height:auto;
     height: 550px;
+    border-radius: 15px;
+    text-align: center;
+    color: #fff;
+    border: 3px solid #00326a;
+    box-shadow: 0px 0px 25px #222;
+    
+    backdrop-filter: blur(10px);
+
 }
 .inputs{
     display: flex;
@@ -14,6 +22,7 @@
     justify-content: center;
     align-items: center;
     cursor: auto;
+    
     
     
 }
@@ -26,21 +35,20 @@
 }
 .imagenPrincipal{
     height: 10rem;
-    
+ 
 }
 body{
     background-color: white;
 }
 .inputs input{
-    margin: 10px;
-    margin-bottom: 30px;
-    -moz-border-radius: 30px;
-    -webkit-border-radius: 30px;
-    border-radius: 30px;
-    border: 1px solid #000000;
+    margin: 4px;
+    margin-bottom: 4px;
+   border: #fff;
     padding: 0 4px 0 4px;
-    width: 400px;
+    width: 350px;
     font-size: 20px;
+    border-radius: 30px;
+    margin-left: 3%;
 
 }
 .buttonInicio{
@@ -53,17 +61,78 @@ body{
     
 }
 .botonIniciarSesion{
-    background-color: white;
-   border-radius: 10px;
+    background-color: #f1f4ff;
+   border-radius: 15px;
+   height: 40px;
+   width: 200px;
+   padding: 1px;
 }
 .buttonInicio :hover{
 
 background-color: rgb(231, 231, 231);
 }
 .botonIniciarSesion:active {
-    background-color: #85c8e7;
-    box-shadow: 0 5px #666;
+    background-color: #e4e3e3;
+    box-shadow: 0 5px #002855;
    
   }
-
+  .botonIniciarSesion :hover{
+    background-color: #d2d9e1;
+  }
   
+body {
+    background-image: url('../images/fondo1.jpg');
+    background-size: cover; /* La imagen cubre todo el fondo */
+    background-position: center; /* Centra la imagen */
+    background-repeat: no-repeat; /* No repite la imagen */
+    position: relative;
+    /* background: rgba(255, 255, 255, 0.5);  */
+    backdrop-filter: blur(10px); /* Aplica el desenfoque */
+    -webkit-backdrop-filter: blur(10px); /* Compatibilidad con navegadores WebKit */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.img_imagen{
+    border-radius: 100%; 
+    width: 150px;
+    height: 150px;
+}
+.usuario_in{
+    background-color: white;
+    -moz-border-radius: 30px;
+    -webkit-border-radius: 30px;
+    width: 90%;
+    border-radius: 30px;
+    border: 3px solid #00326a;
+    box-shadow: 0px 0px 25px #222;
+    display: flex;
+    outline: none;
+    height: 60px;
+    margin-bottom: 30px;
+}
+.inputs input:focus{
+    /* background-color: hsl(0, 0%, 90%); */
+    border: 1px solid white;
+      outline: none;
+}
+.imagen_input{
+    height: 30px;
+    margin-top: 3.5%;
+    margin-left: 3%;
+    
+}
+.usuario_in:hover{
+    background-color: hsl(0, 0%, 90%);
+}
+.botonIniciarSesion p{
+    font-size: 18px;
+    background-color: #fff;
+    color: #00326a;
+    margin: 0px;
+    padding: 5px 10px;
+    border-radius: 15px;
+}
+.botonIniciarSesion p:hover{
+    background-color: #d2d9e1;
+}

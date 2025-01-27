@@ -17,8 +17,10 @@ body{
   .encabezado{
       display: flex;
       flex-direction: row;
-      background-color: #2b96c8;
+      background-color: #002855;
       font-size: 14px;
+      color:#eee;
+      border-radius: 15px;
     }
   
     .barra_operaciones{
@@ -28,12 +30,12 @@ body{
   top: 100%;
   padding: 0px;
   left: 0%;
-  background-color: #2b96c8;
+  background-color: #002855;
      }
   
   .menu_operaciones{
-  
-    background-color: #2b96c8;
+    border-radius: 15px;
+    background-color: #002855;
     
   position: relative;
     
@@ -83,6 +85,7 @@ body{
     align-items: center;
     justify-content: center;
    
+   
     flex-direction: column;
     
   }
@@ -94,9 +97,22 @@ body{
   #añadir_input{
     margin-left: 10px;
     width: 70%;
-    
+    border-radius: 10px;
+    height: 40px;
   }
- 
+  .btn_ajuste{
+    width: 20%;
+    background-color:#003470;
+    border-radius: 10px;
+    cursor:pointer;
+    color: #eee;
+    }
+    .botonesAccion :hover{
+      background-color:#394d64;
+    }
+    #Agregar :hover{
+      background-color:#394d64;
+    }
   .cantidad, .movimiento{
     width: 70%;
     margin-left: 10%;
@@ -112,6 +128,10 @@ body{
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    background-color: #004189;
+    border-radius: 20px;
+   padding: 30px 0px;
+   
   }
  
   .observaciones{
@@ -315,4 +335,18 @@ body{
   .button_form{
     margin-top: 40px;
   }
-  
+  .numero_ajus{
+  border-radius: 10px;
+  height: 30px;
+}
+.cantidad label{
+  color: #eee;
+  padding-top: 10px;
+}
+#Agregar{
+ background-color:#003470;
+border-radius: 10px;
+color: #eee;
+cursor:pointer;
+padding: 0px;
+}
