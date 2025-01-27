@@ -15,8 +15,25 @@ menu.addEventListener("click",()=>{
 })
 // ciclo para declarar los botones que disminuiran o aumentaran los productos
 function sum_rest(index){
-
+      
       const filas = tabla.children[index];
+      //Definir el numero de el input
+      input_unidad=filas.querySelector(".numero_unidad");
+      var valor_input=parseInt(input_unidad.value)
+      
+      input_unidad.addEventListener("change",(events )=>{
+         
+         if (parseInt(filas.querySelector(".numero_unidad").value)>0){
+            N_piezas=N_piezas-valor_input+parseInt(filas.querySelector(".numero_unidad").value);
+            form.querySelector(".valorp").innerHTML=N_piezas;
+            valor_input=parseInt(filas.querySelector(".numero_unidad").value);
+         }
+         else{
+            filas.querySelector(".numero_unidad").value=valor_input;
+         }
+     
+      })
+
       form.querySelector(".valorp").innerHTML=N_piezas;
       var btn_disminuir=filas.querySelector(".button_menos");
       var btn_añadir=filas.querySelector(".button_mas");
@@ -34,6 +51,7 @@ function sum_rest(index){
       btn_añadir.addEventListener("click",()=>{
          filas.querySelector(".numero_unidad").value++;
          N_piezas++;
+         valor_input++;
          //colocar el valor final de las piezas
          form.querySelector(".valorp").innerHTML=N_piezas;
        })
@@ -42,6 +60,7 @@ function sum_rest(index){
          if (filas.querySelector(".numero_unidad").value>1){
             filas.querySelector(".numero_unidad").value--;
             N_piezas--;
+            valor_input--;
             //colocar el valor final de las piezas
             form.querySelector(".valorp").innerHTML=N_piezas;
          }

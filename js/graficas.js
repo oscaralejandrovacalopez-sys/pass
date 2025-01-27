@@ -17,3 +17,5 @@ const fecha_in= params.get("fechai");
 
 //colocar en el titulo la fecha
 titulo.children[0].textContent="Reportes de fecha: "+ fecha_in+"  a la fecha: "+fecha_fin
+
+console.log(fecha_in+Date(2025,1,22))

@@ -21,6 +21,18 @@ function sum_rest(index){
     var btn_disminuir=filas.querySelector(".button_menos");
     var btn_añadir=filas.querySelector(".button_mas");
     var btn_eliminar=filas.querySelector(".button_eliminar");
+    input_unidad=filas.querySelector(".numero_unidad");
+    //Cambiar el valor del input
+      var valor_input=parseInt(input_unidad.value)
+      input_unidad.addEventListener("change",(events )=>{
+         if (parseInt(filas.querySelector(".numero_unidad").value)>0){
+            N_piezas=N_piezas-valor_input+parseInt(filas.querySelector(".numero_unidad").value);
+            form.querySelector(".valorp").innerHTML=N_piezas;
+            valor_input=parseInt(filas.querySelector(".numero_unidad").value);
+         }
+         else{
+            filas.querySelector(".numero_unidad").value=valor_input;
+         }})
     //eliminar producto
     btn_eliminar.addEventListener("click",()=>{
       
@@ -33,6 +45,7 @@ function sum_rest(index){
     btn_añadir.addEventListener("click",()=>{
        filas.querySelector(".numero_unidad").value++;
        N_piezas++;
+       valor_input++;
        form.querySelector(".valorp").innerHTML=N_piezas;
      })
     //disminuir producto
@@ -40,6 +53,7 @@ function sum_rest(index){
        if (filas.querySelector(".numero_unidad").value>1){
           filas.querySelector(".numero_unidad").value--;
           N_piezas--;
+          valor_input--;
           form.querySelector(".valorp").innerHTML=N_piezas;
        }
 
@@ -106,7 +120,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
          //try para identificar si es un numero el que se agrega en el input
          try{
          var numero_s=parseInt(form.querySelector(".numero_ajus").value);
-         if (numero_s.toString()=="NaN"){
+         if (numero_s.toString()=="NaN" || numero_s<1){
             window.reload()
          }
          }catch(error){
