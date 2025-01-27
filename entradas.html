@@ -69,19 +69,19 @@
     <div class="form">
          <div class="formulario_ajus">
 
-            <div class="user_salida">
-                <input type="text" list="lista_añadir" id="añadir_input" placeholder="Selecc. o escriba el producto" >
-                <datalist id="lista_añadir">
-              <option value="Llave" style="height: 100px; width: 400px;"></option>
-              <option value="Manguera Nuemática 8"></option>
-              <option value="Tornillo"></option>
-              <option value="Tornillo2"></option>
+            <div class="user_salida" style=" margin: 0px 10px;" >
+                      <input type="text" list="lista_añadir" id="añadir_input" placeholder="Selecc. o escriba el producto" >
+                      <datalist id="lista_añadir">
+                    <option value="Llave" style="height: 100px; width: 400px;"></option>
+                    <option value="Manguera"></option>
+                    <option value="Tornillo"></option>
+                    <option value="Tornillo2"></option>
                 </datalist>
             <div class="cantidad" style="margin-bottom: 0px;">
-                <label>Piezas: </label>
+                <label>Piezas a añadir: </label>
                 <input type="number" value="20" min="1" class="numero_ajus" style="width: 30%;">
                 <button id="Agregar">
-                  <p>Agregar</p>
+                  <p  style="padding: 10px 10px; margin: 0px; border-radius: 10px;">Agregar</p>
                 </button>
             </div>
         </div>
@@ -162,8 +162,11 @@
       </div>
       <div class="botonesAccion" style="margin-top: 10px;">
         <button class="btn_ajuste">
-            <p>Realizar ajuste</p>
+            <p>Registrar entrada</p>
         </button>
+        <button class="btn_ajuste">
+          <p>Registrar nuevo producto</p>
+      </button>
     </div>
 
 <dialog id="añadirDialog">

@@ -9,6 +9,7 @@
 </head>
 <body>
     <div class="contenedor">
+        
         <div class="encabezado">
             <h1>
                 <p>
@@ -16,19 +17,28 @@
                 </p>
             </h1>
         </div>
+        
         <form class="formularioIn" method="post" enctype="text/plain" action="./salidas.html">
             <div class="imagenPrincipal"> 
-                <img src="" alt="user">
+                <img class="img_imagen"  src="images/Pass_automative.jpg" alt="user">
             </div>
             <div class="inputs">
-                <input type="text" name="user" placeholder="Usuario">
-
-                <input type="password" name="password" placeholder="Contraseña" >
+                <div class="usuario_in">
+                    <img src="images/avatar.svg" draggable="false" alt="user" class="imagen_input">
+                    <input type="text" name="user" placeholder="Usuario" >
+                   
+                </div>
+                <div class="usuario_in">
+                    <img src="images/padlock.svg" draggable="false" alt="password" class="imagen_input"> 
+                    <input type="password" name="password" placeholder="Contraseña" >
+                    
+                </div>
+                
             </div>
             <div class="buttonInicio">
                 <button class="botonIniciarSesion"> 
                     <p>
-                        iniciar sesion
+                        Iniciar sesion
                     </p>
                 </button>
             </div>
