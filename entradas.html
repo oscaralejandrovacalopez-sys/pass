@@ -19,11 +19,117 @@
 
 <body>
 <div class="contenedor">
+  <div id="Entrada_form" class="modal">
+    <!-- Modal content -->
+    <div class="modal-content">
+    <span class="close">×</span>
+    <div class="Material_formulario" style=" margin: 0px 10px;" >
+      <div class="Descripcion" style="margin-bottom: 0px;">
+        <label>Descripcion: </label>
+        <input type="text" placeholder="Descripcion de el material" class="Input_fomulario" style="width: 30%;">
+    </div>
+    <div class="Marca" style="margin-bottom: 0px;">
+      <label>Marca: </label>
+      <input type="text" placeholder="Marca de el material" class="Input_fomulario" style="width: 30%;">
+  </div>
+  <div class="Modelo" style="margin-bottom: 0px;">
+    <label>Modelo: </label>
+    <input type="text" placeholder="Modelo de el material" class="Input_fomulario" style="width: 30%;">
+</div>
+<div class="Proveedor" style="margin-bottom: 0px;">
+  <label>Proveedor: </label>
+  <input type="text" placeholder="Proveedor de el material" class="Input_fomulario" style="width: 30%;">
+</div>
+      <div class="Tipo_refaccion">
+        <label>Tipo de refaccion: </label>
+        <select style="width: 32%;">
+            <option></option>
+            <option>Mecanica</option>
+            <option>Electrica</option>
+        </select>
+      </div>
+        <div class="Ubicacion">
+          <label>Ubicacion: </label>
+          <select style="width: 32%;">
+              <option></option>
+              <option>A4</option>
+              <option>B5</option>
+          </select>
+        </div>
+          <div class="Cliente" style="margin-bottom: 0px;">
+            <label>Cliente: </label>
+            <input type="text" placeholder="Cliente de el material" class="Input_fomulario" style="width: 30%;">
+        </div>
+        <div class="Tiempo_entrega" style="margin-bottom: 0px;">
+          <label>Tiempo de entrega: </label>
+          <input type="text" placeholder="Cuantos dias tardan en surtir material" class="Input_fomulario" style="width: 30%;">
+      </div>
+          <div class="Cricticidad">
+            <label>Cricticidad: </label>
+            <select style="width: 32%;">
+                <option></option>
+                <option>Urgente</option>
+                <option>Util</option>
+            </select>
+          </div>
+            <div class="Stock_inicial" style="margin-bottom: 0px;">
+              <label>Stock inicial: </label>
+              <input type="number" value="1" min="1" class="Input_fomulario" style="width: 30%;">
+          </div>
+          <div class="Stock_minimo" style="margin-bottom: 0px;">
+            <label>Stock minimo: </label>
+            <input type="number" value="1" min="1" class="Input_fomulario" style="width: 30%;">
+        </div>
+        <div class="Punto_reorden" style="margin-bottom: 0px;">
+          <label>Punto de reorden: </label>
+          <input type="number" value="1" min="1" class="Input_fomulario" style="width: 30%;">
+      </div>
+      <div class="Stock_maximo" style="margin-bottom: 0px;">
+        <label>Stock maximo: </label>
+        <input type="number" value="1" min="1" class="Input_fomulario" style="width: 30%;">
+    </div>
+    <div class="Tipo_unidad">
+      <label>Tipo de unidad: </label>
+      <select style="width: 32%;">
+          <option></option>
+          <option>Piezas</option>
+          <option>Litros</option>
+          <option>Metros</option>
+          <option>Kilogramos</option>
+      </select>
+    </div>
+  <div class="Costo_unitario" style="margin-bottom: 0px;">
+    <label>Costo unitario: </label>
+    <input type="number" value="1" min="1" class="Input_fomulario" style="width: 30%;">
+</div>
+<div class="Consumo_mes" style="margin-bottom: 0px;">
+  <label>Consumo/mes: </label>
+  <input type="number" value="1" min="1" class="Input_fomulario" style="width: 30%;">
+</div>
+<div class="Tiempo_consumo" style="margin-bottom: 0px;">
+  <label>Tiempo de consumo (dias): </label>
+  <input type="number" value="1" min="1" class="Input_fomulario" style="width: 30%;">
+</div>
+<div class="RFQ" style="margin-bottom: 0px;">
+  <label>RFQ ligado: </label>
+  <input type="text"class="Input_fomulario" placeholder="Ingrese el RFQ ligado" style="width: 30%;">
+</div>
+
+    </div>
+    </div>
+    </div>
     <div class="encabezado">
         
        <nav class="menu_operaciones">
         <img src="images/Menu.png" alt="pass_image" class="imagenMenu" draggable="false">
         <ul class="barra_operaciones">
+          <li>
+            <a href="./info_materiales.html">
+              <p>
+              Inicio
+            </p>
+          </a>
+          </li>
             <li>
               <a href="./salidas.html">
                 <p>
@@ -96,8 +202,10 @@
                   <th scope="col">Modelo</th>
                   <th scope="col">Ubicacion</th>
                   <th scope="col">Stock</th>
-                  <th scope="col">Consumo</th>
-                  <th scope="col">Costo</th>
+                  
+                  <th scope="col">Proveedor</th>
+                  <th scope="col">Costo unitario</th>
+                  <th scope="col">RFQ ligado</th>
                   <th scope="col" colspan="2">Unidades</th>
                
                 </tr>
@@ -109,8 +217,9 @@
                   <td>None</td>
                   <td>None</td>
                   <td>None</td>
-                  <td>None</td>
-                  <td>None</td>
+                  <td> <input type="text" value="N/A" min="1" class="inputs_datos" placeholder="Ingrese Proveedor"></td>
+                  <td> <input type="number" value="20" min="1" class="inputs_datos" placeholder="Ingrese Costo Unitario"></td>
+                  <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese RFQ"></td>
                   <td class="Unidades" id="1">
                       <button class="button_menos">
                           <p>-</p>
@@ -132,8 +241,9 @@
                   <td>None</td>
                   <td>None</td>
                   <td>None</td>
-                  <td>None</td>
-                  <td>None</td>
+                  <td> <input type="text" value="N/A" min="1" class="inputs_datos" placeholder="Ingrese Proveedor"></td>
+                  <td> <input type="number" value="20" min="1" class="inputs_datos" placeholder="Ingrese Costo Unitario"></td>
+                  <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese RFQ"></td>
                   <td class="Unidades" id="1">
                       <button class="button_menos">
                           <p>-</p>
@@ -161,12 +271,15 @@
             
       </div>
       <div class="botonesAccion" style="margin-top: 10px;">
-        <button class="btn_ajuste">
-            <p>Registrar entrada</p>
-        </button>
-        <button class="btn_ajuste">
+        <button class="btn_ajuste" id="Nuevo_producto">
           <p>Registrar nuevo producto</p>
       </button>
+        <button class="btn_ajuste"  id="Entrada" >
+         <p>Registrar entrada</p>
+            
+        </button>
+      </a>
+        
     </div>
 
 <dialog id="añadirDialog">
@@ -174,12 +287,12 @@
         <label>¿Esta seguro que desea continuar?</label>
       <menu class="button_form" style="padding-left: 20px;">
         <button id="cancel_añadir" type="reset">Cancel</button>
-        <button id="conf_Prod"type="submit" >Generar ajuste</button>
+        <button id="conf_Prod"type="submit" >Generar entrada</button>
       </menu>
     </form>
   </dialog>
       
-      
+ 
 </div>
 <script src="./js/entradas_inv.js"></script>
 </body>
