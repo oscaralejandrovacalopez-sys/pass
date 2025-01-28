@@ -66,6 +66,7 @@ body{
    height: 40px;
    width: 200px;
    padding: 1px;
+   cursor: pointer;
 }
 .buttonInicio :hover{
 
