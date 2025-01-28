@@ -19,3 +19,13 @@ const fecha_in= params.get("fechai");
 titulo.children[0].textContent="Reportes de fecha: "+ fecha_in+"  a la fecha: "+fecha_fin
 
 console.log(fecha_in+Date(2025,1,22))
+
+var imagen_menu=document.querySelector(".imagenMenu");
+// Cuando el usuario presione en cualquier lugar se cierra el modal
+window.onclick = function(event) {
+   
+ if (event.target!=imagen_menu){
+      barra.style.display="none"
+ }
+
+}

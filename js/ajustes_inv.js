@@ -29,3 +29,17 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
       window.alert("Ajuste realizado exitosamente")
       location.reload()
    })
+
+
+var imagen_menu=document.querySelector(".imagenMenu");
+// Cuando el usuario presione en cualquier lugar se cierra el modal
+window.onclick = function(event) {
+   if (event.target == añadirDialog) {
+   añadirDialog.close();
+   }
+
+ if (event.target!=imagen_menu){
+      barra.style.display="none"
+ }
+
+}

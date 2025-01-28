@@ -88,8 +88,9 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                 <td>None</td>
                 <td>None</td>
                 <td>None</td>
-                <td>None</td>
-                <td>None</td>
+                <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese la linea"></td>
+                <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese el proyecto"></td>
+                <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese el area"></td>
                 <td class="Unidades" id="1">
                     <button class="button_menos">
                         <p>-</p>
@@ -152,3 +153,16 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
 
 
    })
+  var  imagen_menu=document.querySelector(".imagenMenu");
+  // Cuando el usuario presione en cualquier lugar se cierra el modal
+  window.onclick = function(event) {
+  
+   if (event.target == añadirDialog||event.target==favDialog) {
+   añadirDialog.close();
+   favDialog.close();
+   }
+   if (event.target!=imagen_menu){
+        barra.style.display="none"
+   }
+
+}

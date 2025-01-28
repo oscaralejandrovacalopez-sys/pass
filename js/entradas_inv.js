@@ -67,7 +67,7 @@ function sum_rest(index){
       }
 var cancelButton_añadir = document.getElementById("cancel_añadir");
    var añadirDialog = document.getElementById("añadirDialog");
-    var boton_crear_reporte=document.querySelector(".btn_ajuste")
+    var boton_crear_reporte=document.getElementById("Entrada")
 //modal para generar ajuste
    boton_crear_reporte.addEventListener("click",()=>{
       añadirDialog.showModal();
@@ -88,27 +88,28 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    
    //diseño de la fila para cargar
    const fila_a=`
-   <th scope="row">None</th>
-                <td>None</td>
-                <td>None</td>
-                <td>None</td>
-                <td>None</td>
-                <td>None</td>
-                <td>None</td>
-                <td class="Unidades" id="1">
-                    <button class="button_menos">
-                        <p>-</p>
-                    </button>
-                    <input type="number" value="1" min="1" class="numero_unidad">
-                    <button class="button_mas">
-                        <p>+</p>
-                    </button>
-                </td>
-                <td class="eliminar_P"> 
-                    <button class="button_eliminar">
-                        <p>X</p>
-                    </button>
-                </td>`
+                  <th scope="row">None</th>
+                  <td>None</td>
+                  <td>None</td>
+                  <td>None</td>
+                  <td>None</td>
+                  <td> <input type="text" value="N/A" min="1" class="inputs_datos" placeholder="Ingrese Proveedor"></td>
+                  <td> <input type="number" value="20" min="1" class="inputs_datos" placeholder="Ingrese Costo Unitario"></td>
+                  <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese RFQ"></td>
+                  <td class="Unidades" id="1">
+                      <button class="button_menos">
+                          <p>-</p>
+                      </button>
+                      <input type="number" value="1" min="1" class="numero_unidad">
+                      <button class="button_mas">
+                          <p>+</p>
+                      </button>
+                  </td>
+                  <td class="eliminar_P"> 
+                      <button class="button_eliminar">
+                          <p>X</p>
+                      </button>
+                  </td>`
 
    //funcionalidad del boton para añadir mas filas
    añadirButton.addEventListener("click",()=>{
@@ -136,3 +137,41 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
       
     
    })
+
+
+   
+
+var modal = document.getElementById("Entrada_form");
+
+// Boton que abre el modar
+var nuevo_p =document.getElementById("Nuevo_producto");
+
+// span que cierra el modal
+var span = document.getElementsByClassName("close")[0];
+
+// abrir el modal cuando se clickee
+nuevo_p.onclick = function() {
+modal.style.display = "block";
+}
+
+// cerrr el modal cuando se clickee el span
+span.onclick = function() {
+modal.style.display = "none";
+console.log("hola")
+}
+
+// Cuando el usuario presione en cualquier lugar se cierra el modal
+window.onclick = function(event) {
+   var imagen_menu=document.querySelector(".imagenMenu");
+   
+if (event.target == modal) {
+modal.style.display = "none";
+}
+if (event.target!=imagen_menu){
+   barra.style.display="none"
+}
+}
+
+
+
+

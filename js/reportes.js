@@ -53,7 +53,15 @@ button_reporte.addEventListener("click",()=>{
     }
 })
 
+var imagen_menu=document.querySelector(".imagenMenu");
+// Cuando el usuario presione en cualquier lugar se cierra el modal
+window.onclick = function(event) {
 
+ if (event.target!=imagen_menu){
+      barra.style.display="none"
+ }
+
+}
 
 
 
