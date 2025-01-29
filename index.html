@@ -18,25 +18,25 @@
             </h1>
         </div>
         
-        <form class="formularioIn" method="post" enctype="text/plain" action="./salidas.html">
+        <form class="formularioIn" method="post" action="./php/iniciar_sesion.php">
             <div class="imagenPrincipal"> 
                 <img class="img_imagen"  src="images/Pass_automative.jpg" alt="user">
             </div>
             <div class="inputs">
                 <div class="usuario_in">
                     <img src="images/avatar.svg" draggable="false" alt="user" class="imagen_input">
-                    <input type="text" name="user" placeholder="Usuario" >
+                    <input type="text" name="username" placeholder="Usuario" required >
                    
                 </div>
                 <div class="usuario_in">
                     <img src="images/padlock.svg" draggable="false" alt="password" class="imagen_input"> 
-                    <input type="password" name="password" placeholder="Contraseña" >
+                    <input type="password" name="password" placeholder="Contraseña" required >
                     
                 </div>
                 
             </div>
             <div class="buttonInicio">
-                <button class="botonIniciarSesion"> 
+                <button class="botonIniciarSesion" name="iniciar_sesion" value="iniciar_sesion"> 
                     <p>
                         Iniciar sesion
                     </p>
