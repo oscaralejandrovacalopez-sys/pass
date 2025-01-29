@@ -1,3 +1,8 @@
+fetch("./php/verificar_sesion.php").then(response=>{
+console.log(response)
+window.location.assign(response.url)
+}).catch(error=>console.log(error))
+
 const form = document.querySelector("body");
 const menu= form.querySelector(".menu_operaciones");
 const barra= menu.querySelector(".barra_operaciones");
@@ -13,40 +18,71 @@ menu.addEventListener("click",()=>{
    else (barra.style.display="block")
 
 })      
+
+//fila pre diseñada
+
+
+for (let dato_tabla = 0; dato_tabla < 10; dato_tabla++) {
+    var fila_a=`
+    <td scope="row">None</th>
+    <td>None</td>
+    <td>None</td>
+    <td>None</td>
+    <td>None</td>
+    <td>None</td>
+    <td>None</td>
+    <td>None</td>
+    <td>${dato_tabla}</td>
+    <td>None</td>
+    <td>None</td>
+    <td>None</td>
+    <td>None</td>
+    <td>None</td>
+    <td>None</td>
+    <td>None</td>
+`
+    try{
+        var añadir=document.createElement("tr");
+        añadir.innerHTML=fila_a;
+        tabla.append(añadir);
+        //actualizar el numero de unidades segun el input
+     }catch(error){
+        console.log(error)
+     }
     
-   
-// ciclo para la funcionalidad de las filas pre cargadas
+}
+//funcion que colorea las filas segun el stock
+function color_aviso(fila,index){
+    if (parseInt(fila.children[8].textContent)>9){
+        tabla.children[index].style.backgroundColor="rgb(103, 229, 103)"
+        return;
+            }
+            if (parseInt(fila.children[8].textContent)<3){
+                tabla.children[index].style.backgroundColor="rgb(237, 109, 109)"
+                return;
+                    }
+}
+var color_fila=true;
+// ciclo para colorear de blanco y negro las filas
 for (let index = 0; index < tabla.children.length; index++) {
-    console.log(tabla.children[index])
-tabla.children[index].style.backgroundColor="red"
+    let fila=  tabla.children[index];
+   
+   
+    if (color_fila){
+tabla.children[index].style.backgroundColor="#eee"
+color_fila=false
+    }
+    else{
+tabla.children[index].style.backgroundColor="#9e9e9e"
+color_fila=true
+    }
+    // funcion verificar stock
+    color_aviso(fila,index)
+
 }
 
 
    
-   //fila pre diseñada
-   const fila_a=`
-   <th scope="row">None</th>
-                <td>None</td>
-                <td>None</td>
-                <td>None</td>
-                <td>None</td>
-                <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese la linea"></td>
-                <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese el proyecto"></td>
-                <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese el area"></td>
-                <td class="Unidades" id="1">
-                    <button class="button_menos">
-                        <p>-</p>
-                    </button>
-                    <input type="number" value="1" min="1" class="numero_unidad">
-                    <button class="button_mas">
-                        <p>+</p>
-                    </button>
-                </td>
-                <td class="eliminar_P"> 
-                    <button class="button_eliminar">
-                        <p>X</p>
-                    </button>
-                </td>`
    
 
   var  imagen_menu=document.querySelector(".imagenMenu");
