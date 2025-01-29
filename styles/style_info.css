@@ -51,7 +51,6 @@ body{
       float:none;
       width:120px;
       background-color: #6aa9c7;
-      
       margin: 0px;
   }
   .barra_operaciones li p{
@@ -84,24 +83,42 @@ body{
     /* white-space: nowrap; */
     align-items: center;
     padding: 10px;
-    padding-top: 30px;
+    padding-top: 0px;
     padding-left: 80px;
     padding-right: 80px;
+    width: 80%;
+    height: 500px;
+    margin-top: 30px;
+    margin-left: 5%;
   }
   table {
   box-sizing: border-box;
     width: 100%;
     border-collapse: collapse;
     border: 3px solid rgb(8, 8, 8);
-    
+   
   }
   
   thead th {
     width: 10px;
     background-color: #002855;
     color: #eee;
+    /* position: fixed; */
+  
+    /* position: -webkit-sticky;
+    position: sticky; */
   }
-
+  tbody {
+    background-color: #eee;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .titulos_tabla {
+    padding: 2px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 2px;
+  }
   th,
   td {
     padding: 20px;
@@ -110,7 +127,6 @@ body{
     border:2px  solid black;
   }
   /* ----- */
-  
   
   tbody td {
     text-align: center;
@@ -123,4 +139,4 @@ body{
   tfoot{
     border:2px  solid black;
   }
-  
+
