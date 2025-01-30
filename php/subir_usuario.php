@@ -24,6 +24,8 @@
 </body>
 </html>
 <?php
+
+// pagina experimental de subir usuarios
 include ("conexion.php");
 
 session_start();

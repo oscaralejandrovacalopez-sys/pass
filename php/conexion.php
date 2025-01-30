@@ -1,4 +1,5 @@
 <?php
+//Conexion a la base de datos
 define('USER', 'root');
 define('PASSWORD', '');
 define('HOST', 'localhost');
