@@ -60,7 +60,7 @@
             </a>
             </li>
             <li>
-              <a href="./index.html">
+              <a  onclick="salir_ventana()" class="salir">
                 <p>
                 Salir
               </p>
@@ -166,10 +166,7 @@
                 <img src="images/user.png" draggable="false" alt="Imagen Usuario" class="imagenUser">
                 <input type="text" list="lista_user" id="user_input" placeholder="Usuario o N.nomina">
                 <datalist id="lista_user">
-              <option value="Juan" style="height: 100px; width: 400px;"></option>
-              <option value="Lampara wild ocean 3/4 pulgada"></option>
-              <option value="Antonio"></option>
-              <option value="Pedro"></option>
+              <option value="N/A" style="height: 100px; width: 400px;"></option>
                 </datalist>
               
         </div>
@@ -182,13 +179,11 @@
       <dialog id="añadirDialog">
         <form method="dialog" class="dialogo_añadir">
             <div class="user_salida">
-                <input type="text" list="lista_añadir" id="añadir_input" placeholder="Selecc. o escriba el producto" >
-                <datalist id="lista_añadir">
-              <option value="Juan" style="height: 100px; width: 400px;"></option>
-              <option value="Pepe"></option>
-              <option value="Antonio"></option>
-              <option value="Pedro"></option>
-                </datalist>
+                <input type="text" list="lista_adir" id="añadir_input" placeholder="Selecc. o escriba el producto" >
+                <section id="lista_adir">
+              <option value="N/A" style="height: 100px; width: 400px;"></option>
+
+                </section>
               
         </div>
           <menu class="button_form" style="padding-left: 20px;">
