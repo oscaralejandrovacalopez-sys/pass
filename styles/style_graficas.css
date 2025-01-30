@@ -27,6 +27,7 @@ body{
     }
   
     .barra_operaciones{
+      z-index: 2;
       display:none ;
       list-style: none;
   position: absolute;

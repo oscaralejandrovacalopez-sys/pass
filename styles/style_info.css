@@ -28,6 +28,7 @@ body{
       display:none ;
       list-style: none;
   position: absolute;
+  z-index: 2;
   top: 100%;
   padding: 0px;
   left: 0%;
@@ -93,6 +94,8 @@ body{
   }
   table {
   box-sizing: border-box;
+  table-layout: fixed;
+  width: 250px;
     width: 100%;
     border-collapse: collapse;
     border: 3px solid rgb(8, 8, 8);
@@ -100,7 +103,7 @@ body{
   }
   
   thead th {
-    width: 10px;
+   
     background-color: #002855;
     color: #eee;
     /* position: fixed; */
@@ -111,7 +114,6 @@ body{
   tbody {
     background-color: #eee;
     overflow: hidden;
-    white-space: nowrap;
   }
   .titulos_tabla {
     padding: 2px;
@@ -122,6 +124,9 @@ body{
   th,
   td {
     padding: 20px;
+    width: 100px;
+    word-wrap: break-word;
+
   }
   .titulos_tabla th{
     border:2px  solid black;
