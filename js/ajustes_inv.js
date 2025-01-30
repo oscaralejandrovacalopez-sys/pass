@@ -1,3 +1,22 @@
+//verificar que hay sesion iniciada
+fetch("./php/verificar_sesion.php").then(data=>{
+   if (data.redirected){
+      //Salir al inicio
+       window.location.assign(data.url)
+   }
+   else
+   {   
+       return data.json()
+   }
+  
+
+})
+// salir de la ventana
+function salir_ventana(){
+   fetch("./php/salir_sesion.php"
+).then(data=>{
+   window.location.assign("./index.html");
+})}
 const form = document.querySelector("body");
 const menu= form.querySelector(".menu_operaciones");
 const barra= menu.querySelector(".barra_operaciones");

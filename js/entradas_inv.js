@@ -1,10 +1,28 @@
+//verificar que hay sesion iniciada
+fetch("./php/verificar_sesion.php").then(data=>{
+   if (data.redirected){
+      //inicio
+       window.location.assign(data.url)
+   }
+   else
+   {   
+       return data.json()
+   }
+  
+
+})
 const form = document.querySelector("body");
 const menu= form.querySelector(".menu_operaciones");
 const barra= menu.querySelector(".barra_operaciones");
 var tabla=form.querySelector(".tabla_cuerpo");
 var N_piezas=2;
 
-
+// salir de la ventana
+function salir_ventana(){
+   fetch("./php/salir_sesion.php"
+).then(data=>{
+   window.location.assign("./index.html");
+})}
 
 // Evento que revela el menu desplegable de pestañas
 menu.addEventListener("click",()=>{

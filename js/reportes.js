@@ -1,3 +1,16 @@
+//verificar que hay sesion iniciada
+fetch("./php/verificar_sesion.php").then(data=>{
+    if (data.redirected){
+        //salir
+        window.location.assign(data.url)
+    }
+    else
+    {   
+        return data.json()
+    }
+   
+
+ })
 const form = document.querySelector("body");
 const menu= form.querySelector(".menu_operaciones");
 const barra= menu.querySelector(".barra_operaciones");
@@ -52,7 +65,12 @@ button_reporte.addEventListener("click",()=>{
         window.location.assign("./graficas.html?fechai="+valuei+"&fechaf="+valuef)
     }
 })
-
+// salir de la ventana
+function salir_ventana(){
+    fetch("./php/salir_sesion.php"
+ ).then(data=>{
+    window.location.assign("./index.html");
+ })}
 var imagen_menu=document.querySelector(".imagenMenu");
 // Cuando el usuario presione en cualquier lugar se cierra el modal
 window.onclick = function(event) {
