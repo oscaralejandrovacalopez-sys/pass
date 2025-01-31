@@ -93,55 +93,6 @@
               </tr>
             </thead>
             <tbody class="tabla_cuerpo">
-              <tr >
-                <th scope="row">None</th>
-                <td>None</td>
-                <td>None</td>
-                <td>None</td>
-                <td>None</td>
-                <td> <input type="text" value="B3" class="inputs_datos" placeholder="Ingrese la linea"></td>
-                <td> <input type="text" value="Tesla" class="inputs_datos" placeholder="Ingrese el proyecto"></td>
-                <td> <input type="text" value="Mantenimiento" class="inputs_datos" placeholder="Ingrese Ingrese el area"></td>
-                <td class="Unidades" id="1">
-                    <button class="button_menos">
-                        <p>-</p>
-                    </button>
-                    <input type="number" value="1" min="1" class="numero_unidad" >
-                    <button class="button_mas">
-                        <p>+</p>
-                    </button>
-                </td>
-                <td class="eliminar_P"> 
-                    <button class="button_eliminar">
-                        <p>X</p>
-                    </button>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">None</th>
-                <td>None</td>
-                <td>None</td>
-                <td>None</td>
-                <td>None</td>
-                <td> <input type="text" value="B3" class="inputs_datos" placeholder="Ingrese la linea"></td>
-                <td> <input type="text" value="Tesla" class="inputs_datos" placeholder="Ingrese el proyecto"></td>
-                <td> <input type="text" value="Mantenimiento" class="inputs_datos" placeholder="Ingrese el area"></td>
-                <td class="Unidades" id="1">
-                    <button class="button_menos">
-                        <p>-</p>
-                    </button>
-                    <input type="number" value="1" min="1" class="numero_unidad">
-                    <button class="button_mas">
-                        <p>+</p>
-                    </button>
-                </td>
-                <td class="eliminar_P"> 
-                    <button class="button_eliminar">
-                        <p>X</p>
-                    </button>
-                </td>
-              </tr>
-
             </tbody>
             <tfoot>
               <tr>
@@ -162,12 +113,12 @@
     </div>
     <dialog id="favDialog">
         <form method="dialog" class="dialogo_user">
-            <div class="user_salida">
+            <div class="user_salida" style="width: 300px;">
+              <div class="input_busqueda_user">
                 <img src="images/user.png" draggable="false" alt="Imagen Usuario" class="imagenUser">
-                <input type="text" list="lista_user" id="user_input" placeholder="Usuario o N.nomina">
-                <datalist id="lista_user">
-              <option value="N/A" style="height: 100px; width: 400px;"></option>
-                </datalist>
+                <input type="text"id="user_input" class="input_actualizar_user" placeholder="Usuario que efectuara la salida"  >
+              </div>
+                <ul id="resultados_user" class="resultados_busqueda_user"></ul>
               
         </div>
           <menu class="button_form">
@@ -179,11 +130,10 @@
       <dialog id="añadirDialog">
         <form method="dialog" class="dialogo_añadir">
             <div class="user_salida">
-                <input type="text" list="lista_adir" id="añadir_input" placeholder="Selecc. o escriba el producto" >
-                <section id="lista_adir">
-              <option value="N/A" style="height: 100px; width: 400px;"></option>
-
-                </section>
+              <div class="input_busqueda">
+                <input type="text"id="adir_input" class="input_actualizar" placeholder="Selecc. o escriba el producto"  >
+              </div>
+                <ul id="resultados" class="resultados_busqueda"></ul>
               
         </div>
           <menu class="button_form" style="padding-left: 20px;">
