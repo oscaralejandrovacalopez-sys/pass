@@ -268,7 +268,8 @@ cursor:pointer;
 }
 .button_form button{
   border-radius: 5px;
-  width: 90px;
+  width: 120px;
+  height: 40px;
   cursor: pointer;
 }
 #cancel:hover{
@@ -287,7 +288,7 @@ cursor:pointer;
   background-color:#5b92d0;
 
 }
-#añadir_input{
+#adir_input{
   margin-left: 10px;
   width: 100%;
   border-radius: 5px;
@@ -296,26 +297,23 @@ cursor:pointer;
 .dialogo_user{
   margin-top: 10px;
  
-  width: 250px;
-  height: 120px;
+  min-height: 150px;
+  width: 300px;
 }
-.user_salida{
-  display: flex;
-  width: 100%;
 
-
-
-}
 .imagenUser{
-  width: 25px;
-  height: 25px;
-  margin-top: 10px;
-  margin-right: 20px;
+  width: 30px;
+  height: 30px;
+  margin-top: 5px;
+  margin-right:5px;
 }
 
 .button_form{
+  display: flex;
+  justify-content: space-around;
   margin-top: 40px;
-  padding-left: 10%;
+  padding-right: 10px;
+
 }
 #user_input{
   border-radius: 5px;
@@ -329,3 +327,78 @@ cursor:pointer;
   border-bottom: 2px solid #000000;
   }
 
+#resultados{
+cursor: pointer;
+margin-left: 10px;
+width: 510px;
+list-style: none;
+margin-top: 5px;
+margin-bottom: 5px;
+padding-left: 5px;
+}
+#resultados li{
+  
+  padding: 5px;
+  box-shadow: 0px 0px 10px #c3c2c2;
+  background-color:#eee;
+  border-radius: 5px;
+  width: 510px;
+  }
+
+#resultados li:hover{
+  
+  background-color:#d0cbcb;
+  
+  }
+.dialogo_añadir{
+ min-height: 150px;
+  width: 550px;
+}
+.user_salida{
+  display: flex;
+  width: 500px;
+  flex-direction: column;
+
+
+}
+.input_actualizar{
+  list-style: none;
+  width: 500px;
+  padding: 10px;
+}
+.input_actualizar_user{
+  list-style: none;
+  width: 250px;
+  padding: 10px;
+}
+.input_busqueda{
+  width: 500px;
+}
+.input_busqueda_user{
+  display: flex;
+
+}
+
+#resultados_user{
+  cursor: pointer;
+  margin-left: 10px;
+  width: 260px;
+  list-style: none;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  padding-left: 20px;
+  }
+  #resultados_user li{
+    
+    padding: 5px;
+    box-shadow: 0px 0px 10px #c3c2c2;
+    background-color:#eee;
+    border-radius: 5px;
+    width: 260px;
+    }
+  
+  #resultados_user li:hover{
+    
+    background-color:#d0cbcb;
+    
+    }
