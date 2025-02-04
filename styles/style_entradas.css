@@ -131,8 +131,14 @@ body{
     align-items: center;
     background-color: #004189;
     border-radius: 20px;
-   padding: 30px 0px;
+  
+   padding-bottom: 30px;
    
+  }
+
+  .input_busqueda{
+    width: 500px;
+  
   }
  
   .observaciones{
@@ -429,4 +435,32 @@ border-bottom: 2px solid #000000;
     border-radius: 20px;
    padding: 30px 0px;
    
+  }#adir_input{
+    margin-left: 10px;
+    width: 100%;
+    border-radius: 10px;
+    height: 25px;
   }
+  #resultados{
+    cursor: pointer;
+    margin-left: 10px;
+    width: 510px;
+    list-style: none;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding-left: 5px;
+    }
+    #resultados li{
+      
+      padding: 5px;
+      box-shadow: 0px 0px 10px #c3c2c2;
+      background-color:#eee;
+      border-radius: 5px;
+      width: 510px;
+      }
+    
+    #resultados li:hover{
+      
+      background-color:#d0cbcb;
+      
+      }
