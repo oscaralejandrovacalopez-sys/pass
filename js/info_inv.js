@@ -27,7 +27,7 @@ function crear_Tabla(tabla_in){
     <td>${tabla_in.STOCK_OPTIMO}</td>
     <td>${tabla_in.STOCK_MAXIMO}</td>
     <td>${tabla_in.UNIDAD_MATERIAL}</td>
-    <td>$${tabla_in.COSTO_UNITARIO/100}</td>
+    <td>$${tabla_in.COSTO_UNITARIO}</td>
     <td>$${calculo_total(tabla_in.COSTO_UNITARIO,tabla_in.STOCK_ACTUAL)}</td>
     <td>${tabla_in.CONSUMO_MES}</td>
      <td>${tabla_in.TIEMPO_CONSUMO}</td>

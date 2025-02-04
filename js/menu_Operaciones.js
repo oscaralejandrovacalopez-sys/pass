@@ -3,12 +3,14 @@ const menu= form.querySelector(".menu_operaciones");
 const barra= menu.querySelector(".barra_operaciones");
 var tabla=form.querySelector(".tabla_cuerpo");
 const boton_añadir=form.querySelector(".añadirProduct");
-var descripciones=["recep","receptaculo","receptivo"];
+var descripciones=[];
 const input_busqueda=form.querySelector(".input_actualizar");
 input_busqueda_usuario=form.querySelector(".input_actualizar_user");
-var inventario_base=[]
-var usuarios=["Jose","Aron"]
-var usuarios_base=[]
+//Declarar arrays con los datos
+
+var inventario_bases=["nda"];
+var usuarios=[];
+var usuarios_base=[];
 
 
 
@@ -28,7 +30,7 @@ function crear_Tabla(tabla_in){
                  <button class="button_menos">
                      <p>-</p>
                  </button>
-                 <input type="number" value="1" min="1" class="numero_unidad">
+                 <input type="number" value="1" min="1" class="numero_unidad" id="${tabla_in.COSTO_UNITARIO}">
                  <button class="button_mas">
                      <p>+</p>
                  </button>
@@ -87,6 +89,7 @@ function agregar_lista_usuarios(){
    })
   
 }
+//lista para los materiales
 function agregar_lista(){
    //declarar la funcionalidad al cambiar texto
    input_busqueda.addEventListener("input",()=>{
@@ -129,33 +132,6 @@ function agregar_lista(){
       }
    }
    })
-      //fila pre diseñada
-// var fila_a=`
-// <th scope="row">None</th>
-//              <td>None</td>
-//              <td>None</td>
-//              <td>None</td>
-//              <td>None</td>
-            //  <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese la linea"></td>
-            //  <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese el proyecto"></td>
-            //  <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese el area"></td>
-            //  <td class="Unidades" id="1">
-            //      <button class="button_menos">
-            //          <p>-</p>
-            //      </button>
-            //      <input type="number" value="1" min="1" class="numero_unidad">
-            //      <button class="button_mas">
-            //          <p>+</p>
-            //      </button>
-            //  </td>
-            //  <td class="eliminar_P"> 
-            //      <button class="button_eliminar">
-            //          <p>X</p>
-            //      </button>
-            //  </td>`
- 
-    
-  
 }
 
 //verificar que hay sesion iniciada
@@ -168,7 +144,7 @@ fetch("./php/verificar_sesion.php").then(data=>{
    {   
        return data.json()
    }
-  
+  //Si hay sesion obtener los datos de los materiales
 
 }).then(id=>{
    fetch("./php/obtener_tabla.php", {
@@ -176,9 +152,10 @@ fetch("./php/verificar_sesion.php").then(data=>{
        headers: {
            'Accept': 'application/json',
            'Content-Type': 'application/json'
+           //mandar la query con la que queremos obtener los datos de la tabla
           },     
         body: JSON.stringify({ ID_ADMIN:id,consulta:`
-SELECT ID_MATERIAL,DESCRIPCION_MATERIAL,MARCA,MODELO,STOCK_ACTUAL,tb_ubicacion.ID_UBICACION,tb_ubicacion.NIVEL_ESTANTE,tb_ubicacion.LETRA_ESTANTE,tb_ubicacion.NUMERO_ESTANTE
+SELECT ID_MATERIAL,DESCRIPCION_MATERIAL,MARCA,MODELO,COSTO_UNITARIO,STOCK_ACTUAL,tb_ubicacion.ID_UBICACION,tb_ubicacion.NIVEL_ESTANTE,tb_ubicacion.LETRA_ESTANTE,tb_ubicacion.NUMERO_ESTANTE
 FROM 
    tb_material
 INNER JOIN 
@@ -191,21 +168,19 @@ INNER JOIN
 console.log(respose)
 if (respose.length){
    for (let index = 0; index < respose.length; index++) {
-      
-      //  crear_Tabla(respose[index]
-      //  )
+      //meter todos los datos de los materiales dentro de un array
+      inventario_bases=respose
       descripciones.push(respose[index].DESCRIPCION_MATERIAL);
-      
-       inventario_base.push[respose[index]]
    }
 }else{
    descripciones.push(respose.DESCRIPCION_MATERIAL);
-   inventario_base.push(respose)
-   // crear_Tabla(respose)
+   inventario_bases.push(respose)
 }
+//funcinalidad de elegir datos segun lo que se escriba
 agregar_lista()
      
     })
+    //Se obtiene tambien los usuarios
       fetch("./php/obtener_tabla.php", {
           method: "POST",
           headers: {
@@ -222,13 +197,16 @@ agregar_lista()
    console.log(respose);
    if (respose.length){
       for (let index = 0; index < respose.length; index++) {
+         //Se guardan todos los usuarios en un array
          usuarios.push(respose[index].NOMBRE_USUARIO);
-          usuarios_base.push[respose[index]]
+         //  usuarios_base.push[respose[index]]
+         usuarios_base=respose
       }
    }else{
       usuarios.push(respose.NOMBRE_USUARIO);
       usuarios_base.push(respose)
    }
+   //funcionalidad para elegir usuario
    agregar_lista_usuarios()
        })
    
@@ -259,13 +237,14 @@ function sum_rest(index){
       var valor_input=parseInt(input_unidad.value)
       
       input_unidad.addEventListener("change",(events )=>{
-         
+         // evento para determinar si es valido el numero de unidades y sumarlas al resultado final
          if (parseInt(filas.querySelector(".numero_unidad").value)>0){
             N_piezas=N_piezas-valor_input+parseInt(filas.querySelector(".numero_unidad").value);
             form.querySelector(".valorp").innerHTML=N_piezas;
             valor_input=parseInt(filas.querySelector(".numero_unidad").value);
          }
          else{
+            //regresa al mismo valor si no es diferente
             filas.querySelector(".numero_unidad").value=valor_input;
          }
      
@@ -307,9 +286,6 @@ function sum_rest(index){
        })
 
       }
-      
-    
-   
 // ciclo para la funcionalidad de las filas pre cargadas
 // for (let index = 0; index < tabla.children.length; index++) {
 // sum_rest(index)
@@ -322,15 +298,18 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    //añadir fila al dar click en añadir
    añadirButton.addEventListener("click",()=>{
       let valor_elegido=document.getElementById("adir_input").value;
-
+      //limpiar el valor de eleccion de material cuando se confirma
+ 
       document.getElementById("adir_input").value="";
-     
-      for (let i = 0; i < inventario_base.length; i++) {
-         if(inventario_base[i].DESCRIPCION_MATERIAL==valor_elegido){
+     console.log( inventario_bases)
+      for (let i = 0; i < inventario_bases.length; i++) {
+         //buscar el material escrito en el inventario
+         if(inventario_bases[i].DESCRIPCION_MATERIAL==valor_elegido){
+            console.log("gola")
             try{
-               
+               //Crear la fila donde se escribira el inventario que se eligio
                var añadir=document.createElement("tr");
-               añadir.innerHTML=crear_Tabla(inventario_base[i]);
+               añadir.innerHTML=crear_Tabla(inventario_bases[i]);
                tabla.append(añadir);
                N_piezas++;
                //inicializar la funcionalidad de los botones
@@ -343,7 +322,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
            
             return;
          }
-         
+         console.log(valor_elegido,inventario_bases[i].DESCRIPCION_MATERIAL )
       }
       alert("Inventario no encontrado");
      
@@ -362,17 +341,21 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    updateButton.addEventListener("click", function () {
      
       for (let i = 0; i < tabla.children.length; i++) {
+         //verificar si los inputs estan vacios
+         let filas = tabla.children[i];
          let texto=tabla.children[i].children;
          let valor_linea=texto[5].children[0].value;
          let valor_proyecto=texto[6].children[0].value
          let valor_area=texto[7].children[0].value
          let valor_unidades=texto[8].querySelector(".numero_unidad").value
+         let id_fila=parseInt(filas.querySelector(".id_material_ob").id);
        
           valor_unidades=parseFloat(valor_unidades);
-
-         if (valor_unidades>inventario_base[i].STOCK_ACTUAL){
-alert("Numero insuficiente de material");
-return;
+//verificar si el valor actual es mayor que el requerido
+console.log(i)
+       if (valor_unidades>inventario_bases[id_fila-1].STOCK_ACTUAL){
+         alert("Numero insuficiente de material");
+         return;
          }
       if (valor_linea==""){
          break ;
@@ -382,7 +365,6 @@ return;
       } if (valor_area==""){
          break ;
       }
-      console.log(tabla.children.length,i)
       if(i==tabla.children.length-1){
          favDialog.showModal();
          return;
@@ -405,22 +387,35 @@ return;
    //Recargar pantalla cuando se realice la salida
    var salidaButton = document.getElementById("conf_S");
    salidaButton.addEventListener("click",()=>{
+
       let nombre_eleccion=document.getElementById("user_input").value;
       document.getElementById("user_input").value="";
 
       for (let i = 0; i < usuarios_base.length; i++) {
+         //Verificar que el usuario elegido exista
          if(usuarios_base[i].NOMBRE_USUARIO==nombre_eleccion){
             try{
                
                for (let ind = 0; ind < tabla.children.length; ind++) {
+                  //por cada material se seleccionan sus datos
                   let filas = tabla.children[ind];
                   id_fila=parseInt(filas.querySelector(".id_material_ob").id);
 
                   let texto=tabla.children[ind].children;
                let valor_unidades=texto[8].querySelector(".numero_unidad").value;
-               valor_unidades=parseFloat(valor_unidades)*100
-               inventario_base[id_fila-1].STOCK_ACTUAL=((inventario_base[id_fila-1].STOCK_ACTUAL)*100-valor_unidades)/100
-               console.log(inventario_base)
+               valor_unidades=parseFloat(valor_unidades)
+               //Se guarda el nuevo valor de los materiales
+
+               console.log("Este es mi id ",id_fila,"inventario :",inventario_bases[id_fila-1].STOCK_ACTUAL )
+               inventario_bases[id_fila-1].STOCK_ACTUAL=((inventario_bases[id_fila-1].STOCK_ACTUAL)-valor_unidades)
+               inventario_bases[id_fila-1].STOCK_ACTUAL.toFixed(2);
+               console.log(`
+                        INSERT INTO tb_pedido_salida(ID_ADMIN,ID_USUARIO, ID_MATERIAL, ID_MES, CANTIDAD_SOLICITADA, PRECIO_PEDIDO,
+                         AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${usuarios_base[id_fila-1].ID_USUARIO},${inventario_bases[id_fila-1].ID_MATERIAL},
+                         :a,${valor_unidades}, ${inventario_bases[id_fila-1].COSTO_UNITARIO*valor_unidades},'${texto[7].children[0].value}','${texto[5].children[0].value}','${texto[6].children[0].value}')
+              `,`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila-1].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila-1].ID_MATERIAL};
+              `)
+               //Verificar de nuevo la sesion
                fetch("./php/verificar_sesion.php").then(data=>{
                   if (data.redirected){
                      //salir
@@ -434,6 +429,7 @@ return;
                
                })
                .then(id=>{
+                  //Subir la salida de los datos y actualizar el producto
                   fetch("./php/subir_datos.php", {
                       method: "POST",
                       headers: {
@@ -442,51 +438,37 @@ return;
                          },     
                        body: JSON.stringify({ ID_ADMIN:id,consulta:`
                         INSERT INTO tb_pedido_salida(ID_ADMIN,ID_USUARIO, ID_MATERIAL, ID_MES, CANTIDAD_SOLICITADA, PRECIO_PEDIDO,
-                         AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${id},${usuarios_base[id_fila-1].ID_USUARIO},${inventario_base[id_fila].ID_MATERIAL},
-                         '[value-5]','[value-6]','[value-7]','[value-8]','[value-9]','[value-10]')
+                         AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${id},${usuarios_base[id_fila-1].ID_USUARIO},${inventario_bases[id_fila-1].ID_MATERIAL},
+                         :a,${valor_unidades}, ${inventario_bases[id_fila-1].COSTO_UNITARIO*valor_unidades},'${texto[7].children[0].value}','${texto[5].children[0].value}','${texto[6].children[0].value}')
+              `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila-1].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila-1].ID_MATERIAL};
               `})
-                  }).then(data=>{
-                      //descerealizar la promesa
-                     return data.json()
-                   }).then(respose=>{
-                      //si es array se hace con ciclo y si no, solo se llama la primera
-               console.log(respose)
-               if (respose.length){
-                  for (let index = 0; index < respose.length; index++) {
-                     
-                     //  crear_Tabla(respose[index]
-                     //  )
-                     descripciones.push(respose[index].DESCRIPCION_MATERIAL);
-                     
-                      inventario_base.push[respose[index]]
-                  }
-               }else{
-                  descripciones.push(respose.DESCRIPCION_MATERIAL);
-                  inventario_base.push(respose)
-                  // crear_Tabla(respose)
-               }
-               agregar_lista()
-                    
-                   })})
-         
-         
-         
-         
-         
+                  }).then(o=>{
+                     let numero=filas.querySelector(".numero_unidad").value;
+         N_piezas=N_piezas-numero;
+         //colocar el valor final de las piezas
+        
+         form.querySelector(".valorp").innerHTML=N_piezas;
+         filas.remove()
+                  })
+               
+            
+               })
          
                }
                window.alert("Salida registrada correctamente")
-               location.reload()
+
 
             }catch(error){
                console.log(error)
+               alert(error)
            }
            
           return;
+         alert("hola")
           }
          
         }
-     alert("Inventario no encontrado")
+     alert("Usuario no registrado")
 
 
      

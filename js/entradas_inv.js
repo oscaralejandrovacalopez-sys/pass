@@ -1,3 +1,92 @@
+const form = document.querySelector("body");
+const menu= form.querySelector(".menu_operaciones");
+const barra= menu.querySelector(".barra_operaciones");
+var tabla=form.querySelector(".tabla_cuerpo");
+var N_piezas=0;
+
+var descripciones=[];
+const input_busqueda=form.querySelector(".input_actualizar");
+input_busqueda_usuario=form.querySelector(".input_actualizar_user");
+//Declarar arrays con los datos
+
+var inventario_bases=["nda"];
+var usuarios=[];
+var usuarios_base=[];
+
+//agregar filas a los estantes
+function crear_Tabla(tabla_in){
+   //separar json por celda
+       var fila_a=`
+    <td id="${tabla_in.ID_MATERIAL}" class="id_material_ob">${tabla_in.DESCRIPCION_MATERIAL}</td>
+    <td>${tabla_in.MARCA}</td>
+    <td>${tabla_in.MODELO}</td>
+    <td>Est ${tabla_in.NUMERO_ESTANTE} / ${tabla_in.LETRA_ESTANTE}${tabla_in.NIVEL_ESTANTE}</td>
+    <td>${tabla_in.STOCK_ACTUAL}</td>
+    <td> <input type="text" class="inputs_datos" placeholder="Ingrese el proveedor" value="N/A" id="" ></td>
+             <td> <input type="text" value="${tabla_in.COSTO_UNITARIO}"  class="inputs_datos" placeholder="Ingrese el proyecto"></td>
+             <td> <input type="text"  class="inputs_datos" placeholder="Ingrese el RFQ"></td>
+             <td class="Unidades" id="1">
+                 <button class="button_menos">
+                     <p>-</p>
+                 </button>
+                 <input type="number" value="1" min="1" class="numero_unidad" id="${tabla_in.COSTO_UNITARIO}">
+                 <button class="button_mas">
+                     <p>+</p>
+                 </button>
+             </td>
+             <td class="eliminar_P"> 
+                 <button class="button_eliminar">
+                     <p>X</p>
+                 </button>
+             </td>
+`
+return fila_a;
+}
+
+function agregar_lista(){
+   //declarar la funcionalidad al cambiar texto
+   input_busqueda.addEventListener("input",()=>{
+      let busqueda= document.getElementById("adir_input").value
+      //elminar de la vista la lista cuando es vacio
+      if (busqueda.trim()===""){
+         document.getElementById("resultados").style.display="none";
+         return;
+      }else{
+         document.getElementById("resultados").style.display="block";
+      }
+     
+      let results=[]
+      //Ciclo para añadir los elementos que incluyan lo que se escriba
+      for (let index = 0; index < descripciones.length; index++) {
+         if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase())){
+            results.push(descripciones[index])
+            if(results.length==4){
+               break;
+            }
+         }
+      }
+      //eliminar datos de la lista
+      document.getElementById("resultados").innerHTML='';
+   if(results.length>0){
+      //ciclo para añadir a la lista el contenido
+      for (let i = 0; i < 3; i++) {
+         if(i>=results.length){
+            break;
+                     }
+         let li=document.createElement("li");
+         li.textContent=results[i];
+         //agregar al html el elemento lista junto con funcion de click para sobreescribir valor
+         document.getElementById("resultados").appendChild(li).addEventListener("click",()=>{
+            document.getElementById("adir_input").value=results[i];
+            document.getElementById("resultados").style.display="none";
+
+         })
+         
+      }
+   }
+   })
+}
+
 //verificar que hay sesion iniciada
 fetch("./php/verificar_sesion.php").then(data=>{
    if (data.redirected){
@@ -10,12 +99,45 @@ fetch("./php/verificar_sesion.php").then(data=>{
    }
   
 
-})
-const form = document.querySelector("body");
-const menu= form.querySelector(".menu_operaciones");
-const barra= menu.querySelector(".barra_operaciones");
-var tabla=form.querySelector(".tabla_cuerpo");
-var N_piezas=2;
+}).then(id=>{
+   fetch("./php/obtener_tabla.php", {
+       method: "POST",
+       headers: {
+           'Accept': 'application/json',
+           'Content-Type': 'application/json'
+           //mandar la query con la que queremos obtener los datos de la tabla
+          },     
+        body: JSON.stringify({ ID_ADMIN:id,consulta:`
+SELECT ID_MATERIAL,DESCRIPCION_MATERIAL,MARCA,MODELO,COSTO_UNITARIO,STOCK_ACTUAL,tb_ubicacion.ID_UBICACION,tb_ubicacion.NIVEL_ESTANTE,tb_ubicacion.LETRA_ESTANTE,tb_ubicacion.NUMERO_ESTANTE
+FROM 
+   tb_material
+INNER JOIN 
+   tb_ubicacion ON tb_material.ID_UBICACION = tb_ubicacion.ID_UBICACION;`})
+   }).then(data=>{
+       //descerealizar la promesa
+      return data.json()
+    }).then(respose=>{
+       //si es array se hace con ciclo y si no, solo se llama la primera
+console.log(respose)
+if (respose.length){
+   for (let index = 0; index < respose.length; index++) {
+      //meter todos los datos de los materiales dentro de un array
+      inventario_bases=respose
+      descripciones.push(respose[index].DESCRIPCION_MATERIAL);
+   }
+}else{
+   descripciones.push(respose.DESCRIPCION_MATERIAL);
+   inventario_bases.push(respose)
+}
+//funcinalidad de elegir datos segun lo que se escriba
+agregar_lista()
+     
+    })
+   
+   
+   
+   })
+
 
 // salir de la ventana
 function salir_ventana(){
@@ -80,9 +202,9 @@ function sum_rest(index){
 
     }
 //inicializar las filas por defecto
-    for (let index = 0; index < tabla.children.length; index++) {
-      sum_rest(index)
-      }
+   //  for (let index = 0; index < tabla.children.length; index++) {
+   //    sum_rest(index)
+   //    }
 var cancelButton_añadir = document.getElementById("cancel_añadir");
    var añadirDialog = document.getElementById("añadirDialog");
     var boton_crear_reporte=document.getElementById("Entrada")
@@ -97,8 +219,93 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
     //recargar la pagina al realizar el cambio del modal
    var reporteButton = document.getElementById("conf_Prod");
    reporteButton.addEventListener("click",()=>{
+
+
+      document.getElementById("user_input").value="";
+            try{
+               
+               for (let ind = 0; ind < tabla.children.length; ind++) {
+                  //por cada material se seleccionan sus datos
+                  let filas = tabla.children[ind];
+                  id_fila=parseInt(filas.querySelector(".id_material_ob").id);
+
+                  let texto=tabla.children[ind].children;
+               let valor_unidades=texto[8].querySelector(".numero_unidad").value;
+               valor_unidades=parseFloat(valor_unidades)
+               //Se guarda el nuevo valor de los materiales
+
+               console.log("Este es mi id ",id_fila,"inventario :",inventario_bases[id_fila-1].STOCK_ACTUAL )
+               inventario_bases[id_fila-1].STOCK_ACTUAL=((inventario_bases[id_fila-1].STOCK_ACTUAL)+valor_unidades)
+               inventario_bases[id_fila-1].STOCK_ACTUAL.toFixed(2);
+               //Verificar de nuevo la sesion
+               fetch("./php/verificar_sesion.php").then(data=>{
+                  if (data.redirected){
+                     //salir
+                      window.location.assign(data.url)
+                  }
+                  else
+                  {   
+                      return data.json()
+                  }
+                 
+               
+               })
+               .then(id=>{
+                  //Subir la salida de los datos y actualizar el producto
+                  fetch("./php/subir_datos.php", {
+                      method: "POST",
+                      headers: {
+                          'Accept': 'application/json',
+                          'Content-Type': 'application/json'
+                         },     
+                       body: JSON.stringify({ ID_ADMIN:id,consulta:`
+                        INSERT INTO tb_pedido_entrada(ID_ADMIN, ID_MATERIAL, ID_MES, UNIDADES_NUEVAS, VALOR_UNITARIO_ENTRADA,
+                         PROVEEDOR, RFQ) VALUES (${id},${inventario_bases[id_fila-1].ID_MATERIAL},
+                         :a,${valor_unidades}, ${texto*valor_unidades},'${texto[7].children[0].value}','${texto[5].children[0].value}','${texto[6].children[0].value}')
+              `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila-1].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila-1].ID_MATERIAL};
+              `})
+                  }).then(o=>{
+                     let numero=filas.querySelector(".numero_unidad").value;
+         N_piezas=N_piezas-numero;
+         //colocar el valor final de las piezas
+        
+         form.querySelector(".valorp").innerHTML=N_piezas;
+         filas.remove()
+                  })
+               
+            
+               })
+         
+               }
+               window.alert("Salida registrada correctamente")
+
+
+            }catch(error){
+               console.log(error)
+               alert(error)
+           }
+           
+          return;
+         alert("hola")
+          
+         
+        
+     alert("Inventario no encontrado")
+
+
+     
+
+
+    
+
+
+
+
+
+
+
+
       window.alert("Ajuste realizado exitosamente")
-      location.reload()
    })
 
    var añadirButton = document.getElementById("Agregar");
@@ -131,27 +338,72 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
 
    //funcionalidad del boton para añadir mas filas
    añadirButton.addEventListener("click",()=>{
-   
-      try{
-         var añadir=document.createElement("tr");
-         añadir.innerHTML=fila_a;
-         tabla.append(añadir);
-         //try para identificar si es un numero el que se agrega en el input
-         try{
-         var numero_s=parseInt(form.querySelector(".numero_ajus").value);
-         if (numero_s.toString()=="NaN" || numero_s<1){
-            window.reload()
-         }
-         }catch(error){
-            location.reload()
-         }
-         //actualizar el numero de unidades segun el input
-         tabla.children[tabla.children.length-1].querySelector(".numero_unidad").value=numero_s;
+      let valor_elegido=document.getElementById("adir_input").value;
+      //limpiar el valor de eleccion de material cuando se confirma
+ 
+      document.getElementById("adir_input").value="";
+      for (let i = 0; i < inventario_bases.length; i++) {
+         //buscar el material escrito en el inventario
+         if(inventario_bases[i].DESCRIPCION_MATERIAL==valor_elegido){
+            try{
+               //Crear la fila donde se escribira el inventario que se eligio
+               var añadir=document.createElement("tr");
+               añadir.innerHTML=crear_Tabla(inventario_bases[i]);
+               tabla.append(añadir);
+               try{
+                  var numero_s=parseInt(form.querySelector(".numero_ajus").value);
+                  if (numero_s.toString()=="NaN" || numero_s<1){
+                     window.reload()
+                  }
+                  }catch(error){
+                     location.reload()
+                  }
+
+
+            tabla.children[tabla.children.length-1].querySelector(".numero_unidad").value=numero_s;
          N_piezas=N_piezas+numero_s;
          sum_rest(tabla.children.length-1);
-      }catch(error){
-         console.log(error)
+               // N_piezas++;
+               //inicializar la funcionalidad de los botones
+               sum_rest(tabla.children.length-1)
+              
+
+            }catch(error){
+               console.log(error)
+            }
+           
+            return;
+         }
+         console.log(valor_elegido,inventario_bases[i].DESCRIPCION_MATERIAL )
       }
+      alert("Inventario no encontrado");
+
+
+
+
+
+
+   
+      // try{
+      //    var añadir=document.createElement("tr");
+      //    añadir.innerHTML=fila_a;
+      //    tabla.append(añadir);
+      //    //try para identificar si es un numero el que se agrega en el input
+      //    try{
+      //    var numero_s=parseInt(form.querySelector(".numero_ajus").value);
+      //    if (numero_s.toString()=="NaN" || numero_s<1){
+      //       window.reload()
+      //    }
+      //    }catch(error){
+      //       location.reload()
+      //    }
+      //    //actualizar el numero de unidades segun el input
+      //    tabla.children[tabla.children.length-1].querySelector(".numero_unidad").value=numero_s;
+      //    N_piezas=N_piezas+numero_s;
+      //    sum_rest(tabla.children.length-1);
+      // }catch(error){
+      //    console.log(error)
+      // }
       
     
    })
