@@ -4,7 +4,7 @@ $ID_AD = json_decode(file_get_contents('php://input'),true);
 if($ID_AD["consulta"]){
     $query = $connection->prepare($ID_AD["consulta"]);
     $query->execute();
-    $result = $query->fetch(PDO::FETCH_ASSOC);
+    $result = $query->fetchAll(PDO::FETCH_ASSOC);
     // $age = array("Peter" => 35);
     // $agege=array(sizeof($result),$result);
     echo json_encode($result);

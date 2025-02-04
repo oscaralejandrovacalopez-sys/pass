@@ -1,5 +1,5 @@
 <?php
-include('conexion.php');
+include "fecha.php";
 //iniciar sesion activa
 session_start();
 //verificar datos mandados por formulario
@@ -11,8 +11,8 @@ if (isset($_POST['iniciar_sesion'])) {
     $query->bindParam("username", $username, PDO::PARAM_STR);
     $query->execute();
     //obtener el resultado y si no regresar al index
-    $result = $query->fetch(PDO::FETCH_ASSOC);
-    if (!$result) {
+    $id_ad = $query->fetch(PDO::FETCH_ASSOC);
+    if (!$id_ad) {
         echo "<script>
            alert('Usuario no registrado');
                     window.location='../index.html'
@@ -22,8 +22,8 @@ if (isset($_POST['iniciar_sesion'])) {
 
     } else {
         // verificar contraseña y si no regresar al index
-        if (password_verify($password, $result['CONTRASENA_ADMIN'])) {
-            $_SESSION['user_id'] = $result['ID_ADMIN'];
+        if (password_verify($password, $id_ad['CONTRASENA_ADMIN'])) {
+            $_SESSION['user_id'] = $id_ad['ID_ADMIN'];
             echo "<script>
             alert('Contraseña incorrecta');
                      window.location='../index.html'
@@ -31,7 +31,8 @@ if (isset($_POST['iniciar_sesion'])) {
               
         } else {
             // pagina principal
-            $_SESSION['user_id'] = $result['ID_ADMIN'];
+            $_SESSION['fecha_id']=$result['ID_MES'];
+            $_SESSION['user_id'] = $id_ad['ID_ADMIN'];
             header('Location: ../info_materiales.html');
          
         }
