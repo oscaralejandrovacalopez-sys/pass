@@ -299,7 +299,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    añadirButton.addEventListener("click",()=>{
       let valor_elegido=document.getElementById("adir_input").value;
       //limpiar el valor de eleccion de material cuando se confirma
- 
+      document.getElementById("resultados").style.display="none";
       document.getElementById("adir_input").value="";
      console.log( inventario_bases)
       for (let i = 0; i < inventario_bases.length; i++) {
@@ -309,6 +309,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
             try{
                //Crear la fila donde se escribira el inventario que se eligio
                var añadir=document.createElement("tr");
+           
                añadir.innerHTML=crear_Tabla(inventario_bases[i]);
                tabla.append(añadir);
                N_piezas++;
@@ -488,3 +489,8 @@ console.log(i)
    }
 
 }
+
+window.addEventListener('pageshow', (event) => {
+   if (event.persisted || localStorage.length === 0) {
+       window.location.href = 'index.html';
+   }})

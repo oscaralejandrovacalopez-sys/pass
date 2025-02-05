@@ -6,7 +6,7 @@ var tabla=form.querySelector(".tabla_cuerpo");
 const boton_añadir=form.querySelector(".añadirProduct");
 //calcular costo total con unidad
 function calculo_total(costo,piezas){
-    resultado=piezas*costo/100;
+    resultado=piezas*costo;
 return resultado.toFixed(2);
 }
 //agregar filas a los estantes
@@ -194,3 +194,7 @@ color_fila=true
    }
 
 }
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted || localStorage.length === 0) {
+        window.location.href = 'index.html';
+    }})

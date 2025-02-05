@@ -102,3 +102,8 @@ window.onclick = function(event) {
 //     console.log(event.target)
 
 // })
+
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted || localStorage.length === 0) {
+        window.location.href = 'index.html';
+    }})
