@@ -23,17 +23,20 @@ if (isset($_POST['iniciar_sesion'])) {
     } else {
         // verificar contraseña y si no regresar al index
         if (password_verify($password, $id_ad['CONTRASENA_ADMIN'])) {
+            $_SESSION['fecha_id']=$result['ID_MES'];
             $_SESSION['user_id'] = $id_ad['ID_ADMIN'];
+            echo $password, $id_ad['CONTRASENA_ADMIN'];
+            header('Location: ../info_materiales.html');
+           
+              
+        } else {
+            // pagina principal
+            // $_SESSION['user_id'] = $id_ad['ID_ADMIN'];
             echo "<script>
             alert('Contraseña incorrecta');
                      window.location='../index.html'
                    </script>";
-              
-        } else {
-            // pagina principal
-            $_SESSION['fecha_id']=$result['ID_MES'];
-            $_SESSION['user_id'] = $id_ad['ID_ADMIN'];
-            header('Location: ../info_materiales.html');
+           
          
         }
     }
