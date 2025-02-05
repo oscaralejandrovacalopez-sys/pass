@@ -26,42 +26,42 @@
         <ul class="barra_operaciones" >
           <li>
             <a href="./info_materiales.html">
-              <p>
+              <p style="z-index: 2;">
               Inicio
             </p>
           </a>
           </li>
             <li>
               <a href="./salidas.html">
-                <p>
+                <p style="z-index: 2;">
                 Salidas
               </p>
             </a>
             </li>
             <li>
               <a href="./ajustes_inv.html">
-                <p>
+                <p style="z-index: 2;">
                 Ajuste de inventario
               </p>
             </a>
             </li>
             <li>
               <a href="./entradas.html">
-                <p>
+                <p style="z-index: 2;">
                 Entradas
               </p>
             </a>
             </li>
             <li>
               <a href="./reportes.html">
-                <p>
+                <p style="z-index: 2;">
                 Reportes
               </p>
             </a>
             </li>
             <li>
               <a  onclick="salir_ventana()" class="salir">
-                <p>
+                <p style="z-index: 2;">
                 Salir
               </p>
             </a>
@@ -116,7 +116,7 @@
             <div class="user_salida" style="width: 300px;">
               <div class="input_busqueda_user">
                 <img src="images/user.png" draggable="false" alt="Imagen Usuario" class="imagenUser">
-                <input type="text"id="user_input" class="input_actualizar_user" placeholder="Usuario que efectuara la salida"  >
+                <input type="text"id="user_input" autocomplete="off"  class="input_actualizar_user" placeholder="Usuario que efectuara la salida"  >
               </div>
                 <ul id="resultados_user" class="resultados_busqueda_user"></ul>
               
@@ -131,7 +131,7 @@
         <form method="dialog" class="dialogo_añadir">
             <div class="user_salida">
               <div class="input_busqueda">
-                <input type="text"id="adir_input" class="input_actualizar" placeholder="Selecc. o escriba el producto"  >
+                <input type="text"id="adir_input"  autocomplete="off" class="input_actualizar" placeholder="Selecc. o escriba el producto"  >
               </div>
                 <ul id="resultados" class="resultados_busqueda"></ul>
               

@@ -177,7 +177,12 @@
 
             <div class="user_salida" style=" margin: 0px 10px;" >
               <div class="input_busqueda" style="margin-bottom: 0; min-height: 20px;" >
-                <input type="text"id="adir_input" class="input_actualizar" placeholder="Selecc. o escriba el producto"  >
+                <input type="text"id="adir_input" autocomplete="off" class="input_actualizar" placeholder="Selecc. o escriba el producto"  >
+                <select class="valores_moneda_in" title="Moneda">
+                  <option value="">MXN</option>
+                  <option value="">EUR</option>
+                  <option value="">USD</option>
+                </select>
               </div>
                 <ul id="resultados" class="resultados_busqueda"></ul>
             <div class="cantidad" style="margin-bottom: 0px;">
@@ -187,6 +192,13 @@
                   <p  style="padding: 10px 10px; margin: 0px; border-radius: 10px;">Agregar</p>
                 </button>
             </div>
+            <div class="cantidad" style="margin-bottom: 0px;">
+              <label>Un peso ($1) equivale = </label>
+              <input type="number" value="" min="0" class="Moneda EUR" style="width: 15%;" placeholder="00.00">
+              <label>Euros</label>
+              <input type="number" value="" min="0" class="Moneda USD" style="width: 15%;" placeholder="00.00">
+              <label>Dolares</label>
+          </div>
         </div>
         <div class="tabla" style="margin-top: 0px;">
       
@@ -208,9 +220,6 @@
                 </tr>
               </thead>
               <tbody class="tabla_cuerpo">
-                <tr>
-                
-                </tr>
                
               </tbody>
               <tfoot>
