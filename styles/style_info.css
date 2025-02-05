@@ -28,7 +28,7 @@ body{
       display:none ;
       list-style: none;
   position: absolute;
-  z-index: 2;
+  z-index: 10;
   top: 100%;
   padding: 0px;
   left: 0%;
@@ -36,6 +36,7 @@ body{
      }
   
   .menu_operaciones{
+    z-index: 10;
     border-radius: 15px;
     background-color: #002855;
     
@@ -45,28 +46,33 @@ body{
   
   }
   a{
+    cursor: pointer;
     color: black;
    text-decoration: none;
+   z-index: 2;
   }
   .barra_operaciones li{
       float:none;
       width:120px;
       background-color: #6aa9c7;
       margin: 0px;
+      
   }
   .barra_operaciones li p{
     margin-top: 0px;
     margin-bottom: 0px;
     padding: 12px;
     text-decoration: none;
+
   }
   
   .menu_operaciones:hover{
+    z-index: 10;
     filter: brightness(80%);
   }
   
   .barra_operaciones :hover{
-  
+    z-index: 10;
     background-color: rgb(231, 231, 231);
     }
   .pestaña{
@@ -145,3 +151,6 @@ body{
     border:2px  solid black;
   }
 
+  /* #salir_s{
+    background-color: rgb(226, 138, 138);
+  } */

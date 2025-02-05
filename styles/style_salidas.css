@@ -38,6 +38,7 @@ background-color: #002855;
 .menu_operaciones{
   border-radius: 15px;
   background-color: #002855;
+  z-index: 2;
   
 position: relative;
   
@@ -45,10 +46,13 @@ position: relative;
 
 }
 a{
+  cursor: pointer;
+  z-index: 2;
   color: black;
  text-decoration: none;
 }
 .barra_operaciones li{
+  z-index: 2;
     float:none;
     width:120px;
     background-color: #6aa9c7;
@@ -56,6 +60,7 @@ a{
     margin: 0px;
 }
 .barra_operaciones li p{
+  z-index: 2;
   margin-top: 0px;
   margin-bottom: 0px;
   padding: 12px;
@@ -63,11 +68,13 @@ a{
 }
 
 .menu_operaciones:hover{
+  z-index: 2;
   filter: brightness(80%);
 }
 
-.barra_operaciones :hover{
 
+.barra_operaciones :hover{
+  z-index: 2;
   background-color: rgb(231, 231, 231);
   }
 .pestaña{
