@@ -1,4 +1,4 @@
-<!-- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -43,86 +43,4 @@
         });
     </script>
 </body>
-</html> -->
-
-
-
-
-
-
-
-<html>
-
-<head>
-
-    <title>Tipo de Cambio Banxico</title>
-
-    <style>
-
-        body {
-
-            font-family: Arial, sans-serif;
-
-            text-align: center;
-
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <h1>Tipo de Cambio Actual</h1>
-
-    <div id="resultado"></div>
-
-
-
-    <script>
-	
-    // SF57923
-    // SF43718
-        const url = 'https://www.banxico.org.mx/SieAPIRest/service/v1/series//datos/oportuno?token=5108944dd57ac6db86388c8a482e62434169080aaa9bb256400416f0b755d2df';
-
-
-
-        fetch(url)
-
-            .then(response => response.json())
-
-            .then(data => {
-              
-                const resultados = data.bmx.series;
-                console.log(resultados)
-                const divResultados = document.getElementById('resultado');
-
-
-
-                //resultados.forEach(serie => {
-
-                //     const p = document.createElement('p');
-
-                //     p.textContent = `${serie.nombre}: $${serie.datos[0].dato}`;
-
-                //     divResultados.appendChild(p);
-
-                // });
-
-            })
-
-            .catch(error => {
-
-                // console.error('Error:', error);
-
-                // const divResultados = document.getElementById('resultado');
-
-                // divResultados.textContent = 'Error al obtener los datos';
-
-            });
-
-    </script>
-
-</body>
-
 </html>
