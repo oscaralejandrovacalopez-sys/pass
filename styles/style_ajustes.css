@@ -99,13 +99,6 @@ body{
     margin: 50px 0px;
   }
 
-  #añadir_input{
-    width: 80%;
-    border-radius: 10px;
-    font-size: 14px;
-    padding: 5px;
-    
-  }
   .cantidad, .movimiento{
     width: 80%;
     margin-left: 10%;
@@ -179,3 +172,40 @@ body{
   .salir:hover{
     background-color: rgb(239, 134, 134);
   }
+  .input_busqueda{
+    display: flex;
+    flex-direction: row;
+    width: 450px;
+  
+  }
+  #resultados{
+    cursor: pointer;
+    margin-left: 10px;
+    width: 410px;
+    list-style: none;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding-left: 5px;
+    margin-right: 100px;
+    }
+    #resultados li{
+      
+      padding: 5px;
+      box-shadow: 0px 0px 10px #c3c2c2;
+      background-color:#eee;
+      border-radius: 5px;
+      width: 410px;
+      }
+    
+    #resultados li:hover{
+      
+      background-color:#d0cbcb;
+      
+      }
+
+    #adir_input{
+      margin-left: 10px;
+      width: 100%;
+      border-radius: 10px;
+      height: 25px;
+    }
