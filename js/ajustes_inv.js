@@ -1,4 +1,63 @@
-//verificar que hay sesion iniciada
+const form = document.querySelector("body");
+const menu= form.querySelector(".menu_operaciones");
+const barra= menu.querySelector(".barra_operaciones");
+var N_piezas=0;
+
+var descripciones=[];
+const input_busqueda=form.querySelector(".input_actualizar");
+input_busqueda_usuario=form.querySelector(".input_actualizar_user");
+//Declarar arrays con los datos
+
+var inventario_bases=[];
+var usuarios=[];
+var usuarios_base=[];
+
+function agregar_lista(){
+   //declarar la funcionalidad al cambiar texto
+   input_busqueda.addEventListener("input",()=>{
+      let busqueda= document.getElementById("adir_input").value
+      //elminar de la vista la lista cuando es vacio
+      if (busqueda.trim()===""){
+         document.getElementById("resultados").style.display="none";
+         return;
+      }else{
+         document.getElementById("resultados").style.display="block";
+      }
+     
+      let results=[]
+      //Ciclo para añadir los elementos que incluyan lo que se escriba
+      for (let index = 0; index < descripciones.length; index++) {
+         if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase())){
+            results.push(descripciones[index])
+            if(results.length==4){
+               break;
+            }
+         }
+      }
+      //eliminar datos de la lista
+      document.getElementById("resultados").innerHTML='';
+   if(results.length>0){
+      //ciclo para añadir a la lista el contenido
+      for (let i = 0; i < 3; i++) {
+         if(i>=results.length){
+            break;
+                     }
+         let li=document.createElement("li");
+         li.textContent=results[i];
+         //agregar al html el elemento lista junto con funcion de click para sobreescribir valor
+         document.getElementById("resultados").appendChild(li).addEventListener("click",()=>{
+            document.getElementById("adir_input").value=results[i];
+            document.getElementById("resultados").style.display="none";
+
+         })
+         
+      }
+   }
+   })
+}
+
+
+// verificar que hay sesion iniciada
 fetch("./php/verificar_sesion.php").then(data=>{
    if (data.redirected){
       //Salir al inicio
@@ -10,6 +69,37 @@ fetch("./php/verificar_sesion.php").then(data=>{
    }
   
 
+}).then(id=>{
+   fetch("./php/obtener_tabla.php", {
+      method: "POST",
+      headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+          //mandar la query con la que queremos obtener los datos de la tabla
+         },     
+       body: JSON.stringify({ ID_ADMIN:id,consulta:`
+SELECT ID_MATERIAL,DESCRIPCION_MATERIAL,MARCA,MODELO,STOCK_ACTUAL,COSTO_UNITARIO,ID_UBICACION
+FROM 
+  tb_material; `})
+  }).then(data=>{
+      //descerealizar la promesa
+     return data.json()
+   }).then(respose=>{
+      //si es array se hace con ciclo y si no, solo se llama la primera
+console.log(respose)
+if (respose.length){
+  for (let index = 0; index < respose.length; index++) {
+     //meter todos los datos de los materiales dentro de un array
+     inventario_bases=respose
+     descripciones.push(respose[index].DESCRIPCION_MATERIAL);
+  }
+}else{
+  descripciones.push(respose.DESCRIPCION_MATERIAL);
+  inventario_bases.push(respose)
+}
+//funcinalidad de elegir datos segun lo que se escriba
+agregar_lista()
+   })
 })
 // salir de la ventana
 function salir_ventana(){
@@ -17,12 +107,6 @@ function salir_ventana(){
 ).then(data=>{
    window.location.assign("./index.html");
 })}
-const form = document.querySelector("body");
-const menu= form.querySelector(".menu_operaciones");
-const barra= menu.querySelector(".barra_operaciones");
-
-
-
 // Evento que revela el menu desplegable de pestañas
 menu.addEventListener("click",()=>{
    if (barra.style.display=="block")
@@ -45,8 +129,83 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    var reporteButton = document.getElementById("conf_Prod");
    //Recargar la pagina cuando se realiza el ajuste
    reporteButton.addEventListener("click",()=>{
-      window.alert("Ajuste realizado exitosamente")
-      location.reload()
+            try{
+               //Verificar de nuevo la sesion
+               fetch("./php/verificar_sesion.php").then(data=>{
+                  if (data.redirected){
+                     //salir
+                      window.location.assign(data.url)
+                  }
+                  else
+                  {   
+                      return data.json()
+                  }
+                 
+               
+               })
+               .then(id=>{
+                  let valor_unidades=form.querySelector(".numero_ajus").value;
+                  valor_unidades=parseFloat(valor_unidades)
+                  let movimiento=form.querySelector(".select_aumentar").selectedOptions[0].textContent;
+                  let busqueda= document.getElementById("adir_input").value
+                  let indice = descripciones.indexOf(busqueda);
+                  if (valor_unidades.toString()=="NaN" || valor_unidades<0){
+                     alert("Ingrese valor de piezas valido");
+                     return;
+                  }
+                  let valor_guardado;
+                  console.log(indice);
+                  console.log(inventario_bases)
+                  if (inventario_bases[indice].STOCK_ACTUAL){
+                     console.log(inventario_bases[indice].STOCK_ACTUAL )
+                     valor_guardado=parseFloat( inventario_bases[indice].STOCK_ACTUAL)
+                  }else{
+                     return;
+                  }     
+                  let valor_real;  
+                          
+                  if (movimiento=="aumentar"){
+                     valor_real=valor_guardado+valor_unidades;
+                     
+
+                  }else{
+                     valor_real=valor_guardado-valor_unidades;
+                  }
+                  let valor_cash =valor_unidades*parseFloat( inventario_bases[indice].COSTO_UNITARIO);
+                  inventario_bases[indice].STOCK_ACTUAL=valor_real;
+                  console.log(`
+                        INSERT INTO tb_ajuste_inv(ID_ADMIN, ID_MATERIAL, ID_MES, CANTIDAD_AJUSTE, OBSERVACIONES_AJUSTE,
+                        MOVIMIENTO, VALOR_REAL, VALOR_GUARDADO,DESFACE_CASH) VALUES (${inventario_bases[indice].ID_MATERIAL},
+                         :a,${valor_unidades},'${form.querySelector(".observaciones").value}' ,'${movimiento}',${valor_real},${valor_guardado},${valor_cash})
+              `,`UPDATE tb_material SET STOCK_ACTUAL=${valor_real} WHERE ID_MATERIAL=${inventario_bases[indice].ID_MATERIAL};
+              `)
+                  //Subir la salida de los datos y actualizar el producto
+                  fetch("./php/subir_datos.php", {
+                      method: "POST",
+                      headers: {
+                          'Accept': 'application/json',
+                          'Content-Type': 'application/json'
+                         },     
+                       body: JSON.stringify({ ID_ADMIN:id,consulta:`
+                        INSERT INTO tb_ajuste_inv(ID_ADMIN, ID_MATERIAL, ID_MES, CANTIDAD_AJUSTE, OBSERVACIONES_AJUSTE,
+                        MOVIMIENTO, VALOR_REAL, VALOR_GUARDADO,DESFACE_CASH) VALUES (${id},${inventario_bases[indice].ID_MATERIAL},
+                         :a,${valor_unidades},'${form.querySelector(".observaciones").value}','${movimiento}',${valor_real},${valor_guardado},${valor_cash});
+              `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${valor_real} WHERE ID_MATERIAL=${inventario_bases[indice].ID_MATERIAL};
+              `})
+         
+                  })
+                  window.alert("Ajuste realizado exitosamente");
+                  document.getElementById("adir_input").value="";
+                  document.querySelector(".observaciones").value="";
+
+               })
+             
+              
+            }catch(error){
+               console.log(error)
+               alert(error)
+           }
+      
    })
 
 

@@ -8,7 +8,7 @@ const input_busqueda=form.querySelector(".input_actualizar");
 input_busqueda_usuario=form.querySelector(".input_actualizar_user");
 //Declarar arrays con los datos
 
-var inventario_bases=["nda"];
+var inventario_bases=[];
 var usuarios=[];
 var usuarios_base=[];
 
