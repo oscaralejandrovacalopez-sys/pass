@@ -563,3 +563,61 @@ window.addEventListener('pageshow', (event) => {
    if (event.persisted || localStorage.length === 0) {
        window.location.href = 'index.html';
    }})
+
+   codigo_barras='';
+
+   form.addEventListener('keydown', (event) => {
+    
+      if (event.key === 'Enter' && codigo_barras!=='') {
+            console.log(codigo_barras)
+            //buscar el material escrito en el inventario
+            if (codigo_barras.toString()=="NaN" ||codigo_barras<0 ||parseInt(codigo_barras).toString()=="NaN"){
+               codigo_barras="";
+               alert("Valor de escaner invalido");
+               return
+            }
+        
+            let division_codigo=parseInt(codigo_barras) % 1000000;
+            let valor_codigo=inventario_bases[division_codigo]
+            
+            if(valor_codigo){
+               console.log(valor_codigo)
+               try{
+                  //Crear la fila donde se escribira el inventario que se eligio
+                  var añadir=document.createElement("tr");
+                  let moneda_elegida=document.querySelector(".valores_moneda_in")
+         console.log(moneda_elegida.selectedOptions[0].textContent
+         )
+         añadir.innerHTML=crear_Tabla(valor_codigo,moneda_elegida.selectedOptions[0].textContent);
+              
+                  tabla.append(añadir);
+                  try{
+                     var numero_s=parseInt(form.querySelector(".numero_ajus").value);
+                     if (numero_s.toString()=="NaN" || numero_s<1){
+                        window.reload()
+                     }
+                     }catch(error){
+                        location.reload()
+                     }
+                     tabla.children[tabla.children.length-1].querySelector(".numero_unidad").value=numero_s;
+                     N_piezas=N_piezas+numero_s;
+                     sum_rest(tabla.children.length-1);
+
+               }catch(error){
+                  console.log(error)
+               }
+               codigo_barras="";
+               return;
+            }
+         alert("Inventario no encontrado");
+        codigo_barras="";
+     }
+     if(codigo_barras==="Enter"){
+      codigo_barras=event.key
+     }
+     if(event.key!=="Shift"){
+      codigo_barras+=event.key
+     }
+     
+   })
+

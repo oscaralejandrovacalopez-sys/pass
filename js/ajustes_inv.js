@@ -225,3 +225,46 @@ window.addEventListener('pageshow', (event) => {
    if (event.persisted || localStorage.length === 0) {
        window.location.href = 'index.html';
    }})
+
+
+   codigo_barras='';
+
+   form.addEventListener('keydown', (event) => {
+    console.log(event)
+      if (event.key === 'Enter' && codigo_barras!=='') {
+            console.log(codigo_barras)
+            //buscar el material escrito en el inventario
+            if (codigo_barras.toString()=="NaN" ||codigo_barras<0 ||parseInt(codigo_barras).toString()=="NaN"){
+               codigo_barras="";
+               alert("Valor de escaner invalido");
+               return
+            }
+        
+            let division_codigo=parseInt(codigo_barras) % 1000000;
+            let valor_codigo=inventario_bases[division_codigo]
+            
+            if(valor_codigo){
+               console.log(valor_codigo)
+               try{
+                  //Crear la fila donde se escribira el inventario que se eligio
+                 form.querySelector(".input_actualizar").value=valor_codigo.DESCRIPCION_MATERIAL;
+
+
+               }catch(error){
+                  console.log(error)
+               }
+               codigo_barras="";
+               return;
+            }
+         alert("Inventario no encontrado");
+        codigo_barras="";
+     }
+     if(codigo_barras==="Enter"){
+      codigo_barras=event.key
+     }
+     if(event.key!=="Shift"){
+      codigo_barras+=event.key
+     }
+     
+   })
+

@@ -4,11 +4,88 @@ const menu= form.querySelector(".menu_operaciones");
 const barra= menu.querySelector(".barra_operaciones");
 var tabla=form.querySelector(".tabla_cuerpo");
 const boton_añadir=form.querySelector(".añadirProduct");
+var descripciones=[];
+const input_busqueda=form.querySelector(".input_actualizar");
+
+//Declarar arrays con los datos
+
+var inventario_bases=[];
+var usuarios=[];
+var usuarios_base=[];
+var total_piezas=0;
+var total_valor=0;
+var total_material=0;
+
+
 //calcular costo total con unidad
 function calculo_total(costo,piezas){
     resultado=piezas*costo;
 return resultado.toFixed(2);
 }
+function agregar_lista(){
+    //declarar la funcionalidad al cambiar texto
+    input_busqueda.addEventListener("input",()=>{
+       let busqueda= document.getElementById("adir_input").value
+       //elminar de la vista la lista cuando es vacio
+       if (busqueda.trim()===""){
+        //   document.getElementById("resultados").style.display="none";
+          return;
+       }else{
+        //   document.getElementById("resultados").style.display="block";
+       }
+      
+       let results=[]
+       //Ciclo para añadir los elementos que incluyan lo que se escriba
+       for (let index = 0; index < descripciones.length; index++) {
+          if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase())){
+             results.push(inventario_bases[index])
+            //  if(results.length==4){
+            //     break;
+            //  }
+          }
+       }
+       //eliminar datos de la lista
+       tabla.innerHTML="";
+       var color_fila=true;
+    if(results.length>0){
+       //ciclo para añadir a la lista el contenido
+       for (let i = 0; i < results.length; i++) {
+
+          crear_Tabla(results[i]);
+          let fila=  tabla.children[i];
+    if (color_fila){
+tabla.children[i].style.backgroundColor="#eee"
+color_fila=false
+    }
+    else{
+tabla.children[i].style.backgroundColor="#9e9e9e"
+color_fila=true
+    }
+    // funcion verificar stock
+     color_aviso(fila,i)
+       }
+//        var color_fila=true;
+// // ciclo para colorear de blanco y negro las filas
+// for (let index = 0; index < tabla.children.length; index++) {
+//     let fila=  tabla.children[index];
+   
+   
+//     if (color_fila){
+// tabla.children[index].style.backgroundColor="#eee"
+// color_fila=false
+//     }
+//     else{
+// tabla.children[index].style.backgroundColor="#9e9e9e"
+// color_fila=true
+//     }
+//     // funcion verificar stock
+//      color_aviso(fila,index)
+
+// }
+    }
+    })
+    
+ }
 //agregar filas a los estantes
 function crear_Tabla(tabla_in){
    //separar json por celda
@@ -85,14 +162,48 @@ INNER JOIN
 console.log(respose)
 if (respose.length){
     for (let index = 0; index < respose.length; index++) {
-        console.log("hola")
-        crear_Tabla(respose[index]
-        )
-        
+       //meter todos los datos de los materiales dentro de un array
+       inventario_bases=respose
+       descripciones.push(respose[index].DESCRIPCION_MATERIAL);
+       console.log(total_material,total_piezas,total_valor)
+       total_material++;
+       total_piezas+=parseInt(respose[index].STOCK_ACTUAL);
+       total_valor+=parseInt(calculo_total(respose[index].COSTO_UNITARIO,respose[index].STOCK_ACTUAL));
+       crear_Tabla(respose[index]
+       )
     }
-}else{
+ }else{
+    descripciones.push(respose.DESCRIPCION_MATERIAL);
+    inventario_bases.push(respose)
+    total_material++;
+    total_piezas+=parseInt(respose.STOCK_ACTUAL);
+    total_valor+=parseInt(calculo_total(respose.COSTO_UNITARIO,respose.STOCK_ACTUAL));
     crear_Tabla(respose)
+
+ }
+ document.querySelector(".Valor_material").textContent=total_material;
+ document.querySelector(".Valor_piezas").textContent=total_piezas;
+ document.querySelector(".Valor_valor").textContent=total_valor;
+ 
+ 
+ //funcinalidad de elegir datos segun lo que se escriba
+ agregar_lista()
+ let color_fila=true;
+
+ for (let i = 0; i < tabla.children.length; i++) {
+    let fila=  tabla.children[i];
+if (color_fila){
+tabla.children[i].style.backgroundColor="#eee"
+color_fila=false
 }
+else{
+tabla.children[i].style.backgroundColor="#9e9e9e"
+color_fila=true
+}
+// funcion verificar stock
+color_aviso(fila,i)
+ }
+
       
      })
  })
@@ -162,24 +273,6 @@ function color_aviso(fila,index){
                 tabla.children[index].style.backgroundColor="rgb(237, 109, 109)"
                 return;
                     }
-}
-var color_fila=true;
-// ciclo para colorear de blanco y negro las filas
-for (let index = 0; index < tabla.children.length; index++) {
-    let fila=  tabla.children[index];
-   
-   
-    if (color_fila){
-tabla.children[index].style.backgroundColor="#eee"
-color_fila=false
-    }
-    else{
-tabla.children[index].style.backgroundColor="#9e9e9e"
-color_fila=true
-    }
-    // funcion verificar stock
-    // color_aviso(fila,index)
-
 }
 
 

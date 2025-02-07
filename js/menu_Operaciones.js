@@ -12,7 +12,19 @@ var inventario_bases=[];
 var usuarios=[];
 var usuarios_base=[];
 
+function separar_info(numero){
+   
+   let multiplo=0;
+   let nueva_cadena;
+   for (let index = numero.length; index > 0; index--) {
+      if (multiplo==3){
+         multiplo+=3;
+         nueva_cadena+=","
+      }
 
+       
+      }
+}
 
 //agregar filas a los estantes
 function crear_Tabla(tabla_in){
@@ -296,8 +308,10 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
 
       
    //añadir fila al dar click en añadir
-   añadirButton.addEventListener("click",()=>{
+   añadirButton.addEventListener("click",(event)=>{
+     
       let valor_elegido=document.getElementById("adir_input").value;
+      console.log(event);
       //limpiar el valor de eleccion de material cuando se confirma
       document.getElementById("resultados").style.display="none";
       document.getElementById("adir_input").value="";
@@ -412,7 +426,7 @@ console.log(i)
                inventario_bases[id_fila-1].STOCK_ACTUAL.toFixed(2);
                console.log(`
                         INSERT INTO tb_pedido_salida(ID_ADMIN,ID_USUARIO, ID_MATERIAL, ID_MES, CANTIDAD_SOLICITADA, PRECIO_PEDIDO,
-                         AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${usuarios_base[id_fila-1].ID_USUARIO},${inventario_bases[id_fila-1].ID_MATERIAL},
+                         AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${usuarios_base[i].ID_USUARIO},${inventario_bases[id_fila-1].ID_MATERIAL},
                          :a,${valor_unidades}, ${inventario_bases[id_fila-1].COSTO_UNITARIO*valor_unidades},'${texto[7].children[0].value}','${texto[5].children[0].value}','${texto[6].children[0].value}')
               `,`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila-1].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila-1].ID_MATERIAL};
               `)
@@ -439,7 +453,7 @@ console.log(i)
                          },     
                        body: JSON.stringify({ ID_ADMIN:id,consulta:`
                         INSERT INTO tb_pedido_salida(ID_ADMIN,ID_USUARIO, ID_MATERIAL, ID_MES, CANTIDAD_SOLICITADA, PRECIO_PEDIDO,
-                         AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${id},${usuarios_base[id_fila-1].ID_USUARIO},${inventario_bases[id_fila-1].ID_MATERIAL},
+                         AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${id},${usuarios_base[i].ID_USUARIO},${inventario_bases[id_fila-1].ID_MATERIAL},
                          :a,${valor_unidades}, ${inventario_bases[id_fila-1].COSTO_UNITARIO*valor_unidades},'${texto[7].children[0].value}','${texto[5].children[0].value}','${texto[6].children[0].value}')
               `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila-1].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila-1].ID_MATERIAL};
               `})
@@ -489,8 +503,52 @@ console.log(i)
    }
 
 }
-
+codigo_barras='';
 window.addEventListener('pageshow', (event) => {
    if (event.persisted || localStorage.length === 0) {
        window.location.href = 'index.html';
    }})
+   form.addEventListener('keydown', (event) => {
+    
+      if (event.key === 'Enter' && codigo_barras!=='') {
+            console.log(codigo_barras)
+            //buscar el material escrito en el inventario
+            if (codigo_barras.toString()=="NaN" ||codigo_barras<0 ||parseInt(codigo_barras).toString()=="NaN"){
+               codigo_barras="";
+               alert("Valor de escaner invalido");
+               return
+            }
+        
+            let division_codigo=parseInt(codigo_barras) % 1000000;
+            let valor_codigo=inventario_bases[division_codigo]
+            
+            if(valor_codigo){
+               console.log(valor_codigo)
+               try{
+                  //Crear la fila donde se escribira el inventario que se eligio
+                  var añadir=document.createElement("tr");
+              
+                  añadir.innerHTML=crear_Tabla(valor_codigo);
+                  tabla.append(añadir);
+                  N_piezas++;
+                  //inicializar la funcionalidad de los botones
+                  sum_rest(tabla.children.length-1)
+                 
+   
+               }catch(error){
+                  console.log(error)
+               }
+               codigo_barras="";
+               return;
+            }
+         alert("Inventario no encontrado");
+        codigo_barras="";
+     }
+     if(codigo_barras==="Enter"){
+      codigo_barras=event.key
+     }
+     if(event.key!=="Shift"){
+      codigo_barras+=event.key
+     }
+     
+   })
