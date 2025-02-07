@@ -12,19 +12,7 @@ var inventario_bases=[];
 var usuarios=[];
 var usuarios_base=[];
 
-function separar_info(numero){
-   
-   let multiplo=0;
-   let nueva_cadena;
-   for (let index = numero.length; index > 0; index--) {
-      if (multiplo==3){
-         multiplo+=3;
-         nueva_cadena+=","
-      }
 
-       
-      }
-}
 
 //agregar filas a los estantes
 function crear_Tabla(tabla_in){

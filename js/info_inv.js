@@ -16,7 +16,21 @@ var total_piezas=0;
 var total_valor=0;
 var total_material=0;
 
-
+function separar_info(numero){
+   
+    let multiplo=0;
+    let nueva_cadena="";
+    contador=1
+    for (let index = numero.length; index > 0; index--) {
+    
+       if (multiplo==contador*3){
+          contador++;
+          nueva_cadena=","+nueva_cadena;
+       }
+       nueva_cadena=numero[index-1]+nueva_cadena;
+       multiplo++;
+       }
+ }
 //calcular costo total con unidad
 function calculo_total(costo,piezas){
     resultado=piezas*costo;
@@ -165,7 +179,7 @@ if (respose.length){
        //meter todos los datos de los materiales dentro de un array
        inventario_bases=respose
        descripciones.push(respose[index].DESCRIPCION_MATERIAL);
-       console.log(total_material,total_piezas,total_valor)
+    //    console.log(total_material,total_piezas,total_valor)
        total_material++;
        total_piezas+=parseInt(respose[index].STOCK_ACTUAL);
        total_valor+=parseInt(calculo_total(respose[index].COSTO_UNITARIO,respose[index].STOCK_ACTUAL));
@@ -181,6 +195,7 @@ if (respose.length){
     crear_Tabla(respose)
 
  }
+ separar_info(total_material.toString())
  document.querySelector(".Valor_material").textContent=total_material;
  document.querySelector(".Valor_piezas").textContent=total_piezas;
  document.querySelector(".Valor_valor").textContent=total_valor;
