@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+    
+    <!-- <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.ean-upc.min.js"></script> -->
+</head>
+<body>
+    <svg id="barcode"></svg>
+    <script>
+        JsBarcode("#barcode", "1000001", {
+            format: "EAN8"
+        });
+    </script>
+</body>
+</html>

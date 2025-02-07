@@ -1,0 +1,31 @@
+Los datos personales y de la empresa están protegidos en este chat
+
+¡Claro! Aquí tienes un ejemplo de cómo puedes manejar un evento de escaneo de código de barras en JavaScript. Este ejemplo asume que el escáner de código de barras actúa como un teclado, enviando los caracteres del código de barras seguido de una tecla "Enter":
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escáner de Código de Barras</title>
+</head>
+<body>
+    <input type="text" id="barcodeInput" placeholder="Escanea el código de barras aquí">
+    <div id="result"> </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const barcodeInput = document.getElementById('barcodeInput');
+            const resultDiv = document.getElementById('result');
+            
+            barcodeInput.addEventListener('keydown', (event) => {
+                console.log(event)
+                if (event.key === 'Enter') {
+                    resultDiv.textContent = `Código de barras escaneado: ${"saasd" % 100}`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
