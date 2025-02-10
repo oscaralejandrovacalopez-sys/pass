@@ -225,4 +225,6 @@ body{
 .info_totales{
   padding:10px 0px;
   border-bottom:2px  solid black;
+  display: flex;
+  flex-direction: row;
 }
