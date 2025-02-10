@@ -60,8 +60,8 @@ function agregar_lista_usuarios(){
       //Ciclo para añadir los elementos que incluyan lo que se escriba
       for (let index = 0; index < usuarios.length; index++) {
          if(usuarios[index].toLowerCase().includes(busqueda.toLowerCase())){
-            results.push(usuarios[index])
-            console.log(results)
+            results.push(usuarios[index]);
+            console.log(results);
             if(results.length==4){
                break;
             }

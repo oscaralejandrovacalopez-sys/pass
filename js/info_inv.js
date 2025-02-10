@@ -30,6 +30,7 @@ function separar_info(numero){
        nueva_cadena=numero[index-1]+nueva_cadena;
        multiplo++;
        }
+       return nueva_cadena;
  }
 //calcular costo total con unidad
 function calculo_total(costo,piezas){
@@ -195,10 +196,9 @@ if (respose.length){
     crear_Tabla(respose)
 
  }
- separar_info(total_material.toString())
- document.querySelector(".Valor_material").textContent=total_material;
- document.querySelector(".Valor_piezas").textContent=total_piezas;
- document.querySelector(".Valor_valor").textContent=total_valor;
+ document.querySelector(".Valor_material").textContent= separar_info(total_material.toString());
+ document.querySelector(".Valor_piezas").textContent= separar_info(total_piezas.toString());
+ document.querySelector(".Valor_valor").textContent= separar_info(total_valor.toString());
  
  
  //funcinalidad de elegir datos segun lo que se escriba
@@ -280,11 +280,11 @@ menu.addEventListener("click",()=>{
 // }
 //funcion que colorea las filas segun el stock
 function color_aviso(fila,index){
-    if (parseInt(fila.children[8].textContent)>9){
+    if (parseInt(fila.children[8].textContent)>fila.children[12].textContent){
         tabla.children[index].style.backgroundColor="rgb(103, 229, 103)"
         return;
             }
-            if (parseInt(fila.children[8].textContent)<3){
+            if (parseInt(fila.children[8].textContent)<fila.children[10].textContent){
                 tabla.children[index].style.backgroundColor="rgb(237, 109, 109)"
                 return;
                     }
@@ -306,3 +306,10 @@ window.addEventListener('pageshow', (event) => {
     if (event.persisted || localStorage.length === 0) {
         window.location.href = 'index.html';
     }})
+    // UPDATE tb_material SET STOCK_MINIMO=ROUND(((TIEMPO_ENTREGA/TIEMPO_CONSUMO)*CONSUMO_MES) ,0) ;
+
+    // UPDATE tb_material SET PUNTO_REORDEN=ROUND((CONSUMO_MES/2)+STOCK_MINIMO ,0) ;
+
+    // UPDATE tb_material SET STOCK_OPTIMO=ROUND(CONSUMO_MES+STOCK_MINIMO ,0) ;
+
+    // UPDATE tb_material SET STOCK_MAXIMO=ROUND(STOCK_OPTIMO*1.2 ,0) ;
