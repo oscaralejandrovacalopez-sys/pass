@@ -12,19 +12,20 @@ if ($result_rep){
 
     $lista=array();
     foreach($result_material as $key=>$value) {
-        $array_valor["ID_MATERIAL"]=$value["STOCK_ACTUAL"] ;
+        $array_valor["ID_MATERIAL"]=$value["ID_MATERIAL"] ;
         $array_valor["ID_MES"]=$result["ID_MES"];
         // $array_valor["ID_ADMIN"]=$ID_AD["user_id"];
         $array_valor["VALOR_TOTAL"]=$value["STOCK_ACTUAL"]*$value["COSTO_UNITARIO"] ;
         $array_valor["NUMERO_PIEZAS"]=$value["STOCK_ACTUAL"];
-        $query = $connection->prepare("SELECT SUM(UNIDADES_NUEVAS) AS UNIDADES_NUEVAS,SUM(VALOR_UNITARIO_ENTRADA) AS VALOR_UNITARIO_ENTRADA FROM tb_pedido_entrada INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_entrada.ID_MES WHERE tb_mes.MES=$mes and tb_mes.YEAR=$yearss AND ID_MATERIAL=$key+1");
+        $valorid=$value["ID_MATERIAL"];
+        $query = $connection->prepare("SELECT SUM(UNIDADES_NUEVAS) AS UNIDADES_NUEVAS,SUM(VALOR_UNITARIO_ENTRADA) AS VALOR_UNITARIO_ENTRADA FROM tb_pedido_entrada INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_entrada.ID_MES WHERE tb_mes.MES=$mes and tb_mes.YEAR=$yearss AND ID_MATERIAL=$valorid");
     $query->execute();
     $pedidos_entrada = $query->fetch(PDO::FETCH_ASSOC);
     // foreach($pedidos_entrada as $keyy=>$valuee) {++++++++++++++
         $array_valor["PIEZAS_T_ENTRADA"]=$pedidos_entrada["UNIDADES_NUEVAS"];
         $array_valor["VALOR_T_ENTRADA"]=$pedidos_entrada["VALOR_UNITARIO_ENTRADA"];
 
-        $query = $connection->prepare("SELECT SUM(CANTIDAD_SOLICITADA) AS CANTIDAD_SOLICITADA,SUM(PRECIO_PEDIDO) AS PRECIO_PEDIDO FROM tb_pedido_salida INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_salida.ID_MES WHERE tb_mes.MES=$mes and tb_mes.YEAR=$yearss AND ID_MATERIAL=$key+1");
+        $query = $connection->prepare("SELECT SUM(CANTIDAD_SOLICITADA) AS CANTIDAD_SOLICITADA,SUM(PRECIO_PEDIDO) AS PRECIO_PEDIDO FROM tb_pedido_salida INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_salida.ID_MES WHERE tb_mes.MES=$mes and tb_mes.YEAR=$yearss AND ID_MATERIAL=$valorid");
         $query->execute();
         $pedidos_entrada = $query->fetch(PDO::FETCH_ASSOC);
         // foreach($pedidos_entrada as $keyy=>$valuee) {++++++++++++++

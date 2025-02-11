@@ -159,7 +159,7 @@ SELECT ID_MATERIAL,DESCRIPCION_MATERIAL,MARCA,MODELO,COSTO_UNITARIO,STOCK_ACTUAL
 FROM 
    tb_material
 INNER JOIN 
-   tb_ubicacion ON tb_material.ID_UBICACION = tb_ubicacion.ID_UBICACION; `})
+   tb_ubicacion ON tb_material.ID_UBICACION = tb_ubicacion.ID_UBICACION ORDER BY ID_MATERIAL; `})
    }).then(data=>{
        //descerealizar la promesa
       return data.json()
@@ -356,7 +356,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
           valor_unidades=parseFloat(valor_unidades);
 //verificar si el valor actual es mayor que el requerido
 console.log(i)
-       if (valor_unidades>inventario_bases[id_fila-1].STOCK_ACTUAL){
+       if (valor_unidades>inventario_bases[id_fila/1000000-1].STOCK_ACTUAL){
          alert("Numero insuficiente de material");
          return;
          }
@@ -403,7 +403,7 @@ console.log(i)
                   //por cada material se seleccionan sus datos
                   let filas = tabla.children[ind];
                   id_fila=parseInt(filas.querySelector(".id_material_ob").id);
-
+                  id_fila=id_fila/1000000;
                   let texto=tabla.children[ind].children;
                let valor_unidades=texto[8].querySelector(".numero_unidad").value;
                valor_unidades=parseFloat(valor_unidades)
