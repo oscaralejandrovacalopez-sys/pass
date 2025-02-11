@@ -231,7 +231,7 @@ fecha_datos.addEventListener("change",(event=>{
                SELECT ID_MATERIAL,tb_valor_men.ID_MES, SUM(NUMERO_PIEZAS)AS NUMERO_PIEZAS,SUM(VALOR_TOTAL)AS VALOR_TOTAL, SUM(PIEZAS_T_ENTRADA)AS PIEZAS_T_ENTRADA, SUM(PIEZAS_T_SALIDA)AS PIEZAS_T_SALIDA, SUM(VALOR_T_ENTRADA)AS VALOR_T_ENTRADA, SUM(VALOR_T_SALIDA)AS VALOR_T_SALIDA  FROM 
       tb_valor_men
    INNER JOIN 
-      tb_mes ON tb_valor_men.ID_MES = tb_mes.ID_MES where tb_mes.YEAR=${valor_año_elegido} OR tb_mes.YEAR=${valor_año_elegido+1} GROUP BY tb_valor_men.ID_MES; `})
+      tb_mes ON tb_valor_men.ID_MES = tb_mes.ID_MES where tb_mes.YEAR=${valor_año_elegido} OR tb_mes.YEAR=${valor_año_elegido-1} GROUP BY tb_valor_men.ID_MES ORDER by CONCAT( tb_mes.YEAR,  tb_mes.MES, tb_mes.DIA); `})
       }).then(data=>{
           //descerealizar la promesa
          return data.json()
