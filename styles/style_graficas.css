@@ -84,18 +84,18 @@ body{
 
   .formulario_ajus{
     width: 80%;
-    margin-left: 10%;
+    margin-left: 10px;
     margin-top: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 4px solid #2b96c8;
-    flex-direction: column;
+    flex-direction: column; 
     
   }
   .formulario_ajus div{
     display: flex;
-    flex-direction: column;
+    /* flex-direction: column; */
     justify-content: center;
     align-items: center;
     margin: 10px 0px;
@@ -126,18 +126,18 @@ width: 100%;
     .input_busqueda{
       display: flex;
       flex-direction: row;
-      width: 450px;
+      width: 200px;
     
     }
     #resultados{
       cursor: pointer;
       margin-left: 10px;
-      width: 410px;
+      width: 160px;
       list-style: none;
       margin-top: 5px;
       margin-bottom: 5px;
       padding-left: 5px;
-      margin-right: 100px;
+      margin-right: 10px;
       }
       #resultados li{
         
@@ -145,7 +145,7 @@ width: 100%;
         box-shadow: 0px 0px 10px #c3c2c2;
         background-color:#eee;
         border-radius: 5px;
-        width: 410px;
+        width: 160px;
         }
       
       #resultados li:hover{
@@ -160,3 +160,92 @@ width: 100%;
         border-radius: 10px;
         height: 25px;
       }
+      .menu_lateral{
+     
+      }
+      .form{
+        display: flex;
+        margin-top: 20px;
+      }
+      .boton_totales{
+        margin: 20px;
+      }
+      .totales {
+        width: 50%;
+        border-radius: 10px;
+        height: 30px;
+        
+
+      }
+      .lista{
+        height: 400px !important;
+        overflow: auto;
+        /* overflow-y: visible; */
+        width: 220px;
+      }
+      .Titulos{
+        display: flex;
+        flex-direction: row;
+      }
+
+
+
+      .tabla{
+        overflow-x: auto;
+        overflow-y:visible;
+        /* white-space: nowrap; */
+        align-items: center;
+        padding: 10px;
+        padding-top: 0px;
+        padding-left: 80px;
+        padding-right: 80px;
+        width: 80%;
+        height: 500px;
+        margin-top: 30px;
+        margin-left: 5%;
+      }
+      table {
+      box-sizing: border-box;
+      table-layout: fixed;
+      width: 250px;
+        width: 100%;
+        border-collapse: collapse;
+        border: 3px solid rgb(8, 8, 8);
+       
+      }
+      
+      thead th {
+       
+        background-color: #002855;
+        color: #eee;
+        /* position: fixed; */
+      
+        /* position: -webkit-sticky;
+        position: sticky; */
+      }
+      tbody {
+        background-color: #eee;
+        overflow: hidden;
+      }
+      .titulos_tabla {
+        padding: 2px;
+        position: -webkit-sticky;
+        position: sticky;
+        top: 2px;
+      }
+      th,
+      td {
+        padding:10px;
+        width: 50px;
+        word-wrap: break-word;
+    
+      }
+      .titulos_tabla th{
+        border:2px  solid black;
+      }
+      /* ----- */
+      
+      tbody td {
+        text-align: center;
+      }
+      

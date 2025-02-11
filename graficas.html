@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
 </head>
 
 
@@ -74,73 +75,74 @@
         </h1>
     </div>
     <div class="form">
+      <div class="menu_lateral">
+        <div class="boton_totales">
+          <button class="totales">
+            Totales
+          </button>
+        </div>
+        <div class="input_busqueda">
+          <input type="text"id="adir_input"  autocomplete="off" class="input_actualizar" placeholder="Selecc. o escriba el producto"  >
+        </div>
+        <div class="lista">
+          <ul id="resultados" class="resultados_busqueda"></ul>
+        </div>
+      
+      </div>
       <div class="formulario_ajus">
+        <div class="Titulos">
+         
         <div class="nombre_titulo" id="nombre_titulo_id">
           <h3> 
             Reportes de fecha ----- a la fecha------
           </h3>
         </div>
-        <div class="valores_globales">
-          <div class="valor_total">
-            <!-- <select id="valor_total_calculadas">
-                <option value="">Valor total del inventario:</option>
-            </select> -->
+        <div class="Boton_guardar_reportes">
+          <button class="Guardar">
+            Guardar reporte
+          </button>
         </div>
-        <div class="entradas">
-          <!-- <select id="entradas_calculadas">
-              <option value="">Entradas totales del inventario</option>
-          </select> -->
-      </div>
-      <div class="salidas">
-          <!-- <select id="salidas_calculadas">
-              <option value="">Salidas totales del inventario</option>
-          </select> -->
-      </div>
         </div>
-        <div class="input_busqueda">
-          <input type="text"id="adir_input"  autocomplete="off" class="input_actualizar" placeholder="Selecc. o escriba el producto"  >
-        </div>
-          <ul id="resultados" class="resultados_busqueda"></ul>
 
-        <div class="piezas">
-            <select id="piezas_calculadas">
-                <option value="">Piezas totales del inventario: </option>
-            </select>
-        </div>
+        <div class="valores_globales">
+          <div class="tabla_info">
+              
+        <table>
        
-        <div class="dinero">
-            <select id="dinero_calculadas">
-                <option value="">Valor por existencia del inventario</option>
-                <option value=""></option>
-            </select>
+          <thead>
+            <tr class="titulos_tabla" style="width: 200px">
+              <th scope="col">Mes</th>
+              <th scope="col">N-Salida</th>
+              <th scope="col">N-Entrada</th>
+              <th scope="col">Valor</th>
+            </tr>
+          </thead>
+          <tbody class="tabla_cuerpo">
+          </tbody>
+          <tfoot>
+          </tfoot>
+        </table>
+          </div>
+          <div class="grafica">
+            <canvas id="grafica_entradas" width="400px" height="200px"></canvas>
+          </div>
+
+
         </div>
-     
-        <div class="maximos_min">
-            <select id="maximos_min_calculadas">
-                <option value="" style="height: 400px;">Reportes de maximos y minimos</option>
-            </select>
-        </div>
-        <div class="checklist">
-        <section class="checkbox_list">
-             
-        </section>   
+        <div class="checklist"> 
         <div id="espacio_fechas">
           <div>
               <input type="date" id="fecha_in" name="fecha_inicio" value="2025-01-23">
               <label for="fecha_in">Fecha inicial</label><br>
           </div>
-          <div>
-              <input type="date" id="fecha_fn" name="fecha_final" value="2025-01-24">
-              <label for="fecha_fn">Fecha de termino</label><br>
-          </div>
-          <div>
+          <!-- <div>
             <label for="" id="Fecha_in">2024-01-23</label>
             <input type="range" min="0" max="54">
             <label for="" id="fecha_fin">2025-01-23</label>
             <button class="btn_ajuste">
                 <p>Realizar reportes</p>
             </button>
-        </div>
+        </div> -->
       </div>
       </div>
       
@@ -157,6 +159,7 @@
       
       
 </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="./js/graficas.js"></script>
 </body>
 </html>

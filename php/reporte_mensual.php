@@ -5,7 +5,7 @@ include "fecha.php";
    $yearss=date('Y');
    //1 lunes 7 domingo
    $dia_semana=date('N');
-   $query = $connection->prepare("SELECT ID_MES FROM tb_mes where dia<=7 and mes=$mes and year=$yearss and DIA_SEMANA=2"); 
+   $query = $connection->prepare("SELECT ID_MES FROM tb_mes where dia<=7 and mes=$mes and year=$yearss and DIA_SEMANA=1"); 
 $query->execute();
 $respuesta = $query->fetch(PDO::FETCH_ASSOC);
 if( $respuesta){

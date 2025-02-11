@@ -168,7 +168,7 @@ SELECT
 FROM 
     tb_material
 INNER JOIN 
-    tb_ubicacion ON tb_material.ID_UBICACION = tb_ubicacion.ID_UBICACION; `})
+    tb_ubicacion ON tb_material.ID_UBICACION = tb_ubicacion.ID_UBICACION ORDER BY ID_MATERIAL; `})
     }).then(data=>{
         //descerealizar la promesa
        return data.json()
