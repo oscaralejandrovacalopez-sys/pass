@@ -97,15 +97,21 @@
             Reportes de fecha ----- a la fecha------
           </h3>
         </div>
+        <div id="espacio_fechas">
+          <label for="fecha_in">Fecha inicial</label>
+         <input type="date" id="fecha_in" name="fecha_inicio" value="2025-01-23">
+              
+      </div>
         <div class="Boton_guardar_reportes">
           <button class="Guardar">
             Guardar reporte
           </button>
         </div>
+       
         </div>
 
-        <div class="valores_globales">
-          <div class="tabla_info">
+        <div class="valores_globales" id="valores_g">
+          <div class="tabla_info" id="tablas_p">
               
         <table>
        
@@ -114,7 +120,8 @@
               <th scope="col">Mes</th>
               <th scope="col">N-Salida</th>
               <th scope="col">N-Entrada</th>
-              <th scope="col">Valor</th>
+              <th scope="col">Stock-T</th>
+              <th scope="col">Valor Total</th>
             </tr>
           </thead>
           <tbody class="tabla_cuerpo">
@@ -123,30 +130,13 @@
           </tfoot>
         </table>
           </div>
-          <div class="grafica">
-            <canvas id="grafica_entradas" width="400px" height="200px"></canvas>
+          <div class="grafica" id="grafica_id">
+            <canvas id="grafica_entradas" width="400px" height="400px"></canvas>
           </div>
 
 
         </div>
-        <div class="checklist"> 
-        <div id="espacio_fechas">
-          <div>
-              <input type="date" id="fecha_in" name="fecha_inicio" value="2025-01-23">
-              <label for="fecha_in">Fecha inicial</label><br>
-          </div>
-          <!-- <div>
-            <label for="" id="Fecha_in">2024-01-23</label>
-            <input type="range" min="0" max="54">
-            <label for="" id="fecha_fin">2025-01-23</label>
-            <button class="btn_ajuste">
-                <p>Realizar reportes</p>
-            </button>
-        </div> -->
-      </div>
-      </div>
       
-
 <dialog id="añadirDialog">
     <form method="dialog" class="dialogo_añadir">
         <label>¿Esta seguro que desea continuar?</label>

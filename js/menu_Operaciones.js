@@ -196,11 +196,12 @@ agregar_lista()
           //si es array se hace con ciclo y si no, solo se llama la primera
    console.log(respose);
    if (respose.length){
+      usuarios_base=respose
       for (let index = 0; index < respose.length; index++) {
          //Se guardan todos los usuarios en un array
          usuarios.push(respose[index].NOMBRE_USUARIO);
          //  usuarios_base.push[respose[index]]
-         usuarios_base=respose
+         
       }
    }else{
       usuarios.push(respose.NOMBRE_USUARIO);

@@ -9,64 +9,33 @@ var descripciones=[];
 var fechas_base=[];
 const input_busqueda=form.querySelector(".input_actualizar");
 var fecha_datos=document.getElementById("fecha_in");
+var entradas=[];
+var salidas=[];
+var Stock=[];
+var Fechas_acomodadas=[];
+let id_material;
+var miGrafico;
+var graficacion_obj="Totales";
+const boton_totales=form.querySelector(".totales");
 
 function crear_Tabla(tabla_in,mes){
    //separar json por celda
+   // fila_a=`
+   // <td class="id_material_ob">${mes}</td>
+   // `
        var fila_a=`
-    <td id="${tabla_in.ID_MATERIAL}" class="id_material_ob">${mes}</td>
-    <td>${tabla_in.MARCA}</td>
-    <td>${tabla_in.MODELO}</td>
-    <td>Est ${tabla_in.NUMERO_ESTANTE} / ${tabla_in.LETRA_ESTANTE}${tabla_in.NIVEL_ESTANTE}</td>
-    <td>${tabla_in.STOCK_ACTUAL}</td>
+    <td id="${tabla_in.ID_MES}" class="id_material_ob">${mes}</td>
+    <td>${tabla_in.PIEZAS_T_SALIDA}</td>
+    <td>${tabla_in.PIEZAS_T_ENTRADA}</td>
+    <td>${tabla_in.NUMERO_PIEZAS}</td>
+    <td>$ ${parseFloat(tabla_in.VALOR_TOTAL) }</td>
 `
+console.log(tabla_in.VALOR_TOTAL)
+salidas.push(tabla_in.PIEZAS_T_SALIDA)
+entradas.push(tabla_in.PIEZAS_T_ENTRADA)
+Stock.push(tabla_in.NUMERO_PIEZAS)
 return fila_a;
 }
-
-const ctx = document.getElementById('grafica_entradas').getContext('2d');
-        const miGrafico = new Chart(ctx, {
-            // type: 'bar',
-            type: 'line',
-             data: 
-            {
-                labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo'],
-  datasets: [{
-    label: 'Entradas',
-    data: [65, 59, 80, 81, 56, 55, 40],
-    fill: false,
-    borderColor: 'rgb(75, 192, 192)',
-    tension: 0.1},{
-      label: 'Salidas',
-      data: [65, 5, 8, 1, 5, 5, 4],
-      fill: false,
-      borderColor: 'rgb(192, 167, 75)',
-      tension: 0.1}]
-
-
-
-            //     labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo'],
-            //     datasets: [{
-            //         label: 'Ventas',
-            //         data: [10, 20, 30, 40, 50],
-            //         backgroundColor: 'rgba(75, 192, 192, 0.2)',
-            //         borderColor: 'rgba(75, 192, 192, 1)',
-            //         borderWidth: 1
-            //     }]
-             },
-            options: {
-                scales: {
-                    y: {
-                        beginAtZero: true
-                    }
-                }
-            }
-        });
-
-
-
-
-
-
-
 
 //Declarar arrays con los datos
 
@@ -105,6 +74,16 @@ function agregar_lista(){
          document.getElementById("resultados").appendChild(li).addEventListener("click",()=>{
             document.getElementById("adir_input").value=results[i];
             document.getElementById("resultados").style.display="none";
+            graficacion_obj= document.getElementById("adir_input").value
+           
+            for (let i = 0; i < inventario_bases.length; i++) {
+               if(inventario_bases[i].DESCRIPCION_MATERIAL==graficacion_obj){
+                  id_material=inventario_bases[i].ID_MATERIAL;
+                  break;
+               } 
+               
+            }
+            // fetch_datos_graficar();
 
          })
          
@@ -144,10 +123,11 @@ INNER JOIN
     }).then(respose=>{
        //si es array se hace con ciclo y si no, solo se llama la primera
 console.log(respose)
+inventario_bases=respose
 if (respose.length){
    for (let index = 0; index < respose.length; index++) {
       //meter todos los datos de los materiales dentro de un array
-      inventario_bases=respose
+    
       descripciones.push(respose[index].DESCRIPCION_MATERIAL);
    }
 }else{
@@ -162,6 +142,143 @@ agregar_lista()
    })
 
 
+function fetch_datos_graficar(valor_meses,material){
+   valor_meses=valor_meses.split("-");
+   valor_mes_elegido=parseInt(valor_meses[1]);
+   valor_año_elegido=parseInt(valor_meses[0]);
+   let texto_consulta;
+   if (id_material && material!="Totales"){
+      texto_consulta=`
+      SELECT ID_MATERIAL,tb_valor_men.ID_MES, tb_mes.MES,SUM(NUMERO_PIEZAS)AS NUMERO_PIEZAS,SUM(VALOR_TOTAL)AS VALOR_TOTAL, SUM(PIEZAS_T_ENTRADA)AS PIEZAS_T_ENTRADA, SUM(PIEZAS_T_SALIDA)AS PIEZAS_T_SALIDA, SUM(VALOR_T_ENTRADA)AS VALOR_T_ENTRADA, SUM(VALOR_T_SALIDA)AS VALOR_T_SALIDA  FROM 
+       tb_valor_men 
+    INNER JOIN 
+       tb_mes ON tb_valor_men.ID_MES = tb_mes.ID_MES where ID_MATERIAL=${id_material} AND concat(tb_mes.YEAR=${valor_año_elegido} and tb_mes.MES>=${valor_mes_elegido}) OR ID_MATERIAL=${id_material} AND concat(tb_mes.YEAR=${valor_año_elegido+1} and tb_mes.MES<${valor_mes_elegido}) GROUP BY tb_valor_men.ID_MES ORDER by CONCAT( tb_mes.YEAR,  tb_mes.MES, tb_mes.DIA) ;
+       
+    `
+   }else{
+      texto_consulta=`
+      SELECT ID_MATERIAL,tb_valor_men.ID_MES, tb_mes.MES, SUM(NUMERO_PIEZAS)AS NUMERO_PIEZAS,SUM(VALOR_TOTAL)AS VALOR_TOTAL, SUM(PIEZAS_T_ENTRADA)AS PIEZAS_T_ENTRADA, SUM(PIEZAS_T_SALIDA)AS PIEZAS_T_SALIDA, SUM(VALOR_T_ENTRADA)AS VALOR_T_ENTRADA, SUM(VALOR_T_SALIDA)AS VALOR_T_SALIDA  FROM 
+       tb_valor_men
+    INNER JOIN 
+       tb_mes ON tb_valor_men.ID_MES = tb_mes.ID_MES where concat(tb_mes.YEAR=${valor_año_elegido} and tb_mes.MES>=${valor_mes_elegido}) OR concat(tb_mes.YEAR=${valor_año_elegido+1} and tb_mes.MES<${valor_mes_elegido}) GROUP BY tb_valor_men.ID_MES ORDER by CONCAT( tb_mes.YEAR,  tb_mes.MES, tb_mes.DIA);
+    `;
+   }
+  
+  
+   fetch("./php/verificar_sesion.php").then(data=>{
+      if (data.redirected){
+         //salir
+          window.location.assign(data.url)
+      }
+      else
+      {   
+          return data.json()
+      }
+     
+   
+   }).then(id=>{
+      fetch("./php/obtener_tabla.php", {
+          method: "POST",
+          headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json'
+              //mandar la query con la que queremos obtener los datos de la tabla
+             },     
+           body: JSON.stringify({ ID_ADMIN:id,consulta:texto_consulta})
+      }).then(data=>{
+          //descerealizar la promesa
+         return data.json()
+       }).then(respose=>{
+          //si es array se hace con ciclo y si no, solo se llama la primera
+   console.log(respose)
+
+   if ( miGrafico ) {
+      miGrafico.destroy();
+  }
+  
+   fechas_base=[];
+   Fechas_acomodadas=[];
+   salidas=[];
+   entradas=[];
+   Stock=[];
+   tabla.innerHTML="";
+let diccionario_defecto={ID_MES:0,PIEZAS_T_SALIDA:0,PIEZAS_T_ENTRADA:0,NUMERO_PIEZAS:0,VALOR_T_ENTRADA:0,VALOR_T_SALIDA:0,VALOR_TOTAL:0}
+   let Meses_letras=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]
+   if (respose.length){
+      fechas_base=respose
+      if(respose.length<12){
+         let meses_año=0;
+
+         for (let index = valor_mes_elegido-1; index <valor_mes_elegido+11; index++) {
+            
+            if(index>11){
+               if (respose[meses_año]){
+                  console.log(index-12)
+                 if (respose[meses_año].MES-1==index-12){
+
+                  identificar_Tabla(respose[meses_año],Meses_letras[index-12])
+                  meses_año++;
+                 }
+                 else{
+                  identificar_Tabla(diccionario_defecto,Meses_letras[index-12])
+
+                 }
+
+               }
+               else{
+                  identificar_Tabla(diccionario_defecto,Meses_letras[index-12])
+
+               }
+               Fechas_acomodadas.push(Meses_letras[index-12])
+            }else{
+                
+               if (respose[meses_año]){
+                  console.log(respose[meses_año].MES,index)
+                  if (respose[meses_año].MES-1==index){
+ 
+                   identificar_Tabla(respose[meses_año],Meses_letras[index])
+                   meses_año++;
+                  }
+                  else{
+                   identificar_Tabla(diccionario_defecto,Meses_letras[index])
+ 
+                  }
+ 
+                }
+                else{
+                   identificar_Tabla(diccionario_defecto,Meses_letras[index])
+ 
+                }
+                Fechas_acomodadas.push(Meses_letras[index])
+            }
+         }
+      }
+
+   }else{
+      // descripciones.push(respose.DESCRIPCION_MATERIAL);
+      // fechas_base.push(respose)
+      alert("Fechas no encontradas")
+   }
+   //funcinalidad de elegir datos segun lo que se escriba
+   // agregar_lista()
+   //  for (let i = 0; i < 12; i++) {
+
+      
+   //    //  añadir.innerHTML=crear_Tabla(fechas_base[i],Meses_letras[]);
+      
+      
+   // }
+   if (valor_mes_elegido-1==0){
+      titulo.children[0].textContent="Reportes Totales del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido))+"-"+(12);
+
+   }else{
+      titulo.children[0].textContent="Reportes Totales del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido+1))+"-"+(valor_mes_elegido-1);
+   }
+        grafico()
+       })
+      
+      })
+}
 // salir de la ventana
 function salir_ventana(){
    fetch("./php/salir_sesion.php"
@@ -201,67 +318,78 @@ window.addEventListener('pageshow', (event) => {
    }})
 
 
+   function identificar_Tabla(lista_datos, mes){
+      // let mes_count=0;
+       var añadir=document.createElement("tr");
+      //  if (fechas_base[i]){
+         // mes_count=fechas_base[i].MES-1;
+         añadir.innerHTML=crear_Tabla(lista_datos,mes);
+         tabla.append(añadir);
+      //  }else{
+      //    añadir.innerHTML=crear_Tabla(fechas_base[i],Meses_letras[mes_count]);
+      //    tabla.append(añadir);
+      //  }
+   }
+boton_totales.addEventListener("click",()=>{
+   graficacion_obj="Totales";
+   fetch_datos_graficar(fecha_datos.value,graficacion_obj)
+})
 fecha_datos.addEventListener("change",(event=>{
   
    let valor_meses=event.target.value;
-   valor_meses=valor_meses.split("-")
-   valor_mes_elegido=parseInt(valor_meses[1]);
-   valor_año_elegido=parseInt(valor_meses[0]);
+   if (graficacion_obj=="Totales"){
 
-   fetch("./php/verificar_sesion.php").then(data=>{
-      if (data.redirected){
-         //salir
-          window.location.assign(data.url)
-      }
-      else
-      {   
-          return data.json()
-      }
-     
-   
-   }).then(id=>{
-      fetch("./php/obtener_tabla.php", {
-          method: "POST",
-          headers: {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json'
-              //mandar la query con la que queremos obtener los datos de la tabla
-             },     
-           body: JSON.stringify({ ID_ADMIN:id,consulta:`
-               SELECT ID_MATERIAL,tb_valor_men.ID_MES, SUM(NUMERO_PIEZAS)AS NUMERO_PIEZAS,SUM(VALOR_TOTAL)AS VALOR_TOTAL, SUM(PIEZAS_T_ENTRADA)AS PIEZAS_T_ENTRADA, SUM(PIEZAS_T_SALIDA)AS PIEZAS_T_SALIDA, SUM(VALOR_T_ENTRADA)AS VALOR_T_ENTRADA, SUM(VALOR_T_SALIDA)AS VALOR_T_SALIDA  FROM 
-      tb_valor_men
-   INNER JOIN 
-      tb_mes ON tb_valor_men.ID_MES = tb_mes.ID_MES where tb_mes.YEAR=${valor_año_elegido} OR tb_mes.YEAR=${valor_año_elegido-1} GROUP BY tb_valor_men.ID_MES ORDER by CONCAT( tb_mes.YEAR,  tb_mes.MES, tb_mes.DIA); `})
-      }).then(data=>{
-          //descerealizar la promesa
-         return data.json()
-       }).then(respose=>{
-          //si es array se hace con ciclo y si no, solo se llama la primera
-   console.log(respose)
-   fechas_base=[];
-   let Meses_letras=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]
-   if (respose.length){
-      for (let index = 0; index < respose.length; index++) {
-         // meter todos los datos de los materiales dentro de un array
-         fechas_base=respose
-         // descripciones.push(respose[index].DESCRIPCION_MATERIAL);
-      }
-   }else{
-      // descripciones.push(respose.DESCRIPCION_MATERIAL);
-      fechas_base.push(respose)
+      fetch_datos_graficar(valor_meses,graficacion_obj);
    }
-   //funcinalidad de elegir datos segun lo que se escriba
-   // agregar_lista()
-   // for (let i = 0; i < 12; i++) {
-   //    var añadir=document.createElement("tr");
-   //    añadir.innerHTML=crear_Tabla(fechas_base[i],Meses_letras[]);
-   //    tabla.append(añadir);
-      
-   // }
-   console.log(fechas_base)
+   else{
+
+      fetch_datos_graficar(valor_meses,graficacion_obj);
+   }
+  
    
-        
-       })
-      
-      })
+  
 }))
+function grafico(){
+   let ctx = document.getElementById('grafica_entradas').getContext('2d');
+    miGrafico = new Chart(ctx, {
+      // type: 'bar',
+      type: 'bar',
+       data: 
+      {
+          labels: Fechas_acomodadas,
+datasets: [{
+label: 'Entradas',
+data: entradas,
+fill: false,
+borderColor: 'rgb(75, 192, 192)',
+backgroundColor:'rgb(215, 77, 77)' ,
+order: 1,
+tension: 0.1},{
+label: 'Salidas',
+data: salidas,
+fill: false,
+borderColor: 'rgb(192, 167, 75)',
+backgroundColor:'rgb(121, 239, 239)' ,
+order:1,
+tension: 0.1}
+,{
+  label: 'Stock',
+//   backgroundColor:'rgb(52, 216, 49)' ,
+  data: Stock,
+  fill: true,
+  borderColor: 'rgb(52, 216, 49)',
+  borderDash: [5, 5],
+  type: 'line',
+  order: 0,
+  tension: 0.1}
+]
+       },
+      options: {
+          scales: {
+              y: {
+                  beginAtZero: true
+              }
+          }
+      }
+  });
+}

@@ -85,11 +85,11 @@ body{
   .formulario_ajus{
     width: 80%;
     margin-left: 10px;
-    margin-top: 20px;
+    /* margin-top: 20px; */
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 4px solid #2b96c8;
+    /* border: 4px solid #2b96c8; */
     flex-direction: column; 
     
   }
@@ -100,7 +100,7 @@ body{
     align-items: center;
     margin: 10px 0px;
     margin-bottom: 10px;
-    width: 80%;
+    width: 99%;
   }
   h3{
     margin: 10px 0px;
@@ -115,7 +115,7 @@ body{
 #espacio_fechas{
 margin-top: 10px;
 display: flex;
-flex-direction: row;
+flex-direction: column;
 justify-content: space-around;
 width: 100%;
 }
@@ -161,6 +161,9 @@ width: 100%;
         height: 25px;
       }
       .menu_lateral{
+        background-color:#00285510;
+        border-radius: 10px;
+        /* background-color: transparent( #002855,0.5); */
      
       }
       .form{
@@ -174,6 +177,14 @@ width: 100%;
         width: 50%;
         border-radius: 10px;
         height: 30px;
+        background-color: #1c8139;
+        color: #ffffff;
+        
+
+      }
+      .totales:hover {
+        background-color: #19662f;
+        color: #ffffff;
         
 
       }
@@ -186,23 +197,40 @@ width: 100%;
       .Titulos{
         display: flex;
         flex-direction: row;
+        background-color: #00285510;
+        border-radius: 10px;
+        /* border: 4px solid #00285510; */
+        border-radius: 10px;
       }
 
-
-
-      .tabla{
+#valores_g{
+  justify-content: space-around;
+  width: 100%;
+  border-radius:10px ;
+  background-color: #92a5bc;
+  border: 4px solid #92a5bc;
+}
+#grafica_id{
+  background-color: #d0d8e2;
+  border-radius: 10px;
+  width: 80%;
+  margin: 10px;
+  padding: 10px;
+}
+      #tablas_p{
         overflow-x: auto;
         overflow-y:visible;
         /* white-space: nowrap; */
-        align-items: center;
+        /* align-items: center; */
+
         padding: 10px;
+        width: 85%;
+        align-items: start;
+        height: 400px;
+        margin: 10px;
         padding-top: 0px;
-        padding-left: 80px;
-        padding-right: 80px;
-        width: 80%;
-        height: 500px;
-        margin-top: 30px;
-        margin-left: 5%;
+        background-color: #d0d8e2;
+        border-radius: 10px;
       }
       table {
       box-sizing: border-box;
@@ -236,7 +264,7 @@ width: 100%;
       th,
       td {
         padding:10px;
-        width: 50px;
+        width: 80px;
         word-wrap: break-word;
     
       }
@@ -248,4 +276,24 @@ width: 100%;
       tbody td {
         text-align: center;
       }
+      .grafica{
+        height: 400px;
+       
+      }
       
+      #grafica_entradas{
+        margin-left: 20px;
+        /* height: 400px; */
+      }
+      .Guardar{
+        background-color: #003470;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #eee;
+    width: 200px;
+    height: 40px;
+      }
+
+      .Guardar:hover {
+        background-color: #394d64;
+      }
