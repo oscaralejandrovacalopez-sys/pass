@@ -12,6 +12,7 @@ if($ID_AD["consulta"]){
 $query->execute();
 $respuesta = $query->fetch(PDO::FETCH_ASSOC);
 if( !$respuesta){
+    // if(true){
     $query = $connection->prepare("SELECT ID_MATERIAL,STOCK_ACTUAL,COSTO_UNITARIO FROM tb_material");
     $query->execute();
     $result_material = $query->fetchAll(PDO::FETCH_ASSOC);
@@ -53,26 +54,30 @@ if( !$respuesta){
         // }
     }
     // echo $lista[0]["ID_MATERIAL"];
-    $ID_MATERIAL=$lista[1]["ID_MATERIAL"]; 
-    $ID_MES=($lista[1]["ID_MES"])? $lista[1]["ID_MES"] : 0;
-    $NUMERO_PIEZAS=$lista[1]["NUMERO_PIEZAS"]??0;
-    $VALOR_TOTAL=$lista[1]["VALOR_TOTAL"]??0;
-    $PIEZAS_T_ENTRADA=$lista[1]["PIEZAS_T_ENTRADA"]??0; 
-    $PIEZAS_T_SALIDA=$lista[1]["PIEZAS_T_SALIDA"]??0; 
-    $VALOR_T_ENTRADA=$lista[1]["VALOR_T_ENTRADA"]??0;
-    $VALOR_T_SALIDA=$lista[1]["VALOR_T_SALIDA"]??0;
+    $longitud = count($lista);
+    for ($i=0; $i < $longitud; $i++) { 
+        $ID_MATERIAL=$lista[$i]["ID_MATERIAL"]; 
+    $ID_MES=($lista[$i]["ID_MES"])? $lista[$i]["ID_MES"] : 0;
+    $NUMERO_PIEZAS=($lista[$i]["NUMERO_PIEZAS"])? $lista[$i]["NUMERO_PIEZAS"]: 0;
+    $VALOR_TOTAL=($lista[$i]["VALOR_TOTAL"])? $lista[$i]["VALOR_TOTAL"]: 0;
+    $PIEZAS_T_ENTRADA=($lista[$i]["PIEZAS_T_ENTRADA"])? $lista[$i]["PIEZAS_T_ENTRADA"]: 0;
+    $PIEZAS_T_SALIDA=($lista[$i]["PIEZAS_T_SALIDA"])? $lista[$i]["PIEZAS_T_SALIDA"]: 0;
+    $VALOR_T_ENTRADA=($lista[$i]["VALOR_T_ENTRADA"])? $lista[$i]["VALOR_T_ENTRADA"]: 0;
+    $VALOR_T_SALIDA=($lista[$i]["VALOR_T_SALIDA"])? $lista[$i]["VALOR_T_SALIDA"]: 0;
     $query = $connection->prepare("INSERT INTO tb_valor_men( ID_ADMIN, ID_MATERIAL, ID_MES, NUMERO_PIEZAS, VALOR_TOTAL, PIEZAS_T_ENTRADA, PIEZAS_T_SALIDA, VALOR_T_ENTRADA, VALOR_T_SALIDA) VALUES ($ID_ADMINISTRADOR, $ID_MATERIAL, $ID_MES, $NUMERO_PIEZAS, $VALOR_TOTAL,$PIEZAS_T_ENTRADA,$PIEZAS_T_SALIDA, $VALOR_T_ENTRADA, $VALOR_T_SALIDA)");
     $query->execute();
     $pedidos_entrada = $query->fetch(PDO::FETCH_ASSOC);
+    }
+   
     // echo '<pre>'; print_r($lista); echo '</pre>';
     // foreach($lista as $key=>$value) {
     //     // echo 'indice es '.$key.' y el valor es '.$value;
     //     echo '<pre>'; print_r($value); echo '</pre>';
     // }
 
-
+    echo json_encode(true);
 }else{
-   
+    echo json_encode(false);
 }
 }
 ?>

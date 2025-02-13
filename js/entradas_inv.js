@@ -12,6 +12,7 @@ input_busqueda_usuario=form.querySelector(".input_actualizar_user");
 var inventario_bases=[];
 var usuarios=[];
 var usuarios_base=[];
+var ubicaciones_base=[];
 
 const url_dolar = 'https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/oportuno?token=5108944dd57ac6db86388c8a482e62434169080aaa9bb256400416f0b755d2df';
     const url_euro = 'https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF57923/datos/oportuno?token=5108944dd57ac6db86388c8a482e62434169080aaa9bb256400416f0b755d2df';
@@ -159,7 +160,7 @@ function agregar_lista(){
    }
    })
 }
-
+const select_ubicacion=document.querySelector(".select_ubicacion");
 //verificar que hay sesion iniciada
 fetch("./php/verificar_sesion.php").then(data=>{
    if (data.redirected){
@@ -192,10 +193,12 @@ INNER JOIN
     }).then(respose=>{
        //si es array se hace con ciclo y si no, solo se llama la primera
 console.log(respose)
+
 if (respose.length){
+   inventario_bases=respose
    for (let index = 0; index < respose.length; index++) {
       //meter todos los datos de los materiales dentro de un array
-      inventario_bases=respose
+      
       descripciones.push(respose[index].DESCRIPCION_MATERIAL);
    }
 }else{
@@ -206,10 +209,44 @@ if (respose.length){
 agregar_lista()
      
     })
-   
-   
-   
-   })
+   }).then(id=>{
+      fetch("./php/obtener_tabla.php", {
+          method: "POST",
+          headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json'
+              //mandar la query con la que queremos obtener los datos de la tabla
+             },     
+           body: JSON.stringify({ ID_ADMIN:id,consulta:`
+SELECT * FROM tb_ubicacion
+`})
+      }).then(data=>{
+          //descerealizar la promesa
+         return data.json()
+       }).then(respose=>{
+          //si es array se hace con ciclo y si no, solo se llama la primera
+   console.log(respose)
+   if (respose.length){
+      for (let index = 0; index < respose.length; index++) {
+         //meter todos los datos de los materiales dentro de un array
+         ubicaciones_base.push({ID_UBICACION:respose[index].ID_UBICACION,NOMBRE:"Est "+respose[index].NUMERO_ESTANTE+" / "+respose[index].LETRA_ESTANTE+respose[index].NIVEL_ESTANTE})
+         let añadir_ub=document.createElement("option");
+           
+               añadir_ub.innerHTML="Est "+respose[index].NUMERO_ESTANTE+" / "+respose[index].LETRA_ESTANTE+respose[index].NIVEL_ESTANTE;
+               añadir_ub.id=respose[index].ID_UBICACION
+               select_ubicacion.append(añadir_ub);
+      }
+   }else{
+
+      ubicaciones_base.push({ID_UBICACION:respose.ID_UBICACION,NOMBRE:"Est "+respose.NUMERO_ESTANTE+" / "+respose.LETRA_ESTANTE+respose.NIVEL_ESTANTE})
+      let añadir_ub=document.createElement("option");
+           
+      añadir_ub.innerHTML="Est "+respose.NUMERO_ESTANTE+" / "+respose.LETRA_ESTANTE+respose.NIVEL_ESTANTE;
+      añadir_ub.id=respose.ID_UBICACION
+      select_ubicacion.append(añadir_ub);
+   }
+       })
+      })
 
 
 // salir de la ventana
@@ -450,6 +487,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                           <p>X</p>
                       </button>
                   </td>`
+                  
 
    //funcionalidad del boton para añadir mas filas
    añadirButton.addEventListener("click",()=>{
@@ -495,12 +533,6 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
          console.log(valor_elegido,inventario_bases[i].DESCRIPCION_MATERIAL )
       }
       alert("Inventario no encontrado");
-
-
-
-
-
-
    
       // try{
       //    var añadir=document.createElement("tr");
@@ -621,4 +653,114 @@ window.addEventListener('pageshow', (event) => {
      }
      
    })
+   var updateButton_nuevo = document.getElementById("anadir_nuevo");
+   var cancelButton_nuevo = document.getElementById("cancel_nuevo");
+   var form_sel=document.querySelector(".modal-content");
+   const campos_req=form.querySelectorAll('[required]')
+   
+   // const valores_campos= form.querySelectorAll(".Input_fomulario");
+  
+    updateButton_nuevo.addEventListener("click", function (event) {
+      let values_campos=[]
+      for (let index = 0; index < campos_req.length; index++) {
+         // console.log(campos_req[index].className)
+         if(!campos_req[index].value){
+            alert("Rellene todos los campos")
+            event.preventDefault();
+            return;
+         }
+         if(campos_req[index].className =="Input_fomulario select_ubicacion"){
+            // values_campos.push(campos_req[index].sel)
+            values_campos.push(campos_req[index].selectedOptions[0].id)
+         }
+         else{
+            values_campos.push(campos_req[index].value)
 
+         }
+      }
+      console.log(`
+          INSERT INTO tb_material(ID_UBICACION, DESCRIPCION_MATERIAL, MARCA,MODELO, TIPO_REFACCION, CLIENTE, TIEMPO_ENTREGA, CRICTICIDAD, STOCK_ACTUAL, STOCK_MINIMO, PUNTO_REORDEN, STOCK_OPTIMO, STOCK_MAXIMO, UNIDAD_MATERIAL, COSTO_UNITARIO, CONSUMO_MES, TIEMPO_CONSUMO)
+               VALUES (${values_campos[5]},'${values_campos[0]}','${values_campos[1]}','${values_campos[2]}','${values_campos[4]}','${values_campos[6]}',${values_campos[7]},'${values_campos[8]}',${values_campos[9]},${values_campos[10]},${values_campos[11]},${values_campos[12]},${values_campos[13]},'${values_campos[14]}',${values_campos[15]},${values_campos[16]},${values_campos[17]});
+              
+         `)
+      fetch("./php/verificar_sesion.php").then(data=>{
+         if (data.redirected){
+            //inicio
+             window.location.assign(data.url)
+         }
+         else
+         {   
+             return data.json()
+         }
+        
+      
+      }).then(id=>{
+         fetch("./php/subir_datos.php", {
+             method: "POST",
+             headers: {
+                 'Accept': 'application/json',
+                 'Content-Type': 'application/json'
+                 //mandar la query con la que queremos obtener los datos de la tabla
+                },     
+              body: JSON.stringify({ ID_ADMIN:id,consulta:false,actualizar:`
+               INSERT INTO tb_material(ID_UBICACION, DESCRIPCION_MATERIAL, MARCA,MODELO, TIPO_REFACCION, CLIENTE, TIEMPO_ENTREGA, CRICTICIDAD, STOCK_ACTUAL, STOCK_MINIMO, PUNTO_REORDEN, STOCK_OPTIMO, STOCK_MAXIMO, UNIDAD_MATERIAL, COSTO_UNITARIO, CONSUMO_MES, TIEMPO_CONSUMO)
+               VALUES (${values_campos[5]},'${values_campos[0]}','${values_campos[1]}','${values_campos[2]}','${values_campos[4]}','${values_campos[6]}',${values_campos[7]},'${values_campos[8]}',${values_campos[9]},${values_campos[10]},${values_campos[11]},${values_campos[12]},${values_campos[13]},'${values_campos[14]}',${values_campos[15]},${values_campos[16]},${values_campos[17]});
+   `})
+         }).then(data=>{
+             //descerealizar la promesa
+            return data.json()
+          }).then(respose=>{
+             //si es array se hace con ciclo y si no, solo se llama la primera
+      console.log(respose)
+      fetch("./php/subir_datos.php", {
+         method: "POST",
+         headers: {
+             'Accept': 'application/json',
+             'Content-Type': 'application/json'
+             //mandar la query con la que queremos obtener los datos de la tabla
+            },     
+          body: JSON.stringify({ ID_ADMIN:id,consulta:false,actualizar:`
+              select ID_MATERIAL from tb_material order by ID_MATERIAL DESC limit 1
+            `})
+     }).then(data=>{
+         //descerealizar la promesa
+        return data.json()
+      }).then(respose=>{
+         id_material_nuevo=respose
+         console.log(respose)
+console.log(`
+                     INSERT INTO tb_pedido_entrada( ID_ADMIN, ID_MATERIAL, ID_MES, UNIDADES_NUEVAS, VALOR_UNITARIO_ENTRADA, PROVEEDOR, RFQ) 
+                     VALUES (${id},${id_material_nuevo.ID_MATERIAL},:a,${values_campos[9]}, ${values_campos[15]},${values_campos[3]},${values_campos[18]});
+                     `)
+         fetch("./php/subir_datos.php", {
+                   method: "POST",
+                   headers: {
+                       'Accept': 'application/json',
+                       'Content-Type': 'application/json'
+                       //mandar la query con la que queremos obtener los datos de la tabla
+                      },     
+                    body: JSON.stringify({ ID_ADMIN:id,actualizar:false,consulta:`
+                     INSERT INTO tb_pedido_entrada( ID_ADMIN, ID_MATERIAL, ID_MES, UNIDADES_NUEVAS, VALOR_UNITARIO_ENTRADA, PROVEEDOR, RFQ) 
+                     VALUES (${id},${id_material_nuevo.ID_MATERIAL},:a,${values_campos[9]}, ${values_campos[15]},'${values_campos[3]}','${values_campos[18]}');
+                     `})
+               }).then(data=>{
+                   //descerealizar la promes
+            alert("Datos subidos correctamente");
+            document.querySelector(".modal-content").reset();
+            modal.style.display = "none";
+
+      })
+ 
+          })
+   
+         })
+      })
+    
+      // document.querySelector(".modal-content").reset();
+      // modal.style.display = "none";
+    });
+    cancelButton_nuevo.addEventListener("click", function () {
+     
+      document.querySelector(".modal-content").reset();
+      modal.style.display = "none";
+    });

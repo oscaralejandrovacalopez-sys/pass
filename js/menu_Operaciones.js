@@ -58,6 +58,7 @@ function agregar_lista_usuarios(){
      
       let results=[]
       //Ciclo para añadir los elementos que incluyan lo que se escriba
+      console.log(usuarios)
       for (let index = 0; index < usuarios.length; index++) {
          if(usuarios[index].toLowerCase().includes(busqueda.toLowerCase())){
             results.push(usuarios[index]);
@@ -167,9 +168,10 @@ INNER JOIN
        //si es array se hace con ciclo y si no, solo se llama la primera
 console.log(respose)
 if (respose.length){
+   inventario_bases=respose
    for (let index = 0; index < respose.length; index++) {
       //meter todos los datos de los materiales dentro de un array
-      inventario_bases=respose
+    
       descripciones.push(respose[index].DESCRIPCION_MATERIAL);
    }
 }else{
@@ -199,12 +201,12 @@ agregar_lista()
       usuarios_base=respose
       for (let index = 0; index < respose.length; index++) {
          //Se guardan todos los usuarios en un array
-         usuarios.push(respose[index].NOMBRE_USUARIO);
+         usuarios.push(parseInt(respose[index].N_NOMINA));
          //  usuarios_base.push[respose[index]]
          
       }
    }else{
-      usuarios.push(respose.NOMBRE_USUARIO);
+      usuarios.push(parseInt(respose.N_NOMINA));
       usuarios_base.push(respose)
    }
    //funcionalidad para elegir usuario
@@ -356,8 +358,9 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
        
           valor_unidades=parseFloat(valor_unidades);
 //verificar si el valor actual es mayor que el requerido
-console.log(i)
-       if (valor_unidades>inventario_bases[id_fila/1000000-1].STOCK_ACTUAL){
+console.log()
+console.log( id_fila % 1000000-1)
+       if (valor_unidades>inventario_bases[id_fila % 1000000-1].STOCK_ACTUAL){
          alert("Numero insuficiente de material");
          return;
          }
@@ -397,14 +400,14 @@ console.log(i)
 
       for (let i = 0; i < usuarios_base.length; i++) {
          //Verificar que el usuario elegido exista
-         if(usuarios_base[i].NOMBRE_USUARIO==nombre_eleccion){
+         if(usuarios_base[i].N_NOMINA==nombre_eleccion){
             try{
                
                for (let ind = 0; ind < tabla.children.length; ind++) {
                   //por cada material se seleccionan sus datos
                   let filas = tabla.children[ind];
                   id_fila=parseInt(filas.querySelector(".id_material_ob").id);
-                  id_fila=id_fila/1000000;
+                  id_fila=id_fila % 1000000;
                   let texto=tabla.children[ind].children;
                let valor_unidades=texto[8].querySelector(".numero_unidad").value;
                valor_unidades=parseFloat(valor_unidades)

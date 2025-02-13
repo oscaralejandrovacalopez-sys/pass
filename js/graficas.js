@@ -17,6 +17,7 @@ let id_material;
 var miGrafico;
 var graficacion_obj="Totales";
 const boton_totales=form.querySelector(".totales");
+const boton_guardar_reporte=form.querySelector(".Guardar");
 
 function crear_Tabla(tabla_in,mes){
    //separar json por celda
@@ -27,8 +28,8 @@ function crear_Tabla(tabla_in,mes){
     <td id="${tabla_in.ID_MES}" class="id_material_ob">${mes}</td>
     <td>${tabla_in.PIEZAS_T_SALIDA}</td>
     <td>${tabla_in.PIEZAS_T_ENTRADA}</td>
-    <td>${tabla_in.NUMERO_PIEZAS}</td>
-    <td>$ ${parseFloat(tabla_in.VALOR_TOTAL) }</td>
+    <td>${parseInt(tabla_in.NUMERO_PIEZAS)}</td>
+    <td>$ ${parseInt(tabla_in.VALOR_TOTAL) }</td>
 `
 console.log(tabla_in.VALOR_TOTAL)
 salidas.push(tabla_in.PIEZAS_T_SALIDA)
@@ -140,7 +141,49 @@ agregar_lista()
     })
    
    })
-
+   boton_guardar_reporte.addEventListener("click",()=>{
+      boton_guardar_reporte.disabled = true;
+      fetch("./php/verificar_sesion.php").then(data=>{
+         if (data.redirected){
+            //salir
+             window.location.assign(data.url)
+         }
+         else
+         {   
+             return data.json()
+         }
+        
+      
+      }).then(id=>{
+         fetch("./php/reporte_mensual.php", {
+             method: "POST",
+             headers: {
+                 'Accept': 'application/json',
+                 'Content-Type': 'application/json'
+                 //mandar la query con la que queremos obtener los datos de la tabla
+                },     
+              body: JSON.stringify({ ID_ADMIN:id,consulta:`
+      SELECT ID_MATERIAL,DESCRIPCION_MATERIAL,MARCA,MODELO,COSTO_UNITARIO,STOCK_ACTUAL,tb_ubicacion.ID_UBICACION,tb_ubicacion.NIVEL_ESTANTE,tb_ubicacion.LETRA_ESTANTE,tb_ubicacion.NUMERO_ESTANTE
+      FROM 
+         tb_material
+      INNER JOIN 
+         tb_ubicacion ON tb_material.ID_UBICACION = tb_ubicacion.ID_UBICACION ORDER BY ID_MATERIAL; `})
+         }).then(data=>{
+             //descerealizar la promesa
+             console.log(data)
+            return data.json()
+          }).then(respose=>{
+            console.log(respose)
+            if(respose){
+               alert("Reporte del mes generado existosamente");
+            }else{
+               alert("Ya ha creado el reporte de esta fecha");
+            }
+  
+          })
+         
+         })
+   })
 
 function fetch_datos_graficar(valor_meses,material){
    valor_meses=valor_meses.split("-");
@@ -269,12 +312,12 @@ let diccionario_defecto={ID_MES:0,PIEZAS_T_SALIDA:0,PIEZAS_T_ENTRADA:0,NUMERO_PI
       
    // }
    if (valor_mes_elegido-1==0){
-      titulo.children[0].textContent="Reportes Totales del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido))+"-"+(12);
+      titulo.children[0].textContent="Reportes de "+material.substring(0,15) + " del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido))+"-"+(12);
 
    }else{
-      titulo.children[0].textContent="Reportes Totales del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido+1))+"-"+(valor_mes_elegido-1);
+      titulo.children[0].textContent="Reportes de "+material.substring(0,15) + " del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido+1))+"-"+(valor_mes_elegido-1);
    }
-        grafico()
+        grafico(valor_año_elegido,material);
        })
       
       })
@@ -293,14 +336,14 @@ menu.addEventListener("click",()=>{
 
 })
 //obtener los datos de la fecha de la url
-const params = new URLSearchParams(window.location.search);
-const fecha_fin = params.get("fechaf");
-const fecha_in= params.get("fechai");
+// const params = new URLSearchParams(window.location.search);
+// const fecha_fin = params.get("fechaf");
+// const fecha_in= params.get("fechai");
 
-//colocar en el titulo la fecha
-titulo.children[0].textContent="Reportes de fecha: "+ fecha_in+"  a la fecha: "+fecha_fin
+// //colocar en el titulo la fecha
+// titulo.children[0].textContent="Reportes de fecha: "+ fecha_in+"  a la fecha: "+fecha_fin
 
-console.log(fecha_in+Date(2025,1,22))
+// console.log(fecha_in+Date(2025,1,22))
 
 var imagen_menu=document.querySelector(".imagenMenu");
 // Cuando el usuario presione en cualquier lugar se cierra el modal
@@ -349,7 +392,7 @@ fecha_datos.addEventListener("change",(event=>{
    
   
 }))
-function grafico(){
+function grafico(valor_año_elegido,material){
    let ctx = document.getElementById('grafica_entradas').getContext('2d');
     miGrafico = new Chart(ctx, {
       // type: 'bar',
@@ -389,7 +432,15 @@ tension: 0.1}
               y: {
                   beginAtZero: true
               }
+          },
+          plugins: {
+            title: {
+              display: true,
+              text:("Entradas/Salidas desde: "+ valor_año_elegido+"-"+valor_mes_elegido +" de "+ material.substring(0,15)),
+            }
           }
+      
+
       }
   });
 }

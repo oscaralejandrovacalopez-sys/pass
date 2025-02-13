@@ -406,12 +406,20 @@ border-bottom: 2px solid #000000;
 
   .modal-content {
   background-color: #004189;
-  margin: 15% auto; /* 15% de separacion con la parte superior */
+  margin:5% auto; /* 15% de separacion con la parte superior */
   padding: 20px;
   border: 1px solid #888;
-  width: 40%;
+  width: 45%;
   border-radius: 40px;
   }
+  .Material_formulario  div{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 70%;
+    padding-bottom: 20px;
+    color: #cccccc;
+    }
   
   .close {
   color: #aaa;
@@ -428,15 +436,16 @@ border-bottom: 2px solid #000000;
   }
 
   .Material_formulario{
-    width: 70%;
+    width: 48%;
     display: flex;
     flex-direction: column;
-    justify-content:flex-start;
-    /* flex-wrap: wrap; */
+    justify-content:space-around;
+    flex-wrap: wrap;
+    height: 512px;
     align-items: center;
     background-color: #004189;
     border-radius: 20px;
-   padding: 30px 0px;
+   padding: 10px 0px;
    
   }#adir_input{
     margin-left: 10px;
@@ -491,4 +500,45 @@ border-bottom: 2px solid #000000;
         border-radius: 10px;
         height: 30px;
       
+      }
+      .Input_fomulario{
+        width: 80%;
+        border-radius: 10px;
+        height: 30px;
+      }
+      .titulo_form{
+        color: #013A7F;
+    background-color: white;
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    margin-left: 10%;
+    padding: 10px 0px;
+    width: 80%;
+      }
+      .button_nuevo{
+        display: flex;
+        justify-content: space-around;
+
+      }
+      .button_nuevo button{
+       width:30%;
+       height: 30px;
+       border-radius: 10px;
+       cursor:pointer;
+      }
+      #anadir_nuevo{
+        background-color:#5b92d0;
+               
+      }
+      #cancel_nuevo{
+        background-color: rgb(236, 92, 92);
+      }
+      #anadir_nuevo:hover{
+        background-color:#4874a7;
+      }
+  
+      #cancel_nuevo:hover{
+        background-color: rgb(234, 123, 123);
       }
