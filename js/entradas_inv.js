@@ -335,7 +335,19 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
     //recargar la pagina al realizar el cambio del modal
    var reporteButton = document.getElementById("conf_Prod");
    async function realizar_subidas(numero_dolar,numero_euro,ind){
-
+   //Verificar de nuevo la sesion
+  await fetch("./php/verificar_sesion.php").then(data=>{
+      if (data.redirected){
+         //salir
+          window.location.assign(data.url)
+      }
+      else
+      {   
+          return data.json()
+      }
+   })
+   .then(async id=>{
+      console.log(id);
       let filas = tabla.children[ind];
       let texto=tabla.children[ind].children;
       let valor_unidades=texto[8].querySelector(".numero_unidad").value;
@@ -380,23 +392,8 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
          
          console.log(valor_unitario_selec);
    }
-   //Verificar de nuevo la sesion
-  await fetch("./php/verificar_sesion.php").then(data=>{
-      if (data.redirected){
-         //salir
-          window.location.assign(data.url)
-      }
-      else
-      {   
-          return data.json()
-      }
-     
-   
-   })
-   .then(id=>{
-      console.log(id)
       //Subir la salida de los datos y actualizar el producto
-      fetch("./php/subir_datos.php", {
+       fetch("./php/subir_datos.php", {
           method: "POST",
           headers: {
               'Accept': 'application/json',
@@ -408,15 +405,13 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
              :a,${valor_unidades}, ${parseFloat(valor_unitario_selec)*valor_unidades},'${texto[5].children[0].value}','${texto[7].children[0].value}')
   `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila].STOCK_ACTUAL},COSTO_UNITARIO=${seleccion_Valor} WHERE ID_MATERIAL=${inventario_bases[id_fila].ID_MATERIAL};
   `})
-      }).then(o=>{
-         let numero=filas.querySelector(".numero_unidad").value;
+      })
+ let numero=filas.querySelector(".numero_unidad").value;
 N_piezas=N_piezas-numero;
 //colocar el valor final de las piezas
-
 form.querySelector(".valorp").innerHTML=N_piezas;
-
 if(inventario_bases[id_fila].STOCK_MAXIMO < inventario_bases[id_fila].STOCK_ACTUAL){
-fetch("./php/subir_datos.php", {
+var a= await fetch("./php/subir_datos.php", {
    method: "POST",
    headers: {
        'Accept': 'application/json',
@@ -425,19 +420,17 @@ fetch("./php/subir_datos.php", {
     body: JSON.stringify({ ID_ADMIN:id,actualizar:false,
       consulta:`INSERT INTO tb_reporte_maximos_min( ID_ADMIN, ID_MES, ID_MATERIAL, RAZON) VALUES (${id},:a,${inventario_bases[id_fila].ID_MATERIAL}, 'Maximo');
 `})
-}).then(p=>{
+}).then( p=>{
 window.alert("Maximo alcanzado de "+ inventario_bases[id_fila].DESCRIPCION_MATERIAL)
-// filas.remove()
+
 })
 }
 
-window.alert("Ajuste realizado exitosamente")
+window.alert("Salida registrada exitosamente de " +inventario_bases[id_fila].DESCRIPCION_MATERIAL)
+console.log(a);
+ filas.remove();
+
       })
-   
-
-   })
-
-
 
    }
    reporteButton.addEventListener("click",()=>{
@@ -473,7 +466,7 @@ window.alert("Ajuste realizado exitosamente")
                     }
                // window.alert("Salida registrada correctamente")
               
-
+               // tabla.innerHTML=""
             }
             catch(error){
                console.log(error)
