@@ -61,7 +61,7 @@ function agregar_lista(){
        }
        //eliminar datos de la lista
        tabla.innerHTML="";
-       var color_fila=true;
+       let color_fila=true;
     if(results.length>0){
        //ciclo para añadir a la lista el contenido
        for (let i = 0; i < results.length; i++) {
@@ -79,6 +79,19 @@ color_fila=true
     // funcion verificar stock
      color_aviso(fila,i)
        }
+       for (let i = 0; i < tabla.children.length; i++) {
+        let fila=  tabla.children[i];
+  if (color_fila){
+tabla.children[i].style.backgroundColor="#eee"
+color_fila=false
+  }
+  else{
+tabla.children[i].style.backgroundColor="#9e9e9e"
+color_fila=true
+  }
+  // funcion verificar stock
+   color_aviso(fila,i)
+     }
 //        var color_fila=true;
 // // ciclo para colorear de blanco y negro las filas
 // for (let index = 0; index < tabla.children.length; index++) {
@@ -125,10 +138,18 @@ function crear_Tabla(tabla_in){
      <td>${tabla_in.TIEMPO_CONSUMO}</td>
 `
 try{
-    //añadir fila
-    var añadir=document.createElement("tr");
-    añadir.innerHTML=fila_a;
-    tabla.append(añadir);
+   //añadir fila
+   var añadir=document.createElement("tr");
+   añadir.innerHTML=fila_a;
+    // if (parseInt(tabla_in.STOCK_ACTUAL)>parseInt(tabla_in.STOCK_MAXIMO)){
+        
+        // return;
+            // }
+            if (parseInt(tabla_in.STOCK_ACTUAL)<parseInt(tabla_in.PUNTO_REORDEN)){
+                tabla.prepend(añadir);
+                return;
+                    }
+                    tabla.append(añadir);
     //actualizar el numero de unidades segun el input
  }catch(error){
     console.log(error)
@@ -202,7 +223,7 @@ if (respose.length){
  
  
  //funcinalidad de elegir datos segun lo que se escriba
- agregar_lista()
+ agregar_lista();
  let color_fila=true;
 
  for (let i = 0; i < tabla.children.length; i++) {

@@ -148,7 +148,7 @@ body{
     width: 80%;
     height: 130px;
   }
-  #cancel_añadir{
+  #cancel_anadir{
     background-color: rgb(236, 92, 92);
     margin-right: 25px;
     border-radius: 5px;
@@ -331,7 +331,7 @@ body{
     background-color: rgb(236, 92, 92);
     margin-right: 40px;
   }
-  #cancel_añadir{
+  #cancel_anadir{
     background-color: rgb(236, 92, 92);
     margin-right: 25px;
     
@@ -381,7 +381,7 @@ border-bottom: 2px solid #000000;
   border-radius: 5px;
 
 }
-#cancel_añadir:hover{
+#cancel_anadir:hover{
   background-color: rgb(199, 65, 65) ;
 }
 #conf_Prod:hover{

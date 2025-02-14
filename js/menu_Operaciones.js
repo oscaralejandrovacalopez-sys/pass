@@ -60,7 +60,7 @@ function agregar_lista_usuarios(){
       //Ciclo para añadir los elementos que incluyan lo que se escriba
       console.log(usuarios)
       for (let index = 0; index < usuarios.length; index++) {
-         if(usuarios[index].toLowerCase().includes(busqueda.toLowerCase())){
+         if(usuarios[index].toString().toLowerCase().includes(busqueda.toLowerCase())){
             results.push(usuarios[index]);
             console.log(results);
             if(results.length==4){
@@ -156,7 +156,7 @@ fetch("./php/verificar_sesion.php").then(data=>{
            //mandar la query con la que queremos obtener los datos de la tabla
           },     
         body: JSON.stringify({ ID_ADMIN:id,consulta:`
-SELECT ID_MATERIAL,DESCRIPCION_MATERIAL,MARCA,MODELO,COSTO_UNITARIO,STOCK_ACTUAL,tb_ubicacion.ID_UBICACION,tb_ubicacion.NIVEL_ESTANTE,tb_ubicacion.LETRA_ESTANTE,tb_ubicacion.NUMERO_ESTANTE
+SELECT ID_MATERIAL,DESCRIPCION_MATERIAL,MARCA,MODELO,COSTO_UNITARIO,STOCK_ACTUAL,PUNTO_REORDEN,tb_ubicacion.ID_UBICACION,tb_ubicacion.NIVEL_ESTANTE,tb_ubicacion.LETRA_ESTANTE,tb_ubicacion.NUMERO_ESTANTE
 FROM 
    tb_material
 INNER JOIN 
@@ -413,14 +413,14 @@ console.log( id_fila % 1000000-1)
                valor_unidades=parseFloat(valor_unidades)
                //Se guarda el nuevo valor de los materiales
 
-               console.log("Este es mi id ",id_fila,"inventario :",inventario_bases[id_fila-1].STOCK_ACTUAL )
-               inventario_bases[id_fila-1].STOCK_ACTUAL=((inventario_bases[id_fila-1].STOCK_ACTUAL)-valor_unidades)
-               inventario_bases[id_fila-1].STOCK_ACTUAL.toFixed(2);
+               console.log("Este es mi id ",id_fila,"inventario :",inventario_bases[id_fila].STOCK_ACTUAL )
+               inventario_bases[id_fila].STOCK_ACTUAL=((inventario_bases[id_fila].STOCK_ACTUAL)-valor_unidades)
+               inventario_bases[id_fila].STOCK_ACTUAL.toFixed(2);
                console.log(`
                         INSERT INTO tb_pedido_salida(ID_ADMIN,ID_USUARIO, ID_MATERIAL, ID_MES, CANTIDAD_SOLICITADA, PRECIO_PEDIDO,
-                         AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${usuarios_base[i].ID_USUARIO},${inventario_bases[id_fila-1].ID_MATERIAL},
-                         :a,${valor_unidades}, ${inventario_bases[id_fila-1].COSTO_UNITARIO*valor_unidades},'${texto[7].children[0].value}','${texto[5].children[0].value}','${texto[6].children[0].value}')
-              `,`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila-1].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila-1].ID_MATERIAL};
+                         AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${usuarios_base[i].ID_USUARIO},${inventario_bases[id_fila].ID_MATERIAL},
+                         :a,${valor_unidades}, ${inventario_bases[id_fila].COSTO_UNITARIO*valor_unidades},'${texto[7].children[0].value}','${texto[5].children[0].value}','${texto[6].children[0].value}')
+              `,`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila].ID_MATERIAL};
               `)
                //Verificar de nuevo la sesion
                fetch("./php/verificar_sesion.php").then(data=>{
@@ -445,15 +445,28 @@ console.log( id_fila % 1000000-1)
                          },     
                        body: JSON.stringify({ ID_ADMIN:id,consulta:`
                         INSERT INTO tb_pedido_salida(ID_ADMIN,ID_USUARIO, ID_MATERIAL, ID_MES, CANTIDAD_SOLICITADA, PRECIO_PEDIDO,
-                         AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${id},${usuarios_base[i].ID_USUARIO},${inventario_bases[id_fila-1].ID_MATERIAL},
-                         :a,${valor_unidades}, ${inventario_bases[id_fila-1].COSTO_UNITARIO*valor_unidades},'${texto[7].children[0].value}','${texto[5].children[0].value}','${texto[6].children[0].value}')
-              `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila-1].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila-1].ID_MATERIAL};
+                         AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${id},${usuarios_base[i].ID_USUARIO},${inventario_bases[id_fila].ID_MATERIAL},
+                         :a,${valor_unidades}, ${inventario_bases[id_fila].COSTO_UNITARIO*valor_unidades},'${texto[7].children[0].value}','${texto[5].children[0].value}','${texto[6].children[0].value}')
+              `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila].ID_MATERIAL};
               `})
                   }).then(o=>{
                      let numero=filas.querySelector(".numero_unidad").value;
          N_piezas=N_piezas-numero;
          //colocar el valor final de las piezas
-        
+         if(inventario_bases[id_fila].PUNTO_REORDEN > inventario_bases[id_fila].STOCK_ACTUAL){
+            fetch("./php/subir_datos.php", {
+               method: "POST",
+               headers: {
+                   'Accept': 'application/json',
+                   'Content-Type': 'application/json'
+                  },     
+                body: JSON.stringify({ ID_ADMIN:id,actualizar:false,
+                  consulta:`INSERT INTO tb_reporte_maximos_min( ID_ADMIN, ID_MES, ID_MATERIAL, RAZON) VALUES (${id},:a,${inventario_bases[id_fila].ID_MATERIAL}, 'Minimo');
+       `})
+           }).then(p=>{
+            window.alert("Minimo alcanzado alcanzado de "+ inventario_bases[id_fila].DESCRIPCION_MATERIAL)
+           })
+         }
          form.querySelector(".valorp").innerHTML=N_piezas;
          filas.remove()
                   })

@@ -85,8 +85,8 @@ body{
   }
   /* ----- */
   .tabla{
-    overflow-x: auto;
-    overflow-y:visible;
+    overflow: auto;
+    /* overflow-y:visible; */
     /* white-space: nowrap; */
     align-items: center;
     padding: 10px;
@@ -94,7 +94,7 @@ body{
     padding-left: 80px;
     padding-right: 80px;
     width: 80%;
-    /* height: 500px; */
+    height: 500px;
     margin-top: 30px;
     margin-left: 5%;
   }

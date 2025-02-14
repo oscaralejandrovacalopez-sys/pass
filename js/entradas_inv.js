@@ -182,7 +182,7 @@ fetch("./php/verificar_sesion.php").then(data=>{
            //mandar la query con la que queremos obtener los datos de la tabla
           },     
         body: JSON.stringify({ ID_ADMIN:id,consulta:`
-SELECT ID_MATERIAL,DESCRIPCION_MATERIAL,MARCA,MODELO,COSTO_UNITARIO,STOCK_ACTUAL,tb_ubicacion.ID_UBICACION,tb_ubicacion.NIVEL_ESTANTE,tb_ubicacion.LETRA_ESTANTE,tb_ubicacion.NUMERO_ESTANTE
+SELECT ID_MATERIAL,DESCRIPCION_MATERIAL,MARCA,MODELO,COSTO_UNITARIO,STOCK_ACTUAL,STOCK_MAXIMO,tb_ubicacion.ID_UBICACION,tb_ubicacion.NIVEL_ESTANTE,tb_ubicacion.LETRA_ESTANTE,tb_ubicacion.NUMERO_ESTANTE
 FROM 
    tb_material
 INNER JOIN 
@@ -321,7 +321,7 @@ function sum_rest(index){
    //  for (let index = 0; index < tabla.children.length; index++) {
    //    sum_rest(index)
    //    }
-var cancelButton_añadir = document.getElementById("cancel_añadir");
+var cancelButton_añadir = document.getElementById("cancel_anadir");
    var añadirDialog = document.getElementById("añadirDialog");
     var boton_crear_reporte=document.getElementById("Entrada")
 //modal para generar ajuste
@@ -334,6 +334,112 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
     });
     //recargar la pagina al realizar el cambio del modal
    var reporteButton = document.getElementById("conf_Prod");
+   async function realizar_subidas(numero_dolar,numero_euro,ind){
+
+      let filas = tabla.children[ind];
+      let texto=tabla.children[ind].children;
+      let valor_unidades=texto[8].querySelector(".numero_unidad").value;
+      valor_unidades=parseFloat(valor_unidades)
+      id_fila=parseInt(filas.querySelector(".id_material_ob").id);
+      id_fila=id_fila % 1000000;
+      let moneda_material=filas.querySelector(".valores_moneda").selectedOptions[0].textContent;
+      let valor_unitario_selec=parseFloat(texto[6].children[0].value);
+    
+      console.log(moneda_material)
+      switch (moneda_material) {
+         case "USD":
+            valor_unitario_selec=(valor_unitario_selec/numero_dolar).toFixed(3)
+            
+            break;
+            case "MXN":
+            
+            break;
+            case "EUR":
+
+                 valor_unitario_selec=(valor_unitario_selec/numero_euro).toFixed(3)
+            break;
+      
+      }
+      console.log (id_fila);
+      let seleccion_Valor=valor_unitario_selec;
+   //Se guarda el nuevo valor de los materiales
+   let unidades_Guardadas=parseFloat( inventario_bases[id_fila].STOCK_ACTUAL);
+   console.log("Este es mi id ",id_fila,"inventario :",inventario_bases[id_fila].STOCK_ACTUAL )
+   inventario_bases[id_fila].STOCK_ACTUAL=parseFloat(inventario_bases[id_fila].STOCK_ACTUAL)+valor_unidades
+   console.log(inventario_bases[id_fila].STOCK_ACTUAL )
+   inventario_bases[id_fila].STOCK_ACTUAL.toFixed(2);
+   console.log(inventario_bases[id_fila].STOCK_ACTUAL )
+  
+   let Costo_guardado=parseFloat(inventario_bases[id_fila].COSTO_UNITARIO);
+   if (valor_unitario_selec!=Costo_guardado){
+         console.log(valor_unidades);
+         console.log(Costo_guardado);
+         console.log(valor_unitario_selec);
+         console.log(unidades_Guardadas);
+         valor_unitario_selec=(((valor_unitario_selec*valor_unidades)+(Costo_guardado*unidades_Guardadas))/(valor_unidades+unidades_Guardadas)).toFixed(3);
+         
+         console.log(valor_unitario_selec);
+   }
+   //Verificar de nuevo la sesion
+  await fetch("./php/verificar_sesion.php").then(data=>{
+      if (data.redirected){
+         //salir
+          window.location.assign(data.url)
+      }
+      else
+      {   
+          return data.json()
+      }
+     
+   
+   })
+   .then(id=>{
+      console.log(id)
+      //Subir la salida de los datos y actualizar el producto
+      fetch("./php/subir_datos.php", {
+          method: "POST",
+          headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json'
+             },     
+           body: JSON.stringify({ ID_ADMIN:id,consulta:`
+            INSERT INTO tb_pedido_entrada(ID_ADMIN, ID_MATERIAL, ID_MES, UNIDADES_NUEVAS, VALOR_UNITARIO_ENTRADA,
+             PROVEEDOR, RFQ) VALUES (${id},${inventario_bases[id_fila].ID_MATERIAL},
+             :a,${valor_unidades}, ${parseFloat(valor_unitario_selec)*valor_unidades},'${texto[5].children[0].value}','${texto[7].children[0].value}')
+  `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila].STOCK_ACTUAL},COSTO_UNITARIO=${seleccion_Valor} WHERE ID_MATERIAL=${inventario_bases[id_fila].ID_MATERIAL};
+  `})
+      }).then(o=>{
+         let numero=filas.querySelector(".numero_unidad").value;
+N_piezas=N_piezas-numero;
+//colocar el valor final de las piezas
+
+form.querySelector(".valorp").innerHTML=N_piezas;
+
+if(inventario_bases[id_fila].STOCK_MAXIMO < inventario_bases[id_fila].STOCK_ACTUAL){
+fetch("./php/subir_datos.php", {
+   method: "POST",
+   headers: {
+       'Accept': 'application/json',
+       'Content-Type': 'application/json'
+      },     
+    body: JSON.stringify({ ID_ADMIN:id,actualizar:false,
+      consulta:`INSERT INTO tb_reporte_maximos_min( ID_ADMIN, ID_MES, ID_MATERIAL, RAZON) VALUES (${id},:a,${inventario_bases[id_fila].ID_MATERIAL}, 'Maximo');
+`})
+}).then(p=>{
+window.alert("Maximo alcanzado de "+ inventario_bases[id_fila].DESCRIPCION_MATERIAL)
+// filas.remove()
+})
+}
+
+window.alert("Ajuste realizado exitosamente")
+      })
+   
+
+   })
+
+
+
+   }
    reporteButton.addEventListener("click",()=>{
     
       document.getElementById("adir_input").value="";
@@ -361,96 +467,12 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
             }
 
             //    let s=document.querySelector(".tabla_cuerpo");
-               for (let ind = 0; ind < tabla.children.length; ind++) {
+                for (let ind = 0; ind < tabla.children.length; ind++) {
                   //por cada material se seleccionan sus datos
-                
-                  let filas = tabla.children[ind];
-                  let texto=tabla.children[ind].children;
-                  let valor_unidades=texto[8].querySelector(".numero_unidad").value;
-                  valor_unidades=parseFloat(valor_unidades)
-                  id_fila=parseInt(filas.querySelector(".id_material_ob").id);
-                  id_fila=id_fila/1000000;
-                  let moneda_material=filas.querySelector(".valores_moneda").selectedOptions[0].textContent;
-                  let valor_unitario_selec=parseFloat(texto[6].children[0].value);
-                
-                  console.log(moneda_material)
-                  switch (moneda_material) {
-                     case "USD":
-                        valor_unitario_selec=(valor_unitario_selec/numero_dolar).toFixed(3)
-                        
-                        break;
-                        case "MXN":
-                        
-                        break;
-                        case "EUR":
-
-                             valor_unitario_selec=(valor_unitario_selec/numero_euro).toFixed(3)
-                        break;
-                  
-                  }
-                  console.log (valor_unitario_selec)
-                  let seleccion_Valor=valor_unitario_selec;
-               //Se guarda el nuevo valor de los materiales
-               let unidades_Guardadas=parseFloat( inventario_bases[id_fila-1].STOCK_ACTUAL);
-               console.log("Este es mi id ",id_fila,"inventario :",inventario_bases[id_fila-1].STOCK_ACTUAL )
-               inventario_bases[id_fila-1].STOCK_ACTUAL=parseFloat(inventario_bases[id_fila-1].STOCK_ACTUAL)+valor_unidades
-               console.log(inventario_bases[id_fila-1].STOCK_ACTUAL )
-               inventario_bases[id_fila-1].STOCK_ACTUAL.toFixed(2);
-               console.log(inventario_bases[id_fila-1].STOCK_ACTUAL )
-              
-               let Costo_guardado=parseFloat(inventario_bases[id_fila-1].COSTO_UNITARIO);
-               if (valor_unitario_selec!=Costo_guardado){
-                     console.log(valor_unidades);
-                     console.log(Costo_guardado);
-                     console.log(valor_unitario_selec);
-                     console.log(unidades_Guardadas);
-                     valor_unitario_selec=(((valor_unitario_selec*valor_unidades)+(Costo_guardado*unidades_Guardadas))/(valor_unidades+unidades_Guardadas)).toFixed(3);
-                     
-                     console.log(valor_unitario_selec);
-               }
-               //Verificar de nuevo la sesion
-               fetch("./php/verificar_sesion.php").then(data=>{
-                  if (data.redirected){
-                     //salir
-                      window.location.assign(data.url)
-                  }
-                  else
-                  {   
-                      return data.json()
-                  }
-                 
-               
-               })
-               .then(id=>{
-                  console.log(id)
-                  //Subir la salida de los datos y actualizar el producto
-                  fetch("./php/subir_datos.php", {
-                      method: "POST",
-                      headers: {
-                          'Accept': 'application/json',
-                          'Content-Type': 'application/json'
-                         },     
-                       body: JSON.stringify({ ID_ADMIN:id,consulta:`
-                        INSERT INTO tb_pedido_entrada(ID_ADMIN, ID_MATERIAL, ID_MES, UNIDADES_NUEVAS, VALOR_UNITARIO_ENTRADA,
-                         PROVEEDOR, RFQ) VALUES (${id},${inventario_bases[id_fila-1].ID_MATERIAL},
-                         :a,${valor_unidades}, ${parseFloat(valor_unitario_selec)*valor_unidades},'${texto[5].children[0].value}','${texto[7].children[0].value}')
-              `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila-1].STOCK_ACTUAL},COSTO_UNITARIO=${seleccion_Valor} WHERE ID_MATERIAL=${inventario_bases[id_fila-1].ID_MATERIAL};
-              `})
-                  }).then(o=>{
-                     let numero=filas.querySelector(".numero_unidad").value;
-         N_piezas=N_piezas-numero;
-         //colocar el valor final de las piezas
-        
-         form.querySelector(".valorp").innerHTML=N_piezas;
-         filas.remove()
-                  })
-               
-            
-               })
-         
-               }
+                 realizar_subidas(numero_dolar,numero_euro,ind)
+                    }
                // window.alert("Salida registrada correctamente")
-               window.alert("Ajuste realizado exitosamente")
+              
 
             }
             catch(error){
@@ -610,7 +632,7 @@ window.addEventListener('pageshow', (event) => {
                return
             }
         
-            let division_codigo=parseInt(codigo_barras) % 1000000;
+            let division_codigo=parseInt(codigo_barras) % 1000000 ;
             let valor_codigo=inventario_bases[division_codigo]
             
             if(valor_codigo){
@@ -745,6 +767,8 @@ console.log(`
                      `})
                }).then(data=>{
                    //descerealizar la promes
+
+                   
             alert("Datos subidos correctamente");
             document.querySelector(".modal-content").reset();
             modal.style.display = "none";
