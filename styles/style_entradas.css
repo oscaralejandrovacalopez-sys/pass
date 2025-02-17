@@ -140,7 +140,7 @@ body{
   .input_busqueda{
     display: flex;
     flex-direction: row;
-    width: 500px;
+     width: 70%; 
   
   }
  
@@ -160,6 +160,7 @@ body{
 
   /*  */
   .tabla{
+    overflow: auto;
     width: 100%;
     align-items: center;
     padding: 10px;
@@ -357,6 +358,7 @@ body{
   .numero_ajus{
   border-radius: 10px;
   height: 30px;
+  width: 40px;
 }
 .cantidad label{
   color: #eee;
@@ -456,12 +458,12 @@ border-bottom: 2px solid #000000;
   #resultados{
     cursor: pointer;
     margin-left: 10px;
-    width: 410px;
+    width: 55%;
     list-style: none;
     margin-top: 5px;
     margin-bottom: 5px;
     padding-left: 5px;
-    margin-right: 100px;
+    margin-right: 10%;
     }
     #resultados li{
       
@@ -469,7 +471,7 @@ border-bottom: 2px solid #000000;
       box-shadow: 0px 0px 10px #c3c2c2;
       background-color:#eee;
       border-radius: 5px;
-      width: 410px;
+      width: 100%;
       }
     
     #resultados li:hover{
@@ -499,6 +501,8 @@ border-bottom: 2px solid #000000;
       .Moneda{
         border-radius: 10px;
         height: 30px;
+        width: 60px;
+        margin-right:5px ;
       
       }
       .Input_fomulario{

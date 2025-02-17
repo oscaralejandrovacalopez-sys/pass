@@ -8,12 +8,14 @@ include "conexion.php";
    
 // $hoy = date("j, n, Y");
 // echo $hoy;
+//Seleccionar el dia que corresponda con hoy
 $query = $connection->prepare("SELECT ID_MES FROM tb_mes where dia=$dia and mes=$mes and year=$yearss"); //"SELECT ID_MES from tb_mes  WHERE year=$yearss and mes=$mes and dia=$dia);");
 $query->execute();
 $result = $query->fetch(PDO::FETCH_ASSOC);
 if ($result){
     
 }else{
+    //Si no existe se inserta uno nuevo y se selecciona
     $query = $connection->prepare("INSERT INTO tb_mes (tb_mes.YEAR,tb_mes.MES,tb_mes.DIA, tb_mes.DIA_SEMANA) VALUES ($yearss,$mes, $dia,$dia_semana)");
     $query->execute();
     $query = $connection->prepare("SELECT ID_MES FROM tb_mes where dia=$dia and mes=$mes and year=$yearss"); //"SELECT ID_MES from tb_mes  WHERE year=$yearss and mes=$mes and dia=$dia);");

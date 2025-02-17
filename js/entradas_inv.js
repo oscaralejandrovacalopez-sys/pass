@@ -3,7 +3,7 @@ const menu= form.querySelector(".menu_operaciones");
 const barra= menu.querySelector(".barra_operaciones");
 var tabla=form.querySelector(".tabla_cuerpo");
 var N_piezas=0;
-
+focus(form);
 var descripciones=[];
 const input_busqueda=form.querySelector(".input_actualizar");
 input_busqueda_usuario=form.querySelector(".input_actualizar_user");
@@ -13,27 +13,26 @@ var inventario_bases=[];
 var usuarios=[];
 var usuarios_base=[];
 var ubicaciones_base=[];
-
+//Se declaran las variables con los links a la api de banxico
 const url_dolar = 'https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/oportuno?token=5108944dd57ac6db86388c8a482e62434169080aaa9bb256400416f0b755d2df';
     const url_euro = 'https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF57923/datos/oportuno?token=5108944dd57ac6db86388c8a482e62434169080aaa9bb256400416f0b755d2df';
+  //Fetch para consultar valor
     fetch(url_dolar)
-
         .then(response => response.json())
-
         .then(data => {
-          
+          // Se separa el valor y se coloca en la vista
             const resultados = data.bmx.series;
             form.querySelector(".USD").value=(1/resultados[0].datos[0].dato).toFixed(3);
          
             console.log(resultados[0].datos[0].dato)         
         })
-
+        // Fetch para consultar valor
        fetch(url_euro)
 
         .then(response => response.json())
 
         .then(data => {
-          
+             // Se separa el valor y se coloca en la vista
             const resultados = data.bmx.series;
             form.querySelector(".EUR").value=(1/resultados[0].datos[0].dato).toFixed(3);
             console.log(resultados[0].datos[0].dato)         
@@ -46,11 +45,11 @@ const url_dolar = 'https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF437
 
 //agregar filas a los estantes
  function crear_Tabla(tabla_in,seleccion){
-// SF57923
-    // SF43718
+// Se obtiene el costo de el valor seleccionado
     let costo_imprimir=parseFloat(tabla_in.COSTO_UNITARIO);
     let Monedas = ['MXN','EUR', 'USD'];
     try{
+      //Si no hay valores de dolar y euro en la vista se recarga
       var numero_dolar=parseFloat(form.querySelector(".USD").value).toFixed(3);
       var numero_euro=parseFloat(form.querySelector(".EUR").value).toFixed(3);
       if (numero_dolar.toString()=="NaN" || numero_dolar<0 ||numero_euro.toString()=="NaN" || numero_euro<0){
@@ -58,10 +57,11 @@ const url_dolar = 'https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF437
          location.reload()
       }
       
-  
+  //Se obtiene el tipo de moneda que no se eligio
  Monedas= Monedas.filter(moneda => moneda != seleccion);
  
  console.log(numero_dolar,numero_euro,costo_imprimir)
+ //Segun la eleccion se convierte el dinero
  switch (seleccion) {
    case "USD":
       costo_imprimir=(costo_imprimir*numero_dolar).toFixed(3);
@@ -172,7 +172,6 @@ fetch("./php/verificar_sesion.php").then(data=>{
        return data.json()
    }
   
-
 }).then(id=>{
    fetch("./php/obtener_tabla.php", {
        method: "POST",
@@ -231,16 +230,16 @@ SELECT * FROM tb_ubicacion
          //meter todos los datos de los materiales dentro de un array
          ubicaciones_base.push({ID_UBICACION:respose[index].ID_UBICACION,NOMBRE:"Est "+respose[index].NUMERO_ESTANTE+" / "+respose[index].LETRA_ESTANTE+respose[index].NIVEL_ESTANTE})
          let añadir_ub=document.createElement("option");
-           
+           // Se añaden las ubicaciones a una lista
                añadir_ub.innerHTML="Est "+respose[index].NUMERO_ESTANTE+" / "+respose[index].LETRA_ESTANTE+respose[index].NIVEL_ESTANTE;
                añadir_ub.id=respose[index].ID_UBICACION
                select_ubicacion.append(añadir_ub);
       }
    }else{
-
+//meter todos los datos de los materiales dentro de un array
       ubicaciones_base.push({ID_UBICACION:respose.ID_UBICACION,NOMBRE:"Est "+respose.NUMERO_ESTANTE+" / "+respose.LETRA_ESTANTE+respose.NIVEL_ESTANTE})
       let añadir_ub=document.createElement("option");
-           
+            // Se añaden las ubicaciones a una lista
       añadir_ub.innerHTML="Est "+respose.NUMERO_ESTANTE+" / "+respose.LETRA_ESTANTE+respose.NIVEL_ESTANTE;
       añadir_ub.id=respose.ID_UBICACION
       select_ubicacion.append(añadir_ub);
@@ -317,19 +316,17 @@ function sum_rest(index){
      })
 
     }
-//inicializar las filas por defecto
-   //  for (let index = 0; index < tabla.children.length; index++) {
-   //    sum_rest(index)
-   //    }
 var cancelButton_añadir = document.getElementById("cancel_anadir");
    var añadirDialog = document.getElementById("añadirDialog");
     var boton_crear_reporte=document.getElementById("Entrada")
 //modal para generar ajuste
    boton_crear_reporte.addEventListener("click",()=>{
+      boton_crear_reporte.blur();
       añadirDialog.showModal();
    })
    //cancelar modal añadir
    cancelButton_añadir.addEventListener("click", function () {
+      cancelButton_añadir.blur();
       añadirDialog.close();
     });
     //recargar la pagina al realizar el cambio del modal
@@ -347,6 +344,7 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
       }
    })
    .then(async id=>{
+      //Se seleccionan los valores
       console.log(id);
       let filas = tabla.children[ind];
       let texto=tabla.children[ind].children;
@@ -358,6 +356,7 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
       let valor_unitario_selec=parseFloat(texto[6].children[0].value);
     
       console.log(moneda_material)
+      //Segun la moneda se convierte el resultado
       switch (moneda_material) {
          case "USD":
             valor_unitario_selec=(valor_unitario_selec/numero_dolar).toFixed(3)
@@ -381,7 +380,7 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
    console.log(inventario_bases[id_fila].STOCK_ACTUAL )
    inventario_bases[id_fila].STOCK_ACTUAL.toFixed(2);
    console.log(inventario_bases[id_fila].STOCK_ACTUAL )
-  
+  //Se hace una media del valor unitario con el nuevo
    let Costo_guardado=parseFloat(inventario_bases[id_fila].COSTO_UNITARIO);
    if (valor_unitario_selec!=Costo_guardado){
          console.log(valor_unidades);
@@ -389,7 +388,6 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
          console.log(valor_unitario_selec);
          console.log(unidades_Guardadas);
          valor_unitario_selec=(((valor_unitario_selec*valor_unidades)+(Costo_guardado*unidades_Guardadas))/(valor_unidades+unidades_Guardadas)).toFixed(3);
-         
          console.log(valor_unitario_selec);
    }
       //Subir la salida de los datos y actualizar el producto
@@ -410,6 +408,7 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
 N_piezas=N_piezas-numero;
 //colocar el valor final de las piezas
 form.querySelector(".valorp").innerHTML=N_piezas;
+//Si el stock actual es mayor que el maximo se genera reporte
 if(inventario_bases[id_fila].STOCK_MAXIMO < inventario_bases[id_fila].STOCK_ACTUAL){
 var a= await fetch("./php/subir_datos.php", {
    method: "POST",
@@ -422,23 +421,20 @@ var a= await fetch("./php/subir_datos.php", {
 `})
 }).then( p=>{
 window.alert("Maximo alcanzado de "+ inventario_bases[id_fila].DESCRIPCION_MATERIAL)
-
 })
 }
-
-window.alert("Salida registrada exitosamente de " +inventario_bases[id_fila].DESCRIPCION_MATERIAL)
+window.alert("Entrada registrada exitosamente de " +inventario_bases[id_fila].DESCRIPCION_MATERIAL)
 console.log(a);
  filas.remove();
-
       })
 
    }
    reporteButton.addEventListener("click",()=>{
+      //Quitar el focus
+      reporteButton.blur()
     
       document.getElementById("adir_input").value="";
-     
-
-         
+              // Se transforma el valor segun la moneda elegida
             try{
                try{
                var numero_dolar=parseFloat(form.querySelector(".USD").value).toFixed(3);
@@ -450,23 +446,15 @@ console.log(a);
                   return
                }
 
-               // numero_dolar=numero_dolar*valor_unidades;
-               // numero_dolar.toFixed(2);
-               // numero_euro.to
             }
             catch(error){
                 alert("Ingrese valor de dolar y euros");
                   return
             }
-
-            //    let s=document.querySelector(".tabla_cuerpo");
                 for (let ind = 0; ind < tabla.children.length; ind++) {
                   //por cada material se seleccionan sus datos
                  realizar_subidas(numero_dolar,numero_euro,ind)
                     }
-               // window.alert("Salida registrada correctamente")
-              
-               // tabla.innerHTML=""
             }
             catch(error){
                console.log(error)
@@ -476,33 +464,6 @@ console.log(a);
    })
 
    var añadirButton = document.getElementById("Agregar");
-
-   
-   //diseño de la fila para cargar
-   const fila_a=`
-                  <th scope="row">None</th>
-                  <td>None</td>
-                  <td>None</td>
-                  <td>None</td>
-                  <td>None</td>
-                  <td> <input type="text" value="N/A" min="1" class="inputs_datos" placeholder="Ingrese Proveedor"></td>
-                  <td> <input type="number" value="20" min="1" class="inputs_datos" placeholder="Ingrese Costo Unitario"></td>
-                  <td> <input type="text" value="" class="inputs_datos" placeholder="Ingrese RFQ"></td>
-                  <td class="Unidades" id="1">
-                      <button class="button_menos">
-                          <p>-</p>
-                      </button>
-                      <input type="number" value="1" min="1" class="numero_unidad">
-                      <button class="button_mas">
-                          <p>+</p>
-                      </button>
-                  </td>
-                  <td class="eliminar_P"> 
-                      <button class="button_eliminar">
-                          <p>X</p>
-                      </button>
-                  </td>`
-                  
 
    //funcionalidad del boton para añadir mas filas
    añadirButton.addEventListener("click",()=>{
@@ -519,6 +480,7 @@ console.log(a);
                let moneda_elegida=document.querySelector(".valores_moneda_in")
                console.log(moneda_elegida.selectedOptions[0].textContent
                )
+               // Crear fila para añadir a la tabla
                añadir.innerHTML=crear_Tabla(inventario_bases[i],moneda_elegida.selectedOptions[0].textContent);
 
                tabla.append(añadir);
@@ -535,9 +497,6 @@ console.log(a);
             tabla.children[tabla.children.length-1].querySelector(".numero_unidad").value=numero_s;
          N_piezas=N_piezas+numero_s;
          sum_rest(tabla.children.length-1);
-               // N_piezas++;
-               //inicializar la funcionalidad de los botones
-              
 
             }catch(error){
                console.log(error)
@@ -548,28 +507,6 @@ console.log(a);
          console.log(valor_elegido,inventario_bases[i].DESCRIPCION_MATERIAL )
       }
       alert("Inventario no encontrado");
-   
-      // try{
-      //    var añadir=document.createElement("tr");
-      //    añadir.innerHTML=fila_a;
-      //    tabla.append(añadir);
-      //    //try para identificar si es un numero el que se agrega en el input
-      //    try{
-      //    var numero_s=parseInt(form.querySelector(".numero_ajus").value);
-      //    if (numero_s.toString()=="NaN" || numero_s<1){
-      //       window.reload()
-      //    }
-      //    }catch(error){
-      //       location.reload()
-      //    }
-      //    //actualizar el numero de unidades segun el input
-      //    tabla.children[tabla.children.length-1].querySelector(".numero_unidad").value=numero_s;
-      //    N_piezas=N_piezas+numero_s;
-      //    sum_rest(tabla.children.length-1);
-      // }catch(error){
-      //    console.log(error)
-      // }
-      
     
    })
 
@@ -586,6 +523,7 @@ var span = document.getElementsByClassName("close")[0];
 
 // abrir el modal cuando se clickee
 nuevo_p.onclick = function() {
+   nuevo_p.blur()
 modal.style.display = "block";
 }
 
@@ -606,19 +544,19 @@ if (event.target!=imagen_menu){
    barra.style.display="none"
 }
 }
-
+// Ir al index cuando se retorna a la pagina
 window.addEventListener('pageshow', (event) => {
    if (event.persisted || localStorage.length === 0) {
        window.location.href = 'index.html';
    }})
 
    codigo_barras='';
-
+// Al clickear una tecla
    form.addEventListener('keydown', (event) => {
-    
+    //Si la tecla es enter
       if (event.key === 'Enter' && codigo_barras!=='') {
             console.log(codigo_barras)
-            //buscar el material escrito en el inventario
+            //Verificar si no es un valor nulo
             if (codigo_barras.toString()=="NaN" ||codigo_barras<0 ||parseInt(codigo_barras).toString()=="NaN"){
                codigo_barras="";
                alert("Valor de escaner invalido");
@@ -627,18 +565,20 @@ window.addEventListener('pageshow', (event) => {
         
             let division_codigo=parseInt(codigo_barras) % 1000000 ;
             let valor_codigo=inventario_bases[division_codigo]
-            
+            // Si es un numero valido
             if(valor_codigo){
                console.log(valor_codigo)
                try{
                   //Crear la fila donde se escribira el inventario que se eligio
                   var añadir=document.createElement("tr");
                   let moneda_elegida=document.querySelector(".valores_moneda_in")
-         console.log(moneda_elegida.selectedOptions[0].textContent
-         )
-         añadir.innerHTML=crear_Tabla(valor_codigo,moneda_elegida.selectedOptions[0].textContent);
+                  console.log(moneda_elegida.selectedOptions[0].textContent
+                  )
+                  // Crear fila para añadir a la tabla
+                  añadir.innerHTML=crear_Tabla(valor_codigo,moneda_elegida.selectedOptions[0].textContent);
               
                   tabla.append(añadir);
+                  //Si el numero de piezas no es un numero recargar la pagina
                   try{
                      var numero_s=parseInt(form.querySelector(".numero_ajus").value);
                      if (numero_s.toString()=="NaN" || numero_s<1){
@@ -649,6 +589,7 @@ window.addEventListener('pageshow', (event) => {
                      }
                      tabla.children[tabla.children.length-1].querySelector(".numero_unidad").value=numero_s;
                      N_piezas=N_piezas+numero_s;
+                     // Crear funcionalidad botones
                      sum_rest(tabla.children.length-1);
 
                }catch(error){
@@ -660,9 +601,11 @@ window.addEventListener('pageshow', (event) => {
          alert("Inventario no encontrado");
         codigo_barras="";
      }
+     // Si es enter se coloca la siguiente tecla
      if(codigo_barras==="Enter"){
       codigo_barras=event.key
      }
+     //Si es shift no se coloca nada
      if(event.key!=="Shift"){
       codigo_barras+=event.key
      }
@@ -672,32 +615,27 @@ window.addEventListener('pageshow', (event) => {
    var cancelButton_nuevo = document.getElementById("cancel_nuevo");
    var form_sel=document.querySelector(".modal-content");
    const campos_req=form.querySelectorAll('[required]')
-   
-   // const valores_campos= form.querySelectorAll(".Input_fomulario");
   
     updateButton_nuevo.addEventListener("click", function (event) {
+      // Se pierde el focus
+      updateButton_nuevo.blur()
       let values_campos=[]
       for (let index = 0; index < campos_req.length; index++) {
-         // console.log(campos_req[index].className)
+         // Si algun campo no esta llenado salta una alerta
          if(!campos_req[index].value){
             alert("Rellene todos los campos")
             event.preventDefault();
             return;
          }
+         // Cuando la clase sea esta se agrega su id
          if(campos_req[index].className =="Input_fomulario select_ubicacion"){
-            // values_campos.push(campos_req[index].sel)
             values_campos.push(campos_req[index].selectedOptions[0].id)
          }
-         else{
+         else{//El valor del campo
             values_campos.push(campos_req[index].value)
 
          }
       }
-      console.log(`
-          INSERT INTO tb_material(ID_UBICACION, DESCRIPCION_MATERIAL, MARCA,MODELO, TIPO_REFACCION, CLIENTE, TIEMPO_ENTREGA, CRICTICIDAD, STOCK_ACTUAL, STOCK_MINIMO, PUNTO_REORDEN, STOCK_OPTIMO, STOCK_MAXIMO, UNIDAD_MATERIAL, COSTO_UNITARIO, CONSUMO_MES, TIEMPO_CONSUMO)
-               VALUES (${values_campos[5]},'${values_campos[0]}','${values_campos[1]}','${values_campos[2]}','${values_campos[4]}','${values_campos[6]}',${values_campos[7]},'${values_campos[8]}',${values_campos[9]},${values_campos[10]},${values_campos[11]},${values_campos[12]},${values_campos[13]},'${values_campos[14]}',${values_campos[15]},${values_campos[16]},${values_campos[17]});
-              
-         `)
       fetch("./php/verificar_sesion.php").then(data=>{
          if (data.redirected){
             //inicio
@@ -710,6 +648,7 @@ window.addEventListener('pageshow', (event) => {
         
       
       }).then(id=>{
+         //insertar el material nuevo
          fetch("./php/subir_datos.php", {
              method: "POST",
              headers: {
@@ -725,7 +664,7 @@ window.addEventListener('pageshow', (event) => {
              //descerealizar la promesa
             return data.json()
           }).then(respose=>{
-             //si es array se hace con ciclo y si no, solo se llama la primera
+             //Seleccionar el material nuevo
       console.log(respose)
       fetch("./php/subir_datos.php", {
          method: "POST",
@@ -742,11 +681,7 @@ window.addEventListener('pageshow', (event) => {
         return data.json()
       }).then(respose=>{
          id_material_nuevo=respose
-         console.log(respose)
-console.log(`
-                     INSERT INTO tb_pedido_entrada( ID_ADMIN, ID_MATERIAL, ID_MES, UNIDADES_NUEVAS, VALOR_UNITARIO_ENTRADA, PROVEEDOR, RFQ) 
-                     VALUES (${id},${id_material_nuevo.ID_MATERIAL},:a,${values_campos[9]}, ${values_campos[15]},${values_campos[3]},${values_campos[18]});
-                     `)
+//Insertar el pedido del material nuevo
          fetch("./php/subir_datos.php", {
                    method: "POST",
                    headers: {
@@ -759,9 +694,7 @@ console.log(`
                      VALUES (${id},${id_material_nuevo.ID_MATERIAL},:a,${values_campos[9]}, ${values_campos[15]},'${values_campos[3]}','${values_campos[18]}');
                      `})
                }).then(data=>{
-                   //descerealizar la promes
-
-                   
+               // Recargar el modal
             alert("Datos subidos correctamente");
             document.querySelector(".modal-content").reset();
             modal.style.display = "none";
@@ -773,8 +706,7 @@ console.log(`
          })
       })
     
-      // document.querySelector(".modal-content").reset();
-      // modal.style.display = "none";
+// Reset al modal al cancelar
     });
     cancelButton_nuevo.addEventListener("click", function () {
      

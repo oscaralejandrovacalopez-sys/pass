@@ -19,11 +19,9 @@ var graficacion_obj="Totales";
 const boton_totales=form.querySelector(".totales");
 const boton_guardar_reporte=form.querySelector(".Guardar");
 
+// Declarar la estructura de la tabla
 function crear_Tabla(tabla_in,mes){
-   //separar json por celda
-   // fila_a=`
-   // <td class="id_material_ob">${mes}</td>
-   // `
+
        var fila_a=`
     <td id="${tabla_in.ID_MES}" class="id_material_ob">${mes}</td>
     <td>${tabla_in.PIEZAS_T_SALIDA}</td>
@@ -31,6 +29,7 @@ function crear_Tabla(tabla_in,mes){
     <td>${parseInt(tabla_in.NUMERO_PIEZAS)}</td>
     <td>$ ${parseInt(tabla_in.VALOR_TOTAL) }</td>
 `
+//Guardar el valor de salidas, entradas y stock
 console.log(tabla_in.VALOR_TOTAL)
 salidas.push(tabla_in.PIEZAS_T_SALIDA)
 entradas.push(tabla_in.PIEZAS_T_ENTRADA)
@@ -76,7 +75,7 @@ function agregar_lista(){
             document.getElementById("adir_input").value=results[i];
             document.getElementById("resultados").style.display="none";
             graficacion_obj= document.getElementById("adir_input").value
-           
+           // Se guarda el valor de el inventario seleccionado
             for (let i = 0; i < inventario_bases.length; i++) {
                if(inventario_bases[i].DESCRIPCION_MATERIAL==graficacion_obj){
                   id_material=inventario_bases[i].ID_MATERIAL;
@@ -84,7 +83,6 @@ function agregar_lista(){
                } 
                
             }
-            // fetch_datos_graficar();
 
          })
          
@@ -105,6 +103,7 @@ fetch("./php/verificar_sesion.php").then(data=>{
   
 
 }).then(id=>{
+   // Seleccionan los materiales
    fetch("./php/obtener_tabla.php", {
        method: "POST",
        headers: {
@@ -142,6 +141,7 @@ agregar_lista()
    
    })
    boton_guardar_reporte.addEventListener("click",()=>{
+      // Al dar click al bton guardar reporte
       boton_guardar_reporte.disabled = true;
       fetch("./php/verificar_sesion.php").then(data=>{
          if (data.redirected){
@@ -155,6 +155,7 @@ agregar_lista()
         
       
       }).then(id=>{
+         // No importa el select aqui si no el archivo que se llama
          fetch("./php/reporte_mensual.php", {
              method: "POST",
              headers: {
@@ -174,6 +175,7 @@ agregar_lista()
             return data.json()
           }).then(respose=>{
             console.log(respose)
+            // Segun la respuesta se manda la alerta correspondiente
             if(respose){
                alert("Reporte del mes generado existosamente");
             }else{
@@ -184,12 +186,15 @@ agregar_lista()
          
          })
    })
+   //Funcion para graficar los datos
 
 function fetch_datos_graficar(valor_meses,material){
+   // se separa el valor del mes segun su diagonal
    valor_meses=valor_meses.split("-");
    valor_mes_elegido=parseInt(valor_meses[1]);
    valor_año_elegido=parseInt(valor_meses[0]);
    let texto_consulta;
+   //Segun el valor que se elija se selecciona la consulta
    if (id_material && material!="Totales"){
       texto_consulta=`
       SELECT ID_MATERIAL,tb_valor_men.ID_MES, tb_mes.MES,SUM(NUMERO_PIEZAS)AS NUMERO_PIEZAS,SUM(VALOR_TOTAL)AS VALOR_TOTAL, SUM(PIEZAS_T_ENTRADA)AS PIEZAS_T_ENTRADA, SUM(PIEZAS_T_SALIDA)AS PIEZAS_T_SALIDA, SUM(VALOR_T_ENTRADA)AS VALOR_T_ENTRADA, SUM(VALOR_T_SALIDA)AS VALOR_T_SALIDA  FROM 
@@ -206,8 +211,6 @@ function fetch_datos_graficar(valor_meses,material){
        tb_mes ON tb_valor_men.ID_MES = tb_mes.ID_MES where concat(tb_mes.YEAR=${valor_año_elegido} and tb_mes.MES>=${valor_mes_elegido}) OR concat(tb_mes.YEAR=${valor_año_elegido+1} and tb_mes.MES<${valor_mes_elegido}) GROUP BY tb_valor_men.ID_MES ORDER by CONCAT( tb_mes.YEAR,  tb_mes.MES, tb_mes.DIA);
     `;
    }
-  
-  
    fetch("./php/verificar_sesion.php").then(data=>{
       if (data.redirected){
          //salir
@@ -220,6 +223,7 @@ function fetch_datos_graficar(valor_meses,material){
      
    
    }).then(id=>{
+      // Se manda la consulta
       fetch("./php/obtener_tabla.php", {
           method: "POST",
           headers: {
@@ -234,7 +238,7 @@ function fetch_datos_graficar(valor_meses,material){
        }).then(respose=>{
           //si es array se hace con ciclo y si no, solo se llama la primera
    console.log(respose)
-
+//Se verifica si hay grafico
    if ( miGrafico ) {
       miGrafico.destroy();
   }
@@ -245,50 +249,52 @@ function fetch_datos_graficar(valor_meses,material){
    entradas=[];
    Stock=[];
    tabla.innerHTML="";
+   //Diccionario por defecto y array de meses
 let diccionario_defecto={ID_MES:0,PIEZAS_T_SALIDA:0,PIEZAS_T_ENTRADA:0,NUMERO_PIEZAS:0,VALOR_T_ENTRADA:0,VALOR_T_SALIDA:0,VALOR_TOTAL:0}
    let Meses_letras=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]
    if (respose.length){
       fechas_base=respose
       if(respose.length<12){
+         // Si hay menos de 12 meses cargados
          let meses_año=0;
 
          for (let index = valor_mes_elegido-1; index <valor_mes_elegido+11; index++) {
-            
+            //Si el index es mayor a 11
             if(index>11){
                if (respose[meses_año]){
                   console.log(index-12)
+                  //Si el mes existente es igual al index
                  if (respose[meses_año].MES-1==index-12){
-
+                  // LLamar funcion
                   identificar_Tabla(respose[meses_año],Meses_letras[index-12])
                   meses_año++;
                  }
                  else{
+                  //llamar funcion
                   identificar_Tabla(diccionario_defecto,Meses_letras[index-12])
-
                  }
-
                }
                else{
-                  identificar_Tabla(diccionario_defecto,Meses_letras[index-12])
-
+                  identificar_Tabla(diccionario_defecto,Meses_letras[index-12])  
                }
                Fechas_acomodadas.push(Meses_letras[index-12])
-            }else{
+               }else{
                 
                if (respose[meses_año]){
-                  console.log(respose[meses_año].MES,index)
+                  // console.log(respose[meses_año].MES,index)
+                  //Si el mes existente es igual al index
                   if (respose[meses_año].MES-1==index){
- 
+                  // llamar funcion
                    identificar_Tabla(respose[meses_año],Meses_letras[index])
                    meses_año++;
                   }
                   else{
+                     //llamar funcion
                    identificar_Tabla(diccionario_defecto,Meses_letras[index])
- 
                   }
- 
                 }
                 else{
+                  //llamar funcion
                    identificar_Tabla(diccionario_defecto,Meses_letras[index])
  
                 }
@@ -298,25 +304,16 @@ let diccionario_defecto={ID_MES:0,PIEZAS_T_SALIDA:0,PIEZAS_T_ENTRADA:0,NUMERO_PI
       }
 
    }else{
-      // descripciones.push(respose.DESCRIPCION_MATERIAL);
-      // fechas_base.push(respose)
       alert("Fechas no encontradas")
    }
-   //funcinalidad de elegir datos segun lo que se escriba
-   // agregar_lista()
-   //  for (let i = 0; i < 12; i++) {
-
-      
-   //    //  añadir.innerHTML=crear_Tabla(fechas_base[i],Meses_letras[]);
-      
-      
-   // }
+   //Si el valor del mes es igual a 0 se escribe que pertenecen al mismo año
    if (valor_mes_elegido-1==0){
       titulo.children[0].textContent="Reportes de "+material.substring(0,15) + " del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido))+"-"+(12);
 
    }else{
       titulo.children[0].textContent="Reportes de "+material.substring(0,15) + " del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido+1))+"-"+(valor_mes_elegido-1);
    }
+   //llamar la funcionalidad del grafico
         grafico(valor_año_elegido,material);
        })
       
@@ -354,29 +351,24 @@ window.onclick = function(event) {
  }
 
 }
-
+//Regresar al index cuando se regrese desde otra pagina
 window.addEventListener('pageshow', (event) => {
    if (event.persisted || localStorage.length === 0) {
        window.location.href = 'index.html';
    }})
 
-
+//Funcion que segun el valor cargado de meses añade esa tabla
    function identificar_Tabla(lista_datos, mes){
-      // let mes_count=0;
        var añadir=document.createElement("tr");
-      //  if (fechas_base[i]){
-         // mes_count=fechas_base[i].MES-1;
          añadir.innerHTML=crear_Tabla(lista_datos,mes);
          tabla.append(añadir);
-      //  }else{
-      //    añadir.innerHTML=crear_Tabla(fechas_base[i],Meses_letras[mes_count]);
-      //    tabla.append(añadir);
-      //  }
    }
+   //Al clickear totales se grafica 
 boton_totales.addEventListener("click",()=>{
    graficacion_obj="Totales";
    fetch_datos_graficar(fecha_datos.value,graficacion_obj)
 })
+//Al cambiar el valor de las fechas se grafica segun el objeto
 fecha_datos.addEventListener("change",(event=>{
   
    let valor_meses=event.target.value;
@@ -392,8 +384,10 @@ fecha_datos.addEventListener("change",(event=>{
    
   
 }))
+//Funcion que recive el año y el material a greaficar
 function grafico(valor_año_elegido,material){
    let ctx = document.getElementById('grafica_entradas').getContext('2d');
+   //Se declara el grafico y se cargan los valores de entradas, salidas y stock
     miGrafico = new Chart(ctx, {
       // type: 'bar',
       type: 'bar',

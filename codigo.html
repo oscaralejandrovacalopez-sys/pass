@@ -6,11 +6,26 @@
     <!-- <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.ean-upc.min.js"></script> -->
 </head>
 <body>
-    <svg id="barcode"></svg>
+    <div class="Codigos">
+
+    </div>
+        
+    <!-- <svg id="barcode"></svg> -->
     <script>
-        JsBarcode("#barcode", "1000001", {
+ const svge=document.querySelector(".Codigos");
+        const data={}
+        for (let index = 1000000; index < 1001046; index++) {
+              const svgNS = 'http://www.w3.org/2000/svg'
+            let svgElement = document.createElementNS(svgNS, 'svg')
+            JsBarcode(svgElement, index, {
             format: "EAN8"
         });
+        // console.log(data);
+       
+        svge.append(svgElement)
+            
+        }
+        
     </script>
 </body>
 </html>

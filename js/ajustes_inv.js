@@ -143,7 +143,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                  
                
                })
-               .then(id=>{
+               .then(async id=>{
                   let valor_unidades=form.querySelector(".numero_ajus").value;
                   valor_unidades=parseFloat(valor_unidades)
                   let movimiento=form.querySelector(".select_aumentar").selectedOptions[0].textContent;
@@ -170,6 +170,10 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
 
                   }else{
                      valor_real=valor_guardado-valor_unidades;
+                     if (valor_real<0){
+                        alert("No se puede disminuir " + valor_unidades +" a el stock restante "+ valor_guardado);
+                        return;
+                     }
                   }
                   let valor_cash =valor_unidades*parseFloat( inventario_bases[indice].COSTO_UNITARIO);
                   inventario_bases[indice].STOCK_ACTUAL=valor_real;
@@ -180,7 +184,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
               `,`UPDATE tb_material SET STOCK_ACTUAL=${valor_real} WHERE ID_MATERIAL=${inventario_bases[indice].ID_MATERIAL};
               `)
                   //Subir la salida de los datos y actualizar el producto
-                  fetch("./php/subir_datos.php", {
+                  await fetch("./php/subir_datos.php", {
                       method: "POST",
                       headers: {
                           'Accept': 'application/json',

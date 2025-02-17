@@ -1,6 +1,7 @@
 <?php
 include "conexion.php";
 $ID_AD = json_decode(file_get_contents('php://input'),true);
+//Se obtienen todos los resultados de la consulta que se haya enviado
 if($ID_AD["consulta"]){
     $query = $connection->prepare($ID_AD["consulta"]);
     $query->execute();
@@ -9,11 +10,4 @@ if($ID_AD["consulta"]){
     // $agege=array(sizeof($result),$result);
     echo json_encode($result);
 }
-  
-// function obtenerTablaWhere($connection,$tabla,$datos){
-//     $query = $connection->prepare("SELECT * FROM tb_material");
-//     $query->execute();
-//     $result = $query->fetch(PDO::FETCH_ASSOC);
-//     echo json_encode($result);
-// }
 ?>

@@ -6,17 +6,16 @@ const boton_añadir=form.querySelector(".añadirProduct");
 var descripciones=[];
 const input_busqueda=form.querySelector(".input_actualizar");
 input_busqueda_usuario=form.querySelector(".input_actualizar_user");
+focus(form)
 //Declarar arrays con los datos
 
 var inventario_bases=[];
 var usuarios=[];
 var usuarios_base=[];
 
-
-
 //agregar filas a los estantes
 function crear_Tabla(tabla_in){
-   //separar json por celda
+   //separar json por celda y agregar los elementos html que se necesitaran
        var fila_a=`
     <td id="${tabla_in.ID_MATERIAL}" class="id_material_ob">${tabla_in.DESCRIPCION_MATERIAL}</td>
     <td>${tabla_in.MARCA}</td>
@@ -43,6 +42,7 @@ function crear_Tabla(tabla_in){
 `
 return fila_a;
 }
+
 function agregar_lista_usuarios(){
    //declarar la funcionalidad al cambiar texto
    input_busqueda_usuario.addEventListener("input",()=>{
@@ -62,7 +62,6 @@ function agregar_lista_usuarios(){
       for (let index = 0; index < usuarios.length; index++) {
          if(usuarios[index].toString().toLowerCase().includes(busqueda.toLowerCase())){
             results.push(usuarios[index]);
-            console.log(results);
             if(results.length==4){
                break;
             }
@@ -146,7 +145,6 @@ fetch("./php/verificar_sesion.php").then(data=>{
        return data.json()
    }
   //Si hay sesion obtener los datos de los materiales
-
 }).then( id=>{
    fetch("./php/obtener_tabla.php", {
        method: "POST",
@@ -171,7 +169,6 @@ if (respose.length){
    inventario_bases=respose
    for (let index = 0; index < respose.length; index++) {
       //meter todos los datos de los materiales dentro de un array
-    
       descripciones.push(respose[index].DESCRIPCION_MATERIAL);
    }
 }else{
@@ -202,8 +199,6 @@ agregar_lista()
       for (let index = 0; index < respose.length; index++) {
          //Se guardan todos los usuarios en un array
          usuarios.push(parseInt(respose[index].N_NOMINA));
-         //  usuarios_base.push[respose[index]]
-         
       }
    }else{
       usuarios.push(parseInt(respose.N_NOMINA));
@@ -289,10 +284,7 @@ function sum_rest(index){
        })
 
       }
-// ciclo para la funcionalidad de las filas pre cargadas
-// for (let index = 0; index < tabla.children.length; index++) {
-// sum_rest(index)
-// }
+
 var cancelButton_añadir = document.getElementById("cancel_añadir");
    var añadirDialog = document.getElementById("añadirDialog");
    var añadirButton = document.getElementById("conf_Prod");
@@ -320,22 +312,27 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                N_piezas++;
                //inicializar la funcionalidad de los botones
                sum_rest(tabla.children.length-1)
+               console.log(document.body.scrollHeight)
+               //Segun las filas que se vayan agregando se coloca la vista al final
+               window.scrollTo(0, document.body.scrollHeight);
               
 
             }catch(error){
                console.log(error)
             }
-           
+            //Quitar el focus del boton
+            añadirButton.blur();
             return;
          }
          console.log(valor_elegido,inventario_bases[i].DESCRIPCION_MATERIAL )
       }
       alert("Inventario no encontrado");
-     
+      añadirButton.blur();
    })
    
    //mostrar el modal de el boton añadir
    boton_añadir.addEventListener("click",()=>{
+      boton_añadir.blur();
       añadirDialog.showModal();
    })
    //modal para ingresar usuario
@@ -344,8 +341,8 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    var favDialog = document.getElementById("favDialog");
 
    // modal de los usuarios
-   updateButton.addEventListener("click", function () {
-     
+   updateButton.addEventListener("click", function (event) {
+      updateButton.blur();
       for (let i = 0; i < tabla.children.length; i++) {
          //verificar si los inputs estan vacios
          let filas = tabla.children[i];
@@ -358,8 +355,6 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
        
           valor_unidades=parseFloat(valor_unidades);
 //verificar si el valor actual es mayor que el requerido
-console.log()
-console.log( id_fila % 1000000)
        if (valor_unidades>inventario_bases[id_fila % 1000000].STOCK_ACTUAL){
          alert("Numero insuficiente de material");
          return;
@@ -377,24 +372,24 @@ console.log( id_fila % 1000000)
          return;
       }
       }
+      
       alert("Rellene todos los campos")
       
-
-   
    });
    //cancelar modal añadir
    cancelButton_añadir.addEventListener("click", function () {
+      form.blur();
       añadirDialog.close();
     });
    // Cerrar el modal
    cancelButton.addEventListener("click", function () {
+      form.blurs();
      favDialog.close();
      añadirDialog.close();
    });
 
    async function Salidas_subir(ind,i) {
     
-           
          //Verificar de nuevo la sesion
          fetch("./php/verificar_sesion.php").then(data=>{
             if (data.redirected){
@@ -405,8 +400,6 @@ console.log( id_fila % 1000000)
             {   
                 return data.json()
             }
-           
-         
          })
          .then(async id=>{
              //por cada material se seleccionan sus datos
@@ -421,12 +414,6 @@ console.log( id_fila % 1000000)
           console.log("Este es mi id ",id_fila,"inventario :",inventario_bases[id_fila].STOCK_ACTUAL )
           inventario_bases[id_fila].STOCK_ACTUAL=((inventario_bases[id_fila].STOCK_ACTUAL)-valor_unidades)
           inventario_bases[id_fila].STOCK_ACTUAL.toFixed(2);
-          console.log(`
-                   INSERT INTO tb_pedido_salida(ID_ADMIN,ID_USUARIO, ID_MATERIAL, ID_MES, CANTIDAD_SOLICITADA, PRECIO_PEDIDO,
-                    AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${usuarios_base[i].ID_USUARIO},${inventario_bases[id_fila].ID_MATERIAL},
-                    :a,${valor_unidades}, ${inventario_bases[id_fila].COSTO_UNITARIO*valor_unidades},'${texto[7].children[0].value}','${texto[5].children[0].value}','${texto[6].children[0].value}')
-         `,`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila].ID_MATERIAL};
-         `)
             //Subir la salida de los datos y actualizar el producto
           await  fetch("./php/subir_datos.php", {
                 method: "POST",
@@ -444,6 +431,7 @@ console.log( id_fila % 1000000)
                let numero=filas.querySelector(".numero_unidad").value;
    N_piezas=N_piezas-numero;
    //colocar el valor final de las piezas
+   //Si el punto de reorden supera el stock se inserta un reporte
    if(inventario_bases[id_fila].PUNTO_REORDEN > inventario_bases[id_fila].STOCK_ACTUAL){
     await  fetch("./php/subir_datos.php", {
          method: "POST",
@@ -459,13 +447,10 @@ console.log( id_fila % 1000000)
      })
    }
    form.querySelector(".valorp").innerHTML=N_piezas;
+   // Se van eliminando las filas que se completaron
    filas.remove()
             })
-         
          window.alert("Salida registrada correctamente")
-
-
-   alert("hola")
    }
    //Recargar pantalla cuando se realice la salida
    var salidaButton = document.getElementById("conf_S");
@@ -478,28 +463,19 @@ console.log( id_fila % 1000000)
          //Verificar que el usuario elegido exista
          if(usuarios_base[i].N_NOMINA==nombre_eleccion){
             try{
-               
                for (let ind = 0; ind < tabla.children.length; ind++) {
-          Salidas_subir(ind,i)
-
-          }    
+                  // Se llama a la funcion que sube cada valor de fila
+                   Salidas_subir(ind,i);
+                   }    
          
          }catch(error){
          console.log(error)
          alert(error)
-      
-         
-        
       }
       return;
       }
    }
-     alert("Usuario no registrado")
-
-
-     
-
-
+     alert("Usuario no registrado");
     })
   var  imagen_menu=document.querySelector(".imagenMenu");
   // Cuando el usuario presione en cualquier lugar se cierra el modal
@@ -514,25 +490,26 @@ console.log( id_fila % 1000000)
    }
 
 }
+// Verifica si se regreso a la pagina en lugar de ingresar
 codigo_barras='';
 window.addEventListener('pageshow', (event) => {
    if (event.persisted || localStorage.length === 0) {
        window.location.href = 'index.html';
    }})
+   // Guarda cuando se presiona cualquier tecla
    form.addEventListener('keydown', (event) => {
-    
+    // Si enter
       if (event.key === 'Enter' && codigo_barras!=='') {
             console.log(codigo_barras)
-            //buscar el material escrito en el inventario
+            //Si es un valor null retorna valor de escaner invalido
             if (codigo_barras.toString()=="NaN" ||codigo_barras<0 ||parseInt(codigo_barras).toString()=="NaN"){
                codigo_barras="";
                alert("Valor de escaner invalido");
                return
             }
-        
             let division_codigo=parseInt(codigo_barras) % 1000000;
             let valor_codigo=inventario_bases[division_codigo]
-            
+            // Si es un valor numerico
             if(valor_codigo){
                console.log(valor_codigo)
                try{
@@ -544,8 +521,7 @@ window.addEventListener('pageshow', (event) => {
                   N_piezas++;
                   //inicializar la funcionalidad de los botones
                   sum_rest(tabla.children.length-1)
-                 
-   
+               window.scrollTo(0, document.body.scrollHeight);
                }catch(error){
                   console.log(error)
                }
@@ -555,9 +531,11 @@ window.addEventListener('pageshow', (event) => {
          alert("Inventario no encontrado");
         codigo_barras="";
      }
+     // Si es Enter el valor guardando se reinicia
      if(codigo_barras==="Enter"){
       codigo_barras=event.key
      }
+     //Si es shift no guarda nada
      if(event.key!=="Shift"){
       codigo_barras+=event.key
      }

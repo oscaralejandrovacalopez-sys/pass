@@ -87,7 +87,7 @@ a{
 }
 /* ----- */
 .tabla{
-  
+  overflow: auto;
   align-items: center;
   padding: 10px;
   padding-top: 30px;

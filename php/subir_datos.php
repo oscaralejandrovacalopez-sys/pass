@@ -1,6 +1,7 @@
 <?php
 // include "conexion.php";
 include "fecha.php";
+//Doble query, si recibe el primero le agrega el ID_MES si lo ocupa
 $ID_AD = json_decode(file_get_contents('php://input'),true);
 if($ID_AD["consulta"]){
     $query = $connection->prepare($ID_AD["consulta"]);
@@ -11,6 +12,7 @@ if($ID_AD["consulta"]){
     // echo json_encode($consula);
 
 }
+//Si recible actualizar ejecuta el query y retorna un solo valor
 if ($ID_AD["actualizar"]){
     $query = $connection->prepare($ID_AD["actualizar"]);
     $query->execute();

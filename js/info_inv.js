@@ -1,4 +1,3 @@
-
 const form = document.querySelector("body");
 const menu= form.querySelector(".menu_operaciones");
 const barra= menu.querySelector(".barra_operaciones");
@@ -16,11 +15,13 @@ var total_piezas=0;
 var total_valor=0;
 var total_material=0;
 
+// Funcion para obtener los numeros separados por comas
 function separar_info(numero){
    
     let multiplo=0;
     let nueva_cadena="";
     contador=1
+    //Por cada 3 digitos en la cadena se coloca una coma 
     for (let index = numero.length; index > 0; index--) {
     
        if (multiplo==contador*3){
@@ -37,54 +38,16 @@ function calculo_total(costo,piezas){
     resultado=piezas*costo;
 return resultado.toFixed(2);
 }
-function agregar_lista(){
-    //declarar la funcionalidad al cambiar texto
-    input_busqueda.addEventListener("input",()=>{
-       let busqueda= document.getElementById("adir_input").value
-       //elminar de la vista la lista cuando es vacio
-       if (busqueda.trim()===""){
-        //   document.getElementById("resultados").style.display="none";
-          return;
-       }else{
-        //   document.getElementById("resultados").style.display="block";
-       }
-      
-       let results=[]
-       //Ciclo para añadir los elementos que incluyan lo que se escriba
-       for (let index = 0; index < descripciones.length; index++) {
-          if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase())){
-             results.push(inventario_bases[index])
-            //  if(results.length==4){
-            //     break;
-            //  }
-          }
-       }
-       //eliminar datos de la lista
-       tabla.innerHTML="";
-       let color_fila=true;
-    if(results.length>0){
-       //ciclo para añadir a la lista el contenido
-       for (let i = 0; i < results.length; i++) {
-
-          crear_Tabla(results[i]);
-          let fila=  tabla.children[i];
-    if (color_fila){
-tabla.children[i].style.backgroundColor="#eee"
-color_fila=false
-    }
-    else{
-tabla.children[i].style.backgroundColor="#9e9e9e"
-color_fila=true
-    }
-    // funcion verificar stock
-     color_aviso(fila,i)
-       }
-       for (let i = 0; i < tabla.children.length; i++) {
+//Funcion agregar color a la tabla
+function colorear_tabla(color_fila){
+    for (let i = 0; i < tabla.children.length; i++) {
         let fila=  tabla.children[i];
+        //Si true color blanco
   if (color_fila){
 tabla.children[i].style.backgroundColor="#eee"
 color_fila=false
   }
+  //Color gris
   else{
 tabla.children[i].style.backgroundColor="#9e9e9e"
 color_fila=true
@@ -92,31 +55,42 @@ color_fila=true
   // funcion verificar stock
    color_aviso(fila,i)
      }
-//        var color_fila=true;
-// // ciclo para colorear de blanco y negro las filas
-// for (let index = 0; index < tabla.children.length; index++) {
-//     let fila=  tabla.children[index];
-   
-   
-//     if (color_fila){
-// tabla.children[index].style.backgroundColor="#eee"
-// color_fila=false
-//     }
-//     else{
-// tabla.children[index].style.backgroundColor="#9e9e9e"
-// color_fila=true
-//     }
-//     // funcion verificar stock
-//      color_aviso(fila,index)
-
-// }
+}
+function agregar_lista(){
+    //declarar la funcionalidad al cambiar texto
+    input_busqueda.addEventListener("input",()=>{
+       let busqueda= document.getElementById("adir_input").value
+       //No hacer nada cuando es vacio
+       if (busqueda.trim()===""){
+          return;
+       }else{
+       }
+      
+       let results=[]
+       //Ciclo para añadir los elementos que incluyan lo que se escriba
+       for (let index = 0; index < descripciones.length; index++) {
+          if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase())){
+             results.push(inventario_bases[index])
+          }
+       }
+       //eliminar datos de la lista
+       tabla.innerHTML="";
+       let color_fila=true;
+    if(results.length>0){
+    //    ciclo para añadir a la lista el contenido
+       for (let i = 0; i < results.length; i++) {
+             //Inicializar la tabla
+          crear_Tabla(results[i]);
+       }
+       //Colorear tabla blanco y gris
+       colorear_tabla(color_fila)
     }
     })
     
  }
 //agregar filas a los estantes
 function crear_Tabla(tabla_in){
-   //separar json por celda
+   //Declarar la variable con los valores de la fila
        var fila_a=`
     <td scope="row">Est ${tabla_in.NUMERO_ESTANTE} / ${tabla_in.LETRA_ESTANTE}${tabla_in.NIVEL_ESTANTE}</th>
     <td>${tabla_in.DESCRIPCION_MATERIAL}</td>
@@ -141,16 +115,13 @@ try{
    //añadir fila
    var añadir=document.createElement("tr");
    añadir.innerHTML=fila_a;
-    // if (parseInt(tabla_in.STOCK_ACTUAL)>parseInt(tabla_in.STOCK_MAXIMO)){
-        
-        // return;
-            // }
+   //Si el stock es menor al punto de reorden se coloca la fila al inicio
             if (parseInt(tabla_in.STOCK_ACTUAL)<parseInt(tabla_in.PUNTO_REORDEN)){
                 tabla.prepend(añadir);
                 return;
                     }
-                    tabla.append(añadir);
-    //actualizar el numero de unidades segun el input
+//Se coloca el valor al final de la tabla
+            tabla.append(añadir);
  }catch(error){
     console.log(error)
  }
@@ -197,26 +168,27 @@ INNER JOIN
         //si es array se hace con ciclo y si no, solo se llama la primera
 console.log(respose)
 if (respose.length){
+    inventario_bases=respose
     for (let index = 0; index < respose.length; index++) {
        //meter todos los datos de los materiales dentro de un array
-       inventario_bases=respose
        descripciones.push(respose[index].DESCRIPCION_MATERIAL);
-    //    console.log(total_material,total_piezas,total_valor)
+       //Ir sumando segun el numero de piezas y su precio
        total_material++;
        total_piezas+=parseInt(respose[index].STOCK_ACTUAL);
        total_valor+=parseInt(calculo_total(respose[index].COSTO_UNITARIO,respose[index].STOCK_ACTUAL));
-       crear_Tabla(respose[index]
-       )
+       crear_Tabla(respose[index])
     }
  }else{
+     //meter el resultado en un array
     descripciones.push(respose.DESCRIPCION_MATERIAL);
     inventario_bases.push(respose)
+      //Ir sumando segun el numero de piezas y su precio
     total_material++;
     total_piezas+=parseInt(respose.STOCK_ACTUAL);
     total_valor+=parseInt(calculo_total(respose.COSTO_UNITARIO,respose.STOCK_ACTUAL));
     crear_Tabla(respose)
-
  }
+ // LLamar la funcion para colar los valores separados por comas en la vista
  document.querySelector(".Valor_material").textContent= separar_info(total_material.toString());
  document.querySelector(".Valor_piezas").textContent= separar_info(total_piezas.toString());
  document.querySelector(".Valor_valor").textContent= separar_info(total_valor.toString());
@@ -225,29 +197,10 @@ if (respose.length){
  //funcinalidad de elegir datos segun lo que se escriba
  agregar_lista();
  let color_fila=true;
-
- for (let i = 0; i < tabla.children.length; i++) {
-    let fila=  tabla.children[i];
-if (color_fila){
-tabla.children[i].style.backgroundColor="#eee"
-color_fila=false
-}
-else{
-tabla.children[i].style.backgroundColor="#9e9e9e"
-color_fila=true
-}
-// funcion verificar stock
-color_aviso(fila,i)
- }
-
-      
+ //Agregar color a la tabla
+colorear_tabla(color_fila);
      })
  })
-
-
-var N_piezas=2;
-
-
 
 // salir de la ventana
 function salir_ventana(){
@@ -255,9 +208,6 @@ function salir_ventana(){
  ).then(data=>{
     window.location.assign("./index.html");
  })}
-// salir.addEventListener("click",()=>{
-    
-// })
 
 // Evento que revela el menu desplegable de pestañas
 menu.addEventListener("click",()=>{
@@ -267,38 +217,6 @@ menu.addEventListener("click",()=>{
 
 })      
 
-//fila pre diseñada
-
-
-// for (let dato_tabla = 0; dato_tabla < 10; dato_tabla++) {
-//     var fila_a=`
-//     <td scope="row">None</th>
-//     <td>None</td>
-//     <td>None</td>
-//     <td>None</td>
-//     <td>None</td>
-//     <td>None</td>
-//     <td>None</td>
-//     <td>None</td>
-//     <td>${dato_tabla}</td>
-//     <td>None</td>
-//     <td>None</td>
-//     <td>None</td>
-//     <td>None</td>
-//     <td>None</td>
-//     <td>None</td>
-//     <td>None</td>
-// `
-//     try{
-//         var añadir=document.createElement("tr");
-//         añadir.innerHTML=fila_a;
-//         tabla.append(añadir);
-//         //actualizar el numero de unidades segun el input
-//      }catch(error){
-//         console.log(error)
-//      }
-    
-// }
 //funcion que colorea las filas segun el stock
 function color_aviso(fila,index){
     if (parseInt(fila.children[8].textContent)>fila.children[12].textContent){
@@ -310,10 +228,6 @@ function color_aviso(fila,index){
                 return;
                     }
 }
-
-
-   
-   
 
   var  imagen_menu=document.querySelector(".imagenMenu");
   // Cuando el usuario presione en cualquier lugar se cierra el modal
