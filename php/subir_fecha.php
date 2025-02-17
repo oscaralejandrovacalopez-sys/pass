@@ -1,5 +1,6 @@
 <?php
  include "conexion.php";
+ //Seleccionar el ultimo material
 
     $query = $connection->prepare("select ID_MATERIAL from tb_material order by ID_MATERIAL DESC limit 1");
     $query->execute();

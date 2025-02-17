@@ -44,16 +44,10 @@ if( !$respuesta){
             $array_valor["VALOR_T_SALIDA"]=$pedidos_entrada["PRECIO_PEDIDO"];
        
         $lista[$key]=$array_valor;
-       
-    // $array_valor[""]=$value["STOCK_ACTUAL"];
-
-        // foreach($value as $key2=>$value2){
-        //     echo 'valor'.$key2.'llave'.$value2;
-        //     $array_valor[$key]=;
-        // }
     }
     // echo $lista[0]["ID_MATERIAL"];
     $longitud = count($lista);
+    //Por cada material se seleccionan sus datos y se insertan en la tabla del valor mensual
     for ($i=0; $i < $longitud; $i++) { 
         $ID_MATERIAL=$lista[$i]["ID_MATERIAL"]; 
     $ID_MES=($lista[$i]["ID_MES"])? $lista[$i]["ID_MES"] : 0;
@@ -67,13 +61,7 @@ if( !$respuesta){
     $query->execute();
     $pedidos_entrada = $query->fetch(PDO::FETCH_ASSOC);
     }
-   
-    // echo '<pre>'; print_r($lista); echo '</pre>';
-    // foreach($lista as $key=>$value) {
-    //     // echo 'indice es '.$key.' y el valor es '.$value;
-    //     echo '<pre>'; print_r($value); echo '</pre>';
-    // }
-
+ 
     echo json_encode(true);
 }else{
     echo json_encode(false);
