@@ -2,10 +2,23 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Materiales;
+use App\Http\Controllers\Sesion\autenticar;
+use App\Models\tb_materiales;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/api/material/',[Materiales::class,'show']);
+// Route::get('/p',function(){
+//     // $tb_material=new tb_materiales();
+//     $tb_material=tb_materiales::all();
+//     return $tb_material;
+// });[autenticar::class,'create']
+// Route::get('/', function () {
+//     return view('index');
+// });
+Route::get('/login_pass', [autenticar::class,'create']);
+Route::post('/logins', [autenticar::class,'start'])->name('logins');
+
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
