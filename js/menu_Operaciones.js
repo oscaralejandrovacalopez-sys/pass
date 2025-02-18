@@ -404,7 +404,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
          .then(async id=>{
              //por cada material se seleccionan sus datos
              let filas = tabla.children[ind];
-             id_fila=parseInt(filas.querySelector(".id_material_ob").id);
+            let id_fila=parseInt(filas.querySelector(".id_material_ob").id);
              id_fila=id_fila % 1000000;
              let texto=tabla.children[ind].children;
           let valor_unidades=texto[8].querySelector(".numero_unidad").value;
@@ -428,12 +428,12 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
         `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila].ID_MATERIAL};
         `})
             })
-               let numero=filas.querySelector(".numero_unidad").value;
+   let numero=filas.querySelector(".numero_unidad").value;
    N_piezas=N_piezas-numero;
    //colocar el valor final de las piezas
    //Si el punto de reorden supera el stock se inserta un reporte
    if(inventario_bases[id_fila].PUNTO_REORDEN > inventario_bases[id_fila].STOCK_ACTUAL){
-    await  fetch("./php/subir_datos.php", {
+   var b= await fetch("./php/subir_datos.php", {
          method: "POST",
          headers: {
              'Accept': 'application/json',
@@ -442,15 +442,16 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
           body: JSON.stringify({ ID_ADMIN:id,actualizar:false,
             consulta:`INSERT INTO tb_reporte_maximos_min( ID_ADMIN, ID_MES, ID_MATERIAL, RAZON) VALUES (${id},:a,${inventario_bases[id_fila].ID_MATERIAL}, 'Minimo');
  `})
-     }).then(p=>{
-      window.alert("Minimo alcanzado alcanzado de "+ inventario_bases[id_fila].DESCRIPCION_MATERIAL)
+     }).then(async p=>{
+      window.alert("Minimo alcanzado de "+ inventario_bases[id_fila].DESCRIPCION_MATERIAL)
      })
    }
    form.querySelector(".valorp").innerHTML=N_piezas;
    // Se van eliminando las filas que se completaron
-   filas.remove()
+   filas.remove();
+   window.alert("Salida registrada correctamente ID " + id_fila);
             })
-         window.alert("Salida registrada correctamente")
+         
    }
    //Recargar pantalla cuando se realice la salida
    var salidaButton = document.getElementById("conf_S");

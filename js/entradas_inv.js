@@ -350,7 +350,7 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
       let texto=tabla.children[ind].children;
       let valor_unidades=texto[8].querySelector(".numero_unidad").value;
       valor_unidades=parseFloat(valor_unidades)
-      id_fila=parseInt(filas.querySelector(".id_material_ob").id);
+      let id_fila=parseInt(filas.querySelector(".id_material_ob").id);
       id_fila=id_fila % 1000000;
       let moneda_material=filas.querySelector(".valores_moneda").selectedOptions[0].textContent;
       let valor_unitario_selec=parseFloat(texto[6].children[0].value);
@@ -497,7 +497,7 @@ console.log(a);
             tabla.children[tabla.children.length-1].querySelector(".numero_unidad").value=numero_s;
          N_piezas=N_piezas+numero_s;
          sum_rest(tabla.children.length-1);
-
+  window.scrollTo(0, document.body.scrollHeight);
             }catch(error){
                console.log(error)
             }
@@ -591,7 +591,7 @@ window.addEventListener('pageshow', (event) => {
                      N_piezas=N_piezas+numero_s;
                      // Crear funcionalidad botones
                      sum_rest(tabla.children.length-1);
-
+                     window.scrollTo(0, document.body.scrollHeight);
                }catch(error){
                   console.log(error)
                }
