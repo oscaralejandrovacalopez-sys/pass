@@ -45,4 +45,15 @@
         </form>
     </div>
 </body>
+<Script> 
+// document.querySelector(".botonIniciarSesion").addEventListener("click",()=>{
+//     // document.querySelectorAll("input").value="";
+   
+// })
+
+window.addEventListener('pageshow', (event) => {
+   if (event.persisted || localStorage.length === 0) {
+    document.querySelector(".formularioIn").reset();
+   }})
+console.log("hola")</Script>
 </html>

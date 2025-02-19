@@ -2,7 +2,22 @@
 <html>
 <head>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
-    
+    <style>
+        .Codigos{
+            display: flex;
+    flex-wrap: wrap;
+        }
+        .Codigos div{
+            display: flex;
+    flex-direction: column;
+    margin: 10px;
+        }
+        .Codigos label{
+            width: 160px;
+    height: auto;
+    word-break: break-word;
+        }
+    </style>
     <!-- <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.ean-upc.min.js"></script> -->
 </head>
 <body>
@@ -11,20 +26,8 @@
     </div>
         
     <!-- <svg id="barcode"></svg> -->
-    <script>
- const svge=document.querySelector(".Codigos");
-        const data={}
-        for (let index = 1000000; index < 1001046; index++) {
-              const svgNS = 'http://www.w3.org/2000/svg'
-            let svgElement = document.createElementNS(svgNS, 'svg')
-            JsBarcode(svgElement, index, {
-            format: "EAN8"
-        });
-        // console.log(data);
-       
-        svge.append(svgElement)
-            
-        }
+    <script src="./js/codigo.js">
+
         
     </script>
 </body>

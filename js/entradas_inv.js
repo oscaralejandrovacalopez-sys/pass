@@ -451,7 +451,7 @@ console.log(a);
                 alert("Ingrese valor de dolar y euros");
                   return
             }
-                for (let ind = 0; ind < tabla.children.length; ind++) {
+                for (let ind = tabla.children.length-1; ind >=0; ind--) {
                   //por cada material se seleccionan sus datos
                  realizar_subidas(numero_dolar,numero_euro,ind)
                     }

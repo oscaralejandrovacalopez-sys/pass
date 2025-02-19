@@ -432,7 +432,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    N_piezas=N_piezas-numero;
    //colocar el valor final de las piezas
    //Si el punto de reorden supera el stock se inserta un reporte
-   if(inventario_bases[id_fila].PUNTO_REORDEN > inventario_bases[id_fila].STOCK_ACTUAL){
+   if(inventario_bases[id_fila].PUNTO_REORDEN >= inventario_bases[id_fila].STOCK_ACTUAL){
    var b= await fetch("./php/subir_datos.php", {
          method: "POST",
          headers: {
@@ -464,7 +464,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
          //Verificar que el usuario elegido exista
          if(usuarios_base[i].N_NOMINA==nombre_eleccion){
             try{
-               for (let ind = 0; ind < tabla.children.length; ind++) {
+               for (let ind = tabla.children.length-1; ind >=0 ; ind--) {
                   // Se llama a la funcion que sube cada valor de fila
                    Salidas_subir(ind,i);
                    }    

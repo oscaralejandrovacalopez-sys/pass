@@ -93,7 +93,12 @@ function crear_Tabla(tabla_in){
    //Declarar la variable con los valores de la fila
        var fila_a=`
     <td scope="row">Est ${tabla_in.NUMERO_ESTANTE} / ${tabla_in.LETRA_ESTANTE}${tabla_in.NIVEL_ESTANTE}</th>
-    <td>${tabla_in.DESCRIPCION_MATERIAL}</td>
+    <td style="background-color: white;
+    left: 0;
+    z-index: 0;
+    flex-shrink: 0;
+    position: -webkit-sticky;
+    position: sticky;">${tabla_in.DESCRIPCION_MATERIAL}</td>
     <td>${tabla_in.MARCA}</td>
     <td>${tabla_in.MODELO}</td>
     <td>${tabla_in.TIPO_REFACCION}</td>
@@ -116,7 +121,7 @@ try{
    var añadir=document.createElement("tr");
    añadir.innerHTML=fila_a;
    //Si el stock es menor al punto de reorden se coloca la fila al inicio
-            if (parseInt(tabla_in.STOCK_ACTUAL)<parseInt(tabla_in.PUNTO_REORDEN)){
+            if (parseInt(tabla_in.STOCK_ACTUAL)<=parseInt(tabla_in.PUNTO_REORDEN)){
                 tabla.prepend(añadir);
                 return;
                     }
@@ -223,7 +228,7 @@ function color_aviso(fila,index){
         tabla.children[index].style.backgroundColor="rgb(103, 229, 103)"
         return;
             }
-            if (parseInt(fila.children[8].textContent)<fila.children[10].textContent){
+            if (parseInt(fila.children[8].textContent)<=fila.children[10].textContent){
                 tabla.children[index].style.backgroundColor="rgb(237, 109, 109)"
                 return;
                     }

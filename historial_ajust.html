@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <link rel="stylesheet" type="text/css" href="./styles/style_historial.css"></link>
+    <link
+  href="https://fonts.googleapis.com/css?family=Rock+Salt"
+  rel="stylesheet"
+  type="text/css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+
+
+<body>
+<div class="contenedor">
+    <div class="encabezado" >
+        
+       <nav class="menu_operaciones">
+        <img src="images/Menu.png" alt="pass_image" class="imagenMenu" draggable="false">
+        <ul class="barra_operaciones" >
+            <li>
+                <a href="./info_materiales.html">
+                  <p>
+                  Inicio
+                </p>
+              </a>
+              </li>
+            <li>
+              <a href="./salidas.html">
+                <p>
+                Salidas
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./ajustes_inv.html">
+                <p>
+                Ajuste de inventario
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./entradas.html">
+                <p>
+                Entradas
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./graficas.html">
+                <p>
+                Reportes
+              </p>
+            </a>
+            </li>
+            <li>
+                <a href="./historial_ajust.html">
+                  <p style="z-index: 2;">
+                  Historial ajustes
+                </p>
+              </a>
+              </li>
+            <li id="salir_s">
+              <a  onclick="salir_ventana()" class="salir">
+                <p>
+                Salir
+              </p>
+            </a>
+            </li>
+        </ul>
+       </nav>
+       <img src="images/Pass_automative.jpg" draggable="false" alt="pass_image" class="imagenPrincipal">
+       <h1 class="pestaña">
+        <p>Historial ajustes</p>
+        </h1>
+       
+    </div>
+    <div class="tabla">
+  
+        <table>
+       
+            <thead>
+              <tr class="titulos_tabla" style="width: 200px">
+                <th scope="col">Responsable</th>
+                <th scope="col">Fecha</th>
+                <th scope="col" style="width:200px">Material</th>
+                <th scope="col">Marca</th>
+                <th scope="col">Modelo</th>
+                <th scope="col" style="width:200px">Observaciones</th>
+                <th scope="col">Valor real</th>
+                <th scope="col">Valor guardado</th>
+                <th scope="col">Valor $ cambio</th>
+              </tr>
+            </thead>
+            <tbody class="tabla_cuerpo">
+            </tbody>
+          </table>
+          
+    </div>   
+</div>
+<script src="./js/historial_inv.js"></script>
+</body>
+</html>

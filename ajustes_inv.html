@@ -60,6 +60,13 @@
             </a>
             </li>
             <li>
+              <a href="./historial_ajust.html">
+                <p style="z-index: 2;">
+                Historial ajustes
+              </p>
+            </a>
+            </li>
+            <li>
               <a  onclick="salir_ventana()" class="salir">
                 <p>
                 Salir
@@ -82,19 +89,20 @@
   
               </div>
                 <ul id="resultados" class="resultados_busqueda"></ul>
+                <div class="movimiento">
+                  <label>Movimiento: </label>
+                  <select style="width: 32%;" class="select_aumentar">
+                      <option>aumentar</option>
+                      <option>disminuir</option>
+                  </select>
+              </div>
             <div class="cantidad">
                 <label>Piezas faltantes: </label>
-                <input type="number" value="20" min="1" class="numero_ajus" style="width: 30%;">
+                <input type="number" value="0" min="1" class="numero_ajus" style="width: 30%;">
             </div>
-            <div class="movimiento">
-                <label>Movimiento: </label>
-                <select style="width: 32%;" class="select_aumentar">
-                    <option>aumentar</option>
-                    <option>disminuir</option>
-                </select>
-            </div>
+          
             <label class="label_obs">Observaciones: </label>
-            <textarea class="observaciones" placeholder="Escriba informacion extra acerca de el ajuste " draggable="false"></textarea>
+            <textarea class="observaciones" placeholder="Escriba informacion extra acerca del ajuste " draggable="false"></textarea>
         
         </div>
         <button class="btn_ajuste">

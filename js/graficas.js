@@ -25,7 +25,9 @@ function crear_Tabla(tabla_in,mes){
        var fila_a=`
     <td id="${tabla_in.ID_MES}" class="id_material_ob">${mes}</td>
     <td>${tabla_in.PIEZAS_T_SALIDA}</td>
+     <td>$ ${parseInt(tabla_in.VALOR_T_SALIDA) }</td>
     <td>${tabla_in.PIEZAS_T_ENTRADA}</td>
+     <td>$ ${parseInt(tabla_in.VALOR_T_ENTRADA) }</td>
     <td>${parseInt(tabla_in.NUMERO_PIEZAS)}</td>
     <td>$ ${parseInt(tabla_in.VALOR_TOTAL) }</td>
 `

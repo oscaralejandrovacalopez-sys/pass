@@ -219,10 +219,10 @@ width: 100%;
 }
       #tablas_p{
         overflow-x: auto;
-        overflow-y:visible;
+        /* overflow-y:visible; */
         /* white-space: nowrap; */
         /* align-items: center; */
-
+        display: block;
         padding: 10px;
         width: 85%;
         align-items: start;
@@ -235,7 +235,7 @@ width: 100%;
       table {
       box-sizing: border-box;
       table-layout: fixed;
-      width: 250px;
+      /* width: 250px; */
         width: 100%;
         border-collapse: collapse;
         border: 3px solid rgb(8, 8, 8);
@@ -261,10 +261,14 @@ width: 100%;
         position: sticky;
         top: 2px;
       }
+      /* th:,td:first-child{
+        width: 20%;
+      } */
       th,
       td {
+        /* min-width:200px; */
         padding:10px;
-        width: 80px;
+        width: 100px;
         word-wrap: break-word;
     
       }
