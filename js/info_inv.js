@@ -20,7 +20,7 @@ function separar_info(numero){
    
     let multiplo=0;
     let nueva_cadena="";
-    contador=1
+    contador=1;
     //Por cada 3 digitos en la cadena se coloca una coma 
     for (let index = numero.length; index > 0; index--) {
     
@@ -81,7 +81,9 @@ function agregar_lista(){
        for (let i = 0; i < results.length; i++) {
              //Inicializar la tabla
           crear_Tabla(results[i]);
+      
        }
+       color_fila=true;
        //Colorear tabla blanco y gris
        colorear_tabla(color_fila)
     }
@@ -89,11 +91,13 @@ function agregar_lista(){
     
  }
 //agregar filas a los estantes
+
 function crear_Tabla(tabla_in){
+ 
    //Declarar la variable con los valores de la fila
        var fila_a=`
     <td scope="row">Est ${tabla_in.NUMERO_ESTANTE} / ${tabla_in.LETRA_ESTANTE}${tabla_in.NIVEL_ESTANTE}</th>
-    <td style="background-color: white;
+    <td style="background-color: #eee;
     left: 0;
     z-index: 0;
     flex-shrink: 0;
@@ -172,6 +176,7 @@ INNER JOIN
      }).then(respose=>{
         //si es array se hace con ciclo y si no, solo se llama la primera
 console.log(respose)
+let color_fila=true;
 if (respose.length){
     inventario_bases=respose
     for (let index = 0; index < respose.length; index++) {
@@ -182,6 +187,7 @@ if (respose.length){
        total_piezas+=parseInt(respose[index].STOCK_ACTUAL);
        total_valor+=parseInt(calculo_total(respose[index].COSTO_UNITARIO,respose[index].STOCK_ACTUAL));
        crear_Tabla(respose[index])
+       
     }
  }else{
      //meter el resultado en un array
@@ -201,7 +207,7 @@ if (respose.length){
  
  //funcinalidad de elegir datos segun lo que se escriba
  agregar_lista();
- let color_fila=true;
+ color_fila=true;
  //Agregar color a la tabla
 colorear_tabla(color_fila);
      })

@@ -54,7 +54,7 @@ function crear_Tabla(tabla_in){
     
     <td>${tabla_in.VALOR_REAL}</td>
     <td>${tabla_in.VALOR_GUARDADO}</td>
-    <td>${tabla_in.DESFACE_CASH}</td>
+    <td>$ ${tabla_in.DESFACE_CASH}</td>
 
 `
 try{

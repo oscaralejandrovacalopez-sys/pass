@@ -383,7 +383,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
     });
    // Cerrar el modal
    cancelButton.addEventListener("click", function () {
-      form.blurs();
+      form.blur();
      favDialog.close();
      añadirDialog.close();
    });
