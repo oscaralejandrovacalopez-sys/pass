@@ -99,7 +99,7 @@
        </nav>
        <img src="images/Pass_automative.jpg" draggable="false" alt="pass_image" class="imagenPrincipal">
        <h1 class="pestaña">
-        <p>Inventario disponible</p>
+        <p>Historial de entradas y salidas</p>
         </h1>
        
     </div>
@@ -111,7 +111,7 @@
       <ul id="resultados" class="resultados_busqueda"></ul>
     </div>
     <div class="Total_producto" style="width: 100px; margin-top: 10px; ">
-      <label class="Texto_material style_texto">Fecha</label>
+      <label class="Texto_material style_texto">Periodo</label>
       <div class="info_totales">
       <label class="Valor_material style_valor"></label>
     </div>
@@ -125,7 +125,7 @@
     </div>
     <div class="Total_valor" style="width: 100px; margin-top: 10px; ">
       <label class="Texto_valor style_texto">Salidas T.</label>
-      <div class="info_totales" >
+      <div class="info_totales">
         <label class="style_valor">$</label >
       <label class="Valor_valor style_valor"></label>
     </div>
@@ -141,8 +141,8 @@
               <tr class="titulos_tabla" style="width: 200px">
                 <th scope="col">N. nomina</th>
                 <th scope="col">Nombre de Usuario</th>
-                <th scope="col">Salidas</th>
-                <th scope="col">Borrar</th>
+                <th style="max-width:50px" scope="col">Salidas</th>
+                <th  style="max-width:50px"scope="col">Borrar</th>
               </tr>
             </thead>
             <tbody class="tabla_cuerpo">
@@ -150,14 +150,49 @@
             <tfoot>
               <tr class="foot_user">
                 <td colspan="4"> 
-                <button class="nuevo_user">
-                    <p>Nuevo usuario</p>
-                </button></td>
+                  <label class="texto_usuario_n">Nuevo Usuario</label>
+                <button class="nuevo_user">+</button></td>
               </tr>
             </tfoot>
           </table>
           
-    </div>   
+    </div> 
+    <div class="titulo_salidas">
+      <label>Salidas de: </label>
+    </div>
+    <div class="tabla_entradas">
+      <table>
+      <thead>
+        <tr class="titulos_tabla" style="width: 200px">
+           <th scope="col">Fecha</th>
+          <th scope="col" style="width: 200px;">Descripcion</th>
+          <th scope="col">Cantidad solicitada</th>
+          <th scope="col">Precio pedido</th>
+          <th scope="col">Area solicitante</th>
+             <th scope="col">Linea</th>
+                <th scope="col">Proyecto</th>
+        </tr>
+      </thead>
+      <tbody class="tabla_cuerpo_entrada">
+      </tbody>
+      <tfoot>
+      </tfoot>
+    </table>
+    </div>  
+
+    <dialog id="añadirDialog">
+      <form method="dialog" class="dialogo_añadir">
+        <div class="confirmacion_delete">
+          <label>Esta accion no puede desacerse</label>
+          <label>¿Esta seguro que desea continuar?</label>
+        </div>
+         
+        <menu class="button_form" style="padding-left: 20px;">
+          <button id="cancel_anadir" type="reset">Cancel</button>
+          <button id="conf_Prod"type="submit" >Eliminar usuario</button>
+        </menu>
+      </form>
+    </dialog>
 </div>
 <script src="./js/gestor_users.js"></script>
 </body>

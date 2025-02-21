@@ -2,6 +2,7 @@ const form = document.querySelector("body");
 const menu= form.querySelector(".menu_operaciones");
 const barra= menu.querySelector(".barra_operaciones");
 var tabla=form.querySelector(".tabla_cuerpo");
+var tabla_en=form.querySelector(".tabla_cuerpo_entrada");
 const boton_añadir=form.querySelector(".añadirProduct");
 var descripciones=[];
 const input_busqueda=form.querySelector(".input_actualizar");
@@ -9,11 +10,10 @@ const input_busqueda=form.querySelector(".input_actualizar");
 //Declarar arrays con los datos
 
 var inventario_bases=[];
+var diccionario_entradas=[];
 var usuarios=[];
 var usuarios_base=[];
-var total_piezas=0;
-var total_valor=0;
-var total_material=0;
+var total_salidas=0;
 const fecha=new Date();
 var año=fecha.getFullYear();
 var mes=fecha.getMonth();
@@ -46,21 +46,33 @@ return resultado.toFixed(2);
 }
 //Funcion agregar color a la tabla
 
-
+function colorear_tabla(tabla,color_fila){
+    for (let i = 0; i < tabla.children.length; i++) {
+        let fila=  tabla.children[i];
+        //Si true color blanco
+  if (color_fila){
+tabla.children[i].style.backgroundColor="#eee"
+color_fila=false
+  }
+  //Color gris
+  else{
+tabla.children[i].style.backgroundColor="#9e9e9e"
+color_fila=true
+  }
+     }
+}
 //agregar filas a los estantes
 function crear_Tabla(tabla_in){
    //Declarar la variable con los valores de la fila
        var fila_a=`
         <td id="${tabla_in.ID_USUARIO}" class="id_user">${tabla_in.N_NOMINA}</td> 
          <td>${tabla_in.NOMBRE_USUARIO}</td>
-    <td> <label>${parseInt(tabla_in.CANTIDAD_SOLICITADA)}</label>
-                 <button class="button_mas">
-                     <p>v</p>
-                 </button></td>
+    <td style="max-width:50px">
+                 <button class="button_mas">Salidas</button></td>
                  </td>
-    <td class="eliminar_P"> 
-                 <button class="button_eliminar">
-                     <p>Borrar</p>
+    <td style="max-width:50px" class="eliminar_P"> 
+                 <button  class="button_eliminar">
+                 Borrar
                  </button>
     </td>
 `
@@ -106,8 +118,7 @@ fetch("./php/verificar_sesion.php", {
             'Content-Type': 'application/json'
            },     
          body: JSON.stringify({ ID_ADMIN:id,consulta:`
-            SELECT SUM(CANTIDAD_SOLICITADA) AS CANTIDAD_SOLICITADA,tb_usuario.ID_USUARIO,tb_usuario.N_NOMINA,tb_usuario.NOMBRE_USUARIO FROM tb_pedido_salida INNER JOIN tb_usuario ON tb_usuario.ID_USUARIO=tb_pedido_salida.ID_USUARIO INNER JOIN tb_mes on 
-            tb_mes.ID_MES=tb_pedido_salida.ID_MES WHERE tb_mes.YEAR=${año} and tb_mes.MES=${mes} GROUP BY tb_pedido_salida.ID_USUARIO;
+           SELECT * FROM tb_usuario WHERE ACTIVO=1 ORDER by N_NOMINA ASC;
  `})
 //  SELECT SUM(CANTIDAD_SOLICITADA) AS CANTIDAD_SOLICITADA,tb_usuario.ID_USUARIO,tb_usuario.N_NOMINA,tb_usuario.NOMBRE_USUARIO FROM tb_pedido_salida INNER JOIN tb_usuario ON tb_usuario.ID_USUARIO=tb_pedido_salida.ID_USUARIO GROUP BY tb_pedido_salida.ID_USUARIO;
     }).then(data=>{
@@ -238,8 +249,8 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
                 //mandar la query con la que queremos obtener los datos de la tabla
                },     
              body: JSON.stringify({ ID_ADMIN:id,consulta:false,actualizar:`
-              INSERT INTO tb_usuario (N_NOMINA,NOMBRE_USUARIO)
-            VALUES (${values_campos[0]},'${values_campos[1]}');
+              INSERT INTO tb_usuario (N_NOMINA,NOMBRE_USUARIO,ACTIVO)
+            VALUES (${values_campos[0]},'${values_campos[1]}',1);
   `})
         }).then(data=>{
             //descerealizar la promesa
@@ -248,6 +259,8 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
             //Seleccionar el material nuevo
      console.log(respose)})
      alert("Usuario subido correctamente");
+     location.reload()
+
          })    
     })
 
@@ -256,57 +269,125 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
         modal.style.display = "none";
       });
 
-      function sum_rest(index){
-        const filas = tabla.children[index];
-        var btn_eliminar=filas.querySelector(".button_eliminar");
-        //Cambiar el valor del input
-
-        async function eliminar_usuario(numero){
-         await fetch("./php/verificar_sesion.php").then(data=>{
-                if (data.redirected){
-                   //inicio
-                    window.location.assign(data.url)
-                }
-                else
-                {   
-                    return data.json()
-                }
-               
-             
-             }).then(id=>{
-                //insertar el material nuevo
-                fetch("./php/subir_datos.php", {
-                    method: "POST",
-                    headers: {
-                        'Accept': 'application/json',
-                        'Content-Type': 'application/json'
-                        //mandar la query con la que queremos obtener los datos de la tabla
-                       },     
-                     body: JSON.stringify({ ID_ADMIN:id,consulta:false,actualizar:`
-                      DELETE FROM tb_usuario WHERE ID_USUARIO=${numero} ;
-          `})
-                }).then(data=>{
-                    //descerealizar la promesa
+      async function eliminar_usuario(numero){
+        await fetch("./php/verificar_sesion.php").then(data=>{
+               if (data.redirected){
+                  //inicio
+                   window.location.assign(data.url)
+               }
+               else
+               {   
                    return data.json()
-                 }).then(respose=>{
-                    //Seleccionar el material nuevo
-             console.log(respose)})
+               }
+              
+            
+            }).then(id=>{
+               //insertar el material nuevo
+               fetch("./php/subir_datos.php", {
+                   method: "POST",
+                   headers: {
+                       'Accept': 'application/json',
+                       'Content-Type': 'application/json'
+                       //mandar la query con la que queremos obtener los datos de la tabla
+                      },     
+                    body: JSON.stringify({ ID_ADMIN:id,consulta:false,actualizar:`
+                     UPDATE tb_usuario SET ACTIVO=0 WHERE ID_USUARIO=${numero} ;
+         `})
+               }).then(data=>{
+                   //descerealizar la promesa
+                  return data.json()
+                }).then(respose=>{
+                   //Seleccionar el material nuevo
+            console.log(respose)})
+          
+                })   
+
+
+       }
+       var filas_del;
+      function sum_rest(index){
+      
+        let fila=tabla.children[index];
+        var btn_eliminar=fila.querySelector(".button_eliminar");
+        //Cambiar el valor del input
+        var btn_añadir=fila.querySelector(".button_mas");
+
+        
+        btn_añadir.addEventListener("click",()=>{
+            tabla_en.innerHTML="";
+        let nombre=fila.children[1].textContent
+console.log(usuarios_base)
+        let salidas_users=usuarios_base.filter(user => user.ID_USUARIO === parseInt(fila.children[0].id))
+        console.log(salidas_users)
+        for (let index = 0; index < salidas_users.length; index++) {
+
+            let añadir=document.createElement("tr");
+            let fila_a=`
+            <td>${salidas_users[index].FECHA}</td> 
+                    <td>${salidas_users[index].DESCRIPCION_MATERIAL}</td>
+                               <td>${salidas_users[index].CANTIDAD_SOLICITADA} </td>
+                            <td>${salidas_users[index].PRECIO_PEDIDO} </td>
+                               <td> ${salidas_users[index].AREA_SOLICITANTE}</td>
+                            <td>${salidas_users[index].LINEA} </td>
+                               <td> ${salidas_users[index].PROYECTO}</td>
+                            
+           `
+           try{
+              añadir.innerHTML=fila_a;
            
-                 })   
-
-
+           //Se coloca el valor al final de la tabla
+                       tabla_en.append(añadir);
+            }catch(error){
+               console.log(error)
+            }
+            
         }
+        document.querySelector(".titulo_salidas label").textContent="Salidas de: "+nombre;
+       let color_fila=true;
+        //Colorear tabla blanco y gris
+        colorear_tabla(tabla_en,color_fila)
+        window.scrollTo(0,document.body.scrollHeight);
+        
+       
+        })
         //eliminar producto
         btn_eliminar.addEventListener("click",()=>{
-           let numero=filas.querySelector(".id_user").id;
-            eliminar_usuario(numero)
-           alert("Usuario eliminado correctamente");
-           location.reload()
-            filas.remove() 
+            btn_eliminar.blur();
+            filas_del=tabla.children[index];
+      añadirDialog.showModal();
         })
+        let color_fila=true;
+        colorear_tabla(tabla,color_fila)
 }
 
+var cancelButton_añadir = document.getElementById("cancel_anadir");
+   var añadirDialog = document.getElementById("añadirDialog");
+   var reporteButton = document.getElementById("conf_Prod");
 
+   reporteButton.addEventListener("click",()=>{
+    //Quitar el focus
+    reporteButton.blur()
+  
+            // Se transforma el valor segun la moneda elegida
+          try{
+                let numero=filas_del.querySelector(".id_user").id;
+                eliminar_usuario(numero)
+                alert("Usuario eliminado correctamente");
+                location.reload()
+                filas_del.remove() 
+          }
+          catch(error){
+             console.log(error)
+             alert(error)
+         }
+    
+ })
+ 
+   //cancelar modal añadir
+   cancelButton_añadir.addEventListener("click", function () {
+      cancelButton_añadir.blur();
+      añadirDialog.close();
+    });
 
 fetch("./php/verificar_sesion.php").then(data=>{
     if (data.redirected){
@@ -329,13 +410,92 @@ fetch("./php/verificar_sesion.php").then(data=>{
             //mandar la query con la que queremos obtener los datos de la tabla
            },     
          body: JSON.stringify({ ID_ADMIN:id,consulta:false,actualizar:`
-          SELECT SUM(VALOR_UNITARIO_ENTRADA) AS VALOR_UNITARIO_ENTRADA FROM tb_pedido_entrada
+          SELECT SUM(VALOR_UNITARIO_ENTRADA) AS VALOR_UNITARIO_ENTRADA FROM tb_pedido_entrada INNER JOIN tb_mes on 
+            tb_mes.ID_MES=tb_pedido_entrada.ID_MES WHERE tb_mes.YEAR=${año} and tb_mes.MES=${mes} ;
 `})
     }).then(data=>{
         //descerealizar la promesa
        return data.json()
      }).then(respose=>{
         //Seleccionar el material nuevo
- console.log(respose)})
+       document.querySelector(".Valor_piezas").textContent="$ " + separar_info(parseInt(respose.VALOR_UNITARIO_ENTRADA).toString());
+//  document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
+     })
+    
+    })
 
-     })    
+
+    fetch("./php/verificar_sesion.php").then(data=>{
+        if (data.redirected){
+           //inicio
+            window.location.assign(data.url)
+        }
+        else
+        {   
+            return data.json()
+        }
+       
+     
+     }).then(id=>{
+        //insertar el material nuevo
+        fetch("./php/obtener_tabla.php", {
+            method: "POST",
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+                //mandar la query con la que queremos obtener los datos de la tabla
+               },     
+             body: JSON.stringify({ ID_ADMIN:id,consulta:`
+                  SELECT ID_USUARIO,tb_material.ID_MATERIAL,tb_material.DESCRIPCION_MATERIAL,CANTIDAD_SOLICITADA,PRECIO_PEDIDO,AREA_SOLICITANTE,LINEA,PROYECTO,CONCAT(tb_mes.YEAR, "-",tb_mes.MES,"-",tb_mes.DIA) AS FECHA from tb_pedido_salida INNER JOIN tb_mes on 
+            tb_mes.ID_MES=tb_pedido_salida.ID_MES INNER JOIN tb_material ON tb_material.ID_MATERIAL=tb_pedido_salida.ID_MATERIAL WHERE tb_mes.YEAR=${año} and tb_mes.MES=${mes};
+    `})
+        }).then(data=>{
+            //descerealizar la promesa
+           return data.json()
+         }).then(respose=>{
+            if (respose.length){
+                usuarios_base=respose
+                for (let index = 0; index < respose.length; index++) {
+                    total_salidas=total_salidas+parseFloat(respose[index].PRECIO_PEDIDO);
+                    console.log(total_salidas)
+                    // diccionario_entradas.push(respose[index])
+                    // diccionario_entradas[respose[index].ID_PEDIDO_SALIDA]=respose[index]
+                }
+                console.log("hola")
+             }else{
+                usuarios_base.push(respose)
+                // diccionario_entradas[respose.ID_PEDIDO_SALIDA]=respose
+                total_salidas=respose.PRECIO_PEDIDO;
+             }
+            
+            //Seleccionar el material nuevo
+     document.querySelector(".Valor_valor").textContent= separar_info(parseInt(total_salidas).toString());
+    //  document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
+         })
+        
+        })
+    
+
+
+
+    //     <table>
+       
+    //     <thead>
+    //       <tr class="titulos_tabla" style="width: 200px">
+    //         <th scope="col">N. nomina</th>
+    //         <th scope="col">Nombre de Usuario</th>
+    //         <th scope="col">Salidas</th>
+    //         <th scope="col">Borrar</th>
+    //       </tr>
+    //     </thead>
+    //     <tbody class="tabla_cuerpo">
+    //     </tbody>
+    //     <tfoot>
+    //       <tr class="foot_user">
+    //         <td colspan="4"> 
+    //         <button class="nuevo_user">
+    //             <p>Nuevo usuario</p>
+    //         </button></td>
+    //       </tr>
+    //     </tfoot>
+    //   </table>

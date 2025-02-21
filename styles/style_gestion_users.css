@@ -1,4 +1,6 @@
-
+html{
+  scroll-behavior: smooth;
+}
 body{
     font-family: "Roboto", serif;
   }
@@ -238,7 +240,7 @@ body{
   }
 
   .Input_fomulario{
-    width: 80%;
+    width: 90%;
     border-radius: 10px;
     height: 30px;
   }
@@ -310,7 +312,7 @@ body{
     margin-bottom: 10px;
     margin-left: 10%;
     padding: 10px 0px;
-    width: 80%;
+    width: 75%;
       }
 
       .button_nuevo{
@@ -338,4 +340,108 @@ body{
   
       #cancel_nuevo:hover{
         background-color: rgb(234, 123, 123);
+      }
+
+      #cancel_anadir{
+        background-color: rgb(236, 92, 92);
+        margin-right: 25px;
+        border-radius: 5px;
+      }
+      .button_form{
+        margin-top: 30px;
+      }
+
+      #conf_Prod{
+        border-radius: 5px;
+      
+      }
+      #cancel_anadir:hover{
+        background-color: rgb(199, 65, 65) ;
+      }
+      #conf_Prod:hover{
+        background-color:#5b92d0;
+      
+      }
+      .confirmacion_delete{
+        display: flex;
+    flex-direction: column;
+      }
+      .confirmacion_delete label{
+        margin-top: 5px;
+        align-content: center;
+        text-align: center;
+      }
+      .tabla_entradas{
+        overflow: auto;
+        /* overflow-y: visible; */
+        /* white-space: nowrap; */
+        align-items: center;
+        padding: 10px;
+        padding-top: 0px;
+        padding-left: 5px;
+        padding-right: 5px;
+        width: 90%;
+        height: 500px;
+        margin-top: 30px;
+        margin-left: 3%;
+        margin-right: 3%;
+    
+      }
+      .titulo_salidas{
+        text-align: center;
+        font-size: 22px;
+        background-color: #002855;
+        color: #eee;
+        width: 90%;
+        margin-left: 3%;
+        margin-right: 3%;
+        padding: 20px 5px;
+        border-radius: 10px;
+        margin-bottom:60px;
+      }
+      .button_mas{
+        background-color: #44b63a;
+        color: #eee;
+        border-radius: 5px;
+        width: 60%;
+        height: 30px;
+        cursor: pointer;
+        overflow: hidden;
+        word-break: break-all;
+      }
+      .button_eliminar{
+        background-color: rgb(192 34 34);
+        width: 60%;
+        height: 30px;
+        cursor: pointer;
+        color: #eee;
+        border-radius: 5px;
+        overflow: hidden;
+        word-break: break-all;
+      }
+      .button_mas:hover{
+        background-color: #308429;
+      }
+  
+      .button_eliminar:hover{
+        background-color: rgb(132, 49, 49);
+      }
+      .nuevo_user{
+        background-color: #e4e3e3;
+        border: 0px;
+        font-size: 30px;
+        margin: 0px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 4px 15px;
+cursor: pointer;
+      }
+      .nuevo_user:hover{
+        background-color: #aaa;
+
+      }
+      .texto_usuario_n{
+        font-size:18px;
+        text-align: center;
+        padding: 10px 5px;
       }
