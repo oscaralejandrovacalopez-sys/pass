@@ -452,3 +452,11 @@ padding-left: 5px;
     }
     #ayuda_dialog::backdrop {background: #0011253d;}
     
+    .user_salida_d a{
+      color: #c5c4c4;
+      text-decoration: underline;
+      
+    }
+    .user_salida_d a:hover{
+      color: #afabab;
+    }
