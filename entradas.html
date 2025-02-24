@@ -282,21 +282,34 @@
   <dialog id="ayuda_dialog">
     <form method="dialog" class="dialogo_ayuda">
      
-       <div class="user_salida_d">
-         <h3>Informacion adicional</h3>
-           <p>
-             En este apartado se cargan todas las refacciones que hay en Stock,
-             se cuenta su numero y el numero de stock total junto a su costo.
-           </p>
-           <p>
-             En color rojo estan todas las refacciones por debajo de el punto de
-             reorden, en color verde las que estan por encima de el punto maximo.
-           </p>
-           <p>
-             En el campo de busqueda se escribe el nombre de la pieza y se actualiza
-             la tabla segun todos los elementos que coincidan con esa busqueda.
-           </p>
-       </div>
+      <div class="user_salida_d">
+        <h3>Información adicional</h3>
+        <p>
+           En este apartado se cargarán los ítems o elementos que se quieran añadir al 
+           inventario, se pueden agregar desde el botón agregar o leer un código de barras de esta página: 
+           <a href="./codigo.html" target="_blank" rel="noopener noreferrer"> Codigos de barras</a>
+           Es importante clickear dentro de esta página para que la lectura del código se cargue correctamente.
+         </p>
+         <p>
+              Para agregar desde el buscador, primero se escribe el artículo que se planea introducir,
+              después el tipo de moneda en la cual se hará la subida y finalmente el número de piezas que
+              se introducirán.
+         </p>
+         <p>
+              Para realizar la carga se contempla que existan los valores de conversión de pesos 
+              a dólares y euros, en caso de no poderse obtener de internet, se deberá introducir 
+              manualmente.
+         </p>
+         <p>
+              Si se requiere ingresar una nueva refacción, también está el botón registrar nuevo producto
+              que mostrara un formulario para generar un nuevo registro de producto, este generara el registro 
+              de la entrada según su stock inicial.
+         </p>
+         <p>
+              Cuando se confirme el RFQ, Proveedor, Costo y Numero de unidades, se puede confirmar 
+              al presionar registrar entrada y generara una alerta si el stock inicial pasa el máximo.
+         </p>
+     </div>
    </form>
  </dialog> 
 </div>

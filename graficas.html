@@ -167,21 +167,28 @@
   </dialog>
   <dialog id="ayuda_dialog">
     <form method="dialog" class="dialogo_ayuda">
-     
-       <div class="user_salida_d">
-         <h3>Informacion adicional</h3>
-           <p>
-             En este apartado se cargan todas las refacciones que hay en Stock,
-             se cuenta su numero y el numero de stock total junto a su costo.
-           </p>
-           <p>
-             En color rojo estan todas las refacciones por debajo de el punto de
-             reorden, en color verde las que estan por encima de el punto maximo.
-           </p>
-           <p>
-             En el campo de busqueda se escribe el nombre de la pieza y se actualiza
-             la tabla segun todos los elementos que coincidan con esa busqueda.
-           </p>
+      <div class="user_salida_d">
+        <h3>Información adicional</h3>
+        <p>
+          En este apartado se mostrarán los inventarios totales según un periodo de 1
+          año a partir de donde se seleccione, tanto total, como de cada ítem del inventario.
+        </p>
+        <p>
+          El botón verde de totales mostrara y graficara, las entradas, las salidas y el stock,
+          que se haya guardado según la fecha puesta en el calendario.
+        </p>
+        <p>
+          En el campo de búsqueda se escribe el nombre de la pieza y se mostraran las opciones para
+          cargar la información de la refacción seleccionada; una vez elegida la pieza, se tiene que
+          seleccionar una fecha para cargar la gráfica.
+        </p>
+        <p>
+          En caso de no haber registros, se mandará la alerta de que no existen registros.
+        </p>
+        <p>
+          Al dar clic en el botón de guardar reporte se guardarán todas las entradas y salidas realizadas
+          del mes anterior al actual y no permitirá realizar registros posteriores de ese mismo mes.
+        </p>
        </div>
    </form>
  </dialog> 

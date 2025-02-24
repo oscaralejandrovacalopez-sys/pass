@@ -162,21 +162,31 @@
       <dialog id="ayuda_dialog">
         <form method="dialog" class="dialogo_ayuda">
          
-           <div class="user_salida_d">
+          <div class="user_salida_d">
             <h3>Información adicional</h3>
             <p>
-              En este apartado se cargan todas las refacciones que hay en Stock,
-              se cuentan los ítems y el número de stock total junto a su costo.
-            </p>
-            <p>
-              En color rojo están todas las refacciones por debajo del punto de
-              reorden, en color verde las que están por encima del punto maximo.
-            </p>
-            <p>
-              En el campo de búsqueda se escribe el nombre de la pieza y se actualiza
-              la tabla según todos los elementos que coincidan con esa búsqueda.
-
-               </p>
+                En esta página se cargan los materiales que se quieran sacar del inventario,
+                se pueden añadir desde el botón añadir o leer un código de barras de esta página: 
+                <a href="./codigo.html" target="_blank" rel="noopener noreferrer"> Codigos de barras</a>
+                Es importante clickear dentro de esta página para que la lectura del código se cargue correctamente.
+              </p>
+              <p>
+                Al dar clic en el botón de añadir se puede escribir en el buscador el nombre de la pieza
+                que se desee encontrar y se darán 3 opciones que contengan la palabra buscada.
+              </p>
+              <p>
+                  Una vez añadidos, se tendrá que colocar la Línea, el Área que lo solicita y el Proyecto 
+                  además, se puede modificar el número de piezas que se quieran sacar, únicamente si la cantidad
+                  de salida es menor a el stock, si no se requiere se puede eliminar la refacción de la lista de salidas.
+              </p>
+              <p>
+                  Una vez finalizada la carga de elementos se puede confirmar la salida al llenar todos los campos y 
+                  se registre un stock suficiente, entonces pedirá el número de nómina de la persona que realiza la salida.
+              </p>
+              <p>
+                  Si se registra una salida que pase por debajo del punto de reorden, notificara que la salida
+                  ha alcanzado el mínimo, si no, solo anunciara una salida exitosa.
+              </p>  
            </div>
        </form>
      </dialog> 
