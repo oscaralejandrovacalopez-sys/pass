@@ -38,7 +38,7 @@ body{
      }
   
   .menu_operaciones{
-  
+    cursor: pointer;
     background-color: #002855;
     
   position: relative;
@@ -66,6 +66,7 @@ body{
   }
   
   .menu_operaciones:hover{
+    cursor: pointer;
     filter: brightness(80%);
   }
   
@@ -79,7 +80,7 @@ body{
     align-items: center;
     justify-content: center;
     margin: 0;
-    padding-right: 15%;
+    padding-right: 10%;
   }
 
   .formulario_ajus{
@@ -174,6 +175,7 @@ width: 100%;
         margin: 20px;
       }
       .totales {
+        cursor: pointer;
         width: 50%;
         border-radius: 10px;
         height: 30px;
@@ -185,7 +187,7 @@ width: 100%;
       .totales:hover {
         background-color: #19662f;
         color: #ffffff;
-        
+        cursor: pointer;
 
       }
       .lista{
@@ -301,3 +303,43 @@ width: 100%;
       .Guardar:hover {
         background-color: #394d64;
       }
+      .ayuda{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 3%;
+      
+      }
+      .ayuda button{
+        width: 40px;
+        height: 40px;
+      border-radius: 20px;
+      background-color: #6aa9c7;
+      color: #eee;
+      cursor: pointer;
+      font-size: 20px;
+      border: 3px solid rgb(8, 8, 8);
+      
+      }
+      .ayuda button:hover{
+        background-color: #4e92b2;
+      }
+      .dialogo_ayuda{
+        min-height: 150px;
+         width: 550px;
+       }
+       .user_salida_d{
+        display: flex;
+        width: 500px;
+        flex-direction: column;
+      
+      
+      }
+      #ayuda_dialog{
+        border-radius: 20px;
+        background-color: #002855;
+        color: #eee;
+        border: 2px solid#000000;
+      }
+      #ayuda_dialog::backdrop {background: #0011253d;}
+      

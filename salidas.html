@@ -24,10 +24,18 @@
        <nav class="menu_operaciones">
         <img src="images/Menu.png" alt="pass_image" class="imagenMenu" draggable="false">
         <ul class="barra_operaciones" >
+          
           <li>
             <a href="./info_materiales.html">
               <p style="z-index: 2;">
               Inicio
+            </p>
+          </a>
+          </li>
+          <li>
+            <a href="./Gestor_usuarios.html">
+              <p style="z-index: 2;">
+              Gestor de usuarios
             </p>
           </a>
           </li>
@@ -79,7 +87,9 @@
        <h1 class="pestaña">
         <p>Salida de inventario</p>
         </h1>
-
+        <div class="ayuda">
+          <button class="ayuda_button">?</button>
+          </div>
     </div>
     <div class="tabla">
       
@@ -149,7 +159,27 @@
           </menu>
         </form>
       </dialog>
-   
+      <dialog id="ayuda_dialog">
+        <form method="dialog" class="dialogo_ayuda">
+         
+           <div class="user_salida_d">
+            <h3>Información adicional</h3>
+            <p>
+              En este apartado se cargan todas las refacciones que hay en Stock,
+              se cuentan los ítems y el número de stock total junto a su costo.
+            </p>
+            <p>
+              En color rojo están todas las refacciones por debajo del punto de
+              reorden, en color verde las que están por encima del punto maximo.
+            </p>
+            <p>
+              En el campo de búsqueda se escribe el nombre de la pieza y se actualiza
+              la tabla según todos los elementos que coincidan con esa búsqueda.
+
+               </p>
+           </div>
+       </form>
+     </dialog> 
       
       
 </div>

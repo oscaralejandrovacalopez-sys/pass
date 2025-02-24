@@ -36,6 +36,7 @@ body{
      }
   
   .menu_operaciones{
+    cursor: pointer;
     z-index: 10;
     border-radius: 15px;
     background-color: #002855;
@@ -67,6 +68,7 @@ body{
   }
   
   .menu_operaciones:hover{
+    cursor: pointer;
     z-index: 10;
     filter: brightness(80%);
   }
@@ -81,7 +83,7 @@ body{
     align-items: center;
     justify-content: center;
     margin: 0;
-    padding-right: 15%;
+    padding-right: 10%;
   }
   /* ----- */
   .tabla{
@@ -230,3 +232,42 @@ body{
   display: flex;
   flex-direction: row;
 }
+.ayuda{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 3%;
+
+}
+.ayuda button{
+  width: 40px;
+  height: 40px;
+border-radius: 20px;
+background-color: #6aa9c7;
+color: #eee;
+cursor: pointer;
+font-size: 20px;
+border: 3px solid rgb(8, 8, 8);
+
+}
+.ayuda button:hover{
+  background-color: #4e92b2;
+}
+.dialogo_ayuda{
+  min-height: 150px;
+   width: 550px;
+ }
+ .user_salida_d{
+  display: flex;
+  width: 500px;
+  flex-direction: column;
+
+
+}
+#ayuda_dialog{
+  border-radius: 20px;
+  background-color: #002855;
+  color: #eee;
+  border: 2px solid#000000;
+}
+#ayuda_dialog::backdrop {background: #0011253d;}

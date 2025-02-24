@@ -482,9 +482,10 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
   // Cuando el usuario presione en cualquier lugar se cierra el modal
   window.onclick = function(event) {
   
-   if (event.target == añadirDialog||event.target==favDialog) {
+   if (event.target == añadirDialog||event.target==favDialog || event.target==  ayudaDialog) {
    añadirDialog.close();
    favDialog.close();
+   ayudaDialog.close();
    }
    if (event.target!=imagen_menu){
         barra.style.display="none"
@@ -541,4 +542,9 @@ window.addEventListener('pageshow', (event) => {
       codigo_barras+=event.key
      }
      
+   })
+   var boton_ayuda=document.querySelector(".ayuda_button");
+    var ayudaDialog = document.getElementById("ayuda_dialog");
+    boton_ayuda.addEventListener("click",()=>{
+      ayudaDialog.showModal();
    })

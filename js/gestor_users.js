@@ -10,7 +10,7 @@ const input_busqueda=form.querySelector(".input_actualizar");
 //Declarar arrays con los datos
 
 var inventario_bases=[];
-var diccionario_entradas=[];
+var diccionario_nominas=[];
 var usuarios=[];
 var usuarios_base=[];
 var total_salidas=0;
@@ -132,12 +132,14 @@ if (respose.length){
     for (let index = 0; index < respose.length; index++) {
        crear_Tabla(respose[index])
        sum_rest(tabla.children.length-1);
+       diccionario_nominas.push(respose[index].N_NOMINA)
     }
  }else{
     crear_Tabla(respose)
     sum_rest(tabla.children.length-1);
+    diccionario_nominas.push(respose.N_NOMINA)
  }
- 
+ agregar_lista();
      })
  })
 
@@ -195,7 +197,9 @@ console.log("hola")
 // Cuando el usuario presione en cualquier lugar se cierra el modal
 window.onclick = function(event) {
    var imagen_menu=document.querySelector(".imagenMenu");
-   
+   if(event.target==  ayudaDialog){
+    ayudaDialog.close();
+   }
 if (event.target == modal) {
 modal.style.display = "none";
 }
@@ -213,7 +217,7 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
 // Boton que abre el modar
 
   
-    updateButton_nuevo.addEventListener("click", function (event) {
+    updateButton_nuevo.addEventListener("click", async function (event) {
       // Se pierde el focus
       updateButton_nuevo.blur()
       let values_campos=[]
@@ -228,7 +232,39 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
             values_campos.push(campos_req[index].value)
 
       }
-      fetch("./php/verificar_sesion.php").then(data=>{
+      await fetch("./php/verificar_sesion.php").then(data=>{
+        if (data.redirected){
+           //inicio
+            window.location.assign(data.url)
+        }
+        else
+        {   
+            return data.json()
+        }
+       
+     
+     }).then(id=>{
+        //insertar el material nuevo
+        fetch("./php/subir_datos.php", {
+            method: "POST",
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+                //mandar la query con la que queremos obtener los datos de la tabla
+               },     
+             body: JSON.stringify({ ID_ADMIN:id,consulta:false,actualizar:`
+              SELECT * FROM tb_usuario where N_NOMINA=${values_campos[0]};
+  `})
+        }).then(data=>{
+            //descerealizar la promesa
+           return data.json()
+         }).then(respose=>{
+            //Seleccionar el material nuevo
+    //  console.log(respose)})
+    if (respose){
+        alert("Este numero de nomina ya existe!");
+    }else{
+        fetch("./php/verificar_sesion.php").then(data=>{
         if (data.redirected){
            //inicio
             window.location.assign(data.url)
@@ -257,12 +293,54 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
            return data.json()
          }).then(respose=>{
             //Seleccionar el material nuevo
-     console.log(respose)})
+     console.log(respose)
+    })
      alert("Usuario subido correctamente");
      location.reload()
-
-         })    
     })
+}
+          })    
+    })
+})
+
+
+function agregar_lista(){
+    //declarar la funcionalidad al cambiar texto
+    input_busqueda.addEventListener("input",()=>{
+       let busqueda= document.getElementById("adir_input").value
+       //No hacer nada cuando es vacio
+       if (busqueda.trim()===""){
+          return;
+       }else{
+       }
+
+      
+       let results=[]
+       //Ciclo para añadir los elementos que incluyan lo que se escriba
+       for (let index = 0; index < diccionario_nominas.length; index++) {
+          if(diccionario_nominas[index].toString().toLowerCase().includes(busqueda.toLowerCase())){
+             results.push(inventario_bases[index])
+          }
+       }
+       //eliminar datos de la lista
+       tabla.innerHTML="";
+       let color_fila=true;
+    if(results.length>0){
+    //    ciclo para añadir a la lista el contenido
+       for (let i = 0; i < results.length; i++) {
+             //Inicializar la tabla
+          crear_Tabla(results[i]);
+          sum_rest(tabla.children.length-1);
+      
+       }
+       color_fila=true;
+       //Colorear tabla blanco y gris
+       colorear_tabla(tabla,color_fila)
+    }
+    })
+    
+ }
+
 
       cancelButton_nuevo.addEventListener("click", function () {
         document.querySelector(".modal-content").reset();
@@ -458,7 +536,7 @@ fetch("./php/verificar_sesion.php").then(data=>{
                 for (let index = 0; index < respose.length; index++) {
                     total_salidas=total_salidas+parseFloat(respose[index].PRECIO_PEDIDO);
                     console.log(total_salidas)
-                    // diccionario_entradas.push(respose[index])
+                    
                     // diccionario_entradas[respose[index].ID_PEDIDO_SALIDA]=respose[index]
                 }
                 console.log("hola")
@@ -467,7 +545,7 @@ fetch("./php/verificar_sesion.php").then(data=>{
                 // diccionario_entradas[respose.ID_PEDIDO_SALIDA]=respose
                 total_salidas=respose.PRECIO_PEDIDO;
              }
-            
+            // console.log(diccionario_nominas)
             //Seleccionar el material nuevo
      document.querySelector(".Valor_valor").textContent= separar_info(parseInt(total_salidas).toString());
     //  document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
@@ -499,3 +577,9 @@ fetch("./php/verificar_sesion.php").then(data=>{
     //       </tr>
     //     </tfoot>
     //   </table>
+
+    var boton_ayuda=document.querySelector(".ayuda_button");
+    var ayudaDialog = document.getElementById("ayuda_dialog");
+    boton_ayuda.addEventListener("click",()=>{
+      ayudaDialog.showModal();
+   })

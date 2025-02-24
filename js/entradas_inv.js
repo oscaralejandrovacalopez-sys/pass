@@ -536,6 +536,9 @@ console.log("hola")
 // Cuando el usuario presione en cualquier lugar se cierra el modal
 window.onclick = function(event) {
    var imagen_menu=document.querySelector(".imagenMenu");
+   if(event.target==  ayudaDialog.close()){
+      ayudaDialog.close();
+   }
    
 if (event.target == modal) {
 modal.style.display = "none";
@@ -713,3 +716,8 @@ window.addEventListener('pageshow', (event) => {
       document.querySelector(".modal-content").reset();
       modal.style.display = "none";
     });
+    var boton_ayuda=document.querySelector(".ayuda_button");
+    var ayudaDialog = document.getElementById("ayuda_dialog");
+    boton_ayuda.addEventListener("click",()=>{
+      ayudaDialog.showModal();
+   })

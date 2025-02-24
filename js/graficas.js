@@ -347,7 +347,9 @@ menu.addEventListener("click",()=>{
 var imagen_menu=document.querySelector(".imagenMenu");
 // Cuando el usuario presione en cualquier lugar se cierra el modal
 window.onclick = function(event) {
-   
+   if(event.target==  ayudaDialog){
+      ayudaDialog.close();
+   }
  if (event.target!=imagen_menu){
       barra.style.display="none"
  }
@@ -440,3 +442,8 @@ tension: 0.1}
       }
   });
 }
+var boton_ayuda=document.querySelector(".ayuda_button");
+    var ayudaDialog = document.getElementById("ayuda_dialog");
+    boton_ayuda.addEventListener("click",()=>{
+      ayudaDialog.showModal();
+   })

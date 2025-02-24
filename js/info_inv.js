@@ -252,6 +252,22 @@ window.addEventListener('pageshow', (event) => {
     if (event.persisted || localStorage.length === 0) {
         window.location.href = 'index.html';
     }})
+var boton_ayuda=document.querySelector(".ayuda_button");
+    var ayudaDialog = document.getElementById("ayuda_dialog");
+    boton_ayuda.addEventListener("click",()=>{
+      ayudaDialog.showModal();
+   })
+
+   window.onclick = function(event) {
+      if (event.target == ayudaDialog) {
+      // añadirDialog.close();
+      ayudaDialog.close();
+      }
+      if (event.target!=imagen_menu){
+           barra.style.display="none"
+      }
+   
+   }
     // UPDATE tb_material SET STOCK_MINIMO=ROUND(((TIEMPO_ENTREGA/TIEMPO_CONSUMO)*CONSUMO_MES) ,0) ;
 
     // UPDATE tb_material SET PUNTO_REORDEN=ROUND((CONSUMO_MES/2)+STOCK_MINIMO ,0) ;
