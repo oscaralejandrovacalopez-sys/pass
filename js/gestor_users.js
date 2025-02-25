@@ -19,6 +19,8 @@ var año=fecha.getFullYear();
 var mes=fecha.getMonth();
 var dia=fecha.getDay();
 mes++
+
+
 document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
 
 // Funcion para obtener los numeros separados por comas
@@ -466,7 +468,9 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
       cancelButton_añadir.blur();
       añadirDialog.close();
     });
-
+    var fecha_fin=document.querySelector("#fecha_fin");
+    var fecha_in=document.querySelector("#fecha_in");
+fecha_fin_value=fecha_fin.value.split("-")
 fetch("./php/verificar_sesion.php").then(data=>{
     if (data.redirected){
        //inicio
