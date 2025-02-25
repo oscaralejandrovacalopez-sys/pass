@@ -6,6 +6,7 @@ const titulo=form.querySelector(".nombre_titulo");
 const boton_añadir=form.querySelector(".añadirProduct");
 var tabla=form.querySelector(".tabla_cuerpo");
 var descripciones=[];
+var modelos=[];
 var fechas_base=[];
 const input_busqueda=form.querySelector(".input_actualizar");
 var fecha_datos=document.getElementById("fecha_in");
@@ -63,7 +64,7 @@ function agregar_lista(){
       let results=[]
       //Ciclo para añadir los elementos que incluyan lo que se escriba
       for (let index = 0; index < descripciones.length; index++) {
-         if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase())){
+         if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase())||modelos[index].toSring().toLowerCase().includes(busqueda.toLowerCase()) ){
             results.push(descripciones[index])
             
          }
@@ -134,10 +135,12 @@ if (respose.length){
       //meter todos los datos de los materiales dentro de un array
     
       descripciones.push(respose[index].DESCRIPCION_MATERIAL);
+      modelos.push(respose[index].MODELO);
    }
 }else{
    descripciones.push(respose.DESCRIPCION_MATERIAL);
-   inventario_bases.push(respose)
+   inventario_bases.push(respose);
+   modelos.push(respose.MODELO);
 }
 //funcinalidad de elegir datos segun lo que se escriba
 agregar_lista()

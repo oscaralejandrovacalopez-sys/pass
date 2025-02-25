@@ -4,6 +4,7 @@ const barra= menu.querySelector(".barra_operaciones");
 var tabla=form.querySelector(".tabla_cuerpo");
 const boton_añadir=form.querySelector(".añadirProduct");
 var descripciones=[];
+var modelos=[];
 const input_busqueda=form.querySelector(".input_actualizar");
 input_busqueda_usuario=form.querySelector(".input_actualizar_user");
 focus(form)
@@ -105,7 +106,7 @@ function agregar_lista(){
       let results=[]
       //Ciclo para añadir los elementos que incluyan lo que se escriba
       for (let index = 0; index < descripciones.length; index++) {
-         if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase())){
+         if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase()) || modelos[index].toString().toLowerCase().includes(busqueda.toLowerCase())){
             results.push(descripciones[index])
             if(results.length==4){
                break;
@@ -170,10 +171,12 @@ if (respose.length){
    for (let index = 0; index < respose.length; index++) {
       //meter todos los datos de los materiales dentro de un array
       descripciones.push(respose[index].DESCRIPCION_MATERIAL);
+      modelos.push(respose[index].MODELO)
    }
 }else{
+   modelos.push(respose.MODELO);
    descripciones.push(respose.DESCRIPCION_MATERIAL);
-   inventario_bases.push(respose)
+   inventario_bases.push(respose);
 }
 //funcinalidad de elegir datos segun lo que se escriba
 agregar_lista()

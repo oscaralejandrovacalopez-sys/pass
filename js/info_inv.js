@@ -7,7 +7,7 @@ var descripciones=[];
 const input_busqueda=form.querySelector(".input_actualizar");
 
 //Declarar arrays con los datos
-
+var modelos=[];
 var inventario_bases=[];
 var usuarios=[];
 var usuarios_base=[];
@@ -62,6 +62,18 @@ function agregar_lista(){
        let busqueda= document.getElementById("adir_input").value
        //No hacer nada cuando es vacio
        if (busqueda.trim()===""){
+         tabla.innerHTML="";
+         let color_fila=true;
+      
+         //    ciclo para añadir a la lista el contenido
+            for (let i = 0; i < inventario_bases.length; i++) {
+               
+                  //Inicializar la tabla
+               crear_Tabla(inventario_bases[i]);
+            }
+            color_fila=true;
+            //Colorear tabla blanco y gris
+            colorear_tabla(color_fila);
           return;
        }else{
        }
@@ -69,7 +81,7 @@ function agregar_lista(){
        let results=[]
        //Ciclo para añadir los elementos que incluyan lo que se escriba
        for (let index = 0; index < descripciones.length; index++) {
-          if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase())){
+          if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase()) ||  modelos[index].toString().toLowerCase().includes(busqueda.toLowerCase())){
              results.push(inventario_bases[index])
           }
        }
@@ -182,6 +194,7 @@ if (respose.length){
     for (let index = 0; index < respose.length; index++) {
        //meter todos los datos de los materiales dentro de un array
        descripciones.push(respose[index].DESCRIPCION_MATERIAL);
+       modelos.push(respose[index].MODELO);
        //Ir sumando segun el numero de piezas y su precio
        total_material++;
        total_piezas+=parseInt(respose[index].STOCK_ACTUAL);
@@ -192,6 +205,7 @@ if (respose.length){
  }else{
      //meter el resultado en un array
     descripciones.push(respose.DESCRIPCION_MATERIAL);
+    modelos.push(respose.MODELO);
     inventario_bases.push(respose)
       //Ir sumando segun el numero de piezas y su precio
     total_material++;
