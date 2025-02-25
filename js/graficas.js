@@ -20,6 +20,8 @@ const boton_totales=form.querySelector(".totales");
 const boton_guardar_reporte=form.querySelector(".Guardar");
 fecha_datos.value=new Date().toLocaleDateString('en-CA')
 
+fecha_datos.value=new Date().toLocaleDateString('en-CA')
+
 // Declarar la estructura de la tabla
 function crear_Tabla(tabla_in,mes){
 
