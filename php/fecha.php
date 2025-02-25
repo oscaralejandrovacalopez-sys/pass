@@ -6,6 +6,7 @@ include "conexion.php";
    //1 lunes 7 domingo
    $dia_semana=date('N');
    
+   
 // $hoy = date("j, n, Y");
 // echo $hoy;
 //Seleccionar el dia que corresponda con hoy

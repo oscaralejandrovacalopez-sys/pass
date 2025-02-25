@@ -218,6 +218,7 @@ var imagen_menu=document.querySelector(".imagenMenu");
 window.onclick = function(event) {
    if (event.target == añadirDialog || event.target==  ayudaDialog) {
    añadirDialog.close();
+   ayudaDialog.close();
    }
 
  if (event.target!=imagen_menu){

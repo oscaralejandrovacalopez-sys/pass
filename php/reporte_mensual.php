@@ -8,8 +8,15 @@ if($ID_AD["consulta"]){
    $yearss=date('Y');
    //1 lunes 7 domingo
    $dia_semana=date('N');
+   if ($mes==1){
+    $mess=12;
+    $yearsss=$yearss-1;
+   }else{
+    $mess=$mes-1;
+    $yearsss=$yearss;
+   }
    // Se selecciona si existe algun valor con reporte
-   $query = $connection->prepare("SELECT ID_VALOR_MEN FROM tb_valor_men INNER JOIN tb_mes on tb_mes.ID_MES=tb_valor_men.ID_MES Where  mes=$mes and year=$yearss"); 
+   $query = $connection->prepare("SELECT ID_VALOR_MEN FROM tb_valor_men INNER JOIN tb_mes on tb_mes.ID_MES=tb_valor_men.ID_MES Where  mes=$mess and year=$yearsss"); 
 $query->execute();
 $respuesta = $query->fetch(PDO::FETCH_ASSOC);
 if( !$respuesta){
@@ -29,14 +36,14 @@ if( !$respuesta){
         $array_valor["NUMERO_PIEZAS"]=$value["STOCK_ACTUAL"];
         $valorid=$value["ID_MATERIAL"];
         //Se seleccionan los valores sumados de todas las entradas del mes
-        $query = $connection->prepare("SELECT SUM(UNIDADES_NUEVAS) AS UNIDADES_NUEVAS,SUM(VALOR_UNITARIO_ENTRADA) AS VALOR_UNITARIO_ENTRADA FROM tb_pedido_entrada INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_entrada.ID_MES WHERE tb_mes.MES=$mes and tb_mes.YEAR=$yearss AND ID_MATERIAL=$valorid");
+        $query = $connection->prepare("SELECT SUM(UNIDADES_NUEVAS) AS UNIDADES_NUEVAS,SUM(VALOR_UNITARIO_ENTRADA) AS VALOR_UNITARIO_ENTRADA FROM tb_pedido_entrada INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_entrada.ID_MES WHERE tb_mes.MES=$mess and tb_mes.YEAR=$yearsss AND ID_MATERIAL=$valorid");
     $query->execute();
     $pedidos_entrada = $query->fetch(PDO::FETCH_ASSOC);
 //Se agregan los valores al array
         $array_valor["PIEZAS_T_ENTRADA"]=$pedidos_entrada["UNIDADES_NUEVAS"];
         $array_valor["VALOR_T_ENTRADA"]=$pedidos_entrada["VALOR_UNITARIO_ENTRADA"];
          //Se seleccionan los valores sumados de todas las salidas del mes
-        $query = $connection->prepare("SELECT SUM(CANTIDAD_SOLICITADA) AS CANTIDAD_SOLICITADA,SUM(PRECIO_PEDIDO) AS PRECIO_PEDIDO FROM tb_pedido_salida INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_salida.ID_MES WHERE tb_mes.MES=$mes and tb_mes.YEAR=$yearss AND ID_MATERIAL=$valorid");
+        $query = $connection->prepare("SELECT SUM(CANTIDAD_SOLICITADA) AS CANTIDAD_SOLICITADA,SUM(PRECIO_PEDIDO) AS PRECIO_PEDIDO FROM tb_pedido_salida INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_salida.ID_MES WHERE tb_mes.MES=$mess and tb_mes.YEAR=$yearsss AND ID_MATERIAL=$valorid");
         $query->execute();
         $pedidos_entrada = $query->fetch(PDO::FETCH_ASSOC);
    //Se agregan los valores de la salida

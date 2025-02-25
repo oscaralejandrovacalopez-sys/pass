@@ -132,21 +132,28 @@
   <dialog id="ayuda_dialog">
     <form method="dialog" class="dialogo_ayuda">
      
-       <div class="user_salida_d">
-         <h3>Informacion adicional</h3>
-           <p>
-             En este apartado se cargan todas las refacciones que hay en Stock,
-             se cuenta su numero y el numero de stock total junto a su costo.
-           </p>
-           <p>
-             En color rojo estan todas las refacciones por debajo de el punto de
-             reorden, en color verde las que estan por encima de el punto maximo.
-           </p>
-           <p>
-             En el campo de busqueda se escribe el nombre de la pieza y se actualiza
-             la tabla segun todos los elementos que coincidan con esa busqueda.
-           </p>
-       </div>
+      <div class="user_salida_d">
+        <h3>Información adicional</h3>
+          <p>
+               En este apartado se permite modificar el stock de el inventario, generando un
+               registro de quien inicio sesion y realizo el ajuste.
+          </p>
+          <p>
+               Se puede seleccionar la refaccion que se quiere modificar escribiendo en el buscador.
+          </p>
+          <p>
+               Una vez elegida la refaccion, se selecciona si se quiere aumentar o disminuir su stock,
+               numero el cual se modifica en piezas faltantes; este numero sumara o restara respectivamente 
+               a la seleccion anterior el numero elegido.
+          </p>
+          <p>
+               En observaciones se escriben los elementos o ideas que se quieran agregar a el ajuste.
+          </p>
+          <p>
+           Al finalizar el llenado se puede presionar el boton realizar ajuste, que verificara si hay stock 
+           para restar en el caso de dismiuir y regresara la alerta de ajuste realizado.
+      </p>
+      </div>
    </form>
  </dialog> 
       

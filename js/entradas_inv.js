@@ -536,7 +536,7 @@ console.log("hola")
 // Cuando el usuario presione en cualquier lugar se cierra el modal
 window.onclick = function(event) {
    var imagen_menu=document.querySelector(".imagenMenu");
-   if(event.target==  ayudaDialog.close()){
+   if(event.target==  ayudaDialog){
       ayudaDialog.close();
    }
    
