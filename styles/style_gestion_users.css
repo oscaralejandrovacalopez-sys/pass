@@ -204,6 +204,16 @@ body{
       text-align: center;
       
     }
+    .informacion_salidas{
+      margin-top: 1%;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-around;
+      margin-left: 5%;
+      margin-right: 5%;
+      font-weight: bold; 
+      text-align: center;
+    }
 .info_totales{
 
   font-size: 16px;
@@ -488,4 +498,63 @@ cursor: pointer;
         border: 2px solid#000000;
       }
       #ayuda_dialog::backdrop {background: #0011253d;}
+
+      .contenedor_fecha{
+        display: flex;
+        flex-direction: row;
+      }
       
+      #fecha_in{
+          margin: 10px;
+      }
+      .contenedor_fecha label{
+        align-content: center;
+      justify-items: center;
+      }
+      .fechas_mod{
+        display: flex;
+        justify-content: space-around;
+        flex-direction: column;
+      }
+      #fecha_fin{
+        margin: 10px;
+    }
+    #valores_g{
+      margin-top: 2%;
+      margin-bottom: 1.5%;
+      display: flex;
+      justify-content: space-around;
+      width: 90%;
+      border-radius:10px ;
+      background-color: #92a5bc;
+      border: 4px solid #92a5bc;
+      margin-left: 3%;
+    margin-right: 3%;
+    }
+
+    #tablas_p{
+      overflow-x: auto;
+      /* overflow-y:visible; */
+      /* white-space: nowrap; */
+      /* align-items: center; */
+      display: block;
+      padding: 10px;
+      width: 85%;
+      align-items: start;
+      height: 400px;
+      margin: 10px;
+      padding-top: 0px;
+      background-color: #d0d8e2;
+      border-radius: 10px;
+    }
+    .grafica{
+      height: 400px;
+     
+    }
+    #grafica_id{
+      background-color: #d0d8e2;
+      border-radius: 10px;
+      width: 80%;
+      margin: 10px;
+      padding: 10px;
+    }
