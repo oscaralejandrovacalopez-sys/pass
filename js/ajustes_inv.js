@@ -8,7 +8,7 @@ var modelos=[];
 const input_busqueda=form.querySelector(".input_actualizar");
 input_busqueda_usuario=form.querySelector(".input_actualizar_user");
 //Declarar arrays con los datos
-
+var modelo_valor;
 var inventario_bases=[];
 var usuarios=[];
 var usuarios_base=[];
@@ -26,10 +26,12 @@ function agregar_lista(){
       }
      
       let results=[]
+      let modelos_t=[]
       //Ciclo para añadir los elementos que incluyan lo que se escriba
       for (let index = 0; index < descripciones.length; index++) {
-         if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase()) || modelos.toString().toLowerCase().includes(busqueda.toLowerCase())){
+         if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase()) || modelos[index].toString().toLowerCase().includes(busqueda.toLowerCase())){
             results.push(descripciones[index])
+            modelos_t.push(modelos[index])
             if(results.length==4){
                break;
             }
@@ -45,9 +47,11 @@ function agregar_lista(){
                      }
          let li=document.createElement("li");
          li.textContent=results[i];
+         modelo_valor=modelos_t[i];
          //agregar al html el elemento lista junto con funcion de click para sobreescribir valor
          document.getElementById("resultados").appendChild(li).addEventListener("click",()=>{
             document.getElementById("adir_input").value=results[i];
+            modelo_valor=modelos_t[i];
             document.getElementById("resultados").style.display="none";
 
          })
@@ -89,9 +93,10 @@ FROM
       //si es array se hace con ciclo y si no, solo se llama la primera
 console.log(respose)
 if (respose.length){
+   inventario_bases=respose
   for (let index = 0; index < respose.length; index++) {
      //meter todos los datos de los materiales dentro de un array
-     inventario_bases=respose
+    
      descripciones.push(respose[index].DESCRIPCION_MATERIAL);
      modelos.push(respose[index].MODELO);
   }
@@ -152,6 +157,18 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                   let movimiento=form.querySelector(".select_aumentar").selectedOptions[0].textContent;
                   let busqueda= document.getElementById("adir_input").value
                   let indice = descripciones.indexOf(busqueda);
+                  let indice_modelo=modelos.indexOf(modelo_valor);
+                  if (indice != indice_modelo)
+                     console.log(indice)
+                  {
+                     for (let index = indice; index < inventario_bases.length; index++) {
+                        if(inventario_bases[index].DESCRIPCION_MATERIAL==busqueda && inventario_bases[index].MODELO==modelo_valor){
+                           indice=index;
+                           break;
+                        }  
+                     }
+                  }
+                  console.log(indice)
                   if (valor_unidades.toString()=="NaN" || valor_unidades<0){
                      alert("Ingrese valor de piezas valido");
                      return;
@@ -187,23 +204,23 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
               `,`UPDATE tb_material SET STOCK_ACTUAL=${valor_real} WHERE ID_MATERIAL=${inventario_bases[indice].ID_MATERIAL};
               `)
                   //Subir la salida de los datos y actualizar el producto
-                  await fetch("./php/subir_datos.php", {
-                      method: "POST",
-                      headers: {
-                          'Accept': 'application/json',
-                          'Content-Type': 'application/json'
-                         },     
-                       body: JSON.stringify({ ID_ADMIN:id,consulta:`
-                        INSERT INTO tb_ajuste_inv(ID_ADMIN, ID_MATERIAL, ID_MES, CANTIDAD_AJUSTE, OBSERVACIONES_AJUSTE,
-                        MOVIMIENTO, VALOR_REAL, VALOR_GUARDADO,DESFACE_CASH) VALUES (${id},${inventario_bases[indice].ID_MATERIAL},
-                         :a,${valor_unidades},'${form.querySelector(".observaciones").value}','${movimiento}',${valor_real},${valor_guardado},${valor_cash});
-              `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${valor_real} WHERE ID_MATERIAL=${inventario_bases[indice].ID_MATERIAL};
-              `})
+         //          await fetch("./php/subir_datos.php", {
+         //              method: "POST",
+         //              headers: {
+         //                  'Accept': 'application/json',
+         //                  'Content-Type': 'application/json'
+         //                 },     
+         //               body: JSON.stringify({ ID_ADMIN:id,consulta:`
+         //                INSERT INTO tb_ajuste_inv(ID_ADMIN, ID_MATERIAL, ID_MES, CANTIDAD_AJUSTE, OBSERVACIONES_AJUSTE,
+         //                MOVIMIENTO, VALOR_REAL, VALOR_GUARDADO,DESFACE_CASH) VALUES (${id},${inventario_bases[indice].ID_MATERIAL},
+         //                 :a,${valor_unidades},'${form.querySelector(".observaciones").value}','${movimiento}',${valor_real},${valor_guardado},${valor_cash});
+         //      `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${valor_real} WHERE ID_MATERIAL=${inventario_bases[indice].ID_MATERIAL};
+         //      `})
          
-                  })
-                  window.alert("Ajuste realizado exitosamente");
-                  document.getElementById("adir_input").value="";
-                  document.querySelector(".observaciones").value="";
+         //          })
+         //          window.alert("Ajuste realizado exitosamente");
+         //          document.getElementById("adir_input").value="";
+         //          document.querySelector(".observaciones").value="";
 
                })
              

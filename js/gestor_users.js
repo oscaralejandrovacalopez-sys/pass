@@ -3,10 +3,13 @@ const menu= form.querySelector(".menu_operaciones");
 const barra= menu.querySelector(".barra_operaciones");
 var tabla=form.querySelector(".tabla_cuerpo");
 var tabla_en=form.querySelector(".tabla_cuerpo_entrada");
+var tabla_salidas=form.querySelector(".tabla_cuerpo_salidas");
+
 const boton_añadir=form.querySelector(".añadirProduct");
 var descripciones=[];
 const input_busqueda=form.querySelector(".input_actualizar");
-
+var fecha_final=document.querySelector("#fecha_fin");
+var fecha_inicio=document.querySelector("#fecha_in");
 //Declarar arrays con los datos
 
 var inventario_bases=[];
@@ -19,6 +22,9 @@ var año=fecha.getFullYear();
 var mes=fecha.getMonth();
 var dia=fecha.getDay();
 mes++
+let dates=new Date
+fecha_final.value=dates.toISOString().substring(0,10);
+fecha_inicio.value=new Date(año,-1,1).toISOString().substring(0,10);
 
 
 document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
@@ -468,9 +474,7 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
       cancelButton_añadir.blur();
       añadirDialog.close();
     });
-    var fecha_fin=document.querySelector("#fecha_fin");
-    var fecha_in=document.querySelector("#fecha_in");
-fecha_fin_value=fecha_fin.value.split("-")
+
 fetch("./php/verificar_sesion.php").then(data=>{
     if (data.redirected){
        //inicio
@@ -519,8 +523,52 @@ fetch("./php/verificar_sesion.php").then(data=>{
        
      
      }).then(id=>{
+      let fecha_fin_value=fecha_final.value.split("-");
+      let fecha_inicio_value=fecha_inicio.value.split("-");
+      console.log(fecha_inicio_value,fecha_fin_value);
+      // WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("01-${fecha_inicio_value[1]}-${fecha_inicio_value[0]}",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("${fecha_fin_value[2]}-${fecha_fin_value[1]}-${fecha_fin_value[0]}",'%d-%m-%Y');
+      // WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("01-03-2025",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("01-06-2024",'%d-%m-%Y');
+
         //insertar el material nuevo
         fetch("./php/obtener_tabla.php", {
+         method: "POST",
+         headers: {
+             'Accept': 'application/json',
+             'Content-Type': 'application/json'
+             //mandar la query con la que queremos obtener los datos de la tabla
+            },     
+          body: JSON.stringify({ ID_ADMIN:id,consulta:`
+             SELECT ID_USUARIO,tb_material.ID_MATERIAL,tb_material.DESCRIPCION_MATERIAL,CANTIDAD_SOLICITADA,PRECIO_PEDIDO,AREA_SOLICITANTE,LINEA,PROYECTO,CONCAT(tb_mes.YEAR, "-",tb_mes.MES,"-",tb_mes.DIA) AS FECHA 
+              from tb_pedido_salida INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_salida.ID_MES INNER JOIN tb_material ON tb_material.ID_MATERIAL=tb_pedido_salida.ID_MATERIAL 
+   WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>=str_to_date("01-${fecha_inicio_value[1]}-${fecha_inicio_value[0]}",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("${fecha_fin_value[2]}-${fecha_fin_value[1]}-${fecha_fin_value[0]}",'%d-%m-%Y');
+
+ `})
+     }).then(data=>{
+         //descerealizar la promesa
+        return data.json()
+      }).then(respose=>{
+         if (respose.length){
+             usuarios_base=respose
+             for (let index = 0; index < respose.length; index++) {
+                 total_salidas=total_salidas+parseFloat(respose[index].PRECIO_PEDIDO);
+                 console.log(total_salidas)
+                 
+            // console.log(`str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<str_to_date("26-1-2025",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("9-2-2023",'%d-%m-%Y')`)
+                 // diccionario_entradas[respose[index].ID_PEDIDO_SALIDA]=respose[index]
+             }
+             console.log("hola")
+          }else{
+             usuarios_base.push(respose)
+             // diccionario_entradas[respose.ID_PEDIDO_SALIDA]=respose
+             total_salidas=respose.PRECIO_PEDIDO;
+          }
+         // console.log(diccionario_nominas)
+         //Seleccionar el material nuevo
+  document.querySelector(".Valor_valor").textContent= separar_info(parseInt(total_salidas).toString());
+ //  document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
+         })
+
+         fetch("./php/obtener_tabla.php", {
             method: "POST",
             headers: {
                 'Accept': 'application/json',
@@ -528,8 +576,10 @@ fetch("./php/verificar_sesion.php").then(data=>{
                 //mandar la query con la que queremos obtener los datos de la tabla
                },     
              body: JSON.stringify({ ID_ADMIN:id,consulta:`
-                  SELECT ID_USUARIO,tb_material.ID_MATERIAL,tb_material.DESCRIPCION_MATERIAL,CANTIDAD_SOLICITADA,PRECIO_PEDIDO,AREA_SOLICITANTE,LINEA,PROYECTO,CONCAT(tb_mes.YEAR, "-",tb_mes.MES,"-",tb_mes.DIA) AS FECHA from tb_pedido_salida INNER JOIN tb_mes on 
-            tb_mes.ID_MES=tb_pedido_salida.ID_MES INNER JOIN tb_material ON tb_material.ID_MATERIAL=tb_pedido_salida.ID_MATERIAL WHERE tb_mes.YEAR=${año} and tb_mes.MES=${mes};
+                SELECT ID_USUARIO,tb_material.ID_MATERIAL,tb_material.DESCRIPCION_MATERIAL,CANTIDAD_SOLICITADA,PRECIO_PEDIDO,AREA_SOLICITANTE,LINEA,PROYECTO,CONCAT(tb_mes.YEAR, "-",tb_mes.MES,"-",tb_mes.DIA) AS FECHA 
+                 from tb_pedido_salida INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_salida.ID_MES INNER JOIN tb_material ON tb_material.ID_MATERIAL=tb_pedido_salida.ID_MATERIAL 
+      WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>=str_to_date("01-${fecha_inicio_value[1]}-${fecha_inicio_value[0]}",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("${fecha_fin_value[2]}-${fecha_fin_value[1]}-${fecha_fin_value[0]}",'%d-%m-%Y');
+   
     `})
         }).then(data=>{
             //descerealizar la promesa
@@ -541,6 +591,7 @@ fetch("./php/verificar_sesion.php").then(data=>{
                     total_salidas=total_salidas+parseFloat(respose[index].PRECIO_PEDIDO);
                     console.log(total_salidas)
                     
+               // console.log(`str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<str_to_date("26-1-2025",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("9-2-2023",'%d-%m-%Y')`)
                     // diccionario_entradas[respose[index].ID_PEDIDO_SALIDA]=respose[index]
                 }
                 console.log("hola")
@@ -549,15 +600,38 @@ fetch("./php/verificar_sesion.php").then(data=>{
                 // diccionario_entradas[respose.ID_PEDIDO_SALIDA]=respose
                 total_salidas=respose.PRECIO_PEDIDO;
              }
+             identificar_Tabla()
             // console.log(diccionario_nominas)
             //Seleccionar el material nuevo
      document.querySelector(".Valor_valor").textContent= separar_info(parseInt(total_salidas).toString());
     //  document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
          })
-        
+      
         })
-    
+    function crear_tabla_info_salidas(tabla_in,mes){
 
+      var fila_a=`
+    <td id="${tabla_in.ID_MES}" class="id_material_ob">${mes}</td>
+    <td>${tabla_in.PIEZAS_T_SALIDA}</td>
+     <td>$ ${parseInt(tabla_in.VALOR_T_SALIDA) }</td>
+    <td>${tabla_in.PIEZAS_T_ENTRADA}</td>
+     <td>$ ${parseInt(tabla_in.VALOR_T_ENTRADA) }</td>
+    <td>${parseInt(tabla_in.NUMERO_PIEZAS)}</td>
+    <td>$ ${parseInt(tabla_in.VALOR_TOTAL) }</td>
+`
+//Guardar el valor de salidas, entradas y stock
+console.log(tabla_in.VALOR_TOTAL)
+salidas.push(tabla_in.PIEZAS_T_SALIDA)
+entradas.push(tabla_in.PIEZAS_T_ENTRADA)
+Stock.push(tabla_in.NUMERO_PIEZAS)
+return fila_a;
+
+    }
+ function identificar_Tabla(lista_datos, mes){
+       var añadir=document.createElement("tr");
+       tabla_salidas.innerHTML=crear_tabla_info_salidas(lista_datos,mes);
+       tabla_salidas.append(añadir);
+   }
 
 
     //     <table>

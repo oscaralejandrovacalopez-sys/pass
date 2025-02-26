@@ -6,6 +6,7 @@ var N_piezas=0;
 focus(form);
 var descripciones=[];
 var modelos=[];
+var modelo_elegido;
 const input_busqueda=form.querySelector(".input_actualizar");
 input_busqueda_usuario=form.querySelector(".input_actualizar_user");
 //Declarar arrays con los datos
@@ -131,10 +132,12 @@ function agregar_lista(){
       }
      
       let results=[]
+      let modelos_t=[];
       //Ciclo para añadir los elementos que incluyan lo que se escriba
       for (let index = 0; index < descripciones.length; index++) {
          if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase()) || modelos[index].toString().toLowerCase().includes(busqueda.toLowerCase()) ){
             results.push(descripciones[index]);
+            modelos_t.push(modelos[index])
             if(results.length==4){
                break;
             }
@@ -153,6 +156,7 @@ function agregar_lista(){
          //agregar al html el elemento lista junto con funcion de click para sobreescribir valor
          document.getElementById("resultados").appendChild(li).addEventListener("click",()=>{
             document.getElementById("adir_input").value=results[i];
+            modelo_elegido=modelos_t[i];
             document.getElementById("resultados").style.display="none";
 
          })
@@ -476,7 +480,8 @@ console.log(a);
       document.getElementById("adir_input").value="";
       for (let i = 0; i < inventario_bases.length; i++) {
          //buscar el material escrito en el inventario
-         if(inventario_bases[i].DESCRIPCION_MATERIAL==valor_elegido){
+         // if(inventario_bases[i].DESCRIPCION_MATERIAL==valor_elegido){
+            if(inventario_bases[i].DESCRIPCION_MATERIAL==valor_elegido && inventario_bases[i].MODELO==modelo_elegido ){
             try{
                //Crear la fila donde se escribira el inventario que se eligio
                var añadir=document.createElement("tr");

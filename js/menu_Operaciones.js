@@ -5,6 +5,7 @@ var tabla=form.querySelector(".tabla_cuerpo");
 const boton_añadir=form.querySelector(".añadirProduct");
 var descripciones=[];
 var modelos=[];
+var modelo_elegido;
 const input_busqueda=form.querySelector(".input_actualizar");
 input_busqueda_usuario=form.querySelector(".input_actualizar_user");
 focus(form)
@@ -103,11 +104,14 @@ function agregar_lista(){
          document.getElementById("resultados").style.display="block";
       }
      
-      let results=[]
+      let results=[];
+      let modelos_t=[];
       //Ciclo para añadir los elementos que incluyan lo que se escriba
       for (let index = 0; index < descripciones.length; index++) {
          if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase()) || modelos[index].toString().toLowerCase().includes(busqueda.toLowerCase())){
             results.push(descripciones[index])
+            modelos_t.push(modelos[index]
+            )
             if(results.length==4){
                break;
             }
@@ -123,9 +127,11 @@ function agregar_lista(){
                      }
          let li=document.createElement("li");
          li.textContent=results[i];
+         // li.id=modelos_t[i];
          //agregar al html el elemento lista junto con funcion de click para sobreescribir valor
          document.getElementById("resultados").appendChild(li).addEventListener("click",()=>{
             document.getElementById("adir_input").value=results[i];
+            modelo_elegido=modelos_t[i];
             document.getElementById("resultados").style.display="none";
 
          })
@@ -292,11 +298,19 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    var añadirDialog = document.getElementById("añadirDialog");
    var añadirButton = document.getElementById("conf_Prod");
 
-      
+      // function recursivo_inventarios(value,valor_elegido){
+      //   if (){
+      //   return value;
+      //   }else{
+      //    return recursivo_inventarios(value++)
+      //   }
+         
+      // }
    //añadir fila al dar click en añadir
    añadirButton.addEventListener("click",(event)=>{
      
       let valor_elegido=document.getElementById("adir_input").value;
+      
       console.log(event);
       //limpiar el valor de eleccion de material cuando se confirma
       document.getElementById("resultados").style.display="none";
@@ -304,12 +318,11 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
      console.log( inventario_bases)
       for (let i = 0; i < inventario_bases.length; i++) {
          //buscar el material escrito en el inventario
-         if(inventario_bases[i].DESCRIPCION_MATERIAL==valor_elegido){
+         if(inventario_bases[i].DESCRIPCION_MATERIAL==valor_elegido && inventario_bases[i].MODELO==modelo_elegido ){
             console.log("gola")
             try{
                //Crear la fila donde se escribira el inventario que se eligio
                var añadir=document.createElement("tr");
-           
                añadir.innerHTML=crear_Tabla(inventario_bases[i]);
                tabla.append(añadir);
                N_piezas++;

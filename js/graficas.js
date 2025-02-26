@@ -6,6 +6,7 @@ const titulo=form.querySelector(".nombre_titulo");
 const boton_añadir=form.querySelector(".añadirProduct");
 var tabla=form.querySelector(".tabla_cuerpo");
 var descripciones=[];
+var modelo_elegido;
 var modelos=[];
 var fechas_base=[];
 const input_busqueda=form.querySelector(".input_actualizar");
@@ -62,15 +63,17 @@ function agregar_lista(){
       }
      
       let results=[]
+      let modelos_t=[];
       //Ciclo para añadir los elementos que incluyan lo que se escriba
       for (let index = 0; index < descripciones.length; index++) {
-         if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase())||modelos[index].toSring().toLowerCase().includes(busqueda.toLowerCase()) ){
+         if(descripciones[index].toLowerCase().includes(busqueda.toLowerCase())||modelos[index].toString().toLowerCase().includes(busqueda.toLowerCase()) ){
             results.push(descripciones[index])
-            
+            modelos_t.push(modelos[index])
          }
       }
       //eliminar datos de la lista
       document.getElementById("resultados").innerHTML='';
+      
    if(results.length>0){
       //ciclo para añadir a la lista el contenido
       for (let i = 0; i < results.length; i++) {
@@ -79,11 +82,13 @@ function agregar_lista(){
          //agregar al html el elemento lista junto con funcion de click para sobreescribir valor
          document.getElementById("resultados").appendChild(li).addEventListener("click",()=>{
             document.getElementById("adir_input").value=results[i];
+            modelo_elegido=modelos_t[i];
             document.getElementById("resultados").style.display="none";
             graficacion_obj= document.getElementById("adir_input").value
            // Se guarda el valor de el inventario seleccionado
             for (let i = 0; i < inventario_bases.length; i++) {
-               if(inventario_bases[i].DESCRIPCION_MATERIAL==graficacion_obj){
+               if(inventario_bases[i].DESCRIPCION_MATERIAL==graficacion_obj && inventario_bases[i].MODELO==modelo_elegido ){
+               // if(inventario_bases[i].DESCRIPCION_MATERIAL==graficacion_obj){
                   id_material=inventario_bases[i].ID_MATERIAL;
                   break;
                } 
@@ -315,11 +320,15 @@ let diccionario_defecto={ID_MES:0,PIEZAS_T_SALIDA:0,PIEZAS_T_ENTRADA:0,NUMERO_PI
       alert("Fechas no encontradas")
    }
    //Si el valor del mes es igual a 0 se escribe que pertenecen al mismo año
+   let texto="";
+   if (material!="Totales"){
+      texto= " Marca: "+modelo_elegido.substring(0,10) ;
+   }
    if (valor_mes_elegido-1==0){
-      titulo.children[0].textContent="Reportes de "+material.substring(0,15) + " del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido))+"-"+(12);
+      titulo.children[0].textContent="Reportes de "+ material.substring(0,15)+texto + " del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido))+"-"+(12);
 
    }else{
-      titulo.children[0].textContent="Reportes de "+material.substring(0,15) + " del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido+1))+"-"+(valor_mes_elegido-1);
+      titulo.children[0].textContent="Reportes de "+material.substring(0,15) + texto +  " del "+(valor_año_elegido)+"-"+(valor_mes_elegido)+ " a "+((valor_año_elegido+1))+"-"+(valor_mes_elegido-1);
    }
    //llamar la funcionalidad del grafico
         grafico(valor_año_elegido,material);
@@ -453,3 +462,10 @@ var boton_ayuda=document.querySelector(".ayuda_button");
     boton_ayuda.addEventListener("click",()=>{
       ayudaDialog.showModal();
    })
+
+
+//    SELECT CONCAT( tb_mes.YEAR,  tb_mes.MES, tb_mes.DIA) as meses,tb_usuario.NOMBRE_USUARIO,sum( tb_pedido_salida.PRECIO_PEDIDO) as PRECIO_PEDIDO, tb_pedido_salida.PROYECTO,COUNT(tb_pedido_salida.PROYECTO) as PROYECTO FROM 
+//    tb_pedido_salida 
+// INNER JOIN 
+//    tb_mes ON tb_pedido_salida.ID_MES = tb_mes.ID_MES INNER JOIN 
+//    tb_usuario ON tb_usuario.ID_USUARIO = tb_pedido_salida.ID_USUARIO  where concat(tb_mes.YEAR=2024 and tb_mes.MES>=6) OR 2025 and tb_mes.MES<6 GROUP BY tb_pedido_salida.ID_MES ORDER by CONCAT( tb_mes.YEAR,  tb_mes.MES, tb_mes.DIA);

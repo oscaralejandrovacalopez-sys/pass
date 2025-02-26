@@ -127,14 +127,17 @@
       <div class="Total_producto" style="width: 120px; margin-top: 10px; ">
         <label class="style_texto">Usuario con mayor flujo:</label>
     <div class="info_totales">
-        <label class="style_valor"></label>
+        <label class="style_mayor_flujo style_valor">
+
+        </label>
       </div>
       </div>
       <div class="Total_piezas" style="width: 120px; margin-top: 10px;">
+
         <label class="style_texto">Proyecto con mayor flujo:</label>
         <div class="info_totales">
      
-        <label class="Valor_piezas style_valor"></label>
+        <label class="Valor_proyecto style_valor"></label>
       </div>
       </div>
 
@@ -142,7 +145,7 @@
         <label class="Texto_valor style_texto">Valor de salidas de proyecto:</label>
         <div class="info_totales">
           <label class="style_valor">$</label >
-        <label class="Valor_valor style_valor"></label>
+        <label class="Valor_proyecto_salidas style_valor"></label>
       </div>
     </div>
       </div>
@@ -291,7 +294,7 @@
      </form>
    </dialog> 
 </div>
-<!-- <script src="./js/gestor_users.js"></script> -->
+<script src="./js/gestor_users.js"></script>
  <script>
     var fecha_fin=document.querySelector("#fecha_fin");
     var fecha_in=document.querySelector("#fecha_in");
@@ -315,3 +318,10 @@ console.log(fecha_fin_value);
 </script>
 </body>
 </html>
+<!-- WITH recursive fechas as (
+    select '2023-05-01' as fecha from tb_mes
+    UNION ALL
+    SELECT date_add(fecha,INTERVAL 1 day)
+    FROM fechas
+    WHERE fecha<'2025-02-28')
+    SELECT year(fecha) as año,month(fecha) as mes ,day(fecha)  as dia FROM fechas ORDER by fecha; -->

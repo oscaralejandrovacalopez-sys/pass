@@ -14,7 +14,7 @@ var usuarios_base=[];
 var total_piezas=0;
 var total_valor=0;
 var total_material=0;
-
+var info_temp=[];
 // Funcion para obtener los numeros separados por comas
 function separar_info(numero){
    
@@ -62,17 +62,17 @@ function agregar_lista(){
        let busqueda= document.getElementById("adir_input").value
        //No hacer nada cuando es vacio
        if (busqueda.trim()===""){
-         tabla.innerHTML="";
+         tabla.innerHTML=info_temp;
          let color_fila=true;
       
-         //    ciclo para añadir a la lista el contenido
-            for (let i = 0; i < inventario_bases.length; i++) {
+         // //    ciclo para añadir a la lista el contenido
+            // for (let i = 0; i < inventario_bases.length; i++) {
                
-                  //Inicializar la tabla
-               crear_Tabla(inventario_bases[i]);
-            }
+         //          //Inicializar la tabla
+         //       crear_Tabla(info_temp[i]);
+         //    }
             color_fila=true;
-            //Colorear tabla blanco y gris
+         //    //Colorear tabla blanco y gris
             colorear_tabla(color_fila);
           return;
        }else{
@@ -190,7 +190,8 @@ INNER JOIN
 console.log(respose)
 let color_fila=true;
 if (respose.length){
-    inventario_bases=respose
+    inventario_bases=respose;
+    
     for (let index = 0; index < respose.length; index++) {
        //meter todos los datos de los materiales dentro de un array
        descripciones.push(respose[index].DESCRIPCION_MATERIAL);
@@ -206,13 +207,15 @@ if (respose.length){
      //meter el resultado en un array
     descripciones.push(respose.DESCRIPCION_MATERIAL);
     modelos.push(respose.MODELO);
-    inventario_bases.push(respose)
+   
+    info_temp.push(respose)
       //Ir sumando segun el numero de piezas y su precio
     total_material++;
     total_piezas+=parseInt(respose.STOCK_ACTUAL);
     total_valor+=parseInt(calculo_total(respose.COSTO_UNITARIO,respose.STOCK_ACTUAL));
     crear_Tabla(respose)
  }
+ info_temp=tabla.innerHTML;
  // LLamar la funcion para colar los valores separados por comas en la vista
  document.querySelector(".Valor_material").textContent= separar_info(total_material.toString());
  document.querySelector(".Valor_piezas").textContent= separar_info(total_piezas.toString());
