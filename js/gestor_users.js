@@ -4,6 +4,8 @@ const barra= menu.querySelector(".barra_operaciones");
 var tabla=form.querySelector(".tabla_cuerpo");
 var tabla_en=form.querySelector(".tabla_cuerpo_entrada");
 var tabla_salidas=form.querySelector(".tabla_cuerpo_salidas");
+var tabla_inicial=document.createElement("tbody");
+tabla_inicial.className="tabla_cuerpo"
 
 const boton_añadir=form.querySelector(".añadirProduct");
 var descripciones=[];
@@ -147,6 +149,7 @@ if (respose.length){
     sum_rest(tabla.children.length-1);
     diccionario_nominas.push(respose.N_NOMINA)
  }
+ tabla_inicial.innerHTML=tabla.innerHTML;
  agregar_lista();
      })
  })
@@ -318,6 +321,14 @@ function agregar_lista(){
        let busqueda= document.getElementById("adir_input").value
        //No hacer nada cuando es vacio
        if (busqueda.trim()===""){
+        let t=document.createElement("tbody")
+            tabla.innerHTML=tabla_inicial.innerHTML;
+           console.log(tabla)
+            for (let i = 0; i < tabla.children.length; i++) {
+                
+             sum_rest(i);
+         
+          }
           return;
        }else{
        }
@@ -568,68 +579,132 @@ fetch("./php/verificar_sesion.php").then(data=>{
  //  document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
          })
 
-         fetch("./php/obtener_tabla.php", {
+         fetch("./php/grafica_proyectos.php", {
             method: "POST",
             headers: {
                 'Accept': 'application/json',
                 'Content-Type': 'application/json'
                 //mandar la query con la que queremos obtener los datos de la tabla
                },     
-             body: JSON.stringify({ ID_ADMIN:id,consulta:`
-                SELECT ID_USUARIO,tb_material.ID_MATERIAL,tb_material.DESCRIPCION_MATERIAL,CANTIDAD_SOLICITADA,PRECIO_PEDIDO,AREA_SOLICITANTE,LINEA,PROYECTO,CONCAT(tb_mes.YEAR, "-",tb_mes.MES,"-",tb_mes.DIA) AS FECHA 
-                 from tb_pedido_salida INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_salida.ID_MES INNER JOIN tb_material ON tb_material.ID_MATERIAL=tb_pedido_salida.ID_MATERIAL 
-      WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>=str_to_date("01-${fecha_inicio_value[1]}-${fecha_inicio_value[0]}",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("${fecha_fin_value[2]}-${fecha_fin_value[1]}-${fecha_fin_value[0]}",'%d-%m-%Y');
-   
-    `})
+             body: JSON.stringify({ ID_ADMIN:id,fechaIn:`'${fecha_inicio.value}'`,fechaFin:`'${fecha_final.value}'`})
         }).then(data=>{
             //descerealizar la promesa
            return data.json()
          }).then(respose=>{
+            console.log(respose)
+            let array_usuarios=[];
+            let array_usuarios_valor=[];
+            let array_proyectos=[];
+            let array_proyectos_valor=[];
+            let array_meses=[];
             if (respose.length){
-                usuarios_base=respose
+                // usuarios_base=respose
                 for (let index = 0; index < respose.length; index++) {
-                    total_salidas=total_salidas+parseFloat(respose[index].PRECIO_PEDIDO);
-                    console.log(total_salidas)
-                    
-               // console.log(`str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<str_to_date("26-1-2025",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("9-2-2023",'%d-%m-%Y')`)
-                    // diccionario_entradas[respose[index].ID_PEDIDO_SALIDA]=respose[index]
-                }
-                console.log("hola")
+            //         total_salidas=total_salidas+parseFloat(respose[index].PRECIO_PEDIDO);
+            //         console.log(total_salidas)
+            array_usuarios.push(respose[index].NOMBRE_USUARIO);
+             array_usuarios_valor.push(respose[index].PRECIO_PEDIDO);
+             array_proyectos.push(respose[index].PROYECTO);
+             array_proyectos_valor.push(respose[index].PRECIO_PROYECTO);
+             array_meses.push(respose[index].FECHA);
+            identificar_Tabla(respose[index])
+            //    // console.log(`str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<str_to_date("26-1-2025",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("9-2-2023",'%d-%m-%Y')`)
+            //         // diccionario_entradas[respose[index].ID_PEDIDO_SALIDA]=respose[index]
+                 }
+                 grafico(`${fecha_inicio.value}` ,array_usuarios,array_proyectos_valor,array_meses,array_usuarios_valor,array_proyectos);
+            //     // console.log("hola")
              }else{
-                usuarios_base.push(respose)
-                // diccionario_entradas[respose.ID_PEDIDO_SALIDA]=respose
-                total_salidas=respose.PRECIO_PEDIDO;
-             }
-             identificar_Tabla()
-            // console.log(diccionario_nominas)
-            //Seleccionar el material nuevo
-     document.querySelector(".Valor_valor").textContent= separar_info(parseInt(total_salidas).toString());
+    //             usuarios_base.push(respose)
+    //             // diccionario_entradas[respose.ID_PEDIDO_SALIDA]=respose
+    //             total_salidas=respose.PRECIO_PEDIDO;
+              }
+             
+    //          identificar_Tabla()
+    //         // console.log(diccionario_nominas)
+    //         //Seleccionar el material nuevo
+    //  document.querySelector(".Valor_valor").textContent= separar_info(parseInt(total_salidas).toString());
     //  document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
-         })
+          })
       
         })
-    function crear_tabla_info_salidas(tabla_in,mes){
+    function crear_tabla_info_salidas(tabla_in){
 
       var fila_a=`
-    <td id="${tabla_in.ID_MES}" class="id_material_ob">${mes}</td>
-    <td>${tabla_in.PIEZAS_T_SALIDA}</td>
-     <td>$ ${parseInt(tabla_in.VALOR_T_SALIDA) }</td>
-    <td>${tabla_in.PIEZAS_T_ENTRADA}</td>
-     <td>$ ${parseInt(tabla_in.VALOR_T_ENTRADA) }</td>
-    <td>${parseInt(tabla_in.NUMERO_PIEZAS)}</td>
-    <td>$ ${parseInt(tabla_in.VALOR_TOTAL) }</td>
+    <td class="id_material_ob">${tabla_in.FECHA}</td>
+    <td>${tabla_in.NOMBRE_USUARIO}</td>
+     <td>$ ${parseInt(tabla_in.PRECIO_PEDIDO) }</td>
+    <td>${tabla_in.PROYECTO}</td>
+     <td>$ ${parseInt(tabla_in.PRECIO_PROYECTO) }</td>
 `
 //Guardar el valor de salidas, entradas y stock
-console.log(tabla_in.VALOR_TOTAL)
-salidas.push(tabla_in.PIEZAS_T_SALIDA)
-entradas.push(tabla_in.PIEZAS_T_ENTRADA)
-Stock.push(tabla_in.NUMERO_PIEZAS)
 return fila_a;
 
     }
- function identificar_Tabla(lista_datos, mes){
+    function grafico(valor_año_elegido,array_usuarios,array_proyectos_valor,array_meses,array_usuarios_valor,array_proyectos){
+        let ctx = document.getElementById('grafica_entradas').getContext('2d');
+        //Se declara el grafico y se cargan los valores de entradas, salidas y stock
+         miGrafico = new Chart(ctx, {
+           // type: 'bar',
+           type: 'bar',
+            data: 
+           {
+               labels:array_meses,
+     datasets: [{
+     label: 'Usuarios con mas salidas',
+     data: array_usuarios_valor,
+     fill: false,
+     borderColor: 'rgb(75, 192, 192)',
+     backgroundColor:'rgb(215, 77, 77)' ,
+     order: 1,
+     tension: 0.1}
+    ,{
+     label: 'Salidas de proyecto',
+     data: array_proyectos_valor,
+     fill: false,
+     borderColor: 'rgb(192, 167, 75)',
+     backgroundColor:'rgb(121, 239, 239)' ,
+     order:1,
+     tension: 0.1}
+    //  ,{
+    //    label: 'Stock',
+    //  //   backgroundColor:'rgb(52, 216, 49)' ,
+    //    data: array_proyectos,
+    //    fill: true,
+    //    borderColor: 'rgb(52, 216, 49)',
+    //    borderDash: [5, 5],
+    //    type: 'line',
+    //    order: 0,
+    //    tension: 0.1}
+     ]
+            },
+           options: {
+               scales: {
+                   y: {
+                       beginAtZero: true
+                   }
+               },
+               plugins: {
+                 title: {
+                   display: true,
+                   text:("Entradas/Salidas desde:"),
+                 },
+                 tooltip:{
+                    Callbacks:{
+  title:"lllll"
+                 }
+                    // dataset:array_usuarios,
+                    // title:"lllll"
+                    // label: "",
+                 }
+               }
+           
+     
+           }
+       });
+     }
+ function identificar_Tabla(lista_datos){
        var añadir=document.createElement("tr");
-       tabla_salidas.innerHTML=crear_tabla_info_salidas(lista_datos,mes);
+       tabla_salidas.innerHTML=crear_tabla_info_salidas(lista_datos);
        tabla_salidas.append(añadir);
    }
 
