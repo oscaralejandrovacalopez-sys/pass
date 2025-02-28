@@ -124,10 +124,11 @@
             <input type="date" id="fecha_fin" name="fecha_final" value="2025-01-23">
           </div>
         </div>
-      <div class="Total_producto" style="width: 120px; margin-top: 10px; ">
+
+      <div class="Total_producto" style="width: 165px; margin-top: 10px; ">
         <label class="style_texto">Usuario con mayor flujo:</label>
     <div class="info_totales">
-        <label class="style_mayor_flujo style_valor">
+        <label class="style_mayor_flujo style_valor" id="flujo_user">
 
         </label>
       </div>
@@ -137,15 +138,21 @@
         <label class="style_texto">Proyecto con mayor flujo:</label>
         <div class="info_totales">
      
-        <label class="Valor_proyecto style_valor"></label>
+        <label class="Valor_proyecto style_valor" id="flujo_proyecto"></label>
+      </div>
+      </div>
+      <div class="Total_producto" style="width: 100px; margin-top: 10px; ">
+        <label class="Texto_material style_texto">Periodo con mayor flujo</label>
+        <div class="info_totales">
+        <label class="Valor_material style_valor"></label>
       </div>
       </div>
 
-      <div class="Total_valor" style="width: 120px; margin-top: 10px; ">
-        <label class="Texto_valor style_texto">Valor de salidas de proyecto:</label>
+      <div class="Total_valor" style="width: 160px; margin-top: 10px; ">
+        <label class="Texto_valor style_texto">Valor de proyecto m. flujo:</label>
         <div class="info_totales">
           <label class="style_valor">$</label >
-        <label class="Valor_proyecto_salidas style_valor"></label>
+        <label class="Valor_proyecto_salidas style_valor" id="salidas_flujo"></label>
       </div>
     </div>
       </div>
@@ -172,20 +179,20 @@
         <div class="grafica" id="grafica_id">
           <canvas id="grafica_entradas" width="500px" height="400px" style="max-width: 600px; max-height: 400px;"></canvas>
         </div>
+        
 
 
+      </div>
+      <div class="valores_globales" id="valores_gl">
+        <div class="grafica_proyectos" id="grafica_id_proyectos">
+          <canvas id="grafica_salidas" width="950px" height="500px" style="max-width: 100%;  max-height: 500px;"></canvas>
+        </div>
       </div>
     <div class="buscador">
       <div class="input_busqueda" style="margin-bottom: 0; min-height: 20px;" >
       <input type="text"id="adir_input" autocomplete="off" class="input_actualizar" placeholder="Escriba el numero de nomina"  >
      
       <ul id="resultados" class="resultados_busqueda"></ul>
-    </div>
-    <div class="Total_producto" style="width: 100px; margin-top: 10px; ">
-      <label class="Texto_material style_texto">Periodo</label>
-      <div class="info_totales">
-      <label class="Valor_material style_valor"></label>
-    </div>
     </div>
     <div class="Total_piezas" style="width: 100px; margin-top: 10px;">
       <label class="Texto_piezas style_texto">Entradas T. </label>
@@ -295,22 +302,7 @@
    </dialog> 
 </div>
 <script src="./js/gestor_users.js"></script>
- <script>
-    var fecha_fin=document.querySelector("#fecha_fin");
-    var fecha_in=document.querySelector("#fecha_in");
-fecha_fin_value=fecha_fin.value.split("-");
-fecha_in_value=fecha_in.value.split("-");
-var año_fin=fecha_fin_value[0]; 
-var mes_fin=fecha_fin_value[1]; 
-var dia_fin=fecha_fin_value[2]; 
-var año_in=fecha_in_value[0]; 
-var mes_in=fecha_in_value[1]; 
-var dia_in=fecha_in_value[2]; 
-console.log(fecha_fin_value);
-`     SELECT ID_USUARIO,tb_material.ID_MATERIAL,tb_material.DESCRIPCION_MATERIAL,CANTIDAD_SOLICITADA,PRECIO_PEDIDO,AREA_SOLICITANTE,LINEA,PROYECTO,CONCAT(tb_mes.YEAR, "-",tb_mes.MES,"-",tb_mes.DIA) AS FECHA from tb_pedido_salida INNER JOIN tb_mes on 
-            tb_mes.ID_MES=tb_pedido_salida.ID_MES INNER JOIN tb_material ON tb_material.ID_MATERIAL=tb_pedido_salida.ID_MATERIAL WHERE concat(tb_mes.YEAR>=${año_in} and tb_mes.MES>=${mes_in}) and concat(tb_mes.YEAR<=${año_fin} and tb_mes.MES<=${mes_fin});
-   `
- </script>
+
 <script src="./js/chart.js">
 
 

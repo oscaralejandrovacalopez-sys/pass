@@ -29,8 +29,6 @@ fecha_final.value=dates.toISOString().substring(0,10);
 fecha_inicio.value=new Date(año,-1,1).toISOString().substring(0,10);
 
 
-document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
-
 // Funcion para obtener los numeros separados por comas
 function separar_info(numero){
    
@@ -485,6 +483,8 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
       cancelButton_añadir.blur();
       añadirDialog.close();
     });
+var fecha_fin_value=fecha_final.value.split("-");
+      var fecha_inicio_value=fecha_inicio.value.split("-");
 
 fetch("./php/verificar_sesion.php").then(data=>{
     if (data.redirected){
@@ -508,7 +508,8 @@ fetch("./php/verificar_sesion.php").then(data=>{
            },     
          body: JSON.stringify({ ID_ADMIN:id,consulta:false,actualizar:`
           SELECT SUM(VALOR_UNITARIO_ENTRADA) AS VALOR_UNITARIO_ENTRADA FROM tb_pedido_entrada INNER JOIN tb_mes on 
-            tb_mes.ID_MES=tb_pedido_entrada.ID_MES WHERE tb_mes.YEAR=${año} and tb_mes.MES=${mes} ;
+            tb_mes.ID_MES=tb_pedido_entrada.ID_MES WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>=str_to_date("01-${fecha_inicio_value[1]}-${fecha_inicio_value[0]}",'%d-%m-%Y') 
+            and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("${fecha_fin_value[2]}-${fecha_fin_value[1]}-${fecha_fin_value[0]}",'%d-%m-%Y');
 `})
     }).then(data=>{
         //descerealizar la promesa
@@ -517,6 +518,7 @@ fetch("./php/verificar_sesion.php").then(data=>{
         //Seleccionar el material nuevo
        document.querySelector(".Valor_piezas").textContent="$ " + separar_info(parseInt(respose.VALOR_UNITARIO_ENTRADA).toString());
 //  document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
+
      })
     
     })
@@ -534,8 +536,7 @@ fetch("./php/verificar_sesion.php").then(data=>{
        
      
      }).then(id=>{
-      let fecha_fin_value=fecha_final.value.split("-");
-      let fecha_inicio_value=fecha_inicio.value.split("-");
+      
       console.log(fecha_inicio_value,fecha_fin_value);
       // WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("01-${fecha_inicio_value[1]}-${fecha_inicio_value[0]}",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("${fecha_fin_value[2]}-${fecha_fin_value[1]}-${fecha_fin_value[0]}",'%d-%m-%Y');
       // WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("01-03-2025",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("01-06-2024",'%d-%m-%Y');
@@ -551,7 +552,9 @@ fetch("./php/verificar_sesion.php").then(data=>{
           body: JSON.stringify({ ID_ADMIN:id,consulta:`
              SELECT ID_USUARIO,tb_material.ID_MATERIAL,tb_material.DESCRIPCION_MATERIAL,CANTIDAD_SOLICITADA,PRECIO_PEDIDO,AREA_SOLICITANTE,LINEA,PROYECTO,CONCAT(tb_mes.YEAR, "-",tb_mes.MES,"-",tb_mes.DIA) AS FECHA 
               from tb_pedido_salida INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_salida.ID_MES INNER JOIN tb_material ON tb_material.ID_MATERIAL=tb_pedido_salida.ID_MATERIAL 
-   WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>=str_to_date("01-${fecha_inicio_value[1]}-${fecha_inicio_value[0]}",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("${fecha_fin_value[2]}-${fecha_fin_value[1]}-${fecha_fin_value[0]}",'%d-%m-%Y');
+   WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>=str_to_date("01-${fecha_inicio_value[1]}-${fecha_inicio_value[0]}",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("${fecha_fin_value[2]}-${fecha_fin_value[1]}-${fecha_fin_value[0]}",'%d-%m-%Y')
+   ORDER BY 
+   ;
 
  `})
      }).then(data=>{
@@ -597,34 +600,135 @@ fetch("./php/verificar_sesion.php").then(data=>{
             let array_proyectos=[];
             let array_proyectos_valor=[];
             let array_meses=[];
+            let diccionario_datos_encabezado={};
+            let precio_pedido_in=-1;
+            let precio_proyecto_in=-1;
+           
+
             if (respose.length){
                 // usuarios_base=respose
                 for (let index = 0; index < respose.length; index++) {
-            //         total_salidas=total_salidas+parseFloat(respose[index].PRECIO_PEDIDO);
-            //         console.log(total_salidas)
             array_usuarios.push(respose[index].NOMBRE_USUARIO);
              array_usuarios_valor.push(respose[index].PRECIO_PEDIDO);
              array_proyectos.push(respose[index].PROYECTO);
              array_proyectos_valor.push(respose[index].PRECIO_PROYECTO);
              array_meses.push(respose[index].FECHA);
-            identificar_Tabla(respose[index])
-            //    // console.log(`str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<str_to_date("26-1-2025",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("9-2-2023",'%d-%m-%Y')`)
-            //         // diccionario_entradas[respose[index].ID_PEDIDO_SALIDA]=respose[index]
-                 }
-                 grafico(`${fecha_inicio.value}` ,array_usuarios,array_proyectos_valor,array_meses,array_usuarios_valor,array_proyectos);
-            //     // console.log("hola")
+             if(precio_proyecto_in< respose[index].PRECIO_PROYECTO){
+                diccionario_datos_encabezado["flujo_proyecto"]=respose[index].PROYECTO;
+                diccionario_datos_encabezado["valor_project"]=respose[index].PRECIO_PROYECTO;
+                diccionario_datos_encabezado["Fecha_flujo"]=respose[index].FECHA;
+                precio_pedido_in= respose[index].PRECIO_PROYECTO;
              }else{
-    //             usuarios_base.push(respose)
-    //             // diccionario_entradas[respose.ID_PEDIDO_SALIDA]=respose
-    //             total_salidas=respose.PRECIO_PEDIDO;
+
+             }
+             if(precio_pedido_in< respose[index].PRECIO_PEDIDO){
+                diccionario_datos_encabezado["flujo_user"]=respose[index].NOMBRE_USUARIO;
+                precio_pedido_in= respose[index].PRECIO_PEDIDO
+             }else{
+
+             }
+            identificar_Tabla(respose[index])
+                    
+                 }
+                 document.getElementById("flujo_user").textContent=diccionario_datos_encabezado["flujo_user"];
+                 document.getElementById("flujo_proyecto").textContent=diccionario_datos_encabezado["flujo_proyecto"];
+                 document.getElementById("salidas_flujo").textContent=diccionario_datos_encabezado["valor_project"];
+                 document.querySelector(".Valor_material").textContent=diccionario_datos_encabezado["Fecha_flujo"] ;
+
+                 grafico(`${fecha_inicio.value}` ,array_proyectos_valor,array_meses,array_usuarios_valor);
+             }else{
+                alert("No hay proyectos en esta fecha");
               }
              
-    //          identificar_Tabla()
-    //         // console.log(diccionario_nominas)
-    //         //Seleccionar el material nuevo
-    //  document.querySelector(".Valor_valor").textContent= separar_info(parseInt(total_salidas).toString());
-    //  document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
           })
+
+          
+   
+            fetch("./php/grafica_todos_proyect.php", {
+               method: "POST",
+               headers: {
+                   'Accept': 'application/json',
+                   'Content-Type': 'application/json'
+                   //mandar la query con la que queremos obtener los datos de la tabla
+                  },     
+                body: JSON.stringify({ ID_ADMIN:id,fechaIn:`'${fecha_inicio.value}'`,fechaFin:`'${fecha_final.value}'`})
+           }).then(data=>{
+               //descerealizar la promesa
+              return data.json()
+            }).then(respose=>{
+               if (respose.length){
+                   // usuarios_base=respose
+                   console.log(respose);
+                //    for (let index = 0; index < respose.length; index++) {
+                        
+                //     }
+                    // grafico(`${fecha_inicio.value}` ,array_usuarios,array_proyectos_valor,array_meses,array_usuarios_valor,array_proyectos);
+                }else{
+                    console.log(respose);
+                    if (!respose){
+                        alert("No hay proyectos en esta fecha");
+                    }
+                    else{
+                       console.log(Object.keys(respose));
+                    //     console.log(Object.keys(Object.values(respose)[0]).length);
+                     let dataset=[];
+                     let colores=["#1869bf","#d84b4b","#939393","#04305f","#d6b269","#98d166","#66d198","#a266d1","#d166ab"];
+                     let diccionario_proyectos={};
+                     let keys_fechas=Object.keys(respose);
+                     let keys_proyectos= Object.keys(Object.values(respose)[0]);
+                     for (let i = 0; i < keys_fechas.length; i++) {
+                        // console.log(keys_fechas[i])
+                   
+                        for (let index = 0; index < keys_proyectos.length; index++) {
+                            // console.log(index)
+                            if (diccionario_proyectos[keys_proyectos[index]]){
+                                let temp=diccionario_proyectos[keys_proyectos[index]];
+                                console.log(respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"]);
+                                if (respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"] == null){
+                                    console.log("hola")
+                                    temp.push(1);
+                                }else
+                                {
+                                    temp.push(parseFloat(respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"]))
+
+                                }
+                                diccionario_proyectos[keys_proyectos[index]]=temp;
+                            }else{
+                                // console.log(respose[keys_fechas][keys_proyectos],keys_fechas)
+                                // console.log(respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"]);
+                                if (respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"] == null){
+                                    diccionario_proyectos[keys_proyectos[index]]=[1]
+                                }else{
+                                    diccionario_proyectos[keys_proyectos[index]]=[parseFloat(respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"])]
+
+                                }
+                            }
+                            
+                        }
+                     }
+                     console.log(diccionario_proyectos)
+                     for (let index = 0; index <keys_proyectos.length; index++) {
+                           dataset.push({
+                            label: keys_proyectos[index],
+                            data: Object.values(diccionario_proyectos)[index],
+                            // data:[1,2,2,3,4],
+                            // fill: false,
+                          
+                            borderColor: colores[index],
+                             backgroundColor:colores[index],
+                            // type: 'line',
+                            // order: 1,
+                            // tension: 0.1
+                        })
+                             
+                        }
+                        grafico_proyectos(keys_fechas,dataset);
+                        // Audi, thunder mx, ford, volkswagen, Dpt. de ingenieria, metrologia, Gerencia, otros;
+                    }
+                   
+                 }
+                
+             })
       
         })
     function crear_tabla_info_salidas(tabla_in){
@@ -640,7 +744,7 @@ fetch("./php/verificar_sesion.php").then(data=>{
 return fila_a;
 
     }
-    function grafico(valor_año_elegido,array_usuarios,array_proyectos_valor,array_meses,array_usuarios_valor,array_proyectos){
+    function grafico(valor_año_elegido,array_proyectos_valor,array_meses,array_usuarios_valor){
         let ctx = document.getElementById('grafica_entradas').getContext('2d');
         //Se declara el grafico y se cargan los valores de entradas, salidas y stock
          miGrafico = new Chart(ctx, {
@@ -665,16 +769,6 @@ return fila_a;
      backgroundColor:'rgb(121, 239, 239)' ,
      order:1,
      tension: 0.1}
-    //  ,{
-    //    label: 'Stock',
-    //  //   backgroundColor:'rgb(52, 216, 49)' ,
-    //    data: array_proyectos,
-    //    fill: true,
-    //    borderColor: 'rgb(52, 216, 49)',
-    //    borderDash: [5, 5],
-    //    type: 'line',
-    //    order: 0,
-    //    tension: 0.1}
      ]
             },
            options: {
@@ -688,17 +782,43 @@ return fila_a;
                    display: true,
                    text:("Entradas/Salidas desde:"),
                  },
-                 tooltip:{
-                    Callbacks:{
-  title:"lllll"
-                 }
-                    // dataset:array_usuarios,
-                    // title:"lllll"
-                    // label: "",
-                 }
                }
-           
-     
+           }
+       });
+     }
+    
+
+
+     function grafico_proyectos(labels_fecha,datas){
+        let ctx = document.getElementById('grafica_salidas').getContext('2d');
+        //Se declara el grafico y se cargan los valores de entradas, salidas y stock
+         miGrafico_pro = new Chart(ctx, {
+           // type: 'bar',
+           type: 'line',
+            data:  {  // console.log(Object.keys(Object.values(respose)[0])[0]);
+                labels:labels_fecha,
+                datasets:datas
+            }
+            ,
+           options: {
+            responsive: true,
+            //    scales: {
+                 
+            //    },
+               plugins: {
+                legend: {
+                position: 'top'
+                
+                  },
+                 title: {
+                   display: true,
+                   text:"Salidas de todos los proyectos:",
+                   
+                    font: {
+                        size: 16 
+                
+                 },
+               }}
            }
        });
      }
