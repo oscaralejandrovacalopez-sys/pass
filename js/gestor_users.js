@@ -6,8 +6,11 @@ var tabla_en=form.querySelector(".tabla_cuerpo_entrada");
 var tabla_salidas=form.querySelector(".tabla_cuerpo_salidas");
 var tabla_inicial=document.createElement("tbody");
 tabla_inicial.className="tabla_cuerpo";
+// Variable de las graficas
 var miGrafico;
 var miGrafico_pro;
+
+
 
 const boton_añadir=form.querySelector(".añadirProduct");
 var descripciones=[];
@@ -137,19 +140,26 @@ fetch("./php/verificar_sesion.php", {
      }).then(respose=>{
         //si es array se hace con ciclo y si no, solo se llama la primera
 console.log(respose)
+// Si hay respuesta se crea la tabla y 
 if (respose.length){
     inventario_bases=respose
     for (let index = 0; index < respose.length; index++) {
+        // Se llama la funcion para crear la tabla
        crear_Tabla(respose[index])
+       // añadir la funcionalidad del boton y permitir que se muestren los datos
        sum_rest(tabla.children.length-1);
        diccionario_nominas.push(respose[index].N_NOMINA)
     }
  }else{
+     // Se llama la funcion para crear la tabla
     crear_Tabla(respose)
+       // añadir la funcionalidad del boton y permitir que se muestren los datos
     sum_rest(tabla.children.length-1);
     diccionario_nominas.push(respose.N_NOMINA)
  }
+ // Guardar el estado inicial de la tabla de los usuarios
  tabla_inicial.innerHTML=tabla.innerHTML;
+ // Funcionalidad para las graficas
  agregar_lista();
      })
  })
@@ -176,19 +186,16 @@ menu.addEventListener("click",()=>{
    if (event.target!=imagen_menu){
         barra.style.display="none"
    }
-
 }
+//Cuando se llega a la pagina mediante el retorno se regresa al index
 window.addEventListener('pageshow', (event) => {
     if (event.persisted || localStorage.length === 0) {
         window.location.href = 'index.html';
     }})
 
 const nuevo_user=document.querySelector(".nuevo_user");
-
-
 var nuevo_p =document.querySelector(".nuevo_user");
 var modal = document.getElementById("Entrada_form");
-
 
 // span que cierra el modal
 var span = document.getElementsByClassName("close")[0];
@@ -223,11 +230,10 @@ if (event.target!=imagen_menu){
 var updateButton_nuevo = document.getElementById("anadir_nuevo");
    var cancelButton_nuevo = document.getElementById("cancel_nuevo");
    var form_sel=document.querySelector(".modal-content");
+   //Obtener todos los campos que contengan el atributto required
    const campos_req=form.querySelectorAll('[required]')
    
 // Boton que abre el modar
-
-  
     updateButton_nuevo.addEventListener("click", async function (event) {
       // Se pierde el focus
       updateButton_nuevo.blur()
@@ -252,8 +258,6 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
         {   
             return data.json()
         }
-       
-     
      }).then(id=>{
         //insertar el material nuevo
         fetch("./php/subir_datos.php", {
@@ -325,7 +329,7 @@ function agregar_lista(){
             tabla.innerHTML=tabla_inicial.innerHTML;
            console.log(tabla)
             for (let i = 0; i < tabla.children.length; i++) {
-                
+                // llamar la funcion para generar la lista de las salidas
              sum_rest(i);
          
           }
@@ -349,6 +353,7 @@ function agregar_lista(){
        for (let i = 0; i < results.length; i++) {
              //Inicializar la tabla
           crear_Tabla(results[i]);
+          // Funcion para obtener los datos de la salida
           sum_rest(tabla.children.length-1);
       
        }
@@ -358,14 +363,14 @@ function agregar_lista(){
     }
     })
     
- }
-
-
+ }  
+    //Funcionalidad de cancelar la subida de usuarios
       cancelButton_nuevo.addEventListener("click", function () {
         document.querySelector(".modal-content").reset();
         modal.style.display = "none";
       });
 
+      //funcion para eliminar usuarios
       async function eliminar_usuario(numero){
         await fetch("./php/verificar_sesion.php").then(data=>{
                if (data.redirected){
@@ -398,10 +403,9 @@ function agregar_lista(){
             console.log(respose)})
           
                 })   
-
-
        }
        var filas_del;
+       // Funcion para añadir los datos de las salidas 
       function sum_rest(index){
       
         let fila=tabla.children[index];
@@ -409,13 +413,16 @@ function agregar_lista(){
         //Cambiar el valor del input
         var btn_añadir=fila.querySelector(".button_mas");
 
-        
+        // Evento click de la salida
+
         btn_añadir.addEventListener("click",()=>{
             tabla_en.innerHTML="";
         let nombre=fila.children[1].textContent
-console.log(usuarios_base)
+        console.log(usuarios_base)
+        // Filtrado de salidas, segun usuario seleccionado
         let salidas_users=usuarios_base.filter(user => user.ID_USUARIO === parseInt(fila.children[0].id))
         console.log(salidas_users)
+        // Ciclo para añadir filas a la tabla
         for (let index = 0; index < salidas_users.length; index++) {
 
             let añadir=document.createElement("tr");
@@ -443,6 +450,7 @@ console.log(usuarios_base)
        let color_fila=true;
         //Colorear tabla blanco y gris
         colorear_tabla(tabla_en,color_fila)
+        // Moverse hast el final del documento 
         window.scrollTo(0,document.body.scrollHeight);
         
        
@@ -454,22 +462,26 @@ console.log(usuarios_base)
       añadirDialog.showModal();
         })
         let color_fila=true;
+        // Colorear la tabla de blanco y de gris
         colorear_tabla(tabla,color_fila)
 }
 
 var cancelButton_añadir = document.getElementById("cancel_anadir");
    var añadirDialog = document.getElementById("añadirDialog");
    var reporteButton = document.getElementById("conf_Prod");
-
+// evento para eliminar usuario
    reporteButton.addEventListener("click",()=>{
     //Quitar el focus
     reporteButton.blur()
   
             // Se transforma el valor segun la moneda elegida
           try{
+                // Seleccion del id del usser por fila seleccionada
                 let numero=filas_del.querySelector(".id_user").id;
+                // Funcion para llamar eliminar al usuario
                 eliminar_usuario(numero)
                 alert("Usuario eliminado correctamente");
+                //Recargar la pagina
                 location.reload()
                 filas_del.remove() 
           }
@@ -486,10 +498,10 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
       añadirDialog.close();
     });
 
-
+//Funcion para crear todas las tablas
       function inicializar_tablas(){
         tabla_en.innerHTML="";
-    
+    // Obtener los valores de los dos campos de fecha
         var fecha_fin_value=fecha_final.value.split("-");
       var fecha_inicio_value=fecha_inicio.value.split("-");
         fetch("./php/verificar_sesion.php").then(data=>{
@@ -524,12 +536,11 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
                 //Seleccionar el material nuevo
                 if(respose.VALOR_UNITARIO_ENTRADA){
                     console.log("hola")
+                    //Guardar el dato obtenido en una variabke
                     document.querySelector(".Valor_piezas").textContent="$ " + separar_info(parseInt(respose.VALOR_UNITARIO_ENTRADA).toString());             
                 }else{
                     document.querySelector(".Valor_piezas").textContent="";
                 }
-
-        //  document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
         
              })
             
@@ -550,9 +561,6 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
              }).then(id=>{
               
               console.log(fecha_inicio_value,fecha_fin_value);
-              // WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("01-${fecha_inicio_value[1]}-${fecha_inicio_value[0]}",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("${fecha_fin_value[2]}-${fecha_fin_value[1]}-${fecha_fin_value[0]}",'%d-%m-%Y');
-              // WHERE str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<=str_to_date("01-03-2025",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("01-06-2024",'%d-%m-%Y');
-        
                 //insertar el material nuevo
                 fetch("./php/obtener_tabla.php", {
                  method: "POST",
@@ -575,8 +583,10 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
               }).then(respose=>{
                 total_salidas=0;
                  if (respose.length){
+                    // Si hay respose.legth
                      usuarios_base=respose
                      for (let index = 0; index < respose.length; index++) {
+                        // por cada dato dentro de la respuesta se obtiene el precio del pedido. y se colococa el total de las salidas
                          total_salidas=total_salidas+parseFloat(respose[index].PRECIO_PEDIDO);
                          console.log(total_salidas)
                          document.querySelector(".Valor_valor").textContent= separar_info(parseInt(total_salidas).toString());
@@ -610,10 +620,13 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
                 }).then(data=>{
                     //descerealizar la promesa
                    return data.json()
+                //Si hay un grafico ya creado, se elimina el objeto
                  }).then(respose=>{
                     if ( miGrafico ) {
                         miGrafico.destroy();
-                    }
+                    
+                }
+                //Variales locales para guardar la subida de datos
                     console.log(respose)
                     let array_usuarios=[];
                     let array_usuarios_valor=[];

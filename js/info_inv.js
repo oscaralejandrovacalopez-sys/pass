@@ -64,15 +64,8 @@ function agregar_lista(){
        if (busqueda.trim()===""){
          tabla.innerHTML=info_temp;
          let color_fila=true;
-      
-         // //    ciclo para añadir a la lista el contenido
-            // for (let i = 0; i < inventario_bases.length; i++) {
-               
-         //          //Inicializar la tabla
-         //       crear_Tabla(info_temp[i]);
-         //    }
             color_fila=true;
-         //    //Colorear tabla blanco y gris
+       //Colorear tabla blanco y gris
             colorear_tabla(color_fila);
           return;
        }else{
@@ -263,18 +256,21 @@ function color_aviso(fila,index){
    if (event.target!=imagen_menu){
         barra.style.display="none"
    }
-
 }
+// Si se llega mediante otra pagina, desde adelante se reinicia
 window.addEventListener('pageshow', (event) => {
     if (event.persisted || localStorage.length === 0) {
         window.location.href = 'index.html';
     }})
-var boton_ayuda=document.querySelector(".ayuda_button");
+    // Boton para ayuda
+   var boton_ayuda=document.querySelector(".ayuda_button");
     var ayudaDialog = document.getElementById("ayuda_dialog");
     boton_ayuda.addEventListener("click",()=>{
+      //enseñar el modal de ayuda
       ayudaDialog.showModal();
    })
 
+   //Cerrar el cuadro de ayuda
    window.onclick = function(event) {
       if (event.target == ayudaDialog) {
       // añadirDialog.close();
