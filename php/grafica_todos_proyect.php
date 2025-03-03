@@ -43,7 +43,12 @@ include "conexion.php";
     }
     $lista_array[$TEMP_FECHAS]=$lista_completa;
 }
-echo json_encode($lista_array);
+if ($lista_array){
+    echo json_encode($lista_array);
+}else{
+    echo json_encode(false);
+}
+
 }else{
      echo json_encode(false);
 }
