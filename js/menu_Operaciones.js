@@ -24,9 +24,9 @@ function crear_Tabla(tabla_in){
     <td>${tabla_in.MODELO}</td>
     <td>Est ${tabla_in.NUMERO_ESTANTE} / ${tabla_in.LETRA_ESTANTE}${tabla_in.NIVEL_ESTANTE}</td>
     <td>${tabla_in.STOCK_ACTUAL}</td>
-    <td> <input type="text" class="inputs_datos" placeholder="Ingrese la linea" id="" ></td>
-             <td> <input type="text"  class="inputs_datos" placeholder="Ingrese el proyecto"></td>
-             <td> <input type="text"  class="inputs_datos" placeholder="Ingrese el area"></td>
+    <td> <input type="text" class="inputs_datos" placeholder="Ingrese la linea" id="" autocomplete="on" ></td>
+             <td> <input type="text"  class="inputs_datos" placeholder="Ingrese el proyecto" autocomplete="on"></td>
+             <td> <input type="text"  class="inputs_datos" placeholder="Ingrese el area" autocomplete="on"></td>
              <td class="Unidades" id="1">
                  <button class="button_menos">
                      <p>-</p>
@@ -431,6 +431,9 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
           inventario_bases[id_fila].STOCK_ACTUAL=((inventario_bases[id_fila].STOCK_ACTUAL)-valor_unidades)
           inventario_bases[id_fila].STOCK_ACTUAL.toFixed(2);
             //Subir la salida de los datos y actualizar el producto
+            let mayuscula=texto[5].children[0].value;
+            let mayuscula2=texto[6].children[0].value;
+            let mayuscula3=texto[7].children[0].value;
           await  fetch("./php/subir_datos.php", {
                 method: "POST",
                 headers: {
@@ -440,7 +443,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                  body: JSON.stringify({ ID_ADMIN:id,consulta:`
                   INSERT INTO tb_pedido_salida(ID_ADMIN,ID_USUARIO, ID_MATERIAL, ID_MES, CANTIDAD_SOLICITADA, PRECIO_PEDIDO,
                    AREA_SOLICITANTE, LINEA, PROYECTO) VALUES (${id},${usuarios_base[i].ID_USUARIO},${inventario_bases[id_fila].ID_MATERIAL},
-                   :a,${valor_unidades}, ${inventario_bases[id_fila].COSTO_UNITARIO*valor_unidades},'${texto[7].children[0].value}','${texto[5].children[0].value}','${texto[6].children[0].value}')
+                   :a,${valor_unidades}, ${inventario_bases[id_fila].COSTO_UNITARIO*valor_unidades},'${mayuscula3.toUpperCase()}','${mayuscula.toUpperCase()}','${mayuscula2.toUpperCase()}')
         `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila].ID_MATERIAL};
         `})
             })

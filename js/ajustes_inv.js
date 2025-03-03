@@ -204,23 +204,23 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
               `,`UPDATE tb_material SET STOCK_ACTUAL=${valor_real} WHERE ID_MATERIAL=${inventario_bases[indice].ID_MATERIAL};
               `)
                   //Subir la salida de los datos y actualizar el producto
-         //          await fetch("./php/subir_datos.php", {
-         //              method: "POST",
-         //              headers: {
-         //                  'Accept': 'application/json',
-         //                  'Content-Type': 'application/json'
-         //                 },     
-         //               body: JSON.stringify({ ID_ADMIN:id,consulta:`
-         //                INSERT INTO tb_ajuste_inv(ID_ADMIN, ID_MATERIAL, ID_MES, CANTIDAD_AJUSTE, OBSERVACIONES_AJUSTE,
-         //                MOVIMIENTO, VALOR_REAL, VALOR_GUARDADO,DESFACE_CASH) VALUES (${id},${inventario_bases[indice].ID_MATERIAL},
-         //                 :a,${valor_unidades},'${form.querySelector(".observaciones").value}','${movimiento}',${valor_real},${valor_guardado},${valor_cash});
-         //      `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${valor_real} WHERE ID_MATERIAL=${inventario_bases[indice].ID_MATERIAL};
-         //      `})
+                  await fetch("./php/subir_datos.php", {
+                      method: "POST",
+                      headers: {
+                          'Accept': 'application/json',
+                          'Content-Type': 'application/json'
+                         },     
+                       body: JSON.stringify({ ID_ADMIN:id,consulta:`
+                        INSERT INTO tb_ajuste_inv(ID_ADMIN, ID_MATERIAL, ID_MES, CANTIDAD_AJUSTE, OBSERVACIONES_AJUSTE,
+                        MOVIMIENTO, VALOR_REAL, VALOR_GUARDADO,DESFACE_CASH) VALUES (${id},${inventario_bases[indice].ID_MATERIAL},
+                         :a,${valor_unidades},'${form.querySelector(".observaciones").value}','${movimiento}',${valor_real},${valor_guardado},${valor_cash});
+              `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${valor_real} WHERE ID_MATERIAL=${inventario_bases[indice].ID_MATERIAL};
+              `})
          
-         //          })
-         //          window.alert("Ajuste realizado exitosamente");
-         //          document.getElementById("adir_input").value="";
-         //          document.querySelector(".observaciones").value="";
+                  })
+                  window.alert("Ajuste realizado exitosamente");
+                  document.getElementById("adir_input").value="";
+                  document.querySelector(".observaciones").value="";
 
                })
              
