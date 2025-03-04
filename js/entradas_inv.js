@@ -358,6 +358,7 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
       let valor_unidades=texto[8].querySelector(".numero_unidad").value;
       valor_unidades=parseFloat(valor_unidades)
       let id_fila=parseInt(filas.querySelector(".id_material_ob").id);
+      // Se selecciona el id de la fila, dividiendo entre 1 millon
       id_fila=id_fila % 1000000;
       let moneda_material=filas.querySelector(".valores_moneda").selectedOptions[0].textContent;
       let valor_unitario_selec=parseFloat(texto[6].children[0].value);
@@ -390,12 +391,12 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
   //Se hace una media del valor unitario con el nuevo
    let Costo_guardado=parseFloat(inventario_bases[id_fila].COSTO_UNITARIO);
    if (valor_unitario_selec!=Costo_guardado){
-         console.log(valor_unidades);
-         console.log(Costo_guardado);
-         console.log(valor_unitario_selec);
-         console.log(unidades_Guardadas);
+         // console.log(valor_unidades);
+         // console.log(Costo_guardado);
+         // console.log(valor_unitario_selec);
+         // console.log(unidades_Guardadas);
          valor_unitario_selec=(((valor_unitario_selec*valor_unidades)+(Costo_guardado*unidades_Guardadas))/(valor_unidades+unidades_Guardadas)).toFixed(3);
-         console.log(valor_unitario_selec);
+         // console.log(valor_unitario_selec);
    }
       //Subir la salida de los datos y actualizar el producto
        fetch("./php/subir_datos.php", {
@@ -429,7 +430,7 @@ var a= await fetch("./php/subir_datos.php", {
 }).then( p=>{
 window.alert("Maximo alcanzado de "+ inventario_bases[id_fila].DESCRIPCION_MATERIAL)
 })
-}
+}//Se remueve la fila y se genera la alerta si todo ocurre correctamente
 window.alert("Entrada registrada exitosamente de " +inventario_bases[id_fila].DESCRIPCION_MATERIAL)
 console.log(a);
  filas.remove();
@@ -444,6 +445,7 @@ console.log(a);
               // Se transforma el valor segun la moneda elegida
             try{
                try{
+                  // Se convierte el valor de los euros y los dolares a float
                var numero_dolar=parseFloat(form.querySelector(".USD").value).toFixed(3);
                var numero_euro=parseFloat(form.querySelector(".EUR").value).toFixed(3);
               

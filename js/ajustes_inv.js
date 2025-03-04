@@ -152,15 +152,18 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                
                })
                .then(async id=>{
+                  //Declarar valores iniciales
                   let valor_unidades=form.querySelector(".numero_ajus").value;
                   valor_unidades=parseFloat(valor_unidades)
                   let movimiento=form.querySelector(".select_aumentar").selectedOptions[0].textContent;
                   let busqueda= document.getElementById("adir_input").value
+                  // Obtener el index del modelo elegido
                   let indice = descripciones.indexOf(busqueda);
                   let indice_modelo=modelos.indexOf(modelo_valor);
                   if (indice != indice_modelo)
                      console.log(indice)
                   {
+                     // Por cada inventario, se busca una coincidencia entre modelo y objeto
                      for (let index = indice; index < inventario_bases.length; index++) {
                         if(inventario_bases[index].DESCRIPCION_MATERIAL==busqueda && inventario_bases[index].MODELO==modelo_valor){
                            indice=index;
@@ -169,40 +172,44 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                      }
                   }
                   console.log(indice)
+                  //Si alguna unidad es NaN, arroja una alerta
                   if (valor_unidades.toString()=="NaN" || valor_unidades<0){
                      alert("Ingrese valor de piezas valido");
                      return;
                   }
                   let valor_guardado;
-                  console.log(indice);
-                  console.log(inventario_bases)
+                  // SI exite inventario con stock actual
                   if (inventario_bases[indice].STOCK_ACTUAL){
                      console.log(inventario_bases[indice].STOCK_ACTUAL )
+                     // Se guarda el valor de ese inventario
                      valor_guardado=parseFloat( inventario_bases[indice].STOCK_ACTUAL)
                   }else{
                      return;
                   }     
                   let valor_real;  
-                          
+                   // Si movimiento es igual a aumentar, el valor de las unidades se suma al guardado       
                   if (movimiento=="aumentar"){
                      valor_real=valor_guardado+valor_unidades;
                      
 
                   }else{
+                     //Si no se restan
                      valor_real=valor_guardado-valor_unidades;
+                     //Si el valor real es menor que 0  manda una alerta
                      if (valor_real<0){
                         alert("No se puede disminuir " + valor_unidades +" a el stock restante "+ valor_guardado);
                         return;
                      }
                   }
+                  // En la variable, guardamos el valor total 
                   let valor_cash =valor_unidades*parseFloat( inventario_bases[indice].COSTO_UNITARIO);
                   inventario_bases[indice].STOCK_ACTUAL=valor_real;
-                  console.log(`
-                        INSERT INTO tb_ajuste_inv(ID_ADMIN, ID_MATERIAL, ID_MES, CANTIDAD_AJUSTE, OBSERVACIONES_AJUSTE,
-                        MOVIMIENTO, VALOR_REAL, VALOR_GUARDADO,DESFACE_CASH) VALUES (${inventario_bases[indice].ID_MATERIAL},
-                         :a,${valor_unidades},'${form.querySelector(".observaciones").value}' ,'${movimiento}',${valor_real},${valor_guardado},${valor_cash})
-              `,`UPDATE tb_material SET STOCK_ACTUAL=${valor_real} WHERE ID_MATERIAL=${inventario_bases[indice].ID_MATERIAL};
-              `)
+            //       console.log(`
+            //             INSERT INTO tb_ajuste_inv(ID_ADMIN, ID_MATERIAL, ID_MES, CANTIDAD_AJUSTE, OBSERVACIONES_AJUSTE,
+            //             MOVIMIENTO, VALOR_REAL, VALOR_GUARDADO,DESFACE_CASH) VALUES (${inventario_bases[indice].ID_MATERIAL},
+            //              :a,${valor_unidades},'${form.querySelector(".observaciones").value}' ,'${movimiento}',${valor_real},${valor_guardado},${valor_cash})
+            //   `,`UPDATE tb_material SET STOCK_ACTUAL=${valor_real} WHERE ID_MATERIAL=${inventario_bases[indice].ID_MATERIAL};
+            //   `)
                   //Subir la salida de los datos y actualizar el producto
                   await fetch("./php/subir_datos.php", {
                       method: "POST",
@@ -210,6 +217,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                           'Accept': 'application/json',
                           'Content-Type': 'application/json'
                          },     
+                         // Se inserta el nuevo ajuste y se actualiza el stock actual del material
                        body: JSON.stringify({ ID_ADMIN:id,consulta:`
                         INSERT INTO tb_ajuste_inv(ID_ADMIN, ID_MATERIAL, ID_MES, CANTIDAD_AJUSTE, OBSERVACIONES_AJUSTE,
                         MOVIMIENTO, VALOR_REAL, VALOR_GUARDADO,DESFACE_CASH) VALUES (${id},${inventario_bases[indice].ID_MATERIAL},
@@ -218,6 +226,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
               `})
          
                   })
+                  //SE manda una alerta
                   window.alert("Ajuste realizado exitosamente");
                   document.getElementById("adir_input").value="";
                   document.querySelector(".observaciones").value="";
@@ -242,10 +251,11 @@ window.onclick = function(event) {
    }
 
  if (event.target!=imagen_menu){
-      barra.style.display="none"
+      barra.style.display="none";
  }
 
 }
+// Si se accede desde otra pestaña se regresa al index
 window.addEventListener('pageshow', (event) => {
    if (event.persisted || localStorage.length === 0) {
        window.location.href = 'index.html';
@@ -253,7 +263,7 @@ window.addEventListener('pageshow', (event) => {
 
 
    codigo_barras='';
-
+// Al teclear
    form.addEventListener('keydown', (event) => {
     console.log(event)
       if (event.key === 'Enter' && codigo_barras!=='') {
@@ -284,14 +294,17 @@ window.addEventListener('pageshow', (event) => {
          alert("Inventario no encontrado");
         codigo_barras="";
      }
+     //Si el codigo, recive enter se reinicia el codigo de barras
      if(codigo_barras==="Enter"){
       codigo_barras=event.key
      }
+     //Si el evento es shift, se suma la letra
      if(event.key!=="Shift"){
       codigo_barras+=event.key
      }
      
    })
+   //Boton de ayuda y metodo para obtener el modal
    var boton_ayuda=document.querySelector(".ayuda_button");
     var ayudaDialog = document.getElementById("ayuda_dialog");
     boton_ayuda.addEventListener("click",()=>{

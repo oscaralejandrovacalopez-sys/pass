@@ -593,20 +593,15 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
                     // console.log(`str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')<str_to_date("26-1-2025",'%d-%m-%Y') and str_to_date(concat(tb_mes.DIA,"-",tb_mes.MES,"-",tb_mes.YEAR),'%d-%m-%Y')>str_to_date("9-2-2023",'%d-%m-%Y')`)
                          // diccionario_entradas[respose[index].ID_PEDIDO_SALIDA]=respose[index]
                      }
-                     console.log("hola")
+                    
                   }else{
                     usuarios_base=[];
                      usuarios_base.push(respose)
                      // diccionario_entradas[respose.ID_PEDIDO_SALIDA]=respose
+                     // Colocar que no hay valor dentro de las entradas
                      total_salidas=respose.PRECIO_PEDIDO;
                      document.querySelector(".Valor_valor").textContent="";
                   }
-                 // console.log(diccionario_nominas)
-                 //Seleccionar el material nuevo
-                
-             
-             
-         //  document.querySelector(".Valor_material").textContent=`${año}-${mes}` ;
                  })
         
                  fetch("./php/grafica_proyectos.php", {
@@ -640,13 +635,16 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
                     tabla_salidas.innerHTML="";
                     if (respose.length){
                         // usuarios_base=respose
+                        // Por cada elemento dentro de la respuesta se obtienen los datos para cada array
                         for (let index = 0; index < respose.length; index++) {
                     array_usuarios.push(respose[index].NOMBRE_USUARIO);
                      array_usuarios_valor.push(respose[index].PRECIO_PEDIDO);
                      array_proyectos.push(respose[index].PROYECTO);
                      array_proyectos_valor.push(respose[index].PRECIO_PROYECTO);
                      array_meses.push(respose[index].FECHA);
+                     //Si el precio del proyecto es mayor al anterior, ese va a ser el que se escriba
                      if(precio_proyecto_in< respose[index].PRECIO_PROYECTO){
+                        //Se guardan los datos del proyecto con mayor flujo
                         diccionario_datos_encabezado["flujo_proyecto"]=respose[index].PROYECTO;
                         diccionario_datos_encabezado["valor_project"]=respose[index].PRECIO_PROYECTO;
                         diccionario_datos_encabezado["Fecha_flujo"]=respose[index].FECHA;
@@ -654,26 +652,27 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
                      }else{
         
                      }
+                       //Si el precio del pedido es mayor al anterior, ese va a ser el que se escriba
                      if(precio_pedido_in< respose[index].PRECIO_PEDIDO){
+                        //Se guardan los datos del usuario con el mayor flujo
                         diccionario_datos_encabezado["flujo_user"]=respose[index].NOMBRE_USUARIO;
                         precio_pedido_in= respose[index].PRECIO_PEDIDO
                      }else{
         
                      }
-                     console.log(index)
-                     console.log(respose);
+                    // Se van añadiendo filas a la tabla 
                     identificar_Tabla(respose[index])
                             
                          }
+                         // Se escriben los elementos en los lugares correspondientes
                          document.getElementById("flujo_user").textContent=diccionario_datos_encabezado["flujo_user"];
                          document.getElementById("flujo_proyecto").textContent=diccionario_datos_encabezado["flujo_proyecto"];
                          document.getElementById("salidas_flujo").textContent=diccionario_datos_encabezado["valor_project"];
                          document.querySelector(".Valor_material").textContent=diccionario_datos_encabezado["Fecha_flujo"] ;
-                      
-                        
-        
+                         //Se genera la grafica en base a los valores de salidas de usuario y proyecto
                          grafico(`${fecha_inicio.value}` ,array_proyectos_valor,array_meses,array_usuarios_valor);
                      }else{
+                        // Si no hay datos en la respuesta se emite la alerta y se vacian los campos
                         alert("No hay proyectos que mostrar");
                         document.getElementById("flujo_user").textContent="";
                         document.getElementById("flujo_proyecto").textContent="";
@@ -682,9 +681,7 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
                       }
                      
                   })
-        
-                  
-           
+                  //Fetch para obtener la grafica con todos los proyectos
                     fetch("./php/grafica_todos_proyect.php", {
                        method: "POST",
                        headers: {
@@ -697,52 +694,53 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
                        //descerealizar la promesa
                       return data.json()
                     }).then(respose=>{
+                        // Se borra el grafico en caso de existir
                         if (miGrafico_pro){
                             miGrafico_pro.destroy();
                         }
+                        // Si hay una respuesta con mas de una fila no hace nada
                        if (respose.length){
-                           // usuarios_base=respose
-                           console.log(respose);
-                        //    for (let index = 0; index < respose.length; index++) {
-                                
-                        //     }
-                            // grafico(`${fecha_inicio.value}` ,array_usuarios,array_proyectos_valor,array_meses,array_usuarios_valor,array_proyectos);
                         }else{
                             console.log(respose);
+                            // Si la respuesta es false
                             if (!respose){
                                 alert("No hay proyectos en esta fecha");
                             }
                             else{
-                               console.log(Object.keys(respose));
-                            //     console.log(Object.keys(Object.values(respose)[0]).length);
+                            // Se declaran las variables con las que se trabajaran
                              let dataset=[];
-                             let colores=["#1869bf","#d84b4b","#939393","#04305f","#d6b269","#98d166","#66d198","#a266d1","#d166ab"];
+                             let colores=["#1869bf","#d84b4b","#939393","#04305f","#d6b269","#98d166","#66d198","#a266d1","#d166ab","#8da8fe","#3c3c3c","#FFA07A","f800a0","#c0e81b","#e8661b"];
                              let diccionario_proyectos={};
+                             // De el objeto que se retorna se obtienen fechas y nombres
                              let keys_fechas=Object.keys(respose);
                              let keys_proyectos= Object.keys(Object.values(respose)[0]);
+                             // Por cada fecha
                              for (let i = 0; i < keys_fechas.length; i++) {
-                                // console.log(keys_fechas[i])
-                           
+                                //Por cada proyecto
                                 for (let index = 0; index < keys_proyectos.length; index++) {
                                     // console.log(index)
+                                    // Si existe un resultado, se guarda
                                     if (diccionario_proyectos[keys_proyectos[index]]){
                                         let temp=diccionario_proyectos[keys_proyectos[index]];
                                         console.log(respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"]);
+                                        // Si el precio pedido es null se carga un 1
                                         if (respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"] == null){
                                             console.log("hola")
-                                            temp.push(1);
+                                            temp.push(0);
                                         }else
-                                        {
+                                        {   // si no se guarda en la lista
                                             temp.push(parseFloat(respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"]))
         
                                         }
+                                        //Se pasa la lista a un diccionario, con llave por nombre de proyecto
                                         diccionario_proyectos[keys_proyectos[index]]=temp;
                                     }else{
-                                        // console.log(respose[keys_fechas][keys_proyectos],keys_fechas)
-                                        // console.log(respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"]);
+                                            // Si el precio del pedido es null
                                         if (respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"] == null){
-                                            diccionario_proyectos[keys_proyectos[index]]=[1]
+                                            // Se guarda 0
+                                            diccionario_proyectos[keys_proyectos[index]]=[0]
                                         }else{
+                                            // Si no, se guarda el valor con key de preoyecti
                                             diccionario_proyectos[keys_proyectos[index]]=[parseFloat(respose[keys_fechas[i]][keys_proyectos[index]]["PRECIO_PEDIDO"])]
         
                                         }
@@ -750,19 +748,23 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
                                     
                                 }
                              }
-                             console.log(diccionario_proyectos)
+                             // Por cada nombre de proyecto, se realiza una tabla 
                              for (let index = 0; index <keys_proyectos.length; index++) {
+                                if (index==14){
+                                    alert("Error al mostrar la grafica");
+                                    break;
+                                }
                                    dataset.push({
+                                    //Se cargan los labels y los valores de los proyectos
                                     label: keys_proyectos[index],
                                     data: Object.values(diccionario_proyectos)[index],
                                     // data:[1,2,2,3,4],
                                     // fill: false,
-                                  
+                                   
+                                    // Colores de la tabla
                                     borderColor: colores[index],
                                      backgroundColor:colores[index],
-                                    // type: 'line',
-                                    // order: 1,
-                                    // tension: 0.1
+        
                                 })
                                      
                                 }
@@ -777,7 +779,7 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
               
                 })
       }
-
+//Funcion para colocar la info en filas especificas
     function crear_tabla_info_salidas(tabla_in){
 
       var fila_a=`
@@ -791,15 +793,19 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
 return fila_a;
 
     }
+    //Funcion que guarda las propiedades del grafico
     function grafico(valor_año_elegido,array_proyectos_valor,array_meses,array_usuarios_valor){
         let ctx = document.getElementById('grafica_entradas').getContext('2d');
-        //Se declara el grafico y se cargan los valores de entradas, salidas y stock
+        //Se declara el grafico y se cargan los valores de salidas de usuarios y proyectos
          miGrafico = new Chart(ctx, {
-           // type: 'bar',
-           type: 'bar',
+           // Tipo de grafico
+           type: 'bar',//Datos a cargar
             data: 
            {
+            // Se cargan los labels con los meses que se seleccionaron
                labels:array_meses,
+               //Daset que crean su propio grafico, uno con los valores del usuario, definiendo
+               //que no se rellene el espacio que ocupa pero si que se colores  
      datasets: [{
      label: 'Mayor salida de usuario',
      data: array_usuarios_valor,
@@ -827,7 +833,7 @@ return fila_a;
                plugins: {
                  title: {
                    display: true,
-                   text:("Salidas con mayor flujo durante el tiempo seleccionado"),
+                   text:("Salidas con mayor flujo desde: "+valor_año_elegido),
                  },
                }
            }
@@ -835,7 +841,7 @@ return fila_a;
      }
     
 
-
+     //Funcion para el grafico, que recive las fechas y los datos del dataset, segun el numero de graficas que se pueden agregar
      function grafico_proyectos(labels_fecha,datas){
         let ctx = document.getElementById('grafica_salidas').getContext('2d');
         //Se declara el grafico y se cargan los valores de entradas, salidas y stock
@@ -869,12 +875,13 @@ return fila_a;
            }
        });
      }
+     // funcion para agregar la fila a la tabla correspondiente
  function identificar_Tabla(lista_datos){
        var añadir=document.createElement("tr");
        añadir.innerHTML=crear_tabla_info_salidas(lista_datos);
        tabla_salidas.append(añadir);
    }
-
+   // Al cambiar el valor de fecha final, si el valor es menor a la inicial, sale una alerta
    fecha_final.addEventListener("change",(event=>{
    
     if (fecha_final.value<fecha_inicio.value){
@@ -882,10 +889,13 @@ return fila_a;
         fecha_final.value=dates.toISOString().substring(0,10);
         alert("La fecha debe ser mayor a la inicial")
     }else
+
+// Si no, se llama la siguiente funcion 
     {
         inicializar_tablas();
     }
  }))
+ //Boton para mostrar el dialogo con la ayuda
     var boton_ayuda=document.querySelector(".ayuda_button");
     var ayudaDialog = document.getElementById("ayuda_dialog");
     boton_ayuda.addEventListener("click",()=>{

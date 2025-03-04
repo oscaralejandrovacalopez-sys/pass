@@ -298,14 +298,6 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    var añadirDialog = document.getElementById("añadirDialog");
    var añadirButton = document.getElementById("conf_Prod");
 
-      // function recursivo_inventarios(value,valor_elegido){
-      //   if (){
-      //   return value;
-      //   }else{
-      //    return recursivo_inventarios(value++)
-      //   }
-         
-      // }
    //añadir fila al dar click en añadir
    añadirButton.addEventListener("click",(event)=>{
      
@@ -375,6 +367,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
          alert("Numero insuficiente de material");
          return;
          }
+         //Si cualquier valor es vacio se envia una alerta
       if (valor_linea==""){
          break ;
       }
@@ -434,6 +427,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
             let mayuscula=texto[5].children[0].value;
             let mayuscula2=texto[6].children[0].value;
             let mayuscula3=texto[7].children[0].value;
+            // Se espera la insersion de los datos
           await  fetch("./php/subir_datos.php", {
                 method: "POST",
                 headers: {
@@ -447,6 +441,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
         `,actualizar:`UPDATE tb_material SET STOCK_ACTUAL=${inventario_bases[id_fila].STOCK_ACTUAL} WHERE ID_MATERIAL=${inventario_bases[id_fila].ID_MATERIAL};
         `})
             })
+            //Se actualiza el valor de las piezas de salida
    let numero=filas.querySelector(".numero_unidad").value;
    N_piezas=N_piezas-numero;
    //colocar el valor final de las piezas
@@ -472,8 +467,9 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
             })
          
    }
-   //Recargar pantalla cuando se realice la salida
+   
    var salidaButton = document.getElementById("conf_S");
+   //Al clickear el boton de salida
    salidaButton.addEventListener("click",()=>{
 
       let nombre_eleccion=document.getElementById("user_input").value;
@@ -562,6 +558,7 @@ window.addEventListener('pageshow', (event) => {
      }
      
    })
+   //Abrir el cuadro de ayuda
    var boton_ayuda=document.querySelector(".ayuda_button");
     var ayudaDialog = document.getElementById("ayuda_dialog");
     boton_ayuda.addEventListener("click",()=>{
