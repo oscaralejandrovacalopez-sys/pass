@@ -157,9 +157,21 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
                   valor_unidades=parseFloat(valor_unidades)
                   let movimiento=form.querySelector(".select_aumentar").selectedOptions[0].textContent;
                   let busqueda= document.getElementById("adir_input").value
+                  if (busqueda.trim()===""){
+                     alert("Agregue valores validos");
+                     location.reload();
+                     return;
+                  }else{
+                  
+                  }
+
                   // Obtener el index del modelo elegido
                   let indice = descripciones.indexOf(busqueda);
                   let indice_modelo=modelos.indexOf(modelo_valor);
+                  if (indice <0){
+                     alert("Inventario no encontrado")
+                     return;
+                  }
                   if (indice != indice_modelo)
                      console.log(indice)
                   {
