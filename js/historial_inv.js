@@ -155,11 +155,12 @@ menu.addEventListener("click",()=>{
    }
 
 }
+// Si se llega desde otra pestaña se regresa a el index
 window.addEventListener('pageshow', (event) => {
     if (event.persisted || localStorage.length === 0) {
         window.location.href = 'index.html';
     }})
-
+// Boton de ayuda para mostrar el modal
     var boton_ayuda=document.querySelector(".ayuda_button");
     var ayudaDialog = document.getElementById("ayuda_dialog");
     boton_ayuda.addEventListener("click",()=>{

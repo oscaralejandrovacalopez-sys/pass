@@ -449,7 +449,7 @@ console.log(a);
                var numero_dolar=parseFloat(form.querySelector(".USD").value).toFixed(3);
                var numero_euro=parseFloat(form.querySelector(".EUR").value).toFixed(3);
               
-            
+                  // Si el numero no es valido se arroja una alerta
                if (numero_dolar.toString()=="NaN" || numero_dolar<0 ||numero_euro.toString()=="NaN" || numero_euro<0){
                   alert("Ingrese valor de dolar y euros");
                   return
@@ -459,7 +459,7 @@ console.log(a);
             catch(error){
                 alert("Ingrese valor de dolar y euros");
                   return
-            }
+            }  
                 for (let ind = tabla.children.length-1; ind >=0; ind--) {
                   //por cada material se seleccionan sus datos
                  realizar_subidas(numero_dolar,numero_euro,ind)
@@ -495,6 +495,7 @@ console.log(a);
 
                tabla.append(añadir);
                try{
+                  //Se verifica que el numero del valor sea valido
                   var numero_s=parseInt(form.querySelector(".numero_ajus").value);
                   if (numero_s.toString()=="NaN" || numero_s<1){
                      window.reload()
@@ -503,11 +504,13 @@ console.log(a);
                      location.reload()
                   }
 
-
+                  //Se agrega el valor al elemento final de la tabla 
             tabla.children[tabla.children.length-1].querySelector(".numero_unidad").value=numero_s;
          N_piezas=N_piezas+numero_s;
+         // Se agrega la funcionalidad de sumar y restar
          sum_rest(tabla.children.length-1);
-  window.scrollTo(0, document.body.scrollHeight);
+         //Se posiciona al final de la pagina
+        window.scrollTo(0, document.body.scrollHeight);
             }catch(error){
                console.log(error)
             }
@@ -549,7 +552,7 @@ window.onclick = function(event) {
    if(event.target==  ayudaDialog){
       ayudaDialog.close();
    }
-   
+   //si el target es el modal, se deja de mostrar
 if (event.target == modal) {
 modal.style.display = "none";
 }
@@ -721,11 +724,13 @@ window.addEventListener('pageshow', (event) => {
     
 // Reset al modal al cancelar
     });
+    //Cerrar el modal de agregar nuevo usuario
     cancelButton_nuevo.addEventListener("click", function () {
      
       document.querySelector(".modal-content").reset();
       modal.style.display = "none";
     });
+    //mostrar la ayuda
     var boton_ayuda=document.querySelector(".ayuda_button");
     var ayudaDialog = document.getElementById("ayuda_dialog");
     boton_ayuda.addEventListener("click",()=>{

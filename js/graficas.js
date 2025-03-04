@@ -5,6 +5,7 @@ const barra= menu.querySelector(".barra_operaciones");
 const titulo=form.querySelector(".nombre_titulo");
 const boton_añadir=form.querySelector(".añadirProduct");
 var tabla=form.querySelector(".tabla_cuerpo");
+//Se declaran las variables necesarias
 var descripciones=[];
 var modelo_elegido;
 var modelos=[];
@@ -20,8 +21,6 @@ var miGrafico;
 var graficacion_obj="Totales";
 const boton_totales=form.querySelector(".totales");
 const boton_guardar_reporte=form.querySelector(".Guardar");
-fecha_datos.value=new Date().toLocaleDateString('en-CA')
-
 fecha_datos.value=new Date().toLocaleDateString('en-CA')
 
 // Declarar la estructura de la tabla
@@ -399,9 +398,6 @@ fecha_datos.addEventListener("change",(event=>{
 
       fetch_datos_graficar(valor_meses,graficacion_obj);
    }
-  
-   
-  
 }))
 //Funcion que recive el año y el material a greaficar
 function grafico(valor_año_elegido,material){
