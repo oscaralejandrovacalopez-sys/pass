@@ -82,18 +82,163 @@
            </nav>
            <img src="images/Pass_automative.jpg" draggable="false" alt="pass_image" class="imagenPrincipal">
            <h1 class="pestaña">
-            <p>Inventario disponible</p>
+            <p>Programa de mantenimiento</p>
             </h1>
             <div class="ayuda">
             <button class="ayuda_button">?</button>
             </div>
-           
         </div>
-    
+
+        <div class="tabla">
+  <!-- SIAM SISTEMA INTEGRAL MANTENIENTO -->
+          <table>
+            <!-- <thead>
+              <tr class="head_tabla" >
+                <th  style="background-color: brown; writing-mode:horizontal-tb;">Editar</th>
+                <th scope="col">Editar</th>
+                <th scope="col">Editar</th>
+                <th scope="col">Editar</th>
+                <th scope="col">Editar</th>
+                <th scope="col">Editar</th>
+                <th scope="col">Editar</th>
+
+                <th scope="col">Editar</th>
+                <th scope="col">Editar</th>
+                <th scope="col">Editar</th>
+                <th scope="col">Editar</th>
+                <th scope="col">Editar</th>
+                <th scope="col">Editar</th>
+                 <th scope="col">Editar</th>
+                </tr>
+            </thead> -->
+              <thead>
+                <tr class="titulos_tabla" style="width: 200px">
+                  <th scope="col" style="writing-mode:horizontal-tb; width: 100px;
+                  left: 0;
+                  z-index: 0;
+                  flex-shrink: 0;
+                  position: -webkit-sticky;
+                  position: sticky;
+                  ">Equipo/Herramienta</th>
+                  <!-- <th scope="col"style="
+                  writing-mode:horizontal-tb;
+                  width:250px;  
+                  left: 0;
+                  z-index: 0;
+                  flex-shrink: 0;
+                  position: -webkit-sticky;
+                  position: sticky;">Actividad a realizar</th> -->
+                  <th scope="col" style="width:100px; 
+                  writing-mode:horizontal-tb;
+                    left: 140px;
+                  z-index: 0;
+                  flex-shrink: 0;
+                  position: -webkit-sticky;
+                  position: sticky;
+                  ">Codigo de maquina</th>
+                  <th scope="col" style="width:100px; 
+                    left: 280px;
+                  z-index: 0;
+                  
+                  flex-shrink: 0;
+                  position: -webkit-sticky;
+                  position: sticky;
+                  ">Periodicidad</th>
+                  
+                  <th scope="col">Editar</th>
+                
+                  
+                  <th scope="col">Semana 1</th>
+                  <th scope="col">Semana 2</th>
+                  <th scope="col">Semana 3</th>
+                  <th scope="col">Semana 4</th>
+                  <th scope="col">Semana 5</th>
+                  <th scope="col">Semana 6</th>
+                  <th scope="col">Semana 7</th>
+                  <th scope="col">Semana 8</th>
+                  <th scope="col">Semana 9</th>
+                  <th scope="col">Semana 10</th>
+                  <th scope="col">Semana 11</th>
+                  <th scope="col">Semana 12</th>
+                  <th scope="col">Semana 13</th>
+                  <th scope="col">Semana 14</th>
+                  <th scope="col">Semana 15</th>
+                  <th scope="col">Semana 16</th>
+                  <th scope="col">Semana 17</th>
+                  <th scope="col">Semana 18</th>
+                  <th scope="col">Semana 19</th>
+                  <th scope="col">Semana 20</th> 
+                  <th scope="col">Semana 21</th>
+                  <th scope="col">Semana 22</th>
+                  <th scope="col">Semana 23</th>
+                  <th scope="col">Semana 24</th>
+                  <th scope="col">Semana 25</th>
+                  <th scope="col">Semana 26</th>
+                  <th scope="col">Semana 27</th>
+                  <th scope="col">Semana 28</th>
+                  <th scope="col">Semana 29</th>
+                  <th scope="col">Semana 30</th> 
+                  <th scope="col">Semana 31</th>
+                  <th scope="col">Semana 32</th>
+                  <th scope="col">Semana 33</th>
+                  <th scope="col">Semana 34</th>
+                  <th scope="col">Semana 35</th>
+                  <th scope="col">Semana 36</th>
+                  <th scope="col">Semana 37</th>
+                  <th scope="col">Semana 38</th>
+                  <th scope="col">Semana 39</th>
+                  <th scope="col">Semana 40</th> 
+                  <th scope="col">Semana 41</th>
+                  <th scope="col">Semana 42</th>
+                  <th scope="col">Semana 43</th>
+                  <th scope="col">Semana 44</th>
+                  <th scope="col">Semana 45</th>
+                  <th scope="col">Semana 46</th>
+                  <th scope="col">Semana 47</th>
+                  <th scope="col">Semana 48</th>
+                  <th scope="col">Semana 49</th>
+                  <th scope="col">Semana 50</th> 
+                  <th scope="col">Semana 51</th>
+                  <th scope="col">Semana 52</th>
+                  
+                </tr>
+              </thead>
+              <tbody class="tabla_cuerpo">
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" colspan="5">Fin de la tabla</th>
+                </tr>
+              </tfoot>
+            </table>
+            
+      </div>  
+        <dialog id="ayuda_dialog">
+          <form method="dialog" class="dialogo_ayuda">
+           
+           <div class="user_salida_d">
+             <h3>información adicional</h3>
+               <p>
+                 En este apartado se cargan todas las refacciones que hay en Stock,
+                 se cuentan los ítems, el número de stock total y su costo total.
+               </p>
+               <p>
+                 En color rojo están todas las refacciones por debajo del punto de
+                 reorden, en color verde las que están por encima del punto máximo.
+               </p>
+               <p>
+                 En el campo de búsqueda se escribe el nombre de la pieza o la marca y se actualiza
+                 la tabla según todos los elementos que coincidan con esa búsqueda.
+               </p>
+   
+             </div>
+         </form>
+       </dialog> 
+
         
     </div>
 </body>
-<script src="visualizacion_reportes.js">
+<script src="js/visualizacion_reportes.js">
 
 </script>
 </html>
