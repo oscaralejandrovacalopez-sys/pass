@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 03-03-2025 a las 15:02:42
+-- Tiempo de generación: 04-03-2025 a las 15:22:36
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -201,7 +201,9 @@ INSERT INTO `tb_ajuste_inv` (`ID_AJUSTE`, `ID_ADMIN`, `ID_MATERIAL`, `ID_MES`, `
 (1, 2, 1000178, 12, 20.00, 'Se quitaron piezas que no se debían quitar', 'aumentar', 20.00, 0.00, 940.000),
 (2, 2, 1000000, 12, 4.00, 'KHKHKJH', 'aumentar', 4.00, 0.00, 1554.296),
 (3, 2, 1000000, 13, 3.00, 'Nomas', 'disminuir', 21.00, 24.00, 1165.722),
-(4, 2, 1000610, 17, 1.00, 'suma por que si', 'aumentar', 11.00, 10.00, 89.560);
+(4, 2, 1000610, 17, 1.00, 'suma por que si', 'aumentar', 11.00, 10.00, 89.560),
+(5, 2, 1000034, 22, 1.00, 'Me equivoque, si se saco siempre la pieza', 'disminuir', 23.00, 24.00, 75.000),
+(6, 2, 1000000, 22, 1.00, 'nose', 'disminuir', 38.00, 39.00, 388.574);
 
 -- --------------------------------------------------------
 
@@ -235,7 +237,7 @@ CREATE TABLE `tb_material` (
 --
 
 INSERT INTO `tb_material` (`ID_MATERIAL`, `ID_UBICACION`, `DESCRIPCION_MATERIAL`, `MARCA`, `MODELO`, `TIPO_REFACCION`, `CLIENTE`, `TIEMPO_ENTREGA`, `CRICTICIDAD`, `STOCK_ACTUAL`, `STOCK_MINIMO`, `PUNTO_REORDEN`, `STOCK_OPTIMO`, `STOCK_MAXIMO`, `UNIDAD_MATERIAL`, `COSTO_UNITARIO`, `CONSUMO_MES`, `TIEMPO_CONSUMO`) VALUES
-(1000000, 290, ' LAMPARA FLUORESCENTE  220V - 60Hz - 100W - 0.86A  HEL-100W/65-220', 'TECNOLITE', 'HEL-100W/65-220', 'ELECTRICA ', 'EDIFICIOS', 14, '', 39.00, 2, 5, 7.00, 8, 'PZA', 388.574, 5.00, 30),
+(1000000, 290, ' LAMPARA FLUORESCENTE  220V - 60Hz - 100W - 0.86A  HEL-100W/65-220', 'TECNOLITE', 'HEL-100W/65-220', 'ELECTRICA ', 'EDIFICIOS', 14, '', 58.00, 2, 5, 7.00, 8, 'PZA', 388.574, 5.00, 30),
 (1000001, 291, 'LAMPARA PHILIPS MASTER  PL-C-4P  26W / 840 ', 'PHILIPS', 'PL- C 4P  CODIGO: 276346xx', 'ELECTRICA ', '', 14, '', 1.00, 1, 2, 3.00, 4, 'PZA', 95.850, 2.00, 30),
 (1000002, 291, 'LAMPARA LUMINARIO PARA USO INTERIOR ', 'TECNOLITE ', 'BUCARAMANGA VIII-18YDLED430MV65B', 'ELECTRICA ', '', 14, '', 0.00, 2, 5, 7.00, 8, 'PZA', 223.520, 5.00, 30),
 (1000003, 292, 'REFLECTOR LED DE 200W IP66, LUZ BLANCA, 127/220 Volts', 'S/N', 'M20-S30-MX-0098', 'ELECTRICA ', '', 14, '', 0.00, 1, 2, 3.00, 4, 'PZA', 371.200, 2.00, 30),
@@ -247,7 +249,7 @@ INSERT INTO `tb_material` (`ID_MATERIAL`, `ID_UBICACION`, `DESCRIPCION_MATERIAL`
 (1000009, 1, 'CLAVIJA CON SEGURO M:2711 3P - 4TIERRA', '', '2711', 'ELECTRICA ', '', 14, '', 0.00, 5, 10, 15.00, 18, 'PZA', 562.130, 10.00, 30),
 (1000010, 1, 'RECEPTACULO M:2613 2P-3C A TIERRA CLAVIJA CON SEGURO', 'LEVITON', '2613', 'ELECTRICA ', '', 14, '', 1.00, 5, 10, 15.00, 18, 'PZA', 562.130, 10.00, 30),
 (1000011, 1, 'CLAVIJA CON SEGURO M:2611 2P- 3C A TIERRA ', 'LEVITON', '2611', 'ELECTRICA ', '', 14, '', 2.00, 5, 10, 15.00, 18, 'PZA', 487.150, 10.00, 30),
-(1000012, 7, 'CONECTOR POLARIZADO CIRCULAR 2P-3T', 'LEVITON', 'LV-515CV', 'ELECTRICA ', '', 14, '', 4.00, 2, 5, 7.00, 8, 'PZA', 103.800, 5.00, 30),
+(1000012, 7, 'CONECTOR POLARIZADO CIRCULAR 2P-3T', 'LEVITON', 'LV-515CV', 'ELECTRICA ', '', 14, '', 3.00, 2, 5, 7.00, 8, 'PZA', 103.800, 5.00, 30),
 (1000013, 7, 'CLAVIJA USO RUDO 2P-3T', 'LEVITON', '515PR', 'ELECTRICA ', '', 14, '', 6.00, 5, 10, 15.00, 18, 'PZA', 80.000, 10.00, 30),
 (1000014, 19, 'CLAVIJA PUESTA A TIERRA REFORZADA ATERRIZADA ', 'VOLTECK', '46207', 'ELECTRICA ', '', 14, '', 0.00, 5, 10, 15.00, 18, 'PZA', 15.500, 10.00, 30),
 (1000015, 19, 'PLACA 2 MODULOS LINEA STANDARD NARANJA ', 'VOLTECK ', 'PPDO-TAS CODIGO: 46409', 'ELECTRICA ', '', 0, '', 1.00, 0, 0, 0.00, 0, 'PZA', 20.000, 0.00, 30),
@@ -269,7 +271,7 @@ INSERT INTO `tb_material` (`ID_MATERIAL`, `ID_UBICACION`, `DESCRIPCION_MATERIAL`
 (1000031, 24, 'PLACA DE PARED RECEPTACULO DOBLE BLANCA', 'EATON ', '', 'ELECTRICA ', '', 14, '', 0.00, 5, 10, 15.00, 18, 'PZA', 18.000, 10.00, 30),
 (1000032, 24, 'TAPA APAGADOR ', 'TradeMaster', '32OJ', 'ELECTRICA ', '', 14, '', 3.00, 5, 10, 15.00, 18, 'PZA', 42.000, 10.00, 30),
 (1000033, 5, 'CLAVIJA CHINA DE 3 PATAS ', 'SINDARTA ', '', 'ELECTRICA ', '', 0, '', 103.00, 0, 0, 0.00, 0, 'PZA', 10.000, 0.00, 30),
-(1000034, 11, 'CAJA DE CONEXI?N TIPO FS 3/4\"', 'VOLTECK', 'CODIGO: 46986', 'ELECTRICA ', '', 14, '', 27.00, 7, 15, 22.00, 26, 'PZA', 75.000, 15.00, 30),
+(1000034, 11, 'CAJA DE CONEXI?N TIPO FS 3/4\"', 'VOLTECK', 'CODIGO: 46986', 'ELECTRICA ', '', 14, '', 41.00, 7, 15, 22.00, 26, 'PZA', 75.000, 15.00, 30),
 (1000035, 23, 'PLACA DUPLEX PARA CONEXIONES TIPO FS', 'VOLTECK', 'CODIGO: 46430', 'ELECTRICA ', '', 14, '', 35.00, 7, 15, 22.00, 26, 'PZA', 36.200, 15.00, 30),
 (1000036, 4, 'CONDULET LB DE 1\"', '', '', 'ELECTRICA ', '', 14, '', 6.00, 2, 5, 7.00, 8, 'PZA', 68.950, 5.00, 30),
 (1000037, 10, 'CONDULET C 1\"', '', '', 'ELECTRICA ', '', 14, '', 4.00, 2, 5, 7.00, 8, 'PZA', 69.690, 5.00, 30),
@@ -324,7 +326,7 @@ INSERT INTO `tb_material` (`ID_MATERIAL`, `ID_UBICACION`, `DESCRIPCION_MATERIAL`
 (1000086, 40, 'CONETOR RECTO 1-1/2\" (conector pared delgada) ', 'ANCLO', 'CCL112', 'ELECTRICA ', '', 14, '', 3.00, 3, 7, 10.00, 12, 'PZA', 12.540, 7.00, 30),
 (1000087, 40, 'CONETOR RECTO GALV 1/2\" (conector pared delgada) ', 'CULUS', 'C-H 1/2\"', 'ELECTRICA ', '', 14, '', 25.00, 5, 10, 15.00, 18, 'PZA', 10.850, 10.00, 30),
 (1000088, 34, 'CONETOR COPLE  3/4\" ', 'EATON ', '461', 'ELECTRICA ', '', 14, '', 56.00, 9, 19, 29.00, 35, 'PZA', 16.000, 20.00, 30),
-(1000089, 28, 'CONETOR COPLE  1-1/2\" ', '', '', 'ELECTRICA ', '', 14, '', 7.00, 2, 5, 7.00, 8, 'PZA', 19.000, 5.00, 30),
+(1000089, 28, 'CONETOR COPLE  1-1/2\" ', '', '', 'ELECTRICA ', '', 14, '', 6.00, 2, 5, 7.00, 8, 'PZA', 19.000, 5.00, 30),
 (1000090, 28, 'CONETOR COPLE 1\" (cople  pared delgada) ', 'VOLTECK', '46955', 'ELECTRICA ', '', 14, '', 22.00, 5, 10, 15.00, 18, 'PZA', 18.000, 10.00, 30),
 (1000091, 28, 'CONETOR COPLE   1/2\" ', 'VOLTECK', '46953', 'ELECTRICA ', '', 0, '', 5.00, 0, 0, 0.00, 0, 'PZA', 15.000, 0.00, 30),
 (1000092, 28, 'CONETOR COPLE GALV  1/2\" ', 'CULUS', 'C-H 1/2\"', 'ELECTRICA ', '', 14, '', 20.00, 6, 12, 18.00, 22, 'PZA', 15.160, 12.00, 30),
@@ -1319,7 +1321,8 @@ INSERT INTO `tb_mes` (`ID_MES`, `DIA`, `MES`, `YEAR`, `DIA_SEMANA`) VALUES
 (19, 1, 3, 2025, 6),
 (20, 4, 10, 2025, 6),
 (21, 28, 2, 2025, 5),
-(22, 3, 3, 2025, 1);
+(22, 3, 3, 2025, 1),
+(23, 4, 3, 2025, 2);
 
 -- --------------------------------------------------------
 
@@ -1363,7 +1366,9 @@ INSERT INTO `tb_pedido_entrada` (`ID_PEDIDO_ENTRADA`, `ID_ADMIN`, `ID_MATERIAL`,
 (18, 2, 1000078, 13, 20.00, 120.000, 'N/A', 'N/A'),
 (19, 2, 1000490, 16, 20.00, 3000.000, 'N/A', 'N/A'),
 (20, 2, 1000000, 16, 20.00, 7771.480, 'N/A', 'N/A'),
-(21, 2, 1000000, 4, 1.00, 388.574, 'EDIFICIOS', 'NO');
+(21, 2, 1000000, 4, 1.00, 388.574, 'EDIFICIOS', 'NO'),
+(22, 2, 1000034, 22, 20.00, 1500.000, 'N/A', 'N/A'),
+(23, 2, 1000000, 22, 20.00, 7771.480, 'N/A', 'N/A');
 
 -- --------------------------------------------------------
 
@@ -1408,7 +1413,11 @@ INSERT INTO `tb_pedido_salida` (`ID_PEDIDO_SALIDA`, `ID_ADMIN`, `ID_USUARIO`, `I
 (17, 1, 2, 1000000, 13, 1.00, 388.574, 'NA', 'NA', 'NA'),
 (19, 2, 4, 1000139, 14, 1.00, 0.840, 'NA', 'NA', 'NA'),
 (20, 2, 1, 1000000, 16, 1.00, 388.574, 'na', 'na', 'na'),
-(21, 2, 4, 1000000, 19, 1.00, 388.574, 'NA', 'NA', 'NA');
+(21, 2, 4, 1000000, 19, 1.00, 388.574, 'NA', 'NA', 'NA'),
+(22, 2, 7, 1000034, 22, 3.00, 225.000, 'hornos', 'nave 2', 'AUDI'),
+(23, 2, 8, 1000034, 22, 2.00, 150.000, 'ALMACEN', 'NA', 'AUDI'),
+(24, 2, 8, 1000089, 22, 1.00, 19.000, 'NA', 'NA', 'AUDI'),
+(25, 2, 8, 1000012, 22, 1.00, 103.800, 'NA', 'NA', 'AUDI');
 
 -- --------------------------------------------------------
 
@@ -1457,7 +1466,10 @@ INSERT INTO `tb_reporte_maximos_min` (`ID_REPORTE_MAXIMOS`, `ID_ADMIN`, `ID_MES`
 (26, 2, 13, 1000000, 'Maximo'),
 (27, 1, 13, 1000002, 'Minimo'),
 (28, 2, 16, 1000000, 'Maximo'),
-(29, 2, 16, 1000490, 'Maximo');
+(29, 2, 16, 1000490, 'Maximo'),
+(30, 2, 22, 1000034, 'Maximo'),
+(31, 2, 22, 1000012, 'Minimo'),
+(32, 2, 22, 1000000, 'Maximo');
 
 -- --------------------------------------------------------
 
@@ -1837,7 +1849,9 @@ INSERT INTO `tb_usuario` (`ID_USUARIO`, `N_NOMINA`, `NOMBRE_USUARIO`, `ACTIVO`) 
 (2, 10001, 'Prueba', 0),
 (4, 1, 'yo', 0),
 (6, 2, 'Prueba2', 1),
-(7, 10002, 'Juan', 1);
+(7, 10002, 'Juan', 1),
+(8, 100003, 'Prueba Final', 1),
+(9, 100004, 'manuel', 1);
 
 -- --------------------------------------------------------
 
@@ -3097,7 +3111,7 @@ ALTER TABLE `tb_admin`
 -- AUTO_INCREMENT de la tabla `tb_ajuste_inv`
 --
 ALTER TABLE `tb_ajuste_inv`
-  MODIFY `ID_AJUSTE` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `ID_AJUSTE` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `tb_material`
@@ -3109,25 +3123,25 @@ ALTER TABLE `tb_material`
 -- AUTO_INCREMENT de la tabla `tb_mes`
 --
 ALTER TABLE `tb_mes`
-  MODIFY `ID_MES` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `ID_MES` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT de la tabla `tb_pedido_entrada`
 --
 ALTER TABLE `tb_pedido_entrada`
-  MODIFY `ID_PEDIDO_ENTRADA` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `ID_PEDIDO_ENTRADA` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT de la tabla `tb_pedido_salida`
 --
 ALTER TABLE `tb_pedido_salida`
-  MODIFY `ID_PEDIDO_SALIDA` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `ID_PEDIDO_SALIDA` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT de la tabla `tb_reporte_maximos_min`
 --
 ALTER TABLE `tb_reporte_maximos_min`
-  MODIFY `ID_REPORTE_MAXIMOS` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `ID_REPORTE_MAXIMOS` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
 
 --
 -- AUTO_INCREMENT de la tabla `tb_ubicacion`
@@ -3139,7 +3153,7 @@ ALTER TABLE `tb_ubicacion`
 -- AUTO_INCREMENT de la tabla `tb_usuario`
 --
 ALTER TABLE `tb_usuario`
-  MODIFY `ID_USUARIO` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `ID_USUARIO` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de la tabla `tb_valor_men`
