@@ -300,8 +300,8 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
                 //mandar la query con la que queremos obtener los datos de la tabla
                },     
              body: JSON.stringify({ ID_ADMIN:id,consulta:false,actualizar:`
-              INSERT INTO tb_usuario (N_NOMINA,NOMBRE_USUARIO,ACTIVO)
-            VALUES (${values_campos[0]},'${values_campos[1]}',1);
+              INSERT INTO tb_usuario (N_NOMINA,NOMBRE_USUARIO,ACTIVO,PUESTO)
+            VALUES (${values_campos[0]},'${values_campos[1]}',1,"${values_campos[2]}");
   `})
         }).then(data=>{
             //descerealizar la promesa

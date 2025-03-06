@@ -176,9 +176,12 @@ body{
   td {
     padding: 20px;
     width: 20px;
-    writing-mode: sideways-lr;
+    
     word-wrap: break-word;
 
+  }
+  th{
+    writing-mode: sideways-lr;
   }
   .titulos_tabla th{
     border:2px  solid black;

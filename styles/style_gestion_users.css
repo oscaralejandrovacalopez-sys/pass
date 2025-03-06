@@ -98,11 +98,13 @@ body{
     padding-top: 0px;
     padding-left: 5px;
     padding-right: 5px;
+    padding-bottom: 0px;
     width: 90%;
     height: 500px;
     margin-top: 30px;
     margin-left: 3%;
     margin-right: 3%;
+    margin-bottom: 50px;
 
   }
   table {
@@ -157,6 +159,14 @@ body{
   }
   tfoot{
     border:2px  solid black;
+    border-bottom: 0px;
+    border-collapse: collapse;
+    background-color: #eee;
+    position: -webkit-sticky;
+    position: sticky;
+    bottom: 0;
+    /* top: 2px; */
+    z-index: 1;
   }
 #adir_input{
   margin-left: 10px;
@@ -249,7 +259,8 @@ body{
 .foot_user {
     text-align: end;
     /* display: flex; */
-
+   border-bottom: 0px;
+    border:2px  solid black;
   }
 
   .Input_fomulario{
@@ -308,7 +319,7 @@ body{
       flex-direction: column;
       justify-content:space-around;
       flex-wrap: wrap;
-      height: 200px;
+      height: 230px;
       align-items: center;
       background-color: #004189;
       border-radius: 20px;
