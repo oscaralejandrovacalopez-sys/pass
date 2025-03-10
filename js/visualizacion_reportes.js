@@ -19,10 +19,40 @@ function getWeekNumber(date) {
 // Declarar la estructura de la tabla
 function crear_Tabla(tabla_in){
     var fila_a=`
- <td id="${tabla_in.ID_MAQUINA}" class="id_maquina_ob">${tabla_in.NOMBRE_EQUIPO}</td>
- <td>${tabla_in.CODIGO}</td>
-  <td>${tabla_in.PERIODICIDAD_SEM} Semanas</td>
- <td id="${tabla_in.ID_SEMANA}"><button>Q</button></td>
+ <td 
+ style="
+ left: 0px;
+                  z-index: 0;
+                  flex-shrink: 0;
+                  position: -webkit-sticky;
+                  position: sticky;
+               background-color: #eaeded;
+ "
+ id="${tabla_in.ID_MAQUINA}" class="id_maquina_ob">${tabla_in.NOMBRE_EQUIPO}</td>
+ <td
+ style="
+ left: 140px;
+                  z-index: 0;
+                  flex-shrink: 0;
+                  position: -webkit-sticky;
+                  position: sticky;
+                  background-color: #eaeded;
+ "
+ >${tabla_in.CODIGO}</td>
+<td style="
+left: 280px;
+                  z-index: 0;
+                  flex-shrink: 0;
+                  position: -webkit-sticky;
+                  position: sticky;
+                   background-color: #eaeded;
+">${tabla_in.PERIODICIDAD_SEM} Semanas</td>
+ <td style="left: 420px;
+                  z-index: 0;
+                  flex-shrink: 0;
+                  position: -webkit-sticky;
+                   background-color: #eaeded;
+                  position: sticky;" id="${tabla_in.ID_SEMANA}"><button>Q</button></td>
   <td id="01"></td>
   <td id="02"></td>
   <td id="03"></td>
@@ -158,7 +188,7 @@ fetch("./php/verificar_sesion.php", {
     }
 
 }).then(id=>{
-    fetch("./", {
+    fetch("./php/visualizacion_mantenimiento.php", {
         method: "POST",
         headers: {
             'Accept': 'application/json',
@@ -177,18 +207,56 @@ tb_maquina ON tb_maquina.ID_MAQUINA = tb_reporte_mantenimiento.ID_MAQUINA WHERE 
      }).then(respose=>{
         console.log(respose)
         if( respose.length){
+            let id_maquinas=-1
+            var añadir=document.createElement("tr");
             for (let index = 0; index < respose.length; index++) {
-                console.log(respose[index]
-                )
-                var añadir=document.createElement("tr");
-                añadir.innerHTML=crear_Tabla(respose[index]);
-                // console.log(añadir);
-                // console.log(`0${index+1}`)
+                if (respose[index].ID_MAQUINA!=id_maquinas){
+                    id_maquinas=respose[index].ID_MAQUINA
+                    if(añadir){
+                        tabla.append(añadir)
+                    }
+                    añadir=document.createElement("tr");
+                    añadir.className="border_celdas";
+                    añadir.innerHTML=crear_Tabla(respose[index]);
+                }
                 let valor_dato=añadir.querySelector(`[id='0${respose[index].SEMANA}']`);
+                valor_dato.style.padding="0px"
+                        var div_Datos=document.createElement("div");
+                        div_Datos.className="Datos_meses";
+                        let nombre_response=respose[index].NOMBRE_USUARIO
+                        div_Datos.innerHTML=`
+                        <label class="Persona_encargado">
+                        ${nombre_response.substring(0,4)}
+                        </label>
+                         <button class="Estatus_reporte">${respose[index].REALIZADO}</button>
+                        `;
+                        if(respose[index].REALIZADO>0){
+                            div_Datos.children[1].style.backgroundColor="#4EA72E";
+                        }else{
+                            div_Datos.children[1].style.backgroundColor="#002855";
+                        }
+                        valor_dato.append(div_Datos)
+                       let estatus = div_Datos.querySelector(".Estatus_reporte");
+                       estatus.addEventListener("click",(event)=>{
+                        console.log(event)
+                        if(event.target.textContent=="0"){
+                            estatus.textContent="1"
+                            estatus.style.backgroundColor="#4EA72E";
+                        }else{
+                            estatus.textContent="0";
+                            estatus.style.backgroundColor="#002855";
+                        }
+                       })
+                // console.log(respose[index]
+                // )
                
-                // valor_dato.textContent=respose[index]
-                valor_dato.style.backgroundColor="red"
-                tabla.append(añadir);
+                // // console.log(añadir);
+                // // console.log(`0${index+1}`)
+                // let valor_dato=añadir.querySelector(`[id='0${respose[index].SEMANA}']`);
+               
+                // // valor_dato.textContent=respose[index]
+                // valor_dato.style.backgroundColor="red"
+                // tabla.append(añadir);
                 
             }
         }else{

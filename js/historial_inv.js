@@ -109,7 +109,7 @@ INNER JOIN
     INNER JOIN 
     tb_mes ON tb_mes.ID_MES = tb_ajuste_inv.ID_MES 
     INNER JOIN 
-    tb_material ON tb_material.ID_MATERIAL = tb_ajuste_inv.ID_MATERIAL ORDER BY tb_mes.ID_MES DESC LIMIT 20; `})
+    tb_material ON tb_material.ID_MATERIAL = tb_ajuste_inv.ID_MATERIAL ORDER BY tb_mes.ID_MES DESC LIMIT 100; `})
     }).then(data=>{
         //descerealizar la promesa
        return data.json()

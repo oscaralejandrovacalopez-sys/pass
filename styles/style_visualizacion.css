@@ -205,5 +205,20 @@ body{
   border-radius: 10px;
   height: 25px;
 }
-
+.border_celdas td{
+  border:1px  solid black;
+  padding: 15px;
+  
+}
+.Datos_meses{
+  display: flex;
+  flex-direction: column;
+  background-color: #002855;
+  
+}
+.Datos_meses label{
+  border:1px  solid black;
+  color: #eee;
+  
+}
   

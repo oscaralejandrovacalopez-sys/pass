@@ -562,5 +562,6 @@ window.addEventListener('pageshow', (event) => {
    var boton_ayuda=document.querySelector(".ayuda_button");
     var ayudaDialog = document.getElementById("ayuda_dialog");
     boton_ayuda.addEventListener("click",()=>{
+      boton_ayuda.blur();
       ayudaDialog.showModal();
    })

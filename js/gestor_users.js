@@ -643,8 +643,9 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
                      array_proyectos_valor.push(respose[index].PRECIO_PROYECTO);
                      array_meses.push(respose[index].FECHA);
                      //Si el precio del proyecto es mayor al anterior, ese va a ser el que se escriba
-                     if(precio_proyecto_in< respose[index].PRECIO_PROYECTO){
+                     if(parseInt(precio_proyecto_in)< parseInt(respose[index].PRECIO_PROYECTO)){
                         //Se guardan los datos del proyecto con mayor flujo
+                        
                         diccionario_datos_encabezado["flujo_proyecto"]=respose[index].PROYECTO;
                         diccionario_datos_encabezado["valor_project"]=respose[index].PRECIO_PROYECTO;
                         diccionario_datos_encabezado["Fecha_flujo"]=respose[index].FECHA;
@@ -653,7 +654,8 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
         
                      }
                        //Si el precio del pedido es mayor al anterior, ese va a ser el que se escriba
-                     if(precio_pedido_in< respose[index].PRECIO_PEDIDO){
+                     if(parseInt(precio_pedido_in)< parseInt(respose[index].PRECIO_PEDIDO)){
+                        // console.log(precio_pedido_in,respose[index].PRECIO_PROYECTO,respose[index].NOMBRE_USUARIO)
                         //Se guardan los datos del usuario con el mayor flujo
                         diccionario_datos_encabezado["flujo_user"]=respose[index].NOMBRE_USUARIO;
                         precio_pedido_in= respose[index].PRECIO_PEDIDO
@@ -826,9 +828,25 @@ return fila_a;
             },
            options: {
                scales: {
-                   y: {
-                       beginAtZero: true
-                   }
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Fechas P/ mes'
+                    }
+                }, y: {
+                    title: {
+                        beginAtZero: true,
+                        display: true,
+                        text: 'Ventas en pesos $',
+                        padding: {
+                            bottom: 20
+                        },
+                        font: {
+                            size: 12,
+                            weight:"bold",
+                        }
+                    }
+                }
                },
                plugins: {
                  title: {
@@ -854,6 +872,29 @@ return fila_a;
             }
             ,
            options: {
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Fechas P/ mes',
+                    }
+                }, y: {
+                    title: {
+                        beginAtZero: true,
+                        display: true,
+                        text: 'Ventas en pesos $',
+                        padding: {
+                            bottom: 20
+                        },
+                        font: {
+                            size: 12,
+                            weight:"bold",
+                        }
+                    }
+                }
+               },
+
+
             responsive: true,
             //    scales: {
                  
