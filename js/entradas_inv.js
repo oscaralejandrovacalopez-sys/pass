@@ -562,7 +562,7 @@ if (event.target!=imagen_menu){
 }
 // Ir al index cuando se retorna a la pagina
 window.addEventListener('pageshow', (event) => {
-   if (event.persisted || localStorage.length === 0) {
+   if (event.persisted ) {
        window.location.href = 'index.html';
    }})
 

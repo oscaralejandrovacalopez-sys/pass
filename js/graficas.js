@@ -371,7 +371,7 @@ window.onclick = function(event) {
 }
 //Regresar al index cuando se regrese desde otra pagina
 window.addEventListener('pageshow', (event) => {
-   if (event.persisted || localStorage.length === 0) {
+   if (event.persisted ) {
        window.location.href = 'index.html';
    }})
 

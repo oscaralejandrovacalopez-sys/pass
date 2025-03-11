@@ -510,7 +510,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
 // Verifica si se regreso a la pagina en lugar de ingresar
 codigo_barras='';
 window.addEventListener('pageshow', (event) => {
-   if (event.persisted || localStorage.length === 0) {
+   if (event.persisted) {
        window.location.href = 'index.html';
    }})
    // Guarda cuando se presiona cualquier tecla

@@ -192,7 +192,7 @@ if (respose.length){
        //Ir sumando segun el numero de piezas y su precio
        total_material++;
        total_piezas+=parseInt(respose[index].STOCK_ACTUAL);
-       total_valor+=parseInt(calculo_total(respose[index].COSTO_UNITARIO,respose[index].STOCK_ACTUAL));
+       total_valor+=parseFloat(calculo_total(respose[index].COSTO_UNITARIO,respose[index].STOCK_ACTUAL));
        crear_Tabla(respose[index])
        
     }
@@ -205,14 +205,15 @@ if (respose.length){
       //Ir sumando segun el numero de piezas y su precio
     total_material++;
     total_piezas+=parseInt(respose.STOCK_ACTUAL);
-    total_valor+=parseInt(calculo_total(respose.COSTO_UNITARIO,respose.STOCK_ACTUAL));
+    total_valor+=parseFloat(calculo_total(respose.COSTO_UNITARIO,respose.STOCK_ACTUAL));
     crear_Tabla(respose)
  }
  info_temp=tabla.innerHTML;
  // LLamar la funcion para colar los valores separados por comas en la vista
  document.querySelector(".Valor_material").textContent= separar_info(total_material.toString());
+//  console.log(parseInt)
  document.querySelector(".Valor_piezas").textContent= separar_info(total_piezas.toString());
- document.querySelector(".Valor_valor").textContent= separar_info(total_valor.toString());
+ document.querySelector(".Valor_valor").textContent= separar_info(parseInt(total_valor).toString());
  
  
  //funcinalidad de elegir datos segun lo que se escriba
@@ -259,7 +260,9 @@ function color_aviso(fila,index){
 }
 // Si se llega mediante otra pagina, desde adelante se reinicia
 window.addEventListener('pageshow', (event) => {
-    if (event.persisted || localStorage.length === 0) {
+   console.log(localStorage)
+    if (event.persisted) {
+      alert("me meti en pageshow");
         window.location.href = 'index.html';
     }})
     // Boton para ayuda

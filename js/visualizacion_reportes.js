@@ -290,7 +290,7 @@ window.onclick = function(event) {
 }
 // Si se llega mediante otra pagina, desde adelante se reinicia
 window.addEventListener('pageshow', (event) => {
-  if (event.persisted || localStorage.length === 0) {
+  if (event.persisted ) {
       window.location.href = 'index.html';
   }})
   // Boton para ayuda

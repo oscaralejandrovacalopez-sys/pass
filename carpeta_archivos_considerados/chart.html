@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gráfico con Chart.js</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <canvas id="miGrafico" width="400px" height="200px"></canvas>
+    <script>
+        const ctx = document.getElementById('miGrafico').getContext('2d');
+        const miGrafico = new Chart(ctx, {
+            // type: 'bar',
+            type: 'line',
+             data: 
+            {
+                labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo'],
+  datasets: [{
+    label: 'My First Dataset',
+    data: [65, 59, 80, 81, 56, 55, 40],
+    fill: false,
+    borderColor: 'rgb(75, 192, 192)',
+    tension: 0.1}]
+
+
+
+            //     labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo'],
+            //     datasets: [{
+            //         label: 'Ventas',
+            //         data: [10, 20, 30, 40, 50],
+            //         backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            //         borderColor: 'rgba(75, 192, 192, 1)',
+            //         borderWidth: 1
+            //     }]
+             },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

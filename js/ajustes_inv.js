@@ -269,7 +269,7 @@ window.onclick = function(event) {
 }
 // Si se accede desde otra pestaña se regresa al index
 window.addEventListener('pageshow', (event) => {
-   if (event.persisted || localStorage.length === 0) {
+   if (event.persisted ) {
        window.location.href = 'index.html';
    }})
 
