@@ -35,6 +35,13 @@ include "conexion.php";
     $query->execute();
      $result_proyectos = $query->fetchAll(PDO::FETCH_ASSOC);
         }
+
+    $query = $connection->prepare("
+        SELECT * FROM tb_semana_mantenimiento where PERIODO=$yearss;    
+    "); 
+     
+         $query->execute();
+         $result_fechas = $query->fetchAll(PDO::FETCH_ASSOC);
     $query = $connection->prepare("  
     SELECT ID_MAQUINA, PERIODICIDAD_SEM from tb_maquina;
     "); 
@@ -56,19 +63,19 @@ include "conexion.php";
     foreach ($result_maquinas as $key => $value) {
         $temp_maquina=$value["ID_MAQUINA"];
         $query = $connection->prepare("
-        SELECT * from tb_reporte_mantenimiento INNER JOIN tb_semana_mantenimiento on tb_semana_mantenimiento.ID_SEMANA=tb_reporte_mantenimiento.ID_SEMANA where ID_MAQUINA=1 
-        AND PERIODO=2024 ORDER by tb_semana_mantenimiento.ID_SEMANA DESC limit 1"); 
+        SELECT * from tb_reporte_mantenimiento INNER JOIN tb_semana_mantenimiento on tb_semana_mantenimiento.ID_SEMANA=tb_reporte_mantenimiento.ID_SEMANA where ID_MAQUINA=$temp_maquina
+        AND PERIODO=$yearss ORDER by tb_semana_mantenimiento.ID_SEMANA DESC limit 1"); 
         $query->execute();
         $result_reportes = $query->fetch(PDO::FETCH_ASSOC);
         // echo json_encode($result_reportes);
-        // $periodicidad=$value["PERIODICIDAD_SEM"];
+        $periodicidad=$value["PERIODICIDAD_SEM"];
          $periodicidad_count=0;
         if ($result_reportes){
             $periodicidad_count=52-$result_reportes["SEMANA"];
         while($periodicidad_count<52){
             $usuario_temp=$result_usuarios[$contador_users]["ID_USUARIO"];
             $contador_users++;
-            if($contador_users>15){
+            if($contador_users>=count($result_usuarios)){
                     $contador_users=0;
                             }
                 $fecha_temp = $result_fechas[$periodicidad_count]["ID_SEMANA"];
@@ -82,11 +89,11 @@ include "conexion.php";
             }
         
         }else{
-
+            if($result_usuarios){
             while($periodicidad_count<52){
-    $usuario_temp=$result_usuarios[$contador_users]["ID_USUARIO"];
+            $usuario_temp=$result_usuarios[$contador_users]["ID_USUARIO"];
             $contador_users++;
-                if($contador_users>15){
+                if($contador_users>=count($result_usuarios)){
                     $contador_users=0;
                 }
                 $fecha_temp = $result_fechas[$periodicidad_count]["ID_SEMANA"];
@@ -98,6 +105,7 @@ include "conexion.php";
             $result_final = $query->fetchAll(PDO::FETCH_ASSOC);
             $periodicidad_count+=$periodicidad; 
             }
+        }
         }
         }
 

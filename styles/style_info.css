@@ -1,13 +1,24 @@
 
-body{
+/* body{
     font-family: "Roboto", serif;
+  } */
+/* 
+  html{
+    --figure-caption-font-size: 10px;
+    --small-font-size:5px;
+    --figure-caption-color: "white"  ;           
+    var-(--#{$prefix}secondary-color);
+  } */
+
+  .selector-for-some-widget {
+    box-sizing: content-box;
   }
   .imagenPrincipal{
-    margin-top: 5px;
+    margin-top: 10px;
     width:80px; 
     height:80px;
     margin-left: 100px;
-  
+    max-width: 80px;
   }
   .imagenMenu{
     padding: 25px;
@@ -157,10 +168,11 @@ body{
   }
 #adir_input{
   margin-left: 10px;
-  width: 100%;
+  width: 90%;
   border-radius: 10px;
   height: 25px;
-}
+  border:2px  solid black;}
+
 #resultados{
   cursor: pointer;
   margin-left: 10px;
@@ -186,7 +198,10 @@ body{
     
     }
     .input_busqueda{
-      width: 40%;
+      display: flex;
+      flex-wrap: wrap;
+      width: 100rem;
+      max-width: 40%;
       /* margin-left: 10%; */
       margin-top: 30px;
       margin-bottom: 40px;
@@ -244,11 +259,12 @@ body{
   width: 40px;
   height: 40px;
 border-radius: 20px;
-background-color: #6aa9c7;
+background-color: #007cb6;
 color: #eee;
 cursor: pointer;
 font-size: 20px;
 border: 3px solid rgb(8, 8, 8);
+line-height:0px
 
 }
 .ayuda button:hover{
@@ -266,6 +282,7 @@ border: 3px solid rgb(8, 8, 8);
 
 }
 #ayuda_dialog{
+ 
   border-radius: 20px;
   background-color: #002855;
   color: #eee;

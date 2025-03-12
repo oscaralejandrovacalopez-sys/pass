@@ -203,6 +203,7 @@ tb_maquina ON tb_maquina.ID_MAQUINA = tb_reporte_mantenimiento.ID_MAQUINA WHERE 
             `})
     }).then(data=>{
         //descerealizar la promesa
+        console.log(data)
        return data.json()
      }).then(respose=>{
         console.log(respose)
@@ -260,7 +261,7 @@ tb_maquina ON tb_maquina.ID_MAQUINA = tb_reporte_mantenimiento.ID_MAQUINA WHERE 
                 
             }
         }else{
-
+            alert("No hay mantenimientos para mostrar")
         }
     
     })

@@ -1,5 +1,5 @@
 <?php
-"../php/conexion.php";
+include "conexion.php";
 
 $query = $connection->prepare("
 SELECT ID_UBICACION FROM tb_ubicacion INNER JOIN bd_ub.`ubicaciones_csv` where 

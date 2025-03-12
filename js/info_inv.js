@@ -190,6 +190,7 @@ if (respose.length){
        descripciones.push(respose[index].DESCRIPCION_MATERIAL);
        modelos.push(respose[index].MODELO);
        //Ir sumando segun el numero de piezas y su precio
+
        total_material++;
        total_piezas+=parseInt(respose[index].STOCK_ACTUAL);
        total_valor+=parseFloat(calculo_total(respose[index].COSTO_UNITARIO,respose[index].STOCK_ACTUAL));
@@ -284,6 +285,24 @@ window.addEventListener('pageshow', (event) => {
       }
    
    }
+   var scrollBartabla =document.querySelector(".tabla");
+   document.addEventListener('keydown', function(event) {
+      console.log(scrollBartabla);
+      switch(event.key) {
+          case 'ArrowUp':
+            scrollBartabla.scrollBy(0, -50); // Mueve el scroll hacia arriba
+              break;
+          case 'ArrowDown':
+            scrollBartabla.scrollBy(0, 50); // Mueve el scroll hacia abajo
+              break;
+          case 'ArrowLeft':
+            scrollBartabla.scrollBy(-50, 0); // Mueve el scroll hacia la izquierda
+              break;
+          case 'ArrowRight':
+            scrollBartabla.scrollBy(50, 0); // Mueve el scroll hacia la derecha
+              break;
+      }
+  });
     // UPDATE tb_material SET STOCK_MINIMO=ROUND(((TIEMPO_ENTREGA/TIEMPO_CONSUMO)*CONSUMO_MES) ,0) ;
 
     // UPDATE tb_material SET PUNTO_REORDEN=ROUND((CONSUMO_MES/2)+STOCK_MINIMO ,0) ;
