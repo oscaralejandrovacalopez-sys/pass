@@ -1,6 +1,6 @@
 const form = document.querySelector("body");
-const menu= form.querySelector(".menu_operaciones");
-const barra= menu.querySelector(".barra_operaciones");
+// const menu= form.querySelector(".menu_operaciones");
+// const barra= menu.querySelector(".barra_operaciones");
 var tabla=form.querySelector(".tabla_cuerpo");
 var tabla_en=form.querySelector(".tabla_cuerpo_entrada");
 var tabla_salidas=form.querySelector(".tabla_cuerpo_salidas");
@@ -84,7 +84,7 @@ function crear_Tabla(tabla_in){
                  <button class="button_mas">Salidas</button></td>
                  </td>
     <td style="max-width:50px" class="eliminar_P"> 
-                 <button  class="button_eliminar">
+                 <button  class="button_eliminar" data-toggle="modal" data-target="#añadirDialog">
                  Borrar
                  </button>
     </td>
@@ -172,21 +172,21 @@ function salir_ventana(){
  })}
 
 // Evento que revela el menu desplegable de pestañas
-menu.addEventListener("click",()=>{
-   if (barra.style.display=="block")
-      barra.style.display="none"
-   else (barra.style.display="block")
+// menu.addEventListener("click",()=>{
+//    if (barra.style.display=="block")
+//       barra.style.display="none"
+//    else (barra.style.display="block")
 
-})      
+// })      
 
 
-  var  imagen_menu=document.querySelector(".imagenMenu");
-  // Cuando el usuario presione en cualquier lugar se cierra el modal
-  window.onclick = function(event) {
-   if (event.target!=imagen_menu){
-        barra.style.display="none"
-   }
-}
+//   var  imagen_menu=document.querySelector(".imagenMenu");
+//   // Cuando el usuario presione en cualquier lugar se cierra el modal
+//   window.onclick = function(event) {
+//    if (event.target!=imagen_menu){
+//         barra.style.display="none"
+//    }
+// }
 //Cuando se llega a la pagina mediante el retorno se regresa al index
 window.addEventListener('pageshow', (event) => {
     if (event.persisted ) {
@@ -213,18 +213,18 @@ console.log("hola")
 }
 
 // Cuando el usuario presione en cualquier lugar se cierra el modal
-window.onclick = function(event) {
-   var imagen_menu=document.querySelector(".imagenMenu");
-   if(event.target==  ayudaDialog){
-    ayudaDialog.close();
-   }
-if (event.target == modal) {
-modal.style.display = "none";
-}
-if (event.target!=imagen_menu){
-   barra.style.display="none"
-}
-}
+// window.onclick = function(event) {
+//    var imagen_menu=document.querySelector(".imagenMenu");
+//    if(event.target==  ayudaDialog){
+//     ayudaDialog.close();
+//    }
+// if (event.target == modal) {
+// modal.style.display = "none";
+// }
+// if (event.target!=imagen_menu){
+//    barra.style.display="none"
+// }
+// }
 
 
 var updateButton_nuevo = document.getElementById("anadir_nuevo");
@@ -459,7 +459,7 @@ function agregar_lista(){
         btn_eliminar.addEventListener("click",()=>{
             btn_eliminar.blur();
             filas_del=tabla.children[index];
-      añadirDialog.showModal();
+    //   añadirDialog.showModal();
         })
         let color_fila=true;
         // Colorear la tabla de blanco y de gris
@@ -495,7 +495,6 @@ var cancelButton_añadir = document.getElementById("cancel_anadir");
    //cancelar modal añadir
    cancelButton_añadir.addEventListener("click", function () {
       cancelButton_añadir.blur();
-      añadirDialog.close();
     });
 
 //Funcion para crear todas las tablas
@@ -937,8 +936,8 @@ return fila_a;
     }
  }))
  //Boton para mostrar el dialogo con la ayuda
-    var boton_ayuda=document.querySelector(".ayuda_button");
-    var ayudaDialog = document.getElementById("ayuda_dialog");
-    boton_ayuda.addEventListener("click",()=>{
-      ayudaDialog.showModal();
-   })
+    // var boton_ayuda=document.querySelector(".ayuda_button");
+    // var ayudaDialog = document.getElementById("ayuda_dialog");
+    // boton_ayuda.addEventListener("click",()=>{
+    //   ayudaDialog.showModal();
+//    })

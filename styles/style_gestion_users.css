@@ -4,19 +4,23 @@ html{
 body{
     font-family: "Roboto", serif;
   }
+  .selector-for-some-widget {
+    box-sizing: content-box;
+  }
   .imagenPrincipal{
-    margin-top: 5px;
+    margin-top: 10px;
     width:80px; 
     height:80px;
-    margin-left: 100px;
-  
+    margin-left: 3rem;
+    max-width: 80px;
   }
-  .imagenMenu{
-    cursor: pointer;
-    padding: 25px;
-    width:40px; 
-    height:40px;
   
+  .imagenMenu{
+    padding: 1vh;
+    width:12vh; 
+    height:12vh;
+    margin-top: 25%;
+    cursor: pointer;
   }
   .encabezado{
       display: flex;
@@ -35,7 +39,7 @@ body{
   top: 100%;
   padding: 0px;
   left: 0%;
-  background-color: #002855;
+  /* background-color: #002855; */
      }
   
   .menu_operaciones{
@@ -57,7 +61,7 @@ body{
   }
   .barra_operaciones li{
       float:none;
-      width:120px;
+      width:100%;
       background-color: #6aa9c7;
       margin: 0px;
       
@@ -65,7 +69,7 @@ body{
   .barra_operaciones li p{
     margin-top: 0px;
     margin-bottom: 0px;
-    padding: 12px;
+    padding: 8px;
     text-decoration: none;
 
   }
@@ -74,6 +78,9 @@ body{
     cursor: pointer;
     z-index: 10;
     filter: brightness(80%);
+  }
+  .dropdown-item {
+    padding: 0.25rem 0.5rem;
   }
   
   .barra_operaciones :hover{
@@ -98,14 +105,11 @@ body{
     padding-top: 0px;
     padding-left: 5px;
     padding-right: 5px;
-    padding-bottom: 0px;
     width: 90%;
-    height: 500px;
+    height: 70vh;
     margin-top: 30px;
     margin-left: 3%;
     margin-right: 3%;
-    margin-bottom: 50px;
-
   }
   table {
   box-sizing: border-box;
@@ -170,9 +174,10 @@ body{
   }
 #adir_input{
   margin-left: 10px;
-  width: 100%;
+  width: 90%;
   border-radius: 10px;
   height: 25px;
+  border:2px  solid black;
 }
 #resultados{
   cursor: pointer;
@@ -199,9 +204,12 @@ body{
     
     }
     .input_busqueda{
-      width: 40%;
+      display: flex;
+      flex-wrap: wrap;
+      width: 20rem;
+      max-width: 40%;
       /* margin-left: 10%; */
-      margin-top: 30px;
+      margin-top: 45px;
       margin-bottom: 40px;
     }
     .buscador{
@@ -210,7 +218,7 @@ body{
       justify-content: space-around;
       margin-left: 5%;
       margin-right: 5%;
-      font-weight: bold; 
+      font-weight: bold;
       text-align: center;
       
     }
@@ -283,11 +291,10 @@ body{
     }
   
     .modal-content {
-    background-color: #004189;
+    /* background-color: #004189; */
     margin:5% auto; /* 15% de separacion con la parte superior */
-    padding: 20px;
     border: 1px solid #888;
-    width: 45%;
+    /* width: 45%; */
     border-radius: 40px;
     }
     .Material_formulario  div{
@@ -372,7 +379,8 @@ body{
         border-radius: 5px;
       }
       .button_form{
-        margin-top: 30px;
+        margin: 0px;
+     
       }
 
       #conf_Prod{
@@ -486,6 +494,7 @@ cursor: pointer;
       cursor: pointer;
       font-size: 20px;
       border: 3px solid rgb(8, 8, 8);
+      line-height: 0px;
       
       }
       .ayuda button:hover{
@@ -495,17 +504,16 @@ cursor: pointer;
         min-height: 150px;
          width: 550px;
        }
-       .user_salida_d{
+       .modal-header{
         display: flex;
-        width: 500px;
+        width: 100%;
         flex-direction: column;
-      
-      
+
+      background-color: #002855;
       }
       #ayuda_dialog{
         border-radius: 20px;
-        background-color: #002855;
-        color: #eee;
+     
         border: 2px solid#000000;
       }
       #ayuda_dialog::backdrop {background: #0011253d;}
@@ -561,6 +569,10 @@ cursor: pointer;
     .grafica{
       height: 400px;
      
+    }
+    .dialogo_ayuda{
+      min-height: 150px;
+
     }
     #grafica_id{
       background-color: #d0d8e2;

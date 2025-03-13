@@ -17,14 +17,15 @@
     margin-top: 10px;
     width:80px; 
     height:80px;
-    margin-left: 100px;
+    margin-left: 3rem;
     max-width: 80px;
   }
   .imagenMenu{
-    padding: 25px;
-    width:40px; 
-    height:40px;
-  
+    padding: 1vh;
+    width:12vh; 
+    height:12vh;
+    margin-top: 25%;
+    cursor: pointer;
   }
   .encabezado{
       display: flex;
@@ -43,7 +44,7 @@
   top: 100%;
   padding: 0px;
   left: 0%;
-  background-color: #002855;
+  /* background-color: #002855; */
      }
   
   .menu_operaciones{
@@ -65,7 +66,7 @@
   }
   .barra_operaciones li{
       float:none;
-      width:120px;
+      width:100%;
       background-color: #6aa9c7;
       margin: 0px;
       
@@ -73,7 +74,7 @@
   .barra_operaciones li p{
     margin-top: 0px;
     margin-bottom: 0px;
-    padding: 12px;
+    padding: 8px;
     text-decoration: none;
 
   }
@@ -87,6 +88,9 @@
   .barra_operaciones :hover{
     z-index: 10;
     background-color: rgb(231, 231, 231);
+    }
+    .dropdown-item {
+      padding: 0.25rem 0.5rem;
     }
   .pestaña{
     display: flex;
@@ -107,7 +111,7 @@
     padding-left: 5px;
     padding-right: 5px;
     width: 90%;
-    height: 500px;
+    height: 70vh;
     margin-top: 30px;
     margin-left: 3%;
     margin-right: 3%;
@@ -142,11 +146,16 @@
     position: sticky;
     top: 2px;
     z-index: 1;
+    /* box-sizing:initial; */
   }
+   
+  /* .titulos_tabla ::after ::before{
+    box-sizing: content-box;
+  } */
   th,
   td {
     padding: 20px;
-    width: 100px;
+    width: 170px;
     word-wrap: break-word;
 
   }
@@ -200,10 +209,10 @@
     .input_busqueda{
       display: flex;
       flex-wrap: wrap;
-      width: 100rem;
+      width: 20rem;
       max-width: 40%;
       /* margin-left: 10%; */
-      margin-top: 30px;
+      margin-top: 45px;
       margin-bottom: 40px;
     }
     .buscador{
@@ -272,20 +281,26 @@ line-height:0px
 }
 .dialogo_ayuda{
   min-height: 150px;
-   width: 550px;
+  background-color: #002855;
+  
  }
  .user_salida_d{
   display: flex;
-  width: 500px;
+
   flex-direction: column;
 
 
 }
 #ayuda_dialog{
- 
+/* display: block; */
+ /* max-width: 50%;
+ height: 500px; */
   border-radius: 20px;
-  background-color: #002855;
+ /* padding: 12px ; */
   color: #eee;
   border: 2px solid#000000;
 }
 #ayuda_dialog::backdrop {background: #0011253d;}
+.modal-header{
+  background-color: #002855;
+}

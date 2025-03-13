@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <link rel="stylesheet" type="text/css" href="./styles/style_gestion_users.css"></link>
+    <link
+  href="https://fonts.googleapis.com/css?family=Rock+Salt"
+  rel="stylesheet"
+  type="text/css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles/bootstrap.min.css">
+
+</head>
+
+
+
+<body>
+<div class="contenedor">
+    <div id="Entrada_form" class="modal">
+        <!-- Modal content -->
+        <form method="dialog" class="modal-content" >
+         
+          <span class="close">×</span>
+          <h2 class="titulo_form">Formulario para nuevo usuario</h2>
+          <div class="Material_formulario" style=" margin: 0px 10px;" >
+            <div class="Descripcion" style="margin-bottom: 0px;">
+              <label>Numero de nomina </label>
+              <input type="number" value="1" min="1" placeholder="Numero de nomina" class="Input_fomulario" required>
+            </div>
+           <div class="Marca" style="margin-bottom: 0px;">
+              <label>Nombre de usuario </label>
+              <input type="text" placeholder="Nombre de usuario" class="Input_fomulario" required>
+           </div>
+           <div class="Puesto" style="margin-bottom: 0px;">
+            <label>Puesto de trabajo </label>
+            <input type="text" placeholder="Puesto de trabajo" class="Input_fomulario" required>
+         </div>
+            </div>
+            <menu class="button_nuevo" style="padding-left: 20px;">
+              <button id="cancel_nuevo" type="reset">Cancel</button>
+              <button id="anadir_nuevo"type="submit" >Añadir</button>
+            </menu>
+          </form>
+        </div>
+    <div class="encabezado" >
+        
+       <nav class="menu_operaciones">
+        <img src="images/Menu.png" alt="pass_image" class="imagenMenu" draggable="false">
+        <ul class="barra_operaciones" >
+            <li>
+                <a href="./info_materiales.html">
+                  <p>
+                  Inicio
+                </p>
+              </a>
+              </li>
+              <li>
+                <a href="./Gestor_usuarios.html">
+                  <p>
+                  Gestor de usuarios
+                </p>
+              </a>
+              </li>
+            <li>
+              <a href="./salidas.html">
+                <p>
+                Salidas
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./ajustes_inv.html">
+                <p>
+                Ajuste de inventario
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./entradas.html">
+                <p>
+                Entradas
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./graficas.html">
+                <p>
+                Reportes
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./historial_ajust.html">
+                <p style="z-index: 2;">
+                Historial ajustes
+              </p>
+            </a>
+            </li>
+            <li id="salir_s">
+              <a  onclick="salir_ventana()" class="salir">
+                <p>
+                Salir
+              </p>
+            </a>
+            </li>
+        </ul>
+       </nav>
+       <img src="images/Pass_automative.jpg" draggable="false" alt="pass_image" class="imagenPrincipal">
+       <h1 class="pestaña">
+        <p>Gestor de usuarios</p>
+        </h1>
+        <div class="ayuda">
+          <button class="ayuda_button">?</button>
+          </div>
+       
+    </div>
+    <div class="informacion_salidas">
+        <div class="fechas_mod">
+        <div class="contenedor_fecha" style="margin-bottom: 0; min-height: 20px;">
+            <label for="fecha_in">Fecha inicial:</label>
+            <input type="date" id="fecha_in" name="fecha_inicio" value="2025-01-23">
+          </div>
+          <div class="contenedor_fecha" style="margin-bottom: 0; min-height: 20px;" >
+            <label for="fecha_fin">Fecha final:</label>
+            <input type="date" id="fecha_fin" name="fecha_final" value="2025-01-23">
+          </div>
+        </div>
+
+      <div class="Total_producto" style="width: 165px; margin-top: 10px; ">
+        <label class="style_texto">Usuario con mayor flujo:</label>
+    <div class="info_totales">
+        <label class="style_mayor_flujo style_valor" id="flujo_user">
+
+        </label>
+      </div>
+      </div>
+      <div class="Total_piezas" style="width: 120px; margin-top: 10px;">
+
+        <label class="style_texto">Proyecto con mayor flujo:</label>
+        <div class="info_totales">
+     
+        <label class="Valor_proyecto style_valor" id="flujo_proyecto"></label>
+      </div>
+      </div>
+      <div class="Total_producto" style="width: 100px; margin-top: 10px; ">
+        <label class="Texto_material style_texto">Periodo con mayor flujo</label>
+        <div class="info_totales">
+        <label class="Valor_material style_valor"></label>
+      </div>
+      </div>
+
+      <div class="Total_valor" style="width: 160px; margin-top: 10px; ">
+        <label class="Texto_valor style_texto">Valor de proyecto m. flujo:</label>
+        <div class="info_totales">
+          <label class="style_valor">$</label >
+        <label class="Valor_proyecto_salidas style_valor" id="salidas_flujo"></label>
+      </div>
+    </div>
+      </div>
+      <div class="valores_globales" id="valores_g">
+        <div class="tabla_info" id="tablas_p">
+            
+      <table>
+     
+        <thead>
+          <tr class="titulos_tabla" style="width: 200px">
+            <th scope="col">Mes</th>
+            <th scope="col">Usuario</th>
+            <th scope="col">N-salidas Usuario</th>
+            <th scope="col">Proyecto</th>
+            <th scope="col">N-salidas Proyecto</th>
+          </tr>
+        </thead>
+        <tbody class="tabla_cuerpo_salidas">
+        </tbody>
+        <tfoot>
+        </tfoot>
+      </table>
+        </div>
+        <div class="grafica" id="grafica_id">
+          <canvas id="grafica_entradas" width="500px" height="400px" style="max-width: 600px; max-height: 400px;"></canvas>
+        </div>
+        
+
+
+      </div>
+      <div class="valores_globales" id="valores_gl">
+        <div class="grafica_proyectos" id="grafica_id_proyectos">
+          <canvas id="grafica_salidas" width="950px" height="500px" style="max-width: 100%;  max-height: 500px;"></canvas>
+        </div>
+      </div>
+    <div class="buscador">
+      <div class="input_busqueda" style="margin-bottom: 0; min-height: 20px;" >
+      <input type="text"id="adir_input" autocomplete="off" class="input_actualizar" placeholder="Escriba el numero de nomina"  >
+     
+      <ul id="resultados" class="resultados_busqueda"></ul>
+    </div>
+    <div class="Total_piezas" style="width: 100px; margin-top: 10px;">
+      <label class="Texto_piezas style_texto">Entradas T. </label>
+      <div class="info_totales">
+   
+      <label class="Valor_piezas style_valor"></label>
+    </div>
+    </div>
+    <div class="Total_valor" style="width: 100px; margin-top: 10px; ">
+      <label class="Texto_valor style_texto">Salidas T.</label>
+      <div class="info_totales">
+        <label class="style_valor">$</label >
+      <label class="Valor_valor style_valor"></label>
+    </div>
+  </div>
+    </div>
+
+
+    <div class="tabla">
+  
+        <table>
+       
+            <thead>
+              <tr class="titulos_tabla" style="width: 200px">
+                <th scope="col">N. nomina</th>
+                <th scope="col">Nombre de Usuario</th>
+                <th style="max-width:50px" scope="col">Salidas</th>
+                <th  style="max-width:50px"scope="col">Borrar</th>
+              </tr>
+            </thead>
+            <tbody class="tabla_cuerpo">
+            </tbody>
+            <tfoot>
+              <tr class="foot_user">
+                <td colspan="4"> 
+                  <label class="texto_usuario_n">Nuevo Usuario</label>
+                <button class="nuevo_user">+</button></td>
+              </tr>
+            </tfoot>
+          </table>
+          
+    </div> 
+    <div class="titulo_salidas">
+      <label>Salidas de: </label>
+    </div>
+   
+    <div class="tabla_entradas">
+      <table>
+      <thead>
+        <tr class="titulos_tabla" style="width: 200px">
+           <th scope="col">Fecha</th>
+          <th scope="col" style="width: 200px;">Descripcion</th>
+          <th scope="col">Cantidad solicitada</th>
+          <th scope="col">Precio pedido</th>
+          <th scope="col">Area solicitante</th>
+            <th scope="col">Linea</th>
+            <th scope="col">Proyecto</th>
+        </tr>
+      </thead>
+      <tbody class="tabla_cuerpo_entrada">
+      </tbody>
+      <tfoot>
+      </tfoot>
+    </table>
+    </div>  
+
+    <dialog id="añadirDialog">
+      <form method="dialog" class="dialogo_añadir">
+        <div class="confirmacion_delete">
+          <label>Esta accion no puede desacerse</label>
+          <label>¿Esta seguro que desea continuar?</label>
+        </div>
+         
+        <menu class="button_form" style="padding-left: 20px;">
+          <button id="cancel_anadir" type="reset">Cancel</button>
+          <button id="conf_Prod"type="submit" >Eliminar usuario</button>
+        </menu>
+      </form>
+    </dialog>
+    <dialog id="ayuda_dialog">
+      <form method="dialog" class="dialogo_ayuda">
+       
+         <div class="user_salida_d">
+          <h3>Información adicional</h3>
+          <p>
+            En este apartado se cargan todos los usuarios disponibles para realizar
+            la salida de piezas, además de que se muestra la suma mensual de entradas,
+            salidas y quien las realizo.
+          </p>
+          <p>
+            Ademas seleccionando una fecha final, se cargara una tabla junto a su grafica de el usuario
+            y el proyecto con el mayor flujo de salida en el mes.
+          </p>
+          <p>
+            Contiene un buscador en el cual se escribe el número de nómina de un usuario
+            y se rellena la tabla con todas las coincidencias.
+          </p>
+          <p>
+            Cada usuario de la tabla tiene un botón para cargar todas las salidas realizadas,
+            y un botón para eliminar permanentemente el usuario.
+          </p>
+          <p>
+           Al borrar un usuario no se pierden sus salidas anteriores, solo dejan de ser visibles.
+         </p>
+         <p>
+           Se pueden añadir nuevos usuarios con el botón en la parte inferior de la tabla, solo
+           debe tener un numero de nómina diferente a uno ya existente.
+         </p>
+         </div>
+     </form>
+   </dialog> 
+</div>
+<script src="./js/gestor_users.js"></script>
+
+<script src="./js/chart.js">
+
+
+
+</script>
+</body>
+</html>
+<!-- WITH recursive fechas as (
+    select '2023-05-01' as fecha from tb_mes
+    UNION ALL
+    SELECT date_add(fecha,INTERVAL 1 day)
+    FROM fechas
+    WHERE fecha<'2025-02-28')
+    SELECT year(fecha) as año,month(fecha) as mes ,day(fecha)  as dia FROM fechas ORDER by fecha; -->

@@ -1,10 +1,11 @@
 const form = document.querySelector("body");
-const menu= form.querySelector(".menu_operaciones");
-const barra= menu.querySelector(".barra_operaciones");
+// const menu= form.querySelector(".menu_operaciones");
+// const barra= menu.querySelector(".barra_operaciones");
 var tabla=form.querySelector(".tabla_cuerpo");
 const boton_añadir=form.querySelector(".añadirProduct");
 var descripciones=[];
 const input_busqueda=form.querySelector(".input_actualizar");
+console.log(document.documentElement.scrollHeight);
 
 //Declarar arrays con los datos
 var modelos=[];
@@ -233,32 +234,34 @@ function salir_ventana(){
  })}
 
 // Evento que revela el menu desplegable de pestañas
-menu.addEventListener("click",()=>{
-   if (barra.style.display=="block")
-      barra.style.display="none"
-   else (barra.style.display="block")
+// menu.addEventListener("click",()=>{
+//    if (barra.style.display=="block")
+//       barra.style.display="none"
+//    else (barra.style.display="block")
 
-})      
+// })      
 
 //funcion que colorea las filas segun el stock
 function color_aviso(fila,index){
     if (parseInt(fila.children[8].textContent)>fila.children[12].textContent){
-        tabla.children[index].style.backgroundColor="rgb(103, 229, 103)"
+      //   tabla.children[index].style.backgroundColor="rgb(103, 229, 103)"
+        tabla.children[index].className="table-info";
         return;
             }
             if (parseInt(fila.children[8].textContent)<=fila.children[10].textContent){
-                tabla.children[index].style.backgroundColor="rgb(237, 109, 109)"
+               //  tabla.children[index].style.backgroundColor="rgb(237, 109, 109)"
+               tabla.children[index].className="table-danger";
                 return;
                     }
 }
 
   var  imagen_menu=document.querySelector(".imagenMenu");
   // Cuando el usuario presione en cualquier lugar se cierra el modal
-  window.onclick = function(event) {
-   if (event.target!=imagen_menu){
-        barra.style.display="none"
-   }
-}
+//   window.onclick = function(event) {
+//    if (event.target!=imagen_menu){
+//         barra.style.display="none"
+//    }
+// }
 // Si se llega mediante otra pagina, desde adelante se reinicia
 window.addEventListener('pageshow', (event) => {
    console.log(localStorage)
@@ -267,24 +270,27 @@ window.addEventListener('pageshow', (event) => {
         window.location.href = 'index.html';
     }})
     // Boton para ayuda
-   var boton_ayuda=document.querySelector(".ayuda_button");
+   // var boton_ayuda=document.querySelector(".ayuda_button");
     var ayudaDialog = document.getElementById("ayuda_dialog");
-    boton_ayuda.addEventListener("click",()=>{
-      //enseñar el modal de ayuda
-      ayudaDialog.showModal();
-   })
-
+   //  boton_ayuda.addEventListener("click",()=>{
+   //    //enseñar el modal de ayuda
+   //    // ayudaDialog.showModal();
+   // })
+  
    //Cerrar el cuadro de ayuda
-   window.onclick = function(event) {
-      if (event.target == ayudaDialog) {
-      // añadirDialog.close();
-      ayudaDialog.close();
-      }
-      if (event.target!=imagen_menu){
-           barra.style.display="none"
-      }
+   // window.onclick = function(event) {
+   //    if (event.target == ayudaDialog) {
+   //    // añadirDialog.close();
    
-   }
+   //    // document.querySelector('.modal').modal('toggle');
+   //    // console.log(ayudaDialog.modal('hidden'))
+   //    // ayudaDialog.modal('toggle');
+   //    }
+   //    if (event.target!=imagen_menu){
+   //         barra.style.display="none"
+   //    }
+   
+   // }
    var scrollBartabla =document.querySelector(".tabla");
    document.addEventListener('keydown', function(event) {
       console.log(scrollBartabla);

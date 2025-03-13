@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     
-    <link rel="stylesheet" type="text/css" href="./styles/style_gestion_users.css"></link>
-    <link
+    
+    <!-- <link
   href="https://fonts.googleapis.com/css?family=Rock+Salt"
   rel="stylesheet"
   type="text/css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"> -->
 <link rel="stylesheet" href="./styles/bootstrap.min.css">
-
+<link rel="stylesheet" type="text/css" href="./styles/style_gestion_users.css"></link>
 </head>
 
 
@@ -49,74 +49,77 @@
         </div>
     <div class="encabezado" >
         
-       <nav class="menu_operaciones">
-        <img src="images/Menu.png" alt="pass_image" class="imagenMenu" draggable="false">
-        <ul class="barra_operaciones" >
+      <div class="dropdown">
+        <!-- menu_operaciones -->
+        <img src="images/Menu.png" alt="pass_image" class="imagenMenu btn-secondary dropdown-toggle figure-img img-fluid rounded" draggable="false" data-toggle="dropdown" aria-expanded="false">
+        <ul class="dropdown-menu barra_operaciones" >
+          <!-- barra_operaciones  -->
             <li>
-                <a href="./info_materiales.html">
+                <a href="./info_materiales.html" class="dropdown-item">
                   <p>
                   Inicio
                 </p>
               </a>
               </li>
               <li>
-                <a href="./Gestor_usuarios.html">
+                <a href="./Gestor_usuarios.html" class="dropdown-item">
                   <p>
                   Gestor de usuarios
                 </p>
               </a>
               </li>
             <li>
-              <a href="./salidas.html">
+              <a href="./salidas.html" class="dropdown-item">
                 <p>
                 Salidas
               </p>
             </a>
             </li>
             <li>
-              <a href="./ajustes_inv.html">
+              <a href="./ajustes_inv.html" class="dropdown-item">
                 <p>
                 Ajuste de inventario
               </p>
             </a>
             </li>
             <li>
-              <a href="./entradas.html">
+              <a href="./entradas.html" class="dropdown-item">
                 <p>
                 Entradas
               </p>
             </a>
             </li>
             <li>
-              <a href="./graficas.html">
+              <a href="./graficas.html" class="dropdown-item">
                 <p>
                 Reportes
               </p>
             </a>
             </li>
             <li>
-              <a href="./historial_ajust.html">
+              <a href="./historial_ajust.html" class="dropdown-item">
                 <p style="z-index: 2;">
                 Historial ajustes
               </p>
             </a>
             </li>
             <li id="salir_s">
-              <a  onclick="salir_ventana()" class="salir">
+              <a  onclick="salir_ventana()" class="salir dropdown-item">
                 <p>
                 Salir
               </p>
             </a>
             </li>
         </ul>
-       </nav>
-       <img src="images/Pass_automative.jpg" draggable="false" alt="pass_image" class="imagenPrincipal">
-       <h1 class="pestaña">
-        <p>Gestor de usuarios</p>
-        </h1>
-        <div class="ayuda">
-          <button class="ayuda_button">?</button>
-          </div>
+      </div>
+      <figure class="figure">
+        <img src="images/Pass_automative.jpg" class="figure-img img-fluid rounded imagenPrincipal" alt="pass_image">
+      </figure>
+        <h1 class="display-6 pestaña">Inventario disponible</h1>
+        <div class="ayuda"> 
+          <!-- data-bs-toggle="modal" data-bs-target="#exampleModal"> -->
+          <button type="button" class="btn btn-outline-info ayuda_button" data-toggle="modal" data-target="#ayuda_dialog">?</button>
+        </div>
        
     </div>
     <div class="informacion_salidas">
@@ -168,7 +171,7 @@
       <table>
      
         <thead>
-          <tr class="titulos_tabla" style="width: 200px">
+          <tr class="titulos_tabla" style="width: 280px">
             <th scope="col">Mes</th>
             <th scope="col">Usuario</th>
             <th scope="col">N-salidas Usuario</th>
@@ -194,20 +197,24 @@
           <canvas id="grafica_salidas" width="950px" height="500px" style="max-width: 100%;  max-height: 500px;"></canvas>
         </div>
       </div>
-    <div class="buscador">
+    <div class="mb-3 buscador">
       <div class="input_busqueda" style="margin-bottom: 0; min-height: 20px;" >
-      <input type="text"id="adir_input" autocomplete="off" class="input_actualizar" placeholder="Escriba el numero de nomina"  >
+      <input type="text"id="adir_input" autocomplete="off" class="form-control input_actualizar" placeholder="Escriba el numero de nomina" 
+      aria-describedby="usuariosId"
+      placeholder="Escriba el numero de nomina"
+      
+      >
      
       <ul id="resultados" class="resultados_busqueda"></ul>
     </div>
-    <div class="Total_piezas" style="width: 100px; margin-top: 10px;">
+    <div class="Total_piezas" style="width: 6rem; margin-top: 10px;">
       <label class="Texto_piezas style_texto">Entradas T. </label>
       <div class="info_totales">
    
       <label class="Valor_piezas style_valor"></label>
     </div>
     </div>
-    <div class="Total_valor" style="width: 100px; margin-top: 10px; ">
+    <div class="Total_valor" style="width: 6rem; margin-top: 10px; ">
       <label class="Texto_valor style_texto">Salidas T.</label>
       <div class="info_totales">
         <label class="style_valor">$</label >
@@ -265,24 +272,64 @@
     </table>
     </div>  
 
-    <dialog id="añadirDialog">
-      <form method="dialog" class="dialogo_añadir">
+    <!-- <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1">
+      <div class="dialogo_ayuda modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header p-3 mb-2 text-white">
+            <h3 class="modal-title fs-5">Informacion adicional</h3>
+          </div>
+       <div class="user_salida_d modal-body">
+    
+           <p>
+             En este apartado se cargan todas las refacciones que hay en Stock,
+             se cuentan los ítems, el número de stock total y su costo total.
+           </p>
+           <p>
+             En color rojo están todas las refacciones por debajo del punto de
+             reorden, en color azul las que están por encima del punto máximo.
+           </p>
+           <p>
+             En el campo de búsqueda se escribe el nombre de la pieza o la marca y se actualiza
+             la tabla según todos los elementos que coincidan con esa búsqueda.
+           </p>
+    
+         </div>
+         </div>
+         </div> -->
+      <!-- </form> -->
+    <!-- </div>  -->
+
+    <div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1">
+      <!-- <form method="dialog" class="dialogo_añadir">
         <div class="confirmacion_delete">
           <label>Esta accion no puede desacerse</label>
           <label>¿Esta seguro que desea continuar?</label>
-        </div>
+        </div> -->
+        <div class="dialogo_añadir modal-dialog">
+          <div class="modal-content">
+            
+         <div class="user_salida_d modal-header confirmacion_delete">
+          <label>Esta accion no puede desacerse</label>
+          <!-- <label for="colFormLabelSm" class="row-sm-2 row-form-label row-form-label-sm">Esta accion no puede desacerse</label> -->
+          <label>¿Esta seguro que desea continuar?</label>
          
-        <menu class="button_form" style="padding-left: 20px;">
-          <button id="cancel_anadir" type="reset">Cancel</button>
-          <button id="conf_Prod"type="submit" >Eliminar usuario</button>
+        </div>
+      <div class="modal-footer">
+      <menu class="button_form" style="padding-left: 20px;">
+        <button id="cancel_anadir" class="btn btn-default" data-dismiss="modal" type="reset">Cancel</button>
+        <button id="conf_Prod" class="btn btn-default" type="submit" data-dismiss="modal" >Eliminar usuario</button>
         </menu>
-      </form>
-    </dialog>
-    <dialog id="ayuda_dialog">
-      <form method="dialog" class="dialogo_ayuda">
-       
-         <div class="user_salida_d">
-          <h3>Información adicional</h3>
+      </div>footer
+      </div>content
+    </div>añadir
+    </div>
+    <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1">
+      <div class="dialogo_ayuda modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header p-3 mb-2 text-white">
+            <h3 class="modal-title fs-5">Informacion adicional</h3>
+          </div>
+             <div class="user_salida_d modal-body">
           <p>
             En este apartado se cargan todos los usuarios disponibles para realizar
             la salida de piezas, además de que se muestra la suma mensual de entradas,
@@ -303,21 +350,21 @@
           <p>
            Al borrar un usuario no se pierden sus salidas anteriores, solo dejan de ser visibles.
          </p>
-         <p>
+            <p>
            Se pueden añadir nuevos usuarios con el botón en la parte inferior de la tabla, solo
            debe tener un numero de nómina diferente a uno ya existente.
-         </p>
-         </div>
-     </form>
-   </dialog> 
-</div>
+            </p>
+            </div>c
+          </div>modal content
+        </div>ayuda
+      </div>
+
 <script src="./js/gestor_users.js"></script>
 
 <script src="./js/chart.js">
-
-
-
 </script>
+<script src="./js/jquery.js"></script>
+<script src="./js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
 <!-- WITH recursive fechas as (
