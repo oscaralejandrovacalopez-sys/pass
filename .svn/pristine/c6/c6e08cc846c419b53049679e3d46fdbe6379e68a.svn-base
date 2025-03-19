@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./styles/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_historial.css"></link>
+
+
+</head>
+
+
+
+<body>
+<div class="container-fluid">
+    <div class="encabezado row" >
+      <div class="dropdown menu_operaciones">
+        <img src="images/Menu.png" alt="pass_image" class="imagenMenu btn-secondary dropdown-toggle figure-img img-fluid rounded" draggable="false" data-toggle="dropdown" aria-expanded="false">
+        <ul class="dropdown-menu barra_operaciones" >
+          <li>
+            <a href="./info_materiales.html" class="dropdown-item">
+              <p>
+              Inicio
+            </p>
+          </a>
+          </li>
+          <li>
+            <a href="./Gestor_usuarios.html" class="dropdown-item">
+              <p>
+              Gestor de usuarios
+            </p>
+          </a>
+          </li>
+        <li>
+          <a href="./salidas.html" class="dropdown-item">
+            <p>
+            Salidas
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./ajustes_inv.html" class="dropdown-item">
+            <p>
+            Ajuste de inventario
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./entradas.html" class="dropdown-item">
+            <p>
+            Entradas
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./graficas.html" class="dropdown-item">
+            <p>
+            Reportes
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./historial_ajust.html" class="dropdown-item">
+            <p style="z-index: 2;">
+            Historial ajustes
+          </p>
+        </a>
+        </li>
+        <li id="salir_s">
+          <a  onclick="salir_ventana()" class="salir dropdown-item">
+            <p>
+            Salir
+          </p>
+        </a>
+        </li>
+    </ul>
+  </div>
+  <figure class="figure">
+    <img src="images/Pass_automative.jpg" class="figure-img img-fluid rounded imagenPrincipal" alt="pass_image">
+  </figure>
+    
+        <h1 class="display-6 pestaña">Historial ajustes</h1>
+
+        <div class="ayuda"> 
+          <button type="button" class="btn btn-outline-info ayuda_button" data-toggle="modal" data-target="#ayuda_dialog">?</button>
+        </div>
+    <div class="tabla">
+  
+        <table>
+       
+            <thead>
+              <tr class="titulos_tabla" style="width: 200px">
+                <th scope="col">Responsable</th>
+                <th scope="col">Fecha</th>
+                <th scope="col" style="width:200px">Material</th>
+                <th scope="col">Marca</th>
+                <th scope="col">Modelo</th>
+                <th scope="col" style="width:200px">Observaciones</th>
+                <th scope="col">Valor real</th>
+                <th scope="col">Valor guardado</th>
+                <th scope="col">Valor $ cambio</th>
+              </tr>
+            </thead>
+            <tbody class="tabla_cuerpo">
+            </tbody>
+          </table>
+          
+    </div>   
+    <dialog id="ayuda_dialog">
+      <form method="dialog" class="dialogo_ayuda">
+       
+         <div class="user_salida_d">
+          <h3>Información adicional</h3>
+          <p>
+           En este apartado se cargarán los ajustes más recientes realizados en el inventario.
+         </p>
+         <p>
+          Se escribirá la sesión que fue responsable del ajuste, la fecha, el material que se actualizo
+          y por cuánto.
+        </p>
+         </div>
+     </form>
+   </dialog> 
+</div>
+<script src="./js/historial_inv.js"></script>
+</body>
+</html>

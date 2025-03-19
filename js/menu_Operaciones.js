@@ -1,11 +1,12 @@
 const form = document.querySelector("body");
-const menu= form.querySelector(".menu_operaciones");
-const barra= menu.querySelector(".barra_operaciones");
+// const menu= form.querySelector(".menu_operaciones");
+// const barra= menu.querySelector(".barra_operaciones");
 var tabla=form.querySelector(".tabla_cuerpo");
 const boton_añadir=form.querySelector(".añadirProduct");
 var descripciones=[];
 var modelos=[];
 var modelo_elegido;
+var qr_elegido;
 const input_busqueda=form.querySelector(".input_actualizar");
 input_busqueda_usuario=form.querySelector(".input_actualizar_user");
 focus(form)
@@ -13,6 +14,7 @@ focus(form)
 
 var inventario_bases=[];
 var usuarios=[];
+var qr=[];  
 var usuarios_base=[];
 
 //agregar filas a los estantes
@@ -24,20 +26,34 @@ function crear_Tabla(tabla_in){
     <td>${tabla_in.MODELO}</td>
     <td>Est ${tabla_in.NUMERO_ESTANTE} / ${tabla_in.LETRA_ESTANTE}${tabla_in.NIVEL_ESTANTE}</td>
     <td>${tabla_in.STOCK_ACTUAL}</td>
-    <td> <input type="text" class="inputs_datos" placeholder="Ingrese la linea" id="" autocomplete="on" ></td>
-             <td> <input type="text"  class="inputs_datos" placeholder="Ingrese el proyecto" autocomplete="on"></td>
-             <td> <input type="text"  class="inputs_datos" placeholder="Ingrese el area" autocomplete="on"></td>
+    <td> <input type="text" class="inputs_datos" placeholder="Ingrese la linea" id="Linea_input" autocomplete="on" ></td>
+             <td> <div class="dropdown">
+                            
+                                      <button class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-toggle="dropdown" aria-expanded="false">Proyecto</button>
+                                      <ul class="dropdown-menu lista_puestos p-0">
+                                        <li class="dropdown-item" >AUDI</li>
+                                        <li class="dropdown-item" >THUNDER MX</li>
+                                        <li class="dropdown-item">FORD</li>
+                                        <li class="dropdown-item">VOLKSWAGEN</li>
+                                        <li class="dropdown-item">DPT. DE INGENIERIA</li>
+                                         <li class="dropdown-item">METROLOGIA</li>
+                                         <li class="dropdown-item">GERENCIA</li>
+                                         <li class="dropdown-item">OTRO</li>
+                                        
+                                      </ul>
+                                    </div></td>
+             <td> <input type="text"  class="inputs_datos" id="Area_input" placeholder="Ingrese el area" autocomplete="on"></td>
              <td class="Unidades" id="1">
-                 <button class="button_menos">
+                 <button class="button_menos btn btn-danger" >
                      <p>-</p>
                  </button>
                  <input type="number" value="1" min="1" class="numero_unidad" id="${tabla_in.COSTO_UNITARIO}">
-                 <button class="button_mas">
+                 <button class="button_mas btn btn-primary">
                      <p>+</p>
                  </button>
              </td>
              <td class="eliminar_P"> 
-                 <button class="button_eliminar">
+                 <button class="button_eliminar btn btn-outline-danger">
                      <p>X</p>
                  </button>
              </td>
@@ -59,11 +75,13 @@ function agregar_lista_usuarios(){
       }
      
       let results=[]
+      let results_qr=[]
       //Ciclo para añadir los elementos que incluyan lo que se escriba
       console.log(usuarios)
       for (let index = 0; index < usuarios.length; index++) {
-         if(usuarios[index].toString().toLowerCase().includes(busqueda.toLowerCase())){
+         if(usuarios[index].toString().toLowerCase().includes(busqueda.toLowerCase()) || qr[index].toString().toLowerCase().includes(busqueda.toLowerCase())){
             results.push(usuarios[index]);
+            results_qr.push(qr[index])
             if(results.length==4){
                break;
             }
@@ -83,7 +101,7 @@ function agregar_lista_usuarios(){
          document.getElementById("resultados_user").appendChild(li).addEventListener("click",()=>{
             document.getElementById("user_input").value=results[i];
             document.getElementById("resultados_user").style.display="none";
-
+            qr_elegido=results_qr[i];
          })
          
       }
@@ -208,10 +226,11 @@ agregar_lista()
       for (let index = 0; index < respose.length; index++) {
          //Se guardan todos los usuarios en un array
          usuarios.push(parseInt(respose[index].N_NOMINA));
+         qr.push(respose[index].LINK_INFO)
       }
    }else{
       usuarios.push(parseInt(respose.N_NOMINA));
-      usuarios_base.push(respose)
+      usuarios_base.push(respose.LINK_INFO)
    }
    //funcionalidad para elegir usuario
    agregar_lista_usuarios()
@@ -229,20 +248,56 @@ function salir_ventana(){
    window.location.assign("./index.html");
 })}
 // Evento que revela el menu desplegable de pestañas
-menu.addEventListener("click",()=>{
-   if (barra.style.display=="block")
-      barra.style.display="none"
-   else (barra.style.display="block")
 
-})
 // ciclo para declarar los botones que disminuiran o aumentaran los productos
+function value_change(text,value){
+   for (let index = 0; index < tabla.children.length; index++) {
+      var filas = tabla.children[index];
+      let input=filas.querySelector(`[id='${value}']`);
+         input.value=text
+   }
+
+}
 function sum_rest(index){
       
+      
       const filas = tabla.children[index];
+      let Linea_input=filas.querySelector("#Linea_input");
+      let Area_input=filas.querySelector("#Area_input");
+      let valor_box_drop=filas.querySelector(".lista_puestos");
+      if (index==0){
+       
+         
+         Linea_input.addEventListener("change",()=>{
+            console.log(Linea_input)
+            value_change(Linea_input.value,"Linea_input")
+         })
+         Area_input.addEventListener("change",()=>{
+            console.log(Linea_input)
+            value_change(Area_input.value,"Area_input")
+         })
+      }else{
+         Linea_input.value=tabla.children[0].querySelector("#Linea_input").value
+         Area_input.value=tabla.children[0].querySelector("#Area_input").value
+         filas.querySelector(".button_puesto").textContent=tabla.children[0].querySelector(".button_puesto").textContent
+
+      }
       //Definir el numero de el input
       input_unidad=filas.querySelector(".numero_unidad");
       var valor_input=parseInt(input_unidad.value)
-      
+     
+      valor_box_drop.addEventListener("click",(event)=>{
+         console.log(event)
+         let valor_puesto=event.target.textContent;
+         console.log(filas)
+         filas.querySelector(".button_puesto").textContent=valor_puesto
+         if (index==0){
+            for (let index = 0; index < tabla.children.length; index++) {
+               let filas = tabla.children[index];
+             filas.querySelector(".button_puesto").textContent=valor_puesto
+            }
+         }
+        })
       input_unidad.addEventListener("change",(events )=>{
          // evento para determinar si es valido el numero de unidades y sumarlas al resultado final
          if (parseInt(filas.querySelector(".numero_unidad").value)>0){
@@ -295,7 +350,7 @@ function sum_rest(index){
       }
 
 var cancelButton_añadir = document.getElementById("cancel_añadir");
-   var añadirDialog = document.getElementById("añadirDialog");
+   // var añadirDialog = document.getElementById("añadirDialog");
    var añadirButton = document.getElementById("conf_Prod");
 
    //añadir fila al dar click en añadir
@@ -340,13 +395,14 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    
    //mostrar el modal de el boton añadir
    boton_añadir.addEventListener("click",()=>{
-      boton_añadir.blur();
-      añadirDialog.showModal();
+    boton_añadir.blur();
+    
+      // añadirDialog.showModal();
    })
    //modal para ingresar usuario
    var updateButton = document.querySelector(".confirmarSalida");
    var cancelButton = document.getElementById("cancel");
-   var favDialog = document.getElementById("favDialog");
+   // var favDialog = document.getElementById("favDialog");
 
    // modal de los usuarios
    updateButton.addEventListener("click", function (event) {
@@ -356,7 +412,7 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
          let filas = tabla.children[i];
          let texto=tabla.children[i].children;
          let valor_linea=texto[5].children[0].value;
-         let valor_proyecto=texto[6].children[0].value
+         let valor_proyecto=texto[6].children[0].querySelector(".button_puesto").textContent
          let valor_area=texto[7].children[0].value
          let valor_unidades=texto[8].querySelector(".numero_unidad").value
          let id_fila=parseInt(filas.querySelector(".id_material_ob").id);
@@ -371,30 +427,32 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
       if (valor_linea==""){
          break ;
       }
-      if (valor_proyecto==""){
+      console.log(valor_proyecto)
+      if (valor_proyecto=="Proyecto"){
          break ;
       } if (valor_area==""){
          break ;
       }
       if(i==tabla.children.length-1){
-         favDialog.showModal();
+         // favDialog.showModal();
+         document.querySelector("#conf_S").disabled=false
          return;
       }
       }
-      
+     document.querySelector("#conf_S").disabled=true
       alert("Rellene todos los campos")
       
    });
    //cancelar modal añadir
    cancelButton_añadir.addEventListener("click", function () {
       form.blur();
-      añadirDialog.close();
+      // añadirDialog.close();
     });
    // Cerrar el modal
    cancelButton.addEventListener("click", function () {
       form.blur();
-     favDialog.close();
-     añadirDialog.close();
+   //   favDialog.close();
+   //   añadirDialog.close();
    });
 
    async function Salidas_subir(ind,i) {
@@ -423,9 +481,10 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
           console.log("Este es mi id ",id_fila,"inventario :",inventario_bases[id_fila].STOCK_ACTUAL )
           inventario_bases[id_fila].STOCK_ACTUAL=((inventario_bases[id_fila].STOCK_ACTUAL)-valor_unidades)
           inventario_bases[id_fila].STOCK_ACTUAL.toFixed(2);
+          console.log(texto)
             //Subir la salida de los datos y actualizar el producto
             let mayuscula=texto[5].children[0].value;
-            let mayuscula2=texto[6].children[0].value;
+            let mayuscula2=texto[6].children[0].querySelector(".button_puesto").textContent;
             let mayuscula3=texto[7].children[0].value;
             // Se espera la insersion de los datos
           await  fetch("./php/subir_datos.php", {
@@ -467,17 +526,43 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
             })
          
    }
+   document.querySelector("#user_input").addEventListener("keydown",(event)=>{
+
+       if (event.key === 'Enter'){
+         let nombre_eleccion=document.getElementById("user_input").value;
+         document.getElementById("user_input").value="";
    
+         for (let i = 0; i < usuarios_base.length; i++) {
+            //Verificar que el usuario elegido exista
+            if(usuarios_base[i].N_NOMINA==nombre_eleccion || usuarios_base[i].LINK_INFO==nombre_eleccion){
+               try{
+                  for (let ind = tabla.children.length-1; ind >=0 ; ind--) {
+                     // Se llama a la funcion que sube cada valor de fila
+                      Salidas_subir(ind,i);
+                      }    
+            
+            }catch(error){
+            console.log(error)
+            alert(error)
+         }
+         return;
+         }
+      }
+        alert("Usuario no registrado");
+      
+       }
+   })
    var salidaButton = document.getElementById("conf_S");
    //Al clickear el boton de salida
    salidaButton.addEventListener("click",()=>{
+
 
       let nombre_eleccion=document.getElementById("user_input").value;
       document.getElementById("user_input").value="";
 
       for (let i = 0; i < usuarios_base.length; i++) {
          //Verificar que el usuario elegido exista
-         if(usuarios_base[i].N_NOMINA==nombre_eleccion){
+         if(usuarios_base[i].N_NOMINA==nombre_eleccion || usuarios_base[i].LINK_INFO==nombre_eleccion){
             try{
                for (let ind = tabla.children.length-1; ind >=0 ; ind--) {
                   // Se llama a la funcion que sube cada valor de fila
@@ -493,20 +578,20 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    }
      alert("Usuario no registrado");
     })
-  var  imagen_menu=document.querySelector(".imagenMenu");
+//   var  imagen_menu=document.querySelector(".imagenMenu");
   // Cuando el usuario presione en cualquier lugar se cierra el modal
-  window.onclick = function(event) {
+//   window.onclick = function(event) {
   
-   if (event.target == añadirDialog||event.target==favDialog || event.target==  ayudaDialog) {
-   añadirDialog.close();
-   favDialog.close();
-   ayudaDialog.close();
-   }
-   if (event.target!=imagen_menu){
-        barra.style.display="none"
-   }
+//    if (event.target == añadirDialog||event.target==favDialog || event.target==  ayudaDialog) {
+//    añadirDialog.close();
+//    favDialog.close();
+//    ayudaDialog.close();
+//    }
+//    if (event.target!=imagen_menu){
+//         barra.style.display="none"
+//    }
 
-}
+// }
 // Verifica si se regreso a la pagina en lugar de ingresar
 codigo_barras='';
 window.addEventListener('pageshow', (event) => {
@@ -515,8 +600,9 @@ window.addEventListener('pageshow', (event) => {
    }})
    // Guarda cuando se presiona cualquier tecla
    form.addEventListener('keydown', (event) => {
+      // console.log(document.activeElement,document.querySelector("#user_input"))
     // Si enter
-      if (event.key === 'Enter' && codigo_barras!=='') {
+      if (event.key === 'Enter' && codigo_barras!=='' && document.activeElement!= document.querySelector("#user_input")) {
             console.log(codigo_barras)
             //Si es un valor null retorna valor de escaner invalido
             if (codigo_barras.toString()=="NaN" ||codigo_barras<0 ||parseInt(codigo_barras).toString()=="NaN"){
@@ -560,8 +646,10 @@ window.addEventListener('pageshow', (event) => {
    })
    //Abrir el cuadro de ayuda
    var boton_ayuda=document.querySelector(".ayuda_button");
-    var ayudaDialog = document.getElementById("ayuda_dialog");
-    boton_ayuda.addEventListener("click",()=>{
+
+   var ayudaDialog = document.getElementById("ayuda_dialog");
+    ayudaDialog.addEventListener("hidden.bs.modal",()=>{
+      console.log("s")
       boton_ayuda.blur();
-      ayudaDialog.showModal();
+      // ayudaDialog.showModal();
    })

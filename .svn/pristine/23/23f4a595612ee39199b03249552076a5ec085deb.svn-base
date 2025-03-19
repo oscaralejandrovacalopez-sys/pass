@@ -1,0 +1,8 @@
+0000000000000000000000000000000000000000 000aa1dabca2329aef75762e10cece13ae7087b0 unknown <Roman Ramirez@lpassmex1010.(none)> 1741109450 -0600	clone: from https://github.com/CristianQuijano/pass.git
+000aa1dabca2329aef75762e10cece13ae7087b0 aa9d63180317fe7901a060944a83b9a4963d5e7a unknown <gallardo.ne.pe@gmail.com> 1741112584 -0600	commit: Nueva pagina
+aa9d63180317fe7901a060944a83b9a4963d5e7a a34d7b73324bd7f1d19366bccbc8e949968dfe66 unknown <gallardo.ne.pe@gmail.com> 1741121574 -0600	commit: Nueva pagina
+a34d7b73324bd7f1d19366bccbc8e949968dfe66 8a35fcae713b573c03d8642eb23280d4ad13530b unknown <gallardo.ne.pe@gmail.com> 1741293045 -0600	commit: Agregar datos a la base de datos, generar tabla inicial
+8a35fcae713b573c03d8642eb23280d4ad13530b f9f7395ace8e4093130fed916bf0c6dbf16d0045 unknown <gallardo.ne.pe@gmail.com> 1741635725 -0600	commit: Actualizacion de datos
+f9f7395ace8e4093130fed916bf0c6dbf16d0045 6979918b80b08666a7f13cef014d61024fa127c3 unknown <gallardo.ne.pe@gmail.com> 1741726857 -0600	commit: Arreglar para subir al servidor
+6979918b80b08666a7f13cef014d61024fa127c3 9095f7bbb6df8904108fd19e740ce0b4ed1bed98 unknown <gallardo.ne.pe@gmail.com> 1741813317 -0600	commit: Empezar con el bootstrap y permitir desplazarse en info_material con flechas
+9095f7bbb6df8904108fd19e740ce0b4ed1bed98 a892c0c39492566b3c0c4aaae2dd5dd1d10655d3 unknown <gallardo.ne.pe@gmail.com> 1741897743 -0600	commit: Actualizar las vistas de info y de gestion

@@ -1,18 +1,24 @@
-body{
+/* body{
     font-family: "Roboto", serif;
+  } */
+  .selector-for-some-widget {
+    box-sizing: content-box;
   }
   .imagenPrincipal{
-    margin-top: 5px;
-    width:80px; 
-    height:80px;
-    margin-left: 100px;
+   
+  margin-top: 10px;
+  width:80px; 
+  height:80px;
+  margin-left: 3rem;
+  max-width: 80px;
   
   }
   .imagenMenu{
-    padding: 25px;
-    width:40px; 
-    height:40px;
-  
+    padding: 1vh;
+    width:12vh; 
+    height:12vh;
+    margin-top: 25%;
+    cursor: pointer;
   }
   .encabezado{
       display: flex;
@@ -50,16 +56,15 @@ body{
    text-decoration: none;
   }
   .barra_operaciones li{
-      float:none;
-      width:120px;
-      background-color: #6aa9c7;
-      
-      margin: 0px;
+    float:none;
+    width:100%;
+    background-color: #6aa9c7;
+    margin: 0px;
   }
   .barra_operaciones li p{
     margin-top: 0px;
     margin-bottom: 0px;
-    padding: 12px;
+    padding: 8px;
     text-decoration: none;
   }
   
@@ -119,17 +124,20 @@ body{
     font-size: 14px;
     padding: 5px;
   }
+  .dropdown-item {
+    padding: 0.25rem 0.5rem;
+  }
   #cancel_añadir{
+    cursor: pointer;
     background-color: rgb(236, 92, 92);
     margin-right: 25px;
     border-radius: 5px;
   }
   #conf_Prod{
+    cursor: pointer;
     border-radius: 5px;
   }
-  .button_form{
-    margin-top: 40px;
-  }
+
   .cantidad label, .movimiento label{
    color: #eee;
    font-size: 18px;
@@ -141,6 +149,7 @@ body{
     padding: 5px;
   }
   .btn_ajuste{
+    cursor: pointer;
     border-radius: 10px;
     font-size: 14px;
     padding: 5px;
@@ -153,6 +162,9 @@ body{
     color: #eee;
     font-size: 18px;
 
+  }
+  .dialogo_añadir {
+    margin-top: 100px;
   }
   .btn_ajuste:hover{
     background-color: #a8bdd5;
@@ -169,6 +181,9 @@ body{
   #conf_Prod:hover{
     background-color:#5b92d0;
   
+  }
+  .salir p:hover{
+    background-color: rgb(239, 134, 134);
   }
   .salir:hover{
     background-color: rgb(239, 134, 134);
@@ -221,7 +236,8 @@ body{
       width: 40px;
       height: 40px;
     border-radius: 20px;
-    background-color: #6aa9c7;
+    line-height:0px;
+    background-color: #007cb6;
     color: #eee;
     cursor: pointer;
     font-size: 20px;
@@ -233,20 +249,22 @@ body{
     }
     .dialogo_ayuda{
       min-height: 150px;
-       width: 550px;
+   
      }
      .user_salida_d{
       display: flex;
-      width: 500px;
       flex-direction: column;
     
     
     }
     #ayuda_dialog{
       border-radius: 20px;
-      background-color: #002855;
-      color: #eee;
+      /* background-color: #002855; */
+      /* color: #eee; */
       border: 2px solid#000000;
     }
     #ayuda_dialog::backdrop {background: #0011253d;}
+    .modal-header{
+      background-color: #002855;
+    }
     

@@ -1,6 +1,6 @@
 const form = document.querySelector("body");
-const menu= form.querySelector(".menu_operaciones");
-const barra= menu.querySelector(".barra_operaciones");
+// const menu= form.querySelector(".menu_operaciones");
+// const barra= menu.querySelector(".barra_operaciones");
 var N_piezas=0;
 
 var descripciones=[];
@@ -116,23 +116,23 @@ function salir_ventana(){
    window.location.assign("./index.html");
 })}
 // Evento que revela el menu desplegable de pestañas
-menu.addEventListener("click",()=>{
-   if (barra.style.display=="block")
-      barra.style.display="none"
-   else (barra.style.display="block")
+// menu.addEventListener("click",()=>{
+//    if (barra.style.display=="block")
+//       barra.style.display="none"
+//    else (barra.style.display="block")
 
-})
+// })
 //Abrir el modal para aceptar el ajuste de los datos
 var cancelButton_añadir = document.getElementById("cancel_añadir");
    var añadirDialog = document.getElementById("añadirDialog");
     var boton_crear_reporte=document.querySelector(".btn_ajuste")
 
    boton_crear_reporte.addEventListener("click",()=>{
-      añadirDialog.showModal();
+      // añadirDialog.showModal();
    })
    //cancelar modal añadir
    cancelButton_añadir.addEventListener("click", function () {
-      añadirDialog.close();
+      // añadirDialog.close();
     });
    var reporteButton = document.getElementById("conf_Prod");
    //Recargar la pagina cuando se realiza el ajuste
@@ -254,19 +254,19 @@ var cancelButton_añadir = document.getElementById("cancel_añadir");
    })
 
 
-var imagen_menu=document.querySelector(".imagenMenu");
+// var imagen_menu=document.querySelector(".imagenMenu");
 // Cuando el usuario presione en cualquier lugar se cierra el modal
-window.onclick = function(event) {
-   if (event.target == añadirDialog || event.target==  ayudaDialog) {
-   añadirDialog.close();
-   ayudaDialog.close();
-   }
+// window.onclick = function(event) {
+//    if (event.target == añadirDialog || event.target==  ayudaDialog) {
+//    añadirDialog.close();
+//    ayudaDialog.close();
+//    }
 
- if (event.target!=imagen_menu){
-      barra.style.display="none";
- }
+//  if (event.target!=imagen_menu){
+//       barra.style.display="none";
+//  }
 
-}
+// }
 // Si se accede desde otra pestaña se regresa al index
 window.addEventListener('pageshow', (event) => {
    if (event.persisted ) {
@@ -317,9 +317,9 @@ window.addEventListener('pageshow', (event) => {
      
    })
    //Boton de ayuda y metodo para obtener el modal
-   var boton_ayuda=document.querySelector(".ayuda_button");
-    var ayudaDialog = document.getElementById("ayuda_dialog");
-    boton_ayuda.addEventListener("click",()=>{
-      ayudaDialog.showModal();
-   })
+   // var boton_ayuda=document.querySelector(".ayuda_button");
+   //  var ayudaDialog = document.getElementById("ayuda_dialog");
+   //  boton_ayuda.addEventListener("click",()=>{
+   //    ayudaDialog.showModal();
+   // })
 

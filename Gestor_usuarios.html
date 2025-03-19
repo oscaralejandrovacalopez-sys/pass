@@ -20,33 +20,8 @@
 
 
 <body>
+ 
 <div class="contenedor">
-    <div id="Entrada_form" class="modal">
-        <!-- Modal content -->
-        <form method="dialog" class="modal-content" >
-         
-          <span class="close">×</span>
-          <h2 class="titulo_form">Formulario para nuevo usuario</h2>
-          <div class="Material_formulario" style=" margin: 0px 10px;" >
-            <div class="Descripcion" style="margin-bottom: 0px;">
-              <label>Numero de nomina </label>
-              <input type="number" value="1" min="1" placeholder="Numero de nomina" class="Input_fomulario" required>
-            </div>
-           <div class="Marca" style="margin-bottom: 0px;">
-              <label>Nombre de usuario </label>
-              <input type="text" placeholder="Nombre de usuario" class="Input_fomulario" required>
-           </div>
-           <div class="Puesto" style="margin-bottom: 0px;">
-            <label>Puesto de trabajo </label>
-            <input type="text" placeholder="Puesto de trabajo" class="Input_fomulario" required>
-         </div>
-            </div>
-            <menu class="button_nuevo" style="padding-left: 20px;">
-              <button id="cancel_nuevo" type="reset">Cancel</button>
-              <button id="anadir_nuevo"type="submit" >Añadir</button>
-            </menu>
-          </form>
-        </div>
     <div class="encabezado" >
         
       <div class="dropdown">
@@ -115,7 +90,7 @@
       <figure class="figure">
         <img src="images/Pass_automative.jpg" class="figure-img img-fluid rounded imagenPrincipal" alt="pass_image">
       </figure>
-        <h1 class="display-6 pestaña">Inventario disponible</h1>
+        <h1 class="display-6 pestaña">Gestor de usuarios</h1>
         <div class="ayuda"> 
           <!-- data-bs-toggle="modal" data-bs-target="#exampleModal"> -->
           <button type="button" class="btn btn-outline-info ayuda_button" data-toggle="modal" data-target="#ayuda_dialog">?</button>
@@ -242,7 +217,7 @@
               <tr class="foot_user">
                 <td colspan="4"> 
                   <label class="texto_usuario_n">Nuevo Usuario</label>
-                <button class="nuevo_user">+</button></td>
+                <button class="btn nuevo_user" data-toggle="modal" data-target="#Entrada_form">+</button></td>
               </tr>
             </tfoot>
           </table>
@@ -272,33 +247,6 @@
     </table>
     </div>  
 
-    <!-- <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1">
-      <div class="dialogo_ayuda modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header p-3 mb-2 text-white">
-            <h3 class="modal-title fs-5">Informacion adicional</h3>
-          </div>
-       <div class="user_salida_d modal-body">
-    
-           <p>
-             En este apartado se cargan todas las refacciones que hay en Stock,
-             se cuentan los ítems, el número de stock total y su costo total.
-           </p>
-           <p>
-             En color rojo están todas las refacciones por debajo del punto de
-             reorden, en color azul las que están por encima del punto máximo.
-           </p>
-           <p>
-             En el campo de búsqueda se escribe el nombre de la pieza o la marca y se actualiza
-             la tabla según todos los elementos que coincidan con esa búsqueda.
-           </p>
-    
-         </div>
-         </div>
-         </div> -->
-      <!-- </form> -->
-    <!-- </div>  -->
-
     <div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1">
       <!-- <form method="dialog" class="dialogo_añadir">
         <div class="confirmacion_delete">
@@ -319,9 +267,9 @@
         <button id="cancel_anadir" class="btn btn-default" data-dismiss="modal" type="reset">Cancel</button>
         <button id="conf_Prod" class="btn btn-default" type="submit" data-dismiss="modal" >Eliminar usuario</button>
         </menu>
-      </div>footer
-      </div>content
-    </div>añadir
+      </div>
+      </div>
+    </div>
     </div>
     <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1">
       <div class="dialogo_ayuda modal-dialog">
@@ -354,13 +302,64 @@
            Se pueden añadir nuevos usuarios con el botón en la parte inferior de la tabla, solo
            debe tener un numero de nómina diferente a uno ya existente.
             </p>
-            </div>c
-          </div>modal content
-        </div>ayuda
+            </div>
+          </div>
+        </div>
       </div>
-
+      
+      <div id="Entrada_form" class="modal fade" role="dialog" tabindex="-1">
+        <!-- Modal content -->
+          <div class="dialogo_añadir modal-dialog">
+                  <div class="modal-content">
+                            <div class="user_salida_d modal-header">
+                              <h3 class="titulo_form">Formulario para nuevo usuario</h3>
+                            </div>
+                            
+                              <div class="Material_formulario modal-body" style=" margin: 0px 10px;" >
+                                      <div class="Descripcion" style="margin-bottom: 0px;">
+                                        <label>Numero de nomina </label>
+                                        <input type="number" value="1" min="1" placeholder="Numero de nomina" class="Input_fomulario form-control" required>
+                                      </div>
+                                    <div class="Marca" style="margin-bottom: 0px;">
+                                        <label>Nombre de usuario </label>
+                                        <input type="text" placeholder="Nombre de usuario" class="Input_fomulario form-control" required>
+                                    </div>
+                                    <!-- <div class="Puesto" style="margin-bottom: 0px;">
+                                      <label>Puesto de trabajo </label>
+                                      <input type="text" placeholder="Puesto de trabajo" class="Input_fomulario" required>
+                                     </div> -->
+                                     <!-- Example single danger button -->
+                                     <div class="dropdown">
+                                      <label>Puesto de trabajo</label>
+                                      <button class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-toggle="dropdown" aria-expanded="false">Puesto de trabajo</button>
+                                      <ul class="dropdown-menu lista_puestos p-0">
+                                        <li class="dropdown-item" >Tecnico</li>
+                                        <li class="dropdown-item" >Herramental</li>
+                                        <li class="dropdown-item">Ayudante de mantenimiento</li>
+                                        <li class="dropdown-item">Ingeniero de Facilities</li>
+                                        <li class="dropdown-item">Otro</li>
+                                      </ul>
+                                    </div>
+                                     <div class="QR" style="margin-bottom: 0px;">
+                                      <label>Codigo QR</label>
+                                      <input type="text" placeholder="Lea la tarjeta de nomina con el escaner" class="Input_fomulario form-control" required>
+                                     </div>
+                          </div>
+                          
+                
+                          
+                          
+                          <div class="modal-footer">
+                          <menu class="button_nuevo" style="padding-left: 20px;">
+                             <button id="cancel_nuevo" type="reset" data-dismiss="modal" class="btn btn-default">Cancel</button>
+                            <button id="anadir_nuevo"type="submit"  class="btn btn-default" data-dismiss="modal" >Añadir</button>
+                          </menu>
+                          </div>
+                        </div>
+          </div>
+        </div>
+    </div>
 <script src="./js/gestor_users.js"></script>
-
 <script src="./js/chart.js">
 </script>
 <script src="./js/jquery.js"></script>

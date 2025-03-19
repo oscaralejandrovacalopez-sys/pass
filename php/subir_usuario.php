@@ -28,7 +28,8 @@
 // pagina experimental de subir usuarios
 include ("conexion.php");
 
-session_start();
+// session_start();
+include ("verificar_sesion.php");
 if (isset($_POST['register'])) {
     $username = $_POST['username'];
     $nombre = $_POST['nombre'];

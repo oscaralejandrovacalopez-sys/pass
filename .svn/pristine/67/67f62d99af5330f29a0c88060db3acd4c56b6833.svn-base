@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    <script src="./js/barcode.js"></script>
+
+    <style>
+        .Codigos{
+            display: flex;
+    flex-wrap: wrap;
+        }
+        .Codigos div{
+            display: flex;
+    flex-direction: column;
+    margin: 10px;
+        }
+        .Codigos label{
+            width: 160px;
+    height: 80px;
+    word-break: break-word;
+        }
+    </style>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.ean-upc.min.js"></script> -->
+</head>
+<body>
+    <div class="Codigos">
+
+    </div>
+        
+    <!-- <svg id="barcode"></svg> -->
+    <script src="./js/codigo.js">
+
+        
+    </script>
+</body>
+</html>

@@ -198,7 +198,7 @@ var nuevo_p =document.querySelector(".nuevo_user");
 var modal = document.getElementById("Entrada_form");
 
 // span que cierra el modal
-var span = document.getElementsByClassName("close")[0];
+// var span = document.getElementsByClassName("close")[0];
 
 // abrir el modal cuando se clickee
 nuevo_p.onclick = function() {
@@ -207,10 +207,10 @@ modal.style.display = "block";
 }
 
 // cerrr el modal cuando se clickee el span
-span.onclick = function() {
-modal.style.display = "none";
-console.log("hola")
-}
+// span.onclick = function() {
+// modal.style.display = "none";
+// console.log("hola")
+// }
 
 // Cuando el usuario presione en cualquier lugar se cierra el modal
 // window.onclick = function(event) {
@@ -225,14 +225,19 @@ console.log("hola")
 //    barra.style.display="none"
 // }
 // }
-
+let puesto=document.querySelector(".button_puesto")
 
 var updateButton_nuevo = document.getElementById("anadir_nuevo");
    var cancelButton_nuevo = document.getElementById("cancel_nuevo");
    var form_sel=document.querySelector(".modal-content");
    //Obtener todos los campos que contengan el atributto required
    const campos_req=form.querySelectorAll('[required]')
-   
+   let valor_box_drop=document.querySelector(".lista_puestos");
+   valor_box_drop.addEventListener("click",(event)=>{
+    console.log(event)
+    let valor_puesto=event.target.textContent;
+    document.querySelector(".button_puesto").textContent=valor_puesto
+   })
 // Boton que abre el modar
     updateButton_nuevo.addEventListener("click", async function (event) {
       // Se pierde el focus
@@ -243,6 +248,11 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
          if(!campos_req[index].value){
             alert("Rellene todos los campos")
             event.preventDefault();
+            return;
+         }
+    console.log(puesto.textContent)
+         if (puesto.textContent==="Puesto de trabajo"){
+            alert("Puesto invalido")
             return;
          }
          // Cuando la clase sea esta se agrega su id
@@ -291,6 +301,10 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
        
      
      }).then(id=>{
+        console.log(`
+            INSERT INTO tb_usuario (N_NOMINA,NOMBRE_USUARIO,ACTIVO,PUESTO,LINK_INFO)
+          VALUES (${values_campos[0]},'${values_campos[1]}',1,'${puesto.textContent}','${values_campos[2]}');
+`)
         //insertar el material nuevo
         fetch("./php/subir_datos.php", {
             method: "POST",
@@ -300,8 +314,8 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
                 //mandar la query con la que queremos obtener los datos de la tabla
                },     
              body: JSON.stringify({ ID_ADMIN:id,consulta:false,actualizar:`
-              INSERT INTO tb_usuario (N_NOMINA,NOMBRE_USUARIO,ACTIVO,PUESTO)
-            VALUES (${values_campos[0]},'${values_campos[1]}',1,"${values_campos[2]}");
+              INSERT INTO tb_usuario (N_NOMINA,NOMBRE_USUARIO,ACTIVO,PUESTO,LINK_INFO)
+            VALUES (${values_campos[0]},'${values_campos[1]}',1,'${puesto.textContent}','${values_campos[2]}');
   `})
         }).then(data=>{
             //descerealizar la promesa
@@ -309,9 +323,10 @@ var updateButton_nuevo = document.getElementById("anadir_nuevo");
          }).then(respose=>{
             //Seleccionar el material nuevo
      console.log(respose)
-    })
      alert("Usuario subido correctamente");
      location.reload()
+    })
+    
     })
 }
           })    
@@ -366,8 +381,12 @@ function agregar_lista(){
  }  
     //Funcionalidad de cancelar la subida de usuarios
       cancelButton_nuevo.addEventListener("click", function () {
-        document.querySelector(".modal-content").reset();
-        modal.style.display = "none";
+        let a=document.querySelectorAll(".Input_fomulario");
+        a.forEach(element => {
+            element.value=""
+            
+        });
+        document.querySelector(".button_puesto").textContent="Puesto de trabajo";
       });
 
       //funcion para eliminar usuarios
