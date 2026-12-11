@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Manual y ayuda · SIAM</title>
+  <style>
+    /* Centro de manuales de SIAM: mismo lenguaje que los módulos (navy PASS,
+       bordes de 1 px, sin sombras ni esquinas redondeadas). */
+    :root{
+      --navy:#1f4675; --navy-osc:#17395f; --tinta:#1c2430; --suave:#5f6b7a;
+      --linea:#dce3eb; --pal:#f4f6f9; --blanco:#fff; --azul:#3b82d9; --verde:#1e7d45;
+    }
+    *{ box-sizing:border-box; }
+    html, body{ margin:0; background:var(--pal); }
+    body{
+      color:var(--tinta); font-size:14px; line-height:1.55;
+      font-family:"Eurostile LT Pro Unicode","Eurostar","Segoe UI",Tahoma,sans-serif;
+    }
+    a{ color:var(--navy); text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    .barra{ display:flex; align-items:center; justify-content:space-between; gap:16px;
+      background:var(--blanco); border-bottom:1px solid var(--linea); padding:10px 26px; }
+    .marca{ display:flex; align-items:baseline; gap:10px; }
+    .marca b{ background:var(--navy); color:#fff; padding:7px 16px; font-size:19px; letter-spacing:.08em; }
+    .marca span{ color:var(--suave); font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
+    .volver{ border:1px solid var(--linea); background:var(--blanco); color:var(--navy);
+      padding:9px 16px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; }
+    .volver:hover{ background:#eef3fa; text-decoration:none; }
+
+    .lienzo{ max-width:1120px; margin:0 auto; padding:28px 22px 60px; }
+    .sobre{ color:var(--suave); font-size:10px; letter-spacing:.18em; text-transform:uppercase; margin:0 0 4px; }
+    h1{ font-size:26px; margin:0 0 6px; font-weight:700; letter-spacing:-.01em; }
+    .intro{ color:var(--suave); margin:0 0 26px; max-width:720px; }
+
+    .bloque{ margin-top:28px; }
+    .bloque > h2{ font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--navy);
+      border-bottom:1px solid var(--linea); padding-bottom:6px; margin:0 0 14px; }
+
+    .rejilla{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+    .tarjeta{ display:flex; flex-direction:column; gap:8px; background:var(--blanco);
+      border:1px solid var(--linea); border-left:3px solid var(--navy); padding:16px 18px; }
+    .tarjeta:hover{ border-left-color:var(--azul); text-decoration:none; }
+    .tarjeta b{ font-size:15px; color:var(--tinta); }
+    .tarjeta span{ font-size:12px; color:var(--suave); }
+    .tarjeta em{ font-style:normal; margin-top:auto; font-size:10px; letter-spacing:.14em;
+      text-transform:uppercase; color:var(--navy); }
+
+    .nota{ margin-top:30px; border:1px solid var(--linea); background:#fff; padding:14px 18px;
+      font-size:12px; color:var(--suave); }
+    .nota b{ color:var(--tinta); }
+  </style>
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <b>SIAM</b>
+      <span>Manual y ayuda</span>
+    </div>
+    <a class="volver" href="./menu_principal.html">Volver al menú</a>
+  </header>
+
+  <main class="lienzo">
+    <p class="sobre">Siam · Ayuda</p>
+    <h1>Todos los manuales del sistema</h1>
+    <p class="intro">
+      Aquí se reúnen los manuales de cada módulo. Elige el módulo y el tipo de
+      documento: guía rápida para el personal, detalle de la pantalla o manual técnico.
+    </p>
+
+    <!-- Para agregar un módulo nuevo: copia un bloque .rejilla con sus .tarjeta. -->
+
+    <section class="bloque">
+      <h2>Ajuste de inventario</h2>
+      <div class="rejilla">
+        <a class="tarjeta" href="./manual_ajustes.html">
+          <b>Manual del usuario</b>
+          <span>Conteo físico mes a mes, explicado por rol: operador (almacenista), encargado, administrador y consulta. Incluye preguntas frecuentes.</span>
+          <em>Abrir manual</em>
+        </a>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Herramientas</h2>
+      <div class="rejilla">
+        <a class="tarjeta" href="./herramientas/ayuda/manual-usuario.html">
+          <b>Guía del usuario</b>
+          <span>Paso a paso para prestar, devolver y consultar herramientas.</span>
+          <em>Abrir guía</em>
+        </a>
+        <a class="tarjeta" href="./herramientas/ayuda/manual-pagina.html">
+          <b>Manual de la página</b>
+          <span>Qué hace cada botón, campo y sección de la pantalla del módulo.</span>
+          <em>Abrir manual</em>
+        </a>
+        <a class="tarjeta" href="./herramientas/ayuda/manual-tecnico.html">
+          <b>Manual técnico</b>
+          <span>Estructura, datos y mantenimiento para soporte de TI.</span>
+          <em>Abrir manual</em>
+        </a>
+        <a class="tarjeta" href="./herramientas/ayuda/video.html">
+          <b>Video tutorial</b>
+          <span>Recorrido breve por el módulo, en video.</span>
+          <em>Ver video</em>
+        </a>
+      </div>
+    </section>
+
+    <p class="nota">
+      <b>Se van a ir agregando todos los módulos.</b> Cuando un módulo tenga su manual
+      listo, aparece como una sección más en esta página. Si falta alguno, avísale al
+      administrador del sistema.
+    </p>
+  </main>
+</body>
+</html>

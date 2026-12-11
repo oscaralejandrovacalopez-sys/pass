@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Manual del ajuste de inventario · SIAM</title>
+<style>
+  @font-face{ font-family:"Eurostar"; src:url("styles/preventivos/Eurostar%20Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root{
+    --navy:#1f4675; --navy-tenue:#eaf1fa;
+    --tinta:#1c2430; --suave:#5f6b7a; --linea:#dce3eb; --linea-tenue:#eef2f7; --palido:#f4f6f9;
+    --verde:#1e7d45; --verde-tenue:#e7f4ec; --ambar:#a85b00; --ambar-tenue:#fdf1e0; --rojo:#c62828; --rojo-tenue:#fbeaea;
+  }
+  html{ background:#f4f6f9; color-scheme:light; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:#f4f6f9; color:var(--tinta); font-family:"Eurostar","Segoe UI",Tahoma,sans-serif; font-size:14px; line-height:1.6; }
+  a{ color:var(--navy); }
+  .barra{ background:#fff; border-bottom:1px solid var(--linea); }
+  .barra-int{ max-width:1200px; margin:0 auto; padding:12px 22px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .marca{ display:flex; align-items:center; gap:10px; }
+  .marca b{ font-size:19px; color:var(--navy); letter-spacing:.06em; font-weight:400; }
+  .marca span{ font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--suave); border-left:1px solid var(--linea); padding-left:12px; }
+  .barra a.volver{ margin-left:auto; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; text-decoration:none; color:var(--navy); border:1px solid var(--linea); padding:8px 14px; }
+  .barra a.volver:hover{ background:var(--navy-tenue); border-color:#cbd9ea; }
+  .envoltura{ max-width:1200px; margin:0 auto; padding:22px; display:grid; grid-template-columns:250px 1fr; gap:26px; align-items:start; }
+  nav.menu{ position:sticky; top:18px; background:#fff; border:1px solid var(--linea); }
+  nav.menu h2{ margin:0; padding:12px 14px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--suave); border-bottom:1px solid var(--linea); font-weight:700; }
+  nav.menu a{ display:block; padding:9px 14px; font-size:12.5px; text-decoration:none; color:var(--tinta); border-bottom:1px solid var(--linea-tenue); }
+  nav.menu a:hover{ background:#f7f9fc; }
+  nav.menu a.es-activo{ background:var(--navy-tenue); color:var(--navy); font-weight:700; border-left:3px solid var(--navy); }
+  main{ background:#fff; border:1px solid var(--linea); padding:26px 30px 34px; min-width:0; }
+  .migas{ font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--suave); margin:0 0 6px; }
+  h1{ font-size:28px; font-weight:400; color:var(--navy); margin:0 0 6px; letter-spacing:-.01em; }
+  .intro{ color:var(--suave); font-size:14px; margin:0 0 20px; max-width:760px; }
+  h2{ font-size:15px; text-transform:uppercase; letter-spacing:.08em; color:var(--navy); margin:30px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--linea); }
+  h3{ font-size:14px; margin:18px 0 6px; color:var(--tinta); }
+  p{ margin:0 0 10px; }
+  ul,ol{ margin:0 0 12px; padding-left:20px; }
+  li{ margin-bottom:6px; }
+  code{ font-family:Consolas,monospace; font-size:12.5px; background:#f2f5f9; border:1px solid var(--linea); padding:0 4px; }
+  .caja{ border:1px solid var(--linea); border-left:3px solid var(--navy); background:#fbfcfe; padding:11px 14px; margin:12px 0; font-size:13px; }
+  .caja--ok{ border-left-color:var(--verde); background:var(--verde-tenue); }
+  .caja--ojo{ border-left-color:var(--ambar); background:var(--ambar-tenue); }
+  .caja--no{ border-left-color:var(--rojo); background:var(--rojo-tenue); }
+  .caja b{ text-transform:uppercase; font-size:10.5px; letter-spacing:.08em; display:block; margin-bottom:4px; }
+  table{ width:100%; border-collapse:collapse; font-size:12.5px; margin:8px 0 14px; }
+  th{ text-align:left; background:var(--navy); color:#fff; font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:8px 10px; font-weight:700; }
+  td{ padding:8px 10px; border-bottom:1px solid var(--linea-tenue); vertical-align:top; }
+  .roles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:12px 0 18px; }
+  .rol{ border:1px solid var(--linea); padding:12px 14px; background:#fbfcfe; }
+  .rol b{ display:block; color:var(--navy); font-size:13px; }
+  .rol span{ display:block; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--suave); margin-bottom:6px; }
+  .rol p{ font-size:12.5px; margin:0; color:var(--suave); }
+  .pregunta{ border-top:1px solid var(--linea-tenue); padding-top:12px; margin-top:12px; }
+  .pregunta h3{ color:var(--navy); }
+  .pie{ max-width:1200px; margin:0 auto; padding:18px 22px 30px; color:var(--suave); font-size:11px; }
+  @media (max-width:900px){
+    .envoltura{ grid-template-columns:1fr; }
+    nav.menu{ position:static; }
+  }
+  @media print{
+    body{ background:#fff; }
+    .barra, nav.menu{ display:none; }
+    .envoltura{ display:block; max-width:none; padding:0; }
+    main{ border:0; padding:0; }
+    h2{ break-after:avoid; }
+    table{ font-size:11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="barra">
+  <div class="barra-int">
+    <div class="marca">
+      <b>SIAM</b><span>Ajuste de inventario · Manual</span>
+    </div>
+    <a class="volver" href="ajustes_inv_v2.html">Volver al ajuste</a>
+  </div>
+</div>
+
+<div class="envoltura">
+  <nav class="menu" aria-label="Contenido del manual">
+    <h2>Contenido</h2>
+    <a class="es-activo" href="#inicio">Inicio</a>
+    <a href="#empezar">Empezar</a>
+    <a href="#capturar">Capturar</a>
+    <a href="#operador">Operador (almacenista)</a>
+    <a href="#encargado">Encargado de almacén</a>
+    <a href="#administrador">Administrador</a>
+    <a href="#consulta">Consulta (solo lectura)</a>
+    <a href="#preguntas">Preguntas frecuentes</a>
+    <a href="#glosario">Glosario de botones</a>
+  </nav>
+
+  <main>
+    <p class="migas">SIAM · Ayuda</p>
+    <h1 id="inicio">Manual del ajuste de inventario</h1>
+    <p class="intro">
+      Esta guía explica, paso a paso y con palabras sencillas, cómo usar el ajuste de inventario
+      nuevo. Está dividida por rol: busca el tuyo y sigue los pasos. Si algo no aparece, pregunta
+      a tu administrador de almacén.
+    </p>
+
+    <h2>¿Qué es el ajuste de inventario?</h2>
+    <p>
+      Es el conteo físico que se hace cada mes en el almacén. Tú cuentas las piezas que hay
+      realmente en el anaquel y escribes esa cantidad en la pantalla. El sistema la compara con
+      lo que tiene registrado y te marca la diferencia. Cuando el conteo está listo, se
+      <b>cierra el mes</b> y el inventario del sistema queda ajustado a lo que contaste.
+    </p>
+    <div class="caja">
+      <b>En una frase</b>
+      Cuentas lo que hay, lo escribes, revisas las diferencias y cierras el mes.
+    </div>
+
+    <h2 id="empezar">Antes de empezar</h2>
+    <ol>
+      <li>Verifica que el <b>almacén activo</b> sea el tuyo (se ve arriba a la derecha del sistema).</li>
+      <li>Revisa el <b>mes</b> que aparece junto al nombre del almacén. El ajuste siempre es del mes en curso.</li>
+      <li>Listo: escribe en la columna <b>Conteo físico</b>. No hay botón de guardar: cada dato se guarda solo.</li>
+    </ol>
+
+    <h2 id="capturar">Cómo capturar</h2>
+    <ol>
+      <li>Busca el material con el buscador (puedes escribir la descripción, la marca, el modelo o el ID).</li>
+      <li>Escribe la cantidad contada en <b>Conteo físico</b>. La diferencia se calcula al instante.</li>
+      <li>Presiona <b>Enter</b> para saltar al siguiente material (o el botón con la flecha).</li>
+      <li>Repite hasta terminar. Verás cómo suben <b>Contados</b> y la barra de avance.</li>
+    </ol>
+    <p>
+      <b>¿Dónde está el botón guardar?</b> No existe: el sistema guarda solo en cuanto escribes.
+      Arriba de la tabla aparece el sello <b>Guardado · hora</b> cuando tu cambio ya quedó.
+      Si dice <b>No se pudo guardar</b>, revisa la red y vuelve a escribir.
+    </p>
+    <div class="caja caja--ok">
+      <b>Trucos</b>
+      La tecla <code>/</code> salta al buscador. Los filtros <b>Pendientes</b> y <b>Con diferencia</b>
+      sirven para no perderte. La <b>Bitácora</b> muestra todo lo que pasó en el mes.
+    </div>
+
+    <h3>Cuando ya terminaste</h3>
+    <ol>
+      <li>Si no vas a contar el resto porque no hay movimientos, usa <b>Todo cuadra</b>: da por revisados los materiales pendientes (quedan iguales al sistema).</li>
+      <li>Revisa los que están <b>Con diferencia</b>: o corregiste el conteo o el sistema tiene otro número.</li>
+      <li>Oprime <b>Cerrar el mes</b>. La ventana te enseña cuántas piezas y cuánto dinero se ajusta. Confirma.</li>
+    </ol>
+    <div class="caja caja--ojo">
+      <b>Ojo</b>
+      Cerrar el mes no se puede deshacer. Si te equivocaste antes de confirmar, cierra la ventana y revisa.
+    </div>
+
+    <h2>Roles: qué puede hacer cada quien</h2>
+    <div class="roles">
+      <div class="rol"><span>Nivel 3</span><b>Operador</b><p>Captura conteos, usa «Todo cuadra» y consulta la bitácora. Cierra el mes solo si se le autoriza.</p></div>
+      <div class="rol"><span>Nivel 2</span><b>Encargado</b><p>Todo lo del operador, más revisar diferencias y cerrar el mes de su almacén.</p></div>
+      <div class="rol"><span>Nivel 1</span><b>Administrador</b><p>Administra el módulo: cierra el mes, descarta capturas abiertas y apoya a los demás almacenes.</p></div>
+      <div class="rol"><span>Nivel 4+</span><b>Consulta</b><p>Ve el avance y la bitácora, pero no captura ni cierra. Es solo lectura.</p></div>
+    </div>
+
+    <h2 id="operador">Si eres operador (almacenista)</h2>
+    <table>
+      <thead><tr><th>Puedes</th><th>No puedes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Capturar tu conteo, revisar diferencias, ver la bitácora y pedir apoyo a la compañera.</td>
+          <td>Cambiar usuarios, abrir el conteo de otro almacén o editar lo ya cerrado.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Si tu usuario aparece como <b>Solo lectura</b> (chip rojo), pide que te suban de nivel o que
+      un encargado capture por ti. Si el sistema dice que no tienes un solo almacén activo, usa el
+      selector de almacén de arriba a la derecha.
+    </p>
+
+    <h2 id="encargado">Si eres encargado de almacén</h2>
+    <p>
+      Además de contar, te toca revisar y cerrar. Antes de cerrar:
+    </p>
+    <ul>
+      <li>Filtra <b>Con diferencia</b> y revisa material por material: puede ser un error de conteo o un movimiento que no se registró.</li>
+      <li>Revisa la <b>Bitácora</b>: quién capturó, quién corrigió y cuándo.</li>
+      <li>Si dos personas están contando el mismo almacén, no pasa nada: las dos capturan y el sistema muestra a cada quien en «Capturó».</li>
+    </ul>
+
+    <h2>¿Dos personas a la vez? Sí, y es seguro</h2>
+    <p>
+      El conteo es <b>compartido</b>: varias personas pueden capturar el mismo almacén y mes al
+      mismo tiempo, desde equipos distintos. Cada material tiene un solo renglón; si dos capturan
+      el mismo, el último valor queda y aparece su nombre. Todo cambio queda en la <b>Bitácora</b>.
+    </p>
+    <div class="caja">
+      <b>Recomendación</b>
+      Repártanse los pasillos o los bloques de materiales para no contar dos veces el mismo anaquel.
+    </div>
+
+    <h2 id="administrador">Si eres administrador</h2>
+    <p>
+      Tu papel es dejar el módulo listo y vigilar que el conteo se cierre en tiempo:
+    </p>
+    <ul>
+      <li><b>Cerrar el mes</b> cuando el conteo ya está completo (solo se ajusta lo capturado).</li>
+      <li><b>Descartar capturas abiertas</b> cuando alguien dejó un conteo a medias; solo borra lo que no está cerrado.</li>
+      <li>Revisar la <b>Bitácora</b> para auditar quién movió qué.</li>
+      <li>Pedir el despliegue: la migración <code>12_ajuste_blindaje.sql</code> es requisito para producción.</li>
+    </ul>
+    <div class="caja caja--no">
+      <b>Muy importante</b>
+      No compartas un usuario entre varias personas. Cada quien debe entrar con su propio usuario:
+      así la bitácora dice la verdad y el índice único evita duplicados.
+    </div>
+
+    <h2 id="consulta">Si eres de consulta (solo lectura)</h2>
+    <p>
+      Puedes entrar, ver el avance, los KPIs y la bitácora, pero los campos de conteo están
+      bloqueados y los botones de cierre/descarte apagados. Si necesitas capturar, pide a un
+      administrador que cambie tu nivel.
+    </p>
+
+    <h2 id="preguntas">Preguntas frecuentes</h2>
+    <div class="pregunta">
+      <h3>¿Se puede contar entre dos personas?</h3>
+      <p>Sí. Abre el ajuste en los dos equipos, con una sesión cada quien. El conteo es compartido y todo queda en la bitácora.</p>
+    </div>
+    <div class="pregunta">
+      <h3>¿Qué pasa si cierro sin contar todo?</h3>
+      <p>Solo se ajusta lo que capturaste. Los materiales sin contar quedan igual que estaba el sistema.</p>
+    </div>
+    <div class="pregunta">
+      <h3>¿Dónde veo quién cambió un valor?</h3>
+      <p>En <b>Bitácora</b>: material, persona, hora, valor anterior y valor nuevo.</p>
+    </div>
+    <div class="pregunta">
+      <h3>Cerré la pestaña, ¿perdí mi conteo?</h3>
+      <p>No. El sistema guarda solo mientras escribes; al volver a entrar verás lo que ya estaba guardado.</p>
+    </div>
+    <div class="pregunta">
+      <h3>¿Por qué se apagan los botones de capturar?</h3>
+      <p>Porque tu usuario es de solo lectura, porque hay varias personas en el mismo almacén sin un almacén activo único, o porque hay un guardado en curso. Espera un momento y recarga.</p>
+    </div>
+    <div class="pregunta">
+      <h3>¿Puedo deshacer el cierre del mes?</h3>
+      <p>No. Si se cerró por error, un administrador debe corregirlo con un ajuste manual.</p>
+    </div>
+
+    <h2 id="glosario">Glosario de botones y columnas</h2>
+    <table>
+      <thead><tr><th>Elemento</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td>Conteo físico</td><td>Aquí escribes las piezas contadas. Se guarda solo.</td></tr>
+        <tr><td>Diferencia</td><td>Lo contado menos el sistema. Verde cuadra, ámbar no cuadra.</td></tr>
+        <tr><td>Capturó</td><td>Quién dejó ese valor y hace cuánto.</td></tr>
+        <tr><td>Todo cuadra</td><td>Da por revisados los pendientes (quedan iguales al sistema).</td></tr>
+        <tr><td>Cerrar el mes</td><td>Aplica el ajuste al inventario y cierra el conteo.</td></tr>
+        <tr><td>Descartar mis capturas</td><td>Borra tus capturas sin cerrar. No toca lo de otras personas.</td></tr>
+        <tr><td>Bitácora</td><td>Historial del mes: quién hizo qué y cuándo.</td></tr>
+        <tr><td>?</td><td>Ayuda corta de ese elemento (aparece al pasar el ratón).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="caja caja--ok">
+      <b>Manual en una línea</b>
+      Cuenta, escribe, revisa diferencias y cierra el mes. Todo lo demás lo hace el sistema por ti.
+    </div>
+  </main>
+</div>
+
+<p class="pie">SIAM · Módulo de ajuste de inventario · Este manual vive en <code>manual_ajustes.html</code> y también se abre con el botón «Manual» del módulo.</p>
+</body>
+</html>

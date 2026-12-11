@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/bootstrap_5_3_7/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_principal.css">
+    <link rel="stylesheet" type="text/css" href="./styles/estilos_ajustes_v2.css">
+    <link rel="icon" href="images/icon.webp">
+    <title>SIAM · Ajuste de inventario</title>
+</head>
+<body class="aj-fondo body_hidden">
+    <div class="contenedor">
+        <menu-personalizado></menu-personalizado>
+    </div>
+
+    <main class="aj-pagina" id="aj-app" aria-live="polite">
+        <div class="aj-cargando"><span class="aj-spin"></span> Cargando el ajuste de inventario…</div>
+    </main>
+
+    <noscript>
+        <p style="padding:24px;font-family:Segoe UI,Tahoma,sans-serif">
+            Esta pantalla necesita JavaScript activo. Actívalo en el navegador y vuelve a cargar.
+        </p>
+    </noscript>
+
+    <!-- Orden importante: el componente del encabezado primero, luego la sesión,
+         y al final el módulo de ajustes compilado (js/ajustes_inv_v2.js). -->
+    <script src="./js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
+    <script src="./js/js_modulos.js"></script>
+    <script src="./js/js_principal.js"></script>
+    <script src="./js/jquery.js"></script>
+    <script src="./js/js_final.js"></script>
+    <script src="./js/feedback.js"></script>
+    <script src="./js/ajustes_inv_v2.js"></script>
+</body>
+</html>

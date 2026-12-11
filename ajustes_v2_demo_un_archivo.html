@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SIAM · Ajuste de inventario (prototipo visual)</title>
+  <style>
+/* _trabajo/ajustes-v2/src/estilos.css */
+:root {
+  --si-navy:#1f4675;
+  --si-navy-oscuro:#17395f;
+  --si-navy-tenue:#eaf1fa;
+  --si-tinta:#1c2430;
+  --si-suave:#5f6b7a;
+  --si-linea:#dce3eb;
+  --si-linea-tenue:#eef2f7;
+  --si-palido:#f4f6f9;
+  --si-blanco:#fff;
+  --si-azul:#3b82d9;
+  --si-verde:#1e7d45;
+  --si-verde-tenue:#e7f4ec;
+  --si-ambar:#a85b00;
+  --si-ambar-tenue:#fdf1e0;
+  --si-rojo:#c62828;
+  --si-rojo-tenue:#fbeaea;
+  --aj-radio:0px;
+  --aj-sombra:none;
+}
+* {
+  box-sizing: border-box;
+}
+body.aj-fondo {
+  background: var(--si-palido);
+}
+.aj-pagina {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 16px 22px 120px;
+  font-family:
+    "Eurostile LT Pro Unicode",
+    "Eurostar",
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  color: var(--si-tinta);
+  font-size: 14px;
+}
+.aj-suave {
+  color: var(--si-suave);
+}
+.aj-centro {
+  text-align: center;
+}
+.aj-panel {
+  background: var(--si-blanco);
+  border: 1px solid var(--si-linea);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.aj-panel--tabla {
+  padding: 14px 0 0;
+  overflow: hidden;
+}
+.aj-panel--error {
+  text-align: center;
+  padding: 56px 24px;
+}
+.aj-panel--error h1 {
+  font-size: 20px;
+  color: var(--si-rojo);
+  margin-bottom: 8px;
+}
+.aj-cabecera__fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.aj-sobre {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--si-suave);
+  font-weight: 600;
+}
+.aj-titulo {
+  font-size: 29px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  margin: 3px 0 4px;
+  color: var(--si-navy);
+}
+.aj-sub {
+  margin: 0;
+  color: var(--si-suave);
+  font-size: 13.5px;
+}
+.aj-sub strong {
+  color: var(--si-tinta);
+  font-weight: 600;
+}
+.aj-cabecera__lado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.aj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 0;
+  padding: 5px 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border: 1px solid var(--si-linea);
+  background: var(--si-blanco);
+  color: var(--si-suave);
+}
+.aj-chip--navy {
+  background: var(--si-navy-tenue);
+  border-color: #cbd9ea;
+  color: var(--si-navy);
+}
+.aj-chip--verde {
+  background: var(--si-verde-tenue);
+  border-color: #bfe3cc;
+  color: var(--si-verde);
+}
+.aj-chip--rojo {
+  background: var(--si-rojo-tenue);
+  border-color: #f0c2c2;
+  color: var(--si-rojo);
+}
+.aj-boton {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 0;
+  border: 1px solid var(--si-linea);
+  background: var(--si-blanco);
+  color: var(--si-tinta);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  transition:
+    background .15s,
+    border-color .15s,
+    color .15s;
+}
+.aj-boton:hover:not(:disabled) {
+  border-color: #b9c6d6;
+  background: #f7f9fc;
+}
+.aj-boton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.aj-boton:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.aj-boton--fantasma {
+  border-color: var(--si-linea);
+  background: transparent;
+  color: var(--si-navy);
+}
+.aj-boton--fantasma:hover:not(:disabled) {
+  background: var(--si-navy-tenue);
+  border-color: #cbd9ea;
+}
+.aj-boton--principal {
+  background: var(--si-navy);
+  border-color: var(--si-navy);
+  color: #fff;
+}
+.aj-boton--principal:hover:not(:disabled) {
+  background: var(--si-navy-oscuro);
+  border-color: var(--si-navy-oscuro);
+}
+.aj-boton--verde {
+  background: var(--si-verde);
+  border-color: var(--si-verde);
+  color: #fff;
+}
+.aj-boton--verde:hover:not(:disabled) {
+  background: #196b3b;
+  border-color: #196b3b;
+}
+.aj-boton--navy {
+  background: var(--si-navy);
+  border-color: var(--si-navy);
+  color: #fff;
+}
+.aj-boton--navy:hover:not(:disabled) {
+  background: var(--si-navy-oscuro);
+}
+.aj-boton--peligro {
+  background: var(--si-rojo);
+  border-color: var(--si-rojo);
+  color: #fff;
+}
+.aj-boton--peligro:hover:not(:disabled) {
+  background: #a31f1f;
+}
+.aj-boton--chico {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 10px;
+}
+.aj-ayuda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #b9c6d6;
+  background: var(--si-blanco);
+  color: var(--si-navy);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  cursor: help;
+  padding: 0;
+  vertical-align: middle;
+  margin-left: 6px;
+  flex: none;
+}
+.aj-ayuda:hover,
+.aj-ayuda:focus-visible {
+  background: var(--si-navy);
+  border-color: var(--si-navy);
+  color: #fff;
+  outline: 0;
+}
+.aj-tip {
+  position: fixed;
+  z-index: 1500;
+  max-width: 340px;
+  padding: 11px 13px;
+  background: #12233a;
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.5;
+  letter-spacing: .01em;
+  text-align: left;
+  box-shadow: 0 14px 34px rgba(10, 25, 45, .3);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .14s ease, transform .14s ease;
+}
+.aj-tip.es-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.aj-tip strong {
+  color: #fff;
+  font-weight: 700;
+}
+.aj-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.aj-kpi {
+  background: #fbfcfe;
+  border: 1px solid var(--si-linea);
+  border-radius: 0;
+  padding: 12px 13px;
+}
+.aj-kpi__titulo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--si-suave);
+}
+.aj-kpi__valor {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--si-navy-oscuro);
+  margin-top: 4px;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+.aj-kpi__valor.es-alerta {
+  color: var(--si-ambar);
+}
+.aj-kpi__nota {
+  display: block;
+  font-size: 11.5px;
+  color: var(--si-suave);
+  margin-top: 2px;
+}
+.aj-aviso {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 0;
+  font-size: 12.5px;
+  background: var(--si-navy-tenue);
+  border: 1px solid #cbd9ea;
+  color: #2d4c74;
+}
+.aj-aviso--ambar {
+  margin: 12px 0;
+  background: var(--si-ambar-tenue);
+  border-color: #f0d7b4;
+  color: #7a4b12;
+}
+.aj-progreso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.aj-barra {
+  flex: 1 1 240px;
+  height: 6px;
+  background: var(--si-navy-tenue);
+  border: 1px solid #d5e1ef;
+  overflow: hidden;
+}
+.aj-barra span {
+  display: block;
+  height: 100%;
+  background: var(--si-navy);
+  transition: width .3s;
+}
+.aj-progreso__texto {
+  font-size: 11.5px;
+  color: var(--si-suave);
+}
+.aj-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--si-linea);
+}
+.aj-buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 300px;
+  max-width: 430px;
+  border: 1px solid var(--si-linea);
+  border-radius: 0;
+  padding: 0 10px;
+  background: var(--si-blanco);
+}
+.aj-buscador:focus-within {
+  border-color: var(--si-azul);
+}
+.aj-buscador__icono {
+  color: var(--si-suave);
+  font-size: 15px;
+}
+.aj-buscador input {
+  border: 0;
+  outline: 0;
+  flex: 1;
+  padding: 9px 0;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--si-tinta);
+  background: transparent;
+}
+.aj-buscador kbd {
+  font-family: inherit;
+  font-size: 10.5px;
+  color: var(--si-suave);
+  border: 1px solid var(--si-linea);
+  border-radius: 0;
+  padding: 1px 5px;
+  background: #f5f7fa;
+}
+.aj-segmentos {
+  display: flex;
+  border: 1px solid var(--si-linea);
+  border-radius: 0;
+  overflow: hidden;
+}
+.aj-segmentos button {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 0 13px;
+  height: 36px;
+  border: 0;
+  cursor: pointer;
+  background: var(--si-blanco);
+  color: var(--si-suave);
+  border-right: 1px solid var(--si-linea);
+}
+.aj-segmentos button:last-child {
+  border-right: 0;
+}
+.aj-segmentos button:hover {
+  background: #f7f9fc;
+}
+.aj-segmentos button.es-activo {
+  background: var(--si-navy);
+  color: #fff;
+}
+.aj-toolbar__meta {
+  font-size: 11.5px;
+  color: var(--si-suave);
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.aj-toolbar__meta span {
+  font-weight: 600;
+  color: var(--si-tinta);
+}
+.aj-tabla-envoltura {
+  max-height: calc(100vh - 420px);
+  min-height: 280px;
+  overflow: auto;
+  border-top: 1px solid var(--si-linea);
+}
+.aj-tabla-envoltura--modal {
+  min-height: 0;
+  max-height: 260px;
+  border: 1px solid var(--si-linea);
+  border-radius: 0;
+}
+.aj-tabla {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  table-layout: fixed;
+}
+.aj-tabla col.aj-col-id {
+  width: 74px;
+}
+.aj-tabla col.aj-col-num {
+  width: 96px;
+}
+.aj-tabla col.aj-col-captura {
+  width: 132px;
+}
+.aj-tabla col.aj-col-dif {
+  width: 96px;
+}
+.aj-tabla col.aj-col-autor {
+  width: 160px;
+}
+.aj-tabla col.aj-col-estado {
+  width: 126px;
+}
+.aj-tabla td.aj-celda-material {
+  overflow: hidden;
+}
+.aj-tabla thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--si-navy);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+.aj-tabla thead th .aj-ayuda {
+  border-color: #5b7ba6;
+  background: transparent;
+  color: #fff;
+}
+.aj-tabla thead th .aj-ayuda:hover {
+  background: #fff;
+  color: var(--si-navy);
+  border-color: #fff;
+}
+.aj-tabla td {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--si-linea-tenue);
+  vertical-align: middle;
+}
+.aj-celda-id {
+  width: 64px;
+  font-variant-numeric: tabular-nums;
+  color: var(--si-suave);
+  font-size: 12px;
+}
+.aj-celda-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.aj-celda-captura {
+  width: 126px;
+}
+.aj-celda-dif {
+  width: 92px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.aj-celda-autor {
+  width: 160px;
+}
+.aj-celda-estado {
+  width: 120px;
+}
+.aj-celda-material .aj-nombre {
+  display: block;
+  font-weight: 700;
+  color: var(--si-tinta);
+  font-size: 13px;
+}
+.aj-celda-material .aj-detalle {
+  display: block;
+  font-size: 11px;
+  color: var(--si-suave);
+}
+.aj-fila:nth-child(even) td {
+  background: #fbfcfe;
+}
+.aj-fila:hover td {
+  background: #f2f7fd;
+}
+.aj-fila--cerrado td {
+  background: #fafbfc;
+  color: var(--si-suave);
+}
+.aj-captura {
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--si-linea);
+  border-radius: 0;
+  background: var(--si-blanco);
+  color: var(--si-tinta);
+}
+.aj-captura:focus {
+  outline: 0;
+  border-color: var(--si-azul);
+  box-shadow: 0 0 0 2px rgba(59, 130, 217, .18);
+}
+.aj-captura.es-malo {
+  border-color: #e2b48a;
+  background: #fffaf4;
+  color: #7a4b12;
+}
+.aj-captura.es-bien {
+  border-color: #a9d3b7;
+  background: #f4fbf6;
+  color: var(--si-verde);
+}
+.aj-captura:disabled {
+  background: #f4f6f9;
+  color: var(--si-suave);
+}
+.aj-autor {
+  font-size: 11.5px;
+  color: var(--si-suave);
+  display: inline-block;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.aj-autor--mio {
+  color: var(--si-navy);
+  font-weight: 700;
+}
+.aj-pastilla {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.aj-pastilla--pendiente {
+  background: #f1f4f8;
+  border-color: var(--si-linea);
+  color: var(--si-suave);
+}
+.aj-pastilla--contado {
+  background: var(--si-ambar-tenue);
+  border-color: #f0d7b4;
+  color: var(--si-ambar);
+}
+.aj-pastilla--ok {
+  background: var(--si-verde-tenue);
+  border-color: #bfe3cc;
+  color: var(--si-verde);
+}
+.aj-pastilla--cerrado {
+  background: var(--si-navy-tenue);
+  border-color: #cbd9ea;
+  color: var(--si-navy);
+}
+.aj-mas {
+  padding: 12px 20px;
+  border-top: 1px solid var(--si-linea);
+  text-align: center;
+}
+.aj-vacio {
+  color: var(--si-suave);
+  font-size: 13px;
+}
+.aj-sello {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  border: 1px solid var(--si-linea);
+  background: #f7f9fc;
+  color: var(--si-suave);
+}
+.aj-sello::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  display: inline-block;
+}
+.aj-sello--guardando {
+  background: var(--si-ambar-tenue);
+  border-color: #f0d7b4;
+  color: var(--si-ambar);
+}
+.aj-sello--guardado {
+  background: var(--si-verde-tenue);
+  border-color: #bfe3cc;
+  color: var(--si-verde);
+}
+.aj-sello--error {
+  background: var(--si-rojo-tenue);
+  border-color: #f0c2c2;
+  color: var(--si-rojo);
+}
+.aj-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  border-top: 1px solid var(--si-linea);
+  background: #fbfcfe;
+}
+.aj-pie__der {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.aj-pie__izq {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.aj-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.aj-modal[hidden] {
+  display: none;
+}
+.aj-modal__fondo {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 28, 44, .55);
+}
+.aj-modal__caja {
+  position: relative;
+  background: var(--si-blanco);
+  border-radius: 0;
+  width: min(780px, 94vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(10, 20, 35, .35);
+  border: 1px solid var(--si-linea);
+}
+.aj-modal__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--si-linea);
+}
+.aj-modal__cabecera h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--si-navy);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.aj-modal__cerrar {
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--si-suave);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 0;
+}
+.aj-modal__cerrar:hover {
+  background: var(--si-palido);
+}
+.aj-modal__cuerpo {
+  padding: 18px 20px;
+  overflow: auto;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.aj-modal__cuerpo p {
+  margin: 0 0 10px;
+}
+.aj-modal__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--si-linea);
+  flex-wrap: wrap;
+}
+.aj-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+.aj-resumen div {
+  background: #fbfcfe;
+  border: 1px solid var(--si-linea);
+  border-radius: 0;
+  padding: 9px 12px;
+}
+.aj-resumen span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--si-suave);
+}
+.aj-resumen strong {
+  font-size: 17px;
+  color: var(--si-navy-oscuro);
+}
+.aj-resumen strong.es-alerta {
+  color: var(--si-ambar);
+}
+.aj-tabla-detalle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  table-layout: fixed;
+}
+.aj-tabla-detalle th:nth-child(1),
+.aj-tabla-detalle td:nth-child(1) {
+  width: 70px;
+}
+.aj-tabla-detalle th:nth-child(3),
+.aj-tabla-detalle td:nth-child(3),
+.aj-tabla-detalle th:nth-child(4),
+.aj-tabla-detalle td:nth-child(4),
+.aj-tabla-detalle th:nth-child(5),
+.aj-tabla-detalle td:nth-child(5) {
+  width: 86px;
+  text-align: right;
+}
+.aj-tabla-detalle th:nth-child(6),
+.aj-tabla-detalle td:nth-child(6) {
+  width: 104px;
+  text-align: right;
+}
+.aj-tabla-detalle td:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aj-tabla-detalle thead th {
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--si-navy);
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--si-navy);
+  font-weight: 700;
+}
+.aj-tabla-detalle td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--si-linea-tenue);
+}
+.aj-tabla-detalle .es-malo {
+  color: var(--si-ambar);
+  font-weight: 600;
+}
+.aj-tabla-detalle .es-bien {
+  color: var(--si-verde);
+}
+.aj-auditoria {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 96vw);
+  z-index: 1250;
+  background: var(--si-blanco);
+  border-left: 1px solid var(--si-linea);
+  box-shadow: -18px 0 42px rgba(10, 20, 35, .18);
+  display: flex;
+  flex-direction: column;
+}
+.aj-auditoria[hidden] {
+  display: none;
+}
+.aj-auditoria__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--si-linea);
+  background: #fbfcfe;
+}
+.aj-auditoria__titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--si-navy);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.aj-auditoria__acciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.aj-auditoria__cuerpo {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 16px;
+}
+.aj-auditoria__vacio {
+  color: var(--si-suave);
+  font-size: 12.5px;
+  text-align: center;
+  padding: 26px 8px;
+}
+.aj-auditoria__item {
+  border: 1px solid var(--si-linea);
+  border-left: 3px solid var(--si-navy);
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: var(--si-blanco);
+}
+.aj-auditoria__item strong {
+  font-size: 12.5px;
+  color: var(--si-tinta);
+}
+.aj-auditoria__accion {
+  display: inline-block;
+  font-size: 9.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--si-navy);
+  border: 1px solid #cbd9ea;
+  background: var(--si-navy-tenue);
+  padding: 1px 5px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.aj-auditoria__meta {
+  display: block;
+  font-size: 11px;
+  color: var(--si-suave);
+  margin-top: 3px;
+}
+.aj-toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1400;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.aj-toast {
+  transform: translateY(8px);
+  opacity: 0;
+  transition: opacity .2s, transform .2s;
+  padding: 10px 14px;
+  border-radius: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(10, 20, 35, .18);
+  max-width: 420px;
+}
+.aj-toast.es-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.aj-toast--exito {
+  background: var(--si-verde-tenue);
+  color: var(--si-verde);
+  border: 1px solid #bfe3cc;
+}
+.aj-toast--error {
+  background: var(--si-rojo-tenue);
+  color: var(--si-rojo);
+  border: 1px solid #f0c2c2;
+}
+.aj-toast--info {
+  background: var(--si-blanco);
+  color: var(--si-tinta);
+  border: 1px solid var(--si-linea);
+}
+.aj-manual-html h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--si-navy);
+  margin: 18px 0 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--si-linea);
+}
+.aj-manual-html h4 {
+  font-size: 13.5px;
+  margin: 14px 0 6px;
+  color: var(--si-tinta);
+}
+.aj-manual-html p {
+  margin: 0 0 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.aj-manual-html ul {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.aj-manual-html li {
+  margin-bottom: 4px;
+}
+.aj-manual-html .aj-manual-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin: 6px 0 12px;
+}
+.aj-manual-html .aj-manual-tabla th {
+  text-align: left;
+  background: var(--si-navy);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 7px 8px;
+}
+.aj-manual-html .aj-manual-tabla td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--si-linea-tenue);
+  vertical-align: top;
+}
+.aj-cargando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 70px 0;
+  color: var(--si-suave);
+  font-size: 13.5px;
+}
+.aj-spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--si-linea);
+  border-top-color: var(--si-navy);
+  animation: aj-giro .8s linear infinite;
+  display: inline-block;
+}
+@keyframes aj-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media print {
+  .aj-toolbar,
+  .aj-pie,
+  .aj-toasts,
+  .aj-mas,
+  .aj-buscador kbd,
+  .aj-ayuda {
+    display: none !important;
+  }
+  .aj-panel {
+    box-shadow: none;
+    border-color: #ccc;
+  }
+  .aj-tabla-envoltura {
+    max-height: none;
+    overflow: visible;
+  }
+}
+.aj-tabla col.aj-col-semaforo {
+  width: 26px;
+}
+.aj-celda-semaforo {
+  width: 26px;
+  text-align: center;
+  padding-left: 10px;
+  padding-right: 0;
+}
+.aj-semaforo {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c3ccd8;
+}
+.aj-semaforo--pendiente {
+  background: #c3ccd8;
+}
+.aj-semaforo--listo {
+  background: var(--si-verde);
+}
+.aj-semaforo--sobra {
+  background: #d99100;
+}
+.aj-semaforo--rev {
+  background: var(--si-rojo);
+}
+.aj-tabla tbody tr.aj-fila td:first-child {
+  box-shadow: inset 3px 0 0 transparent;
+}
+.aj-tabla tbody tr.aj-fila--rev td:first-child {
+  box-shadow: inset 3px 0 0 var(--si-rojo);
+}
+.aj-tabla tbody tr.aj-fila--sobra td:first-child {
+  box-shadow: inset 3px 0 0 #d99100;
+}
+.aj-tabla tbody tr.aj-fila--listo td:first-child {
+  box-shadow: inset 3px 0 0 var(--si-verde);
+}
+.aj-tabla tbody tr.aj-fila--rev td {
+  background: #fdf6f5;
+}
+.aj-tabla tbody tr.aj-fila--sobra td {
+  background: #fdfaf2;
+}
+.aj-leyenda {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 10px 18px 2px;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--si-suave);
+}
+.aj-leyenda__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.aj-leyenda__item strong {
+  color: var(--si-tinta);
+  font-size: 11px;
+}
+.aj-leyenda__item .aj-semaforo {
+  width: 8px;
+  height: 8px;
+}
+.aj-boton--rojo {
+  background: #fff;
+  border-color: #e2b1ad;
+  color: #a4261d;
+}
+.aj-boton--rojo:hover:not(:disabled) {
+  background: #fdf1ef;
+  border-color: #c9776f;
+}
+.aj-boton--grande {
+  height: 44px;
+  padding: 0 22px;
+  font-size: 12px;
+}
+.aj-kpi__valor.es-bien {
+  color: var(--si-verde);
+}
+.aj-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+</style>
+  <style>
+    /* Marco de página del prototipo: misma banda superior del sistema real. */
+    html, body { background:#f4f7fb; }
+    body { margin:0; font-family:"Eurostile LT Pro Unicode","Eurostar","Segoe UI",Tahoma,sans-serif; color:#1c2430; }
+    .demo-banda { background:#fff; border-bottom:1px solid #e3e9f1; }
+    .demo-fila { display:flex; align-items:center; justify-content:space-between; padding:10px 26px; gap:16px; }
+    .demo-marca { display:flex; align-items:center; gap:10px; background:#1f4675; color:#fff;
+      padding:8px 22px; font-weight:700; letter-spacing:.06em; font-size:20px; }
+    .demo-marca img { width:22px; height:22px; }
+    .demo-pass { display:flex; flex-direction:column; align-items:flex-end; line-height:1; }
+    .demo-pass img { height:34px; }
+    .demo-sesion { display:flex; align-items:center; gap:12px; padding:7px 26px;
+      border-top:1px solid #eef2f7; color:#34465c; font-size:12px; letter-spacing:.06em; }
+    .demo-sesion .etiqueta { color:#8593a6; font-size:11px; text-transform:uppercase; letter-spacing:.12em; }
+    .demo-rol { background:#1f4675; color:#fff; font-size:10px; font-weight:700; letter-spacing:.08em;
+      padding:2px 7px; }
+    .demo-almacen { margin-left:auto; display:flex; align-items:center; gap:10px; }
+    .demo-almacen strong { color:#1f4675; font-size:12px; letter-spacing:.06em; }
+    .demo-nota { max-width:1180px; margin:14px auto 0; padding:0 24px; color:#7b8798; font-size:12px; }
+  </style>
+</head>
+<body>
+  <header class="demo-banda">
+    <div class="demo-fila">
+      <div class="demo-marca">SIAM <img src="data:image/webp;base64,UklGRi4FAABXRUJQVlA4WAoAAAAcAAAADwAADwAAQUxQSMcAAAABkGNr27FX9/u8sVFaI1Bl27ZRpk1lO1VadmaVCTi17XQ27uCcOUTEBACAIGpzLwOC/woyySrof4iCIJ0sh4YSBUAZ/amAsQLgkGwPIJOsBGCf61nJ48E8kwSyyLxk9Iw1iyR5uPHJ7ROSXPHrPuTfL5I8HwgFLNLGTr8+v3gxnWcDiADo5Mcn+wAoDWh43fDlhbe+0AAUDJfI2ipyzRgKEDSSK4ZYIDsgEMSTT16A6zWZChGkPbEaWiOXL2kQCAL6Nf62RUAAAFZQOCBiAAAAsAIAnQEqEAAQAAFAJiWwAnS6AfgAgDMFopVl+LcAAP77boBIad/RScZepssfeQCW5kkRc61HAOdtURERObaNph/xUS64DYqtKi8tfX4/N/5E/NAcJoH9V0V8iasZ4Q+S8ABFWElGugAAAEV4aWYAAElJKgAIAAAABgASAQMAAQAAAAEAAAAaAQUAAQAAAFYAAAAbAQUAAQAAAF4AAAAoAQMAAQAAAAIAAAATAgMAAQAAAAEAAABphwQAAQAAAGYAAAAAAAAAOGMAAOgDAAA4YwAA6AMAAAYAAJAHAAQAAAAwMjEwAZEHAAQAAAABAgMAAKAHAAQAAAAwMTAwAaADAAEAAAD//wAAAqAEAAEAAAAQAAAAA6AEAAEAAAAQAAAAAAAAAFhNUCAUAwAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxMzIgNzkuMTU5Mjg0LCAyMDE2LzA0LzE5LTEzOjEzOjQwICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxNS41IChNYWNpbnRvc2gpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjg1OTE1Q0Y5NzFCRTExRTZCQjdCOEM0RTVDMkQwQ0M4IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjg1OTE1Q0ZBNzFCRTExRTZCQjdCOEM0RTVDMkQwQ0M4Ij4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6ODU5MTVDRjc3MUJFMTFFNkJCN0I4QzRFNUMyRDBDQzgiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6ODU5MTVDRjg3MUJFMTFFNkJCN0I4QzRFNUMyRDBDQzgiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4=" alt=""></div>
+      <div class="demo-pass"><img src="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJzdmcyIiB4bWw6c3BhY2U9InByZXNlcnZlIiB2aWV3Qm94PSIxMDk3Ljg1MjUyMjYzOTA2ODQgMzMuNzkyIDQ4NS41ODg2MTU3ODI2NjUgMTkwLjA3OTk5OTk5OTk5OTk4IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJtYXgtaGVpZ2h0OiA1MDBweCIgd2lkdGg9IjQ4NS41ODg2MTU3ODI2NjUiIGhlaWdodD0iMTkwLjA3OTk5OTk5OTk5OTk4Ij48bWV0YWRhdGEgaWQ9Im1ldGFkYXRhOCI+aW1hZ2Uvc3ZnK3htbDwvbWV0YWRhdGE+PGRlZnMgaWQ9ImRlZnM2Ij48Y2xpcFBhdGggY2xpcFBhdGhVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSJjbGlwUGF0aDIwIj48cGF0aCBkPSJNIDAsNzkyIEggMTIyNCBWIDAgSCAwIFoiIGlkPSJwYXRoMTgiLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBjbGlwUGF0aFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImNsaXBQYXRoMTI2Ij48cGF0aCBkPSJNIDAsNzkyIEggMTIyNCBWIDAgSCAwIFoiIGlkPSJwYXRoMTI0Ii8+PC9jbGlwUGF0aD48Y2xpcFBhdGggY2xpcFBhdGhVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSJjbGlwUGF0aDE0NiI+PHBhdGggZD0iTSAwLDc5MiBIIDEyMjQgViAwIEggMCBaIiBpZD0icGF0aDE0NCIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGNsaXBQYXRoVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBpZD0iY2xpcFBhdGgxNjIiPjxwYXRoIGQ9Ik0gMCw3OTIgSCAxMjI0IFYgMCBIIDAgWiIgaWQ9InBhdGgxNjAiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBpZD0iZzEwIiB0cmFuc2Zvcm09Im1hdHJpeCgxLjMzMzMzMzMsMCwwLC0xLjMzMzMzMzMsMCwxMDU2KSI+PHBhdGggZD0iTSAwLDAgSCAxMjI0IFYgNzkyIEggMCBaIiBzdHlsZT0iZmlsbDojZmZmZmZmO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDEyIi8+PGcgaWQ9ImcxNCI+PGcgaWQ9ImcxNiIgY2xpcC1wYXRoPSJ1cmwoI2NsaXBQYXRoMjApIj48ZyBpZD0iZzIyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDMxLjI3MzQsNzA1LjMyNTIpIj48cGF0aCBkPSJNIDAsMCBWIDEuOTAxIEMgMCw3LjE2NCAtNC4zMDgsOC4yNSAtNi44MzQsOC4yNSBoIC0yMS43NDQgYyAtMi41MjYsMCAtNC41OTMsLTIuMDY2IC00LjU5MywtNC41OTMgdiAtOS4xODYgYyAwLC0yLjUyNiAyLjA2NywtNC41OTMgNC41OTMsLTQuNTkzIGggMjMuNzcyIHYgLTEwLjQ1MyBoIC0yNC45MjEgdiA1LjEwMyBsIC00LjgwNSwtMS4zMTkgdiAtMy42NTcgYyAwLC0yLjUyNiAyLjA2NiwtNC41OTMgNC41OTMsLTQuNTkzIGggMjUuMzQ2IGMgMi41MjYsMCA0LjU5MywyLjA2NyA0LjU5Myw0LjU5MyB2IDEwLjE5OSBjIDAsMi41MjYgLTIuMDY3LDQuNTkzIC00LjU5Myw0LjU5MyBoIC0yMy43NzMgdiA5LjQ0MSBoIDIzLjU2IHYgLTUuMTAzIHoiIHN0eWxlPSJmaWxsOiMxNjQ3ODk7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMjQiLz48L2c+PGcgaWQ9ImcyNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTgxLjA0NzksNzA1LjMyNTIpIj48cGF0aCBkPSJNIDAsMCBWIDEuOTAxIEMgMCw3LjE2NCAtNC4zMDgsOC4yNSAtNi44MzQsOC4yNSBoIC0yMS43NDQgYyAtMi41MjYsMCAtNC41OTMsLTIuMDY2IC00LjU5MywtNC41OTMgdiAtOS4xODYgYyAwLC0yLjUyNiAyLjA2NywtNC41OTMgNC41OTMsLTQuNTkzIGggMjMuNzcyIHYgLTEwLjQ1MyBoIC0yNC45MjEgdiA1LjEwMyBsIC00LjgwNCwtMS4zMTkgdiAtMy42NTcgYyAwLC0yLjUyNiAyLjA2NiwtNC41OTMgNC41OTMsLTQuNTkzIGggMjUuMzQ1IGMgMi41MjcsMCA0LjU5MywyLjA2NyA0LjU5Myw0LjU5MyB2IDEwLjE5OSBjIDAsMi41MjYgLTIuMDY2LDQuNTkzIC00LjU5Myw0LjU5MyBoIC0yMy43NzIgdiA5LjQ0MSBoIDIzLjU1OSB2IC01LjEwMyB6IiBzdHlsZT0iZmlsbDojMTY0Nzg5O2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDI4Ii8+PC9nPjxnIGlkPSJnMzAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg4Ny4yMDAyLDY5OS44MjQ3KSI+PHBhdGggZD0iTSAwLDAgQyAwLC0xLjEyMyAtMC45MTksLTIuMDQyIC0yLjA0MiwtMi4wNDIgSCAtMjIuNTY3IFYgOS4yODEgSCAtMi4wNDIgQyAtMC45MTksOS4yODEgMCw4LjM2MyAwLDcuMjQgWiBtIDAuNzA5LDEzLjc1OSBoIC0yMy4yNzcgLTAuNzA4IC00LjU5MyBWIDkuMTY2IC0xLjk3OCAtMTkuNTQgaCA1LjMwMSBWIC02LjU3IEggMC43MDkgYyAyLjUyNSwwIDQuNTkzLDIuMDY3IDQuNTkzLDQuNTkyIFYgOS4xNjYgYyAwLDIuNTI2IC0yLjA2OCw0LjU5MyAtNC41OTMsNC41OTMiIHN0eWxlPSJmaWxsOiMxNjQ3ODk7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMzIiLz48L2c+PGcgaWQ9ImczNCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTA3LjEyMTEsNjkyLjI0OSkiPjxwYXRoIGQ9Ik0gMCwwIDguNjIyLDE3LjUyMyAxNy4yNDQsMCBaIG0gMjMuNjExLC0xMS45NjQgaCA1LjU1MiBMIDExLjgxMiwyMS42NDQgSCA1LjQzMyBsIC0xNy4zNTEsLTMzLjYwOCBoIDUuNTUxIGwgMy45ODIsNy40ODMgaCAyMi4wMTQgeiIgc3R5bGU9ImZpbGw6IzE2NDc4OTtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGgzNiIvPjwvZz48ZyBpZD0iZzM4IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTA1LjYxMzMsNzIxLjc0MDIpIj48cGF0aCBkPSJNIDAsMCAtMy4zNjQsMTAuMzU0IC0yNS42NiwzLjExIFYgMjYuNDUzIEggLTM2LjU0NyBWIDMuMTA3IEwgLTU4Ljg1LDEwLjM1NCAtNjIuMjE0LDAgbCAyMi4xNDksLTcuMTk2IC0xMy41NzIsLTE4LjY4IDguODA4LC02LjM5OSAxMy43MjIsMTguODg2IDEzLjcyMiwtMTguODg2IDguODA4LDYuMzk5IC0xMy41NzIsMTguNjggeiIgc3R5bGU9ImZpbGw6IzE2NDc4OTtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGg0MCIvPjwvZz48cGF0aCBkPSJtIDkyMi4yNDYsNjUzLjgxNyBoIC0yLjMwOSB2IDEwLjA1MyBoIDIuMzA5IHoiIHN0eWxlPSJmaWxsOiM2NTYyNjM7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoNDIiLz48ZyBpZD0iZzQ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MTYuNzU4OCw2NTMuODE2OSkiPjxwYXRoIGQ9Im0gMCwwIC01LjU0OCw1LjM1IDQuNTEyLDQuNzAzIGggLTIuODYgbCAtMy4xMzcsLTMuMjcxIC0zLjM5MiwzLjI3MSBoIC0zLjIyNCBMIC04LjU4Miw1LjE2NiAtMTMuNTM4LDAgaCAyLjg1OCBMIC03LjA5OCwzLjczNCAtMy4yMjUsMCBaIiBzdHlsZT0iZmlsbDojNjU2MjYzO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDQ2Ii8+PC9nPjxwYXRoIGQ9Im0gOTQ2LjE3OSw2NTMuODE3IGggLTIuMzA4IHYgMTAuMDUzIGggMi4zMDggeiIgc3R5bGU9ImZpbGw6IzY1NjI2MztmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGg0OCIvPjxnIGlkPSJnNTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk1My41NTA4LDY1NS40Mjc3KSI+PHBhdGggZD0iTSAwLDAgViA4LjQ0MiBIIC0yLjMwOSBWIDAgLTEuNjExIEggMCA4LjA2OCBWIDAgWiIgc3R5bGU9ImZpbGw6IzY1NjI2MztmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGg1MiIvPjwvZz48ZyBpZD0iZzU0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NzcuMzAwOCw2NTUuNDI3NykiPjxwYXRoIGQ9Ik0gMCwwIFYgOC40NDIgSCAtMi4zMDggViAwIC0xLjYxMSBIIDAgOC4wNjkgViAwIFoiIHN0eWxlPSJmaWxsOiM2NTYyNjM7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoNTYiLz48L2c+PGcgaWQ9Imc1OCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTAwLjAyOTMsNjYyLjI1ODMpIj48cGF0aCBkPSJtIDAsMCB2IDEuNjExIGggLTguODA0IC0yLjMwOCBWIDAgLTYuODMxIC04LjQ0MSBIIC04LjgwNCAwIHYgMS42MSBoIC04LjgwNCB2IDIuNjk5IGggNC44NjggdiAxLjYxMSBIIC04LjgwNCBWIDAgWiIgc3R5bGU9ImZpbGw6IzY1NjI2MztmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGg2MCIvPjwvZz48ZyBpZD0iZzYyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTY1LjE4MDcsNjYyLjI1ODMpIj48cGF0aCBkPSJtIDAsMCB2IDEuNjExIGggLTguODA0IC0yLjMwOCBWIDAgLTYuODMxIC04LjQ0MSBIIC04LjgwNCAwIHYgMS42MSBoIC04LjgwNCB2IDIuNjk5IGggNC44NjggdiAxLjYxMSBIIC04LjgwNCBWIDAgWiIgc3R5bGU9ImZpbGw6IzY1NjI2MztmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGg2NCIvPjwvZz48cGF0aCBkPSJtIDk2Ny40MDEsNjUzLjgxNyBoIC0yLjMwOSB2IDEwLjA1MyBoIDIuMzA5IHoiIHN0eWxlPSJmaWxsOiM2NTYyNjM7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoNjYiLz48ZyBpZD0iZzY4IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5ODMuNDc1Niw2NjMuODY5NikiPjxwYXRoIGQ9Im0gMCwwIGggLTUuMDA4IC0yLjMwOCAtNS4wMDggdiAtMS42MTEgaCA1LjAwOCB2IC04LjQ0MiBoIDIuMzA4IHYgOC40NDIgSCAwIFoiIHN0eWxlPSJmaWxsOiM2NTYyNjM7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoNzAiLz48L2c+PGcgaWQ9Imc3MiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAyMi42NDM2LDY2My44Njk2KSI+PHBhdGggZD0ibSAwLDAgaCAtNS4wMDkgLTIuMzA3IC01LjAwOSB2IC0xLjYxMSBoIDUuMDA5IHYgLTguNDQyIGggMi4zMDcgdiA4LjQ0MiBIIDAgWiIgc3R5bGU9ImZpbGw6IzY1NjI2MztmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGg3NCIvPjwvZz48ZyBpZD0iZzc2IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NzEuOTI0OCw2NjQuMjkyKSI+PHBhdGggZD0ibSAwLDAgdiAxLjkzOSBoIC05Ljc2MyAtMi44MzEgViAwIC0xMC40NzUgaCAyLjgzMSB2IDQuNjU5IGggNS4yOTkgdiAyLjIzOSBIIC05Ljc2MyBWIDAgWiIgc3R5bGU9ImZpbGw6IzY1NjI2MztmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGg3OCIvPjwvZz48ZyBpZD0iZzgwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5OTMuODg0OCw2NTguNzQ4KSI+PHBhdGggZD0iTSAwLDAgNS4xMzIsNS40MDQgSCAyLjI3MyBMIC0xLjQyNSwxLjUwOCAtNS4xMDYsNS40MDQgaCAtMy4yMjUgbCA1LjI5MSwtNS41OTggdiAwIGwgMC4xOTYsLTAuMjA4IHYgLTQuNTI5IGggMi41MjEgdiA0LjU5IGwgMC4zMjUsMC4zMzkgeiIgc3R5bGU9ImZpbGw6IzY1NjI2MztmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGg4MiIvPjwvZz48cGF0aCBkPSJtIDEwMzcuMDY3LDY1NS42OTEgaCAtOC4zNCB2IDYuNDU0IGggOC4zNCB6IG0gMC4zNzEsOC4zMjkgaCAtOS4wODIgYyAtMS4xNjEsMCAtMi4xMSwtMC45NTEgLTIuMTEsLTIuMTExIHYgLTUuOTgxIGMgMCwtMS4xNjEgMC45NDksLTIuMTExIDIuMTEsLTIuMTExIGggOS4wODIgYyAxLjE2MiwwIDIuMTExLDAuOTUgMi4xMTEsMi4xMTEgdiA1Ljk4MSBjIDAsMS4xNiAtMC45NDksMi4xMTEgLTIuMTExLDIuMTExIiBzdHlsZT0iZmlsbDojNjU2MjYzO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDg0Ii8+PGcgaWQ9Imc4NiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTM2LjYxNDMsNjYwLjM2ODcpIj48cGF0aCBkPSJtIDAsMCBjIDAsLTAuMzI1IC0wLjI2NywtMC41OTEgLTAuNTkxLC0wLjU5MSBoIC02LjIyNiB2IDIuNDEgaCA2LjIyNiBDIC0wLjI2NywxLjgxOSAwLDEuNTUzIDAsMS4yMjggWiBNIDAsLTQuMjc5IEMgMCwtNC42MDQgLTAuMjY3LC00Ljg3IC0wLjU5MSwtNC44NyBoIC02LjIyNiB2IDIuNDEgaCA2LjIyNiBDIC0wLjI2NywtMi40NiAwLC0yLjcyNiAwLC0zLjA1MSBaIG0gMi40Niw0LjYyMyB2IDEuMyBjIDAsMS4wMjEgLTAuODM2LDEuODU3IC0xLjg1NywxLjg1NyBoIC03LjQyIC0wLjUzMSAtMS43NzcgViAtNi41NTIgaCAxLjc3NyAwLjUzMSA3LjQyIGMgMS4wMjEsMCAxLjg1NywwLjgzNiAxLjg1NywxLjg1OCB2IDEuMjk4IGMgMCwwLjkyOSAtMC42OSwxLjc2MSAtMS41ODMsMS45MDYgMC44OTMsMC4xMzQgMS41ODMsMC45MDcgMS41ODMsMS44MzQiIHN0eWxlPSJmaWxsOiM2NTYyNjM7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoODgiLz48L2c+PGcgaWQ9Imc5MCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA1Ny44NjA0LDY1OC41ODY5KSI+PHBhdGggZD0iTSAwLDAgMi45MDUsNS4zNDcgNS44MSwwIFogbSA4LjQsLTQuNzcgaCAzLjI5NSBMIDQuNTE5LDcuNzY1IEggMS44NjcgTCAtNS4zMSwtNC43NyBoIDIuNzE5IGwgMS41MzcsMi44MyBoIDcuOTE3IHoiIHN0eWxlPSJmaWxsOiM2NTYyNjM7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoOTIiLz48L2c+PGcgaWQ9Imc5NCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTEwNy4yNDAyLDY1Ny43MzY4KSI+PHBhdGggZD0iTSAwLDAgMi4zODcsNC4zOTQgNC43NzMsMCBaIE0gMy43MTMsNi4zODEgSCAxLjUzNCBMIC00LjM2MywtMy45MiBoIDIuMjM0IGwgMS4yNjMsMi4zMjYgSCA1LjY0IEwgNi45MDMsLTMuOTIgSCA5LjYxIFoiIHN0eWxlPSJmaWxsOiM2NTYyNjM7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoOTYiLz48L2c+PGcgaWQ9Imc5OCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTEwMS42MjcsNjYzLjg2OTYpIj48cGF0aCBkPSJNIDAsMCBIIC0yLjMwOSBMIC02LjQzMSwtNy4zNDcgLTEwLjg0NywwIGggLTIuNzE3IGwgNS44MjIsLTkuNjg0IDAuMjIxLC0wLjM2OSBoIDEuODggbCAwLjQwNCwwLjcyIHoiIHN0eWxlPSJmaWxsOiM2NTYyNjM7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMTAwIi8+PC9nPjxnIGlkPSJnMTAyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTQ2LjkyNDgsNjU3Ljg2OTYpIj48cGF0aCBkPSJNIDAsMCBWIC0yLjE3OCBIIC02LjgwMSBWIDQuMjc1IEggMCBWIDIuNjU3IEwgMi40ODIsMi44MjYgViA0LjAzOSBDIDIuNDgyLDUuMiAxLjUzMiw2LjE1IDAuMzcxLDYuMTUgaCAtNy41NDMgYyAtMS4xNjEsMCAtMi4xMTEsLTAuOTUgLTIuMTExLC0yLjExMSB2IC01Ljk4MSBjIDAsLTEuMTYxIDAuOTUsLTIuMTExIDIuMTExLC0yLjExMSBoIDcuNTQzIGMgMS4xNjEsMCAyLjExMSwwLjk1IDIuMTExLDIuMTExIHYgMS41MiB6IiBzdHlsZT0iZmlsbDojNjU2MjYzO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDEwNCIvPjwvZz48ZyBpZD0iZzEwNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTEzMy4wNjM1LDY1NS4xODg1KSI+PHBhdGggZD0iTSAwLDAgViA4LjY4MSBIIC0yLjMwOSBWIDEuODg3IGwgLTguMzEzLDYuNzk0IGggLTAuMDAyIC0yLjMwOCB2IC0xLjM3IC04LjY4MyBoIDIuMzA4IHYgNi43OTYgbCA4LjMxNSwtNi43OTYgSCAwIFoiIHN0eWxlPSJmaWxsOiM2NTYyNjM7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMTA4Ii8+PC9nPjxnIGlkPSJnMTEwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDgzLjA2MzUsNjU4LjQ4NzMpIj48cGF0aCBkPSJNIDAsMCBDIDAsLTEuNjI0IC0xLjMyOCwtMi45NTEgLTIuOTUxLC0yLjk1MSBIIC03LjUxIGMgLTAuMTgsMCAtMC4zNTYsMC4wMTggLTAuNTI4LDAuMDQ5IHYgNi41MiBjIDAuMTcyLDAuMDMxIDAuMzQ4LDAuMDQ5IDAuNTI4LDAuMDQ5IGggNC41NTkgQyAtMS4zMjgsMy42NjcgMCwyLjMzOSAwLDAuNzE2IFogbSAtMi4wNjEsNS4zODYgaCAtNS45NzcgLTAuNTM3IC0xLjc3MSBWIC00LjY2NiBoIDEuNjc0IGMgMC4wMzIsLTEwZS00IDAuMDY0LC0wLjAwNCAwLjA5NywtMC4wMDQgaCA2LjUxNCBjIDIuMzE5LDAgNC4yMTYsMS44OTcgNC4yMTYsNC4yMTYgViAxLjE3IGMgMCwyLjMxOSAtMS44OTcsNC4yMTYgLTQuMjE2LDQuMjE2IiBzdHlsZT0iZmlsbDojNjU2MjYzO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDExMiIvPjwvZz48cGF0aCBkPSJNIDEyMjQsNjAyLjU4IEggMCB2IDguNTA0IGggMTIyNCB6IiBzdHlsZT0iZmlsbDojMTY0Nzg5O2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDExNCIvPjwvZz48L2c+PHRleHQgdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMjAxLjYyMywyODcuMDMxMikiIHN0eWxlPSJmb250LXZhcmlhbnQ6bm9ybWFsO2ZvbnQtd2VpZ2h0Om5vcm1hbDtmb250LXN0cmV0Y2g6bm9ybWFsO2ZvbnQtc2l6ZTozMDBweDtmb250LWZhbWlseTpFdXJvc3RhcjstaW5rc2NhcGUtZm9udC1zcGVjaWZpY2F0aW9uOkV1cm9zdGFyO3dyaXRpbmctbW9kZTpsci10YjtmaWxsOiM2NTYyNjM7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJ0ZXh0MTE4Ij48dHNwYW4geD0iMCAxODYuODk5OTkiIHk9IjAiIGlkPSJ0c3BhbjExNiI+UjE8L3RzcGFuPjwvdGV4dD4KPGcgaWQ9ImcxMjAiPjxnIGlkPSJnMTIyIiBjbGlwLXBhdGg9InVybCgjY2xpcFBhdGgxMjYpIj48ZyBpZD0iZzEyOCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQzLjA3ODEsMjg3LjAzMTIpIj48cGF0aCBkPSJtIDAsMCB2IDgwLjcxMyBoIDY4LjI2MiBjIDcuODExLDAgMTMuNjcxLC0wLjQ0IDE3LjU3OCwtMS4zMTggNy44MTEsLTEuOTU2IDEzLjQyNiwtNi4yNTEgMTYuODQ2LC0xMi44OTEgMi4zNDMsLTQuNTkyIDMuNTE1LC0xMS40NzcgMy41MTUsLTIwLjY1NCBWIDAgaCAyMi40MTIgdiA1MC45NzcgYyAwLDI0LjAyMyAtMTAuNTk3LDM2LjkxNCAtMzEuNzg3LDM4LjY3MSB2IDAuNDQgYyAxNC41NSwyLjM0NCAyNC4yNjYsOC4xMDQgMjkuMTUxLDE3LjI4NSAzLjYxMSw2LjkzMyA1LjQxOSwxOC42NTEgNS40MTksMzUuMTU2IDAsMjEuMDk0IC00LjQ0NSwzNS45MzcgLTEzLjMzLDQ0LjUzMiAtOC44ODcsOC41OTIgLTIzLjk3NSwxMi44OSAtNDUuMjYzLDEyLjg5IEggLTIyLjQxMiBMIC0yMi40MTIsMCBaIG0gMCwxODAuNjE1IGggNzIuOTk3IGMgMTUuNzAxLDAgMjUuODkyLC0zLjMyMSAzMC41NzQsLTkuOTYxIDMuNjA4LC01LjE3NyA1LjQxMywtMTYuODQ1IDUuNDEzLC0zNS4wMDkgMCwtMTQuMzU2IC0zLjg1MiwtMjQuMTIzIC0xMS41NTYsLTI5LjI5NyAtNi4xNDYsLTQuMjAxIC0xNi44NzMsLTYuMjk5IC0zMi4xODMsLTYuMjk5IEggMCBaIiBzdHlsZT0iZmlsbDpub25lO3N0cm9rZTojNjU2MjYzO3N0cm9rZS13aWR0aDo4O3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlLW9wYWNpdHk6MSIgaWQ9InBhdGgxMzAiLz48L2c+PGcgaWQ9ImcxMzIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3NC44MTY0LDQ4Ni45ODI0KSI+PHBhdGggZD0ibSAwLDAgLTU1LjM3MSwtNjAuMDg0IDE0LjI0MywtMTMuNDgzIDUxLjA4OSw1Ni40OTMgViAtMTk5Ljk1MSBIIDMyLjM3MyBWIDAgWiIgc3R5bGU9ImZpbGw6bm9uZTtzdHJva2U6IzY1NjI2MztzdHJva2Utd2lkdGg6ODtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbGluZWpvaW46cm91bmQ7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLWRhc2hhcnJheTpub25lO3N0cm9rZS1vcGFjaXR5OjEiIGlkPSJwYXRoMTM0Ii8+PC9nPjwvZz48L2c+PHRleHQgdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsNTcyLjUyMTUsMjg3LjAzMTIpIiBzdHlsZT0iZm9udC12YXJpYW50Om5vcm1hbDtmb250LXdlaWdodDpub3JtYWw7Zm9udC1zdHJldGNoOm5vcm1hbDtmb250LXNpemU6MzAwcHg7Zm9udC1mYW1pbHk6QXJpYWw7LWlua3NjYXBlLWZvbnQtc3BlY2lmaWNhdGlvbjpBcmlhbE1UO3dyaXRpbmctbW9kZTpsci10YjtmaWxsOiM2NTYyNjM7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJ0ZXh0MTM4Ij48dHNwYW4geD0iMCIgeT0iMCIgaWQ9InRzcGFuMTM2Ij4vPC90c3Bhbj48L3RleHQ+CjxnIGlkPSJnMTQwIj48ZyBpZD0iZzE0MiIgY2xpcC1wYXRoPSJ1cmwoI2NsaXBQYXRoMTQ2KSI+PGcgaWQ9ImcxNDgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5My43NjE3LDI4My4zNjkxKSI+PHBhdGggZD0iTSAwLDAgNjIuMTA5LDIyMi4wNyBIIDQxLjAxNiBMIC0yMS4yNCwwIFoiIHN0eWxlPSJmaWxsOm5vbmU7c3Ryb2tlOiM2NTYyNjM7c3Ryb2tlLXdpZHRoOjg7c3Ryb2tlLWxpbmVjYXA6cm91bmQ7c3Ryb2tlLWxpbmVqb2luOnJvdW5kO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1kYXNoYXJyYXk6bm9uZTtzdHJva2Utb3BhY2l0eToxIiBpZD0icGF0aDE1MCIvPjwvZz48L2c+PC9nPjx0ZXh0IHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDY1NS44NzExLDI4Ny4wMzEyKSIgc3R5bGU9ImZvbnQtdmFyaWFudDpub3JtYWw7Zm9udC13ZWlnaHQ6bm9ybWFsO2ZvbnQtc3RyZXRjaDpub3JtYWw7Zm9udC1zaXplOjMwMHB4O2ZvbnQtZmFtaWx5OkV1cm9zdGFyOy1pbmtzY2FwZS1mb250LXNwZWNpZmljYXRpb246RXVyb3N0YXI7d3JpdGluZy1tb2RlOmxyLXRiO2ZpbGw6IzY1NjI2MztmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InRleHQxNTQiPjx0c3BhbiB4PSIwIDE4Mi4zOTk5OSIgeT0iMCIgaWQ9InRzcGFuMTUyIj5BNDwvdHNwYW4+PC90ZXh0Pgo8ZyBpZD0iZzE1NiI+PGcgaWQ9ImcxNTgiIGNsaXAtcGF0aD0idXJsKCNjbGlwUGF0aDE2MikiPjxnIGlkPSJnMTY0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MTMuMzA5NiwyODcuMDMxMikiPjxwYXRoIGQ9Ik0gMCwwIEggMjMuNjExIEwgLTUxLjA5MSwxOTkuOTUxIEggLTgyLjczMyBMIC0xNTUuOTc0LDAgaCAyMy44NyBsIDE1LjUwNSw0Mi4zMzQgSCAtMTUuNTA0IFogTSAtMTEwLjMxLDYwLjM1MiAtNjYuNDAzLDE4MS41MDEgLTIyLjA4LDYwLjM1MiBaIiBzdHlsZT0iZmlsbDpub25lO3N0cm9rZTojNjU2MjYzO3N0cm9rZS13aWR0aDo4O3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2UtbWl0ZXJsaW1pdDoxMDtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlLW9wYWNpdHk6MSIgaWQ9InBhdGgxNjYiLz48L2c+PGcgaWQ9ImcxNjgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk0Ni4yMDMxLDQ4Ni45ODI0KSI+PHBhdGggZD0ibSAwLDAgLTk5Ljc1NiwtMTI3LjI5NSB2IC0yNi41MTQgSCAxMi4zMDUgdiAtNDYuMTQyIGggMjIuNDEyIHYgNDYuMTQyIEggNjQuNiB2IDE5LjA0MyBIIDM0LjcxNyBMIDM0LjcxNywwIFogbSAtODEuMDQ1LC0xMzQuNzY2IDkyLjkzMSwxMjAuMjQ4IDAuNDE5LDAuMDE2IHYgLTEyMC4yNjQgeiIgc3R5bGU9ImZpbGw6bm9uZTtzdHJva2U6IzY1NjI2MztzdHJva2Utd2lkdGg6ODtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbGluZWpvaW46cm91bmQ7c3Ryb2tlLW1pdGVybGltaXQ6MTA7c3Ryb2tlLWRhc2hhcnJheTpub25lO3N0cm9rZS1vcGFjaXR5OjEiIGlkPSJwYXRoMTcwIi8+PC9nPjxwYXRoIGQ9Im0gMTI4LjcyNyw2Ni44NDYgaCAtMTUuNTc4IHYgMTUwLjkwOSBoIDE1LjU3OCB6IiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDE3MiIvPjxwYXRoIGQ9Im0gMTU1LjAxNSw2Ni44NDYgaCAtMTUuNTc4IHYgMTUwLjkwOSBoIDE1LjU3OCB6IiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDE3NCIvPjxwYXRoIGQ9Im0gMTgxLjMwMiw2Ni44NDYgaCAtMTUuNTc4IHYgMTUwLjkwOSBoIDE1LjU3OCB6IiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDE3NiIvPjxwYXRoIGQ9Im0gNDExLjMxNyw2Ni44NDYgaCAtMTUuNTc4IHYgMTUwLjkwOSBoIDE1LjU3OCB6IiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDE3OCIvPjxwYXRoIGQ9Im0gMjQ2Ljc5Myw2Ni44NDYgaCAtNDIuMzY4IHYgMTUwLjkwOSBoIDQyLjM2OCB6IiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDE4MCIvPjxwYXRoIGQ9Im0gMjk0LjI1Nyw2Ni44NDYgaCAtNDIuMzY4IHYgMTUwLjkwOSBoIDQyLjM2OCB6IiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDE4MiIvPjxwYXRoIGQ9Im0gMzg0LjgwMyw2Ni44NDYgaCAtNDIuMzY4IHYgMTUwLjkwOSBoIDQyLjM2OCB6IiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDE4NCIvPjxwYXRoIGQ9Im0gMzExLjUzNCw2Ni44NDYgaCAtOS45OTEgdiAxNTAuOTA5IGggOS45OTEgeiIgc3R5bGU9ImZpbGw6IzIzMWYyMDtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGgxODYiLz48cGF0aCBkPSJtIDUzNS4yMjYsNjYuODQ2IGggLTQyLjM2OCB2IDE1MC45MDkgaCA0Mi4zNjggeiIgc3R5bGU9ImZpbGw6IzIzMWYyMDtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGgxODgiLz48cGF0aCBkPSJtIDU1Mi41MDIsNjYuODQ2IGggLTkuOTkxIHYgMTUwLjkwOSBoIDkuOTkxIHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMTkwIi8+PHBhdGggZD0ibSAzMjkuNzg5LDY2Ljg0NiBoIC05Ljk5MSB2IDE1MC45MDkgaCA5Ljk5MSB6IiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDE5MiIvPjxwYXRoIGQ9Im0gNDg0Ljg0MSw2Ni44NDYgaCAtNDIuMzY5IHYgMTUwLjkwOSBoIDQyLjM2OSB6IiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDE5NCIvPjxwYXRoIGQ9Im0gNDI5LjgyNyw2Ni44NDYgaCAtOS45OTEgdiAxNTAuOTA5IGggOS45OTEgeiIgc3R5bGU9ImZpbGw6IzIzMWYyMDtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGgxOTYiLz48cGF0aCBkPSJNIDU5Ni4wNiw2Ni44NDYgSCA1ODAuNDgyIFYgMjE3Ljc1NSBIIDU5Ni4wNiBaIiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDE5OCIvPjxwYXRoIGQ9Ik0gNjIyLjM0OCw2Ni44NDYgSCA2MDYuNzcgdiAxNTAuOTA5IGggMTUuNTc4IHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMjAwIi8+PHBhdGggZD0ibSA2NDguNjM1LDY2Ljg0NiBoIC0xNS41NzggdiAxNTAuOTA5IGggMTUuNTc4IHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMjAyIi8+PHBhdGggZD0iTSA4NzguNjUsNjYuODQ2IEggODYzLjA3MiBWIDIxNy43NTUgSCA4NzguNjUgWiIgc3R5bGU9ImZpbGw6IzIzMWYyMDtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGgyMDQiLz48cGF0aCBkPSJtIDcxNC4xMjYsNjYuODQ2IGggLTQyLjM2OCB2IDE1MC45MDkgaCA0Mi4zNjggeiIgc3R5bGU9ImZpbGw6IzIzMWYyMDtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGgyMDYiLz48cGF0aCBkPSJNIDc2MS41OSw2Ni44NDYgSCA3MTkuMjIyIFYgMjE3Ljc1NSBIIDc2MS41OSBaIiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDIwOCIvPjxwYXRoIGQ9Im0gODUyLjEzNiw2Ni44NDYgaCAtNDIuMzY4IHYgMTUwLjkwOSBoIDQyLjM2OCB6IiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDIxMCIvPjxwYXRoIGQ9Im0gNzc4Ljg2Niw2Ni44NDYgaCAtOS45OSB2IDE1MC45MDkgaCA5Ljk5IHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMjEyIi8+PHBhdGggZD0iTSAxMDAyLjU1OCw2Ni44NDYgSCA5NjAuMTkgdiAxNTAuOTA5IGggNDIuMzY4IHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMjE0Ii8+PHBhdGggZD0ibSAxMDE5LjgzNSw2Ni44NDYgaCAtOS45OTEgdiAxNTAuOTA5IGggOS45OTEgeiIgc3R5bGU9ImZpbGw6IzIzMWYyMDtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGgyMTYiLz48cGF0aCBkPSJtIDc5Ny4xMjIsNjYuODQ2IGggLTkuOTkxIHYgMTUwLjkwOSBoIDkuOTkxIHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMjE4Ii8+PHBhdGggZD0ibSA5NTIuMTc0LDY2Ljg0NiBoIC00Mi4zNjggdiAxNTAuOTA5IGggNDIuMzY4IHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMjIwIi8+PHBhdGggZD0ibSA4OTcuMTYsNjYuODQ2IGggLTkuOTkxIHYgMTUwLjkwOSBoIDkuOTkxIHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMjIyIi8+PHBhdGggZD0ibSAxMDU4LjI3NSw2Ni44NDYgaCAtMTUuNTc3IHYgMTUwLjkwOSBoIDE1LjU3NyB6IiBzdHlsZT0iZmlsbDojMjMxZjIwO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lIiBpZD0icGF0aDIyNCIvPjxwYXRoIGQ9Im0gMTA4NC41NjMsNjYuODQ2IGggLTE1LjU3OCB2IDE1MC45MDkgaCAxNS41NzggeiIgc3R5bGU9ImZpbGw6IzIzMWYyMDtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgaWQ9InBhdGgyMjYiLz48cGF0aCBkPSJtIDExMTAuODUxLDY2Ljg0NiBoIC0xNS41NzggdiAxNTAuOTA5IGggMTUuNTc4IHoiIHN0eWxlPSJmaWxsOiMyMzFmMjA7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGlkPSJwYXRoMjI4Ii8+PC9nPjwvZz48L2c+PC9zdmc+" alt="PASS · Flexibility to advance"></div>
+    </div>
+    <div class="demo-sesion">
+      <span class="etiqueta">Sesión</span>
+      <span>Hola, <strong id="demo-usuario">Oscar Vaca</strong></span>
+      <span class="demo-rol">ADMINISTRADOR</span>
+      <span class="demo-almacen">
+        <span class="etiqueta">Almacén activo</span>
+        <strong id="demo-almacen">RESORTES</strong>
+      </span>
+    </div>
+  </header>
+
+  <p class="demo-nota">
+    Prototipo visual del módulo nuevo: datos de ejemplo, sin servidor ni base de datos.
+    Todo lo que captures aquí vive solo en esta pestaña mientras la tengas abierta.
+  </p>
+
+  <div id="aj-app" class="aj-app"></div>
+
+  <script>
+    // Mientras se arma el prototipo: si algo falla, que se vea en la página.
+    window.addEventListener('error', function (e) {
+      var p = document.createElement('pre');
+      p.setAttribute('style', 'margin:16px;padding:12px;background:#fff3f3;border:1px solid #e6b3b3;color:#8a1f1f;font-size:12px;white-space:pre-wrap');
+      p.textContent = 'ERROR: ' + e.message + '\n' + (e.filename || '') + ':' + (e.lineno || 0);
+      document.body.appendChild(p);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      var p = document.createElement('pre');
+      p.setAttribute('style', 'margin:16px;padding:12px;background:#fff3f3;border:1px solid #e6b3b3;color:#8a1f1f;font-size:12px;white-space:pre-wrap');
+      p.textContent = 'PROMESA SIN ATENDER: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason);
+      document.body.appendChild(p);
+    });
+  </script>
+  <script>
+/* Datos de ejemplo (materiales reales del almacén RESORTES) para el prototipo visual. */
+window.DEMO_AJUSTE = {
+    "almacen": {
+        "id": 2,
+        "nombre": "RESORTES"
+    },
+    "mes": {
+        "id": 464,
+        "dia": 11,
+        "mes": 12,
+        "anio": 2026
+    },
+    "sesion": {
+        "id": 1,
+        "nombre": "Oscar Vaca",
+        "usuario": "OscarVaca",
+        "nivel": 1,
+        "rol": "ADMINISTRADOR",
+        "almacen_id": 2,
+        "solo_lectura": false
+    },
+    "materiales": [
+        {
+            "id": 1001170,
+            "descripcion": "RESORTE 10.5 X 1000MM CAL14",
+            "marca": "RAHE",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 414,
+            "costo": 384.888
+        },
+        {
+            "id": 1001084,
+            "descripcion": "RESORTE 11.5MM X 1000MM 2MM (14)",
+            "marca": "BAUMANN",
+            "modelo": "BAUMANN",
+            "unidad": "Piezas",
+            "sistema": 1767,
+            "costo": 135.172
+        },
+        {
+            "id": 1001171,
+            "descripcion": "RESORTE 12 X 1000MM CAL 14",
+            "marca": "RAHE",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 400,
+            "costo": 423.864
+        },
+        {
+            "id": 1001235,
+            "descripcion": "RESORTE 12.3 X 1000MM 2MM (14)",
+            "marca": "BAUMANN",
+            "modelo": "",
+            "unidad": "Piezas",
+            "sistema": 1020,
+            "costo": 125.862
+        },
+        {
+            "id": 1002124,
+            "descripcion": "RESORTE 12.6MM X 100CM  ",
+            "marca": "RIC",
+            "modelo": "",
+            "unidad": "Piezas",
+            "sistema": 166,
+            "costo": 220
+        },
+        {
+            "id": 1002126,
+            "descripcion": "RESORTE 13.6 X 1000MM",
+            "marca": "",
+            "modelo": "",
+            "unidad": "Piezas",
+            "sistema": 172,
+            "costo": 237
+        },
+        {
+            "id": 1002125,
+            "descripcion": "RESORTE 13.7 X 1000MM ",
+            "marca": "RIC",
+            "modelo": "",
+            "unidad": "Piezas",
+            "sistema": 301,
+            "costo": 237
+        },
+        {
+            "id": 1001173,
+            "descripcion": "RESORTE 14.5 X 1000MM CAL 14",
+            "marca": "RAHE",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 855,
+            "costo": 526.176
+        },
+        {
+            "id": 1001074,
+            "descripcion": "RESORTE 14.5MM X 1000MM 2MM(14)",
+            "marca": "",
+            "modelo": "BAUMANN",
+            "unidad": "Piezas",
+            "sistema": 943,
+            "costo": 123.172
+        },
+        {
+            "id": 1001240,
+            "descripcion": "RESORTE 15.5 MM X 1000MM CALIBRE 2 MM (14)",
+            "marca": "BAUMANN",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 2982,
+            "costo": 121.724
+        },
+        {
+            "id": 1001175,
+            "descripcion": "RESORTE 16.9 X 1000MM CAL 14 ",
+            "marca": "RAHE",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 175,
+            "costo": 954.912
+        },
+        {
+            "id": 1001073,
+            "descripcion": "RESORTE 16.9MM X 1000MM 2MM(14)",
+            "marca": "BAUMANN",
+            "modelo": "BAUMANN",
+            "unidad": "Piezas",
+            "sistema": 1417,
+            "costo": 141.207
+        },
+        {
+            "id": 1001709,
+            "descripcion": "RESORTE 17.5 X 1000MM 2.4MM (12)",
+            "marca": "BAUMANN",
+            "modelo": "",
+            "unidad": "Piezas",
+            "sistema": 631,
+            "costo": 153.103
+        },
+        {
+            "id": 1001236,
+            "descripcion": "RESORTE 17.5 X 1000MM 2MM (14)",
+            "marca": "BAUMANN",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 84,
+            "costo": 139.655
+        },
+        {
+            "id": 1001178,
+            "descripcion": "RESORTE 17.5 X 1000MM CAL 12",
+            "marca": "RAHE",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 879,
+            "costo": 1090
+        },
+        {
+            "id": 1001176,
+            "descripcion": "RESORTE 17.8 X 1000MM CAL 12",
+            "marca": "BAUMANN",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 167,
+            "costo": 144.828
+        },
+        {
+            "id": 1001179,
+            "descripcion": "RESORTE 17.85 X 1000MM CAL 14",
+            "marca": "RAHE",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 238,
+            "costo": 652.848
+        },
+        {
+            "id": 1002119,
+            "descripcion": "RESORTE 2.2MM X 1600MM",
+            "marca": "",
+            "modelo": "",
+            "unidad": "Piezas",
+            "sistema": 130,
+            "costo": 98
+        },
+        {
+            "id": 1001182,
+            "descripcion": "RESORTE 20.5 X 1500MM CAL 14",
+            "marca": "RAHE",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 240,
+            "costo": 1227.744
+        },
+        {
+            "id": 1001072,
+            "descripcion": "RESORTE 20.5MM X 1000MM 2MM(14)",
+            "marca": "BAUMANN",
+            "modelo": "BAUMANN",
+            "unidad": "Piezas",
+            "sistema": 562,
+            "costo": 165.904
+        },
+        {
+            "id": 1001185,
+            "descripcion": "RESORTE 3.6 X 1000MM CAL 14",
+            "marca": "RAHE",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 210,
+            "costo": 277.704
+        },
+        {
+            "id": 1001184,
+            "descripcion": "RESORTE 4.6 X 1000MM CAL 14",
+            "marca": "RAHE",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 266,
+            "costo": 302.064
+        },
+        {
+            "id": 1001075,
+            "descripcion": "RESORTE 5.5MM X 1000MM SWG 1.3",
+            "marca": "BAUMANN",
+            "modelo": "BAUMANN",
+            "unidad": "Piezas",
+            "sistema": 1221,
+            "costo": 122.819
+        },
+        {
+            "id": 1001181,
+            "descripcion": "RESORTE 7.63 X 1000MM CAL 14",
+            "marca": "RAHE",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 370,
+            "costo": 341.04
+        },
+        {
+            "id": 1001252,
+            "descripcion": "RESORTE 8.5MM 1.7MM 18",
+            "marca": "BAUMANN",
+            "modelo": "NA",
+            "unidad": "Piezas",
+            "sistema": 169,
+            "costo": 73.273
+        },
+        {
+            "id": 1002207,
+            "descripcion": "RESOTE 9.6 MM X 1000 MM",
+            "marca": "",
+            "modelo": "",
+            "unidad": "Piezas",
+            "sistema": 31,
+            "costo": 236
+        }
+    ]
+};
+
+</script>
+  <script>
+/* ==========================================================================
+   Prototipo visual del ajuste de inventario v2 — API simulada
+   Sustituye window.fetch para que la página se pueda abrir como archivo
+   estático (sin PHP ni sesión) usando el MISMO bundle js/ajustes_inv_v2.js.
+   Mantiene un estado en memoria con datos de ejemplo; nada se guarda.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var B = window.DEMO_AJUSTE;
+  if (!B || !B.materiales) throw new Error('Faltan los datos de ejemplo (ajustes_v2_demo_datos.js).');
+
+  var MES = B.mes;
+  var YO = B.sesion;
+
+  function ahora(haceMin) {
+    var d = new Date(Date.now() - (haceMin || 0) * 60000);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' +
+      p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  // Materiales + conteo en curso de ejemplo.
+  var filas = B.materiales.map(function (m, i) {
+    return {
+      id: m.id, descripcion: m.descripcion, marca: m.marca, modelo: m.modelo,
+      unidad: m.unidad, sistema: m.sistema, costo: m.costo,
+      contado: null, contado_por: null, contado_por_id: null, contado_en: null, mio: false
+    };
+  });
+
+  // Algunos ya capturados para que se vea el conteo compartido y las diferencias.
+  function capturar(indice, diferencia, quien) {
+    var f = filas[indice];
+    if (!f) return;
+    f.contado = Math.max(0, Math.round(f.sistema + diferencia));
+    f.contado_por = quien.nombre;
+    f.contado_por_id = quien.id;
+    f.contado_en = ahora(6 + indice);
+    f.mio = quien.id === YO.id;
+  }
+  capturar(1, -3, { id: 3, nombre: 'María Soledad Zalazar' });
+  capturar(2, 0, { id: 3, nombre: 'María Soledad Zalazar' });   // cuadra
+  capturar(5, 2, { id: 3, nombre: 'María Soledad Zalazar' });
+  capturar(7, -1, { id: 8, nombre: 'Cristian Almacén 2' });
+  capturar(8, 0, { id: 8, nombre: 'Cristian Almacén 2' });
+  capturar(11, 4, { id: 1, nombre: 'Oscar Vaca' });
+
+  var presencia = [
+    { id: 3, nombre: 'María Soledad Zalazar', ultima: ahora(2), movimientos: 7, capturas: 3 },
+    { id: 8, nombre: 'Cristian Almacén 2', ultima: ahora(11), movimientos: 4, capturas: 2 }
+  ];
+
+  var movimientos = [
+    { id: 6, material: filas[11].id, descripcion: filas[11].descripcion, unidad: filas[11].unidad, admin: 1, nombre: 'Oscar Vaca', accion: 'captura', accion_texto: 'Conteo capturado', anterior: null, nuevo: filas[11].contado, comentario: '', fecha: ahora(1) },
+    { id: 5, material: filas[8].id, descripcion: filas[8].descripcion, unidad: filas[8].unidad, admin: 8, nombre: 'Cristian Almacén 2', accion: 'captura', accion_texto: 'Conteo capturado', anterior: filas[8].sistema, nuevo: filas[8].contado, comentario: '', fecha: ahora(11) },
+    { id: 4, material: filas[5].id, descripcion: filas[5].descripcion, unidad: filas[5].unidad, admin: 3, nombre: 'María Soledad Zalazar', accion: 'captura', accion_texto: 'Conteo capturado', anterior: null, nuevo: filas[5].contado, comentario: '', fecha: ahora(19) },
+    { id: 3, material: filas[2].id, descripcion: filas[2].descripcion, unidad: filas[2].unidad, admin: 3, nombre: 'María Soledad Zalazar', accion: 'captura', accion_texto: 'Conteo capturado', anterior: filas[2].sistema, nuevo: filas[2].contado, comentario: '', fecha: ahora(24) },
+    { id: 2, material: filas[7].id, descripcion: filas[7].descripcion, unidad: filas[7].unidad, admin: 8, nombre: 'Cristian Almacén 2', accion: 'captura', accion_texto: 'Conteo capturado', anterior: null, nuevo: filas[7].contado, comentario: '', fecha: ahora(31) },
+    { id: 1, material: filas[1].id, descripcion: filas[1].descripcion, unidad: filas[1].unidad, admin: 3, nombre: 'María Soledad Zalazar', accion: 'captura', accion_texto: 'Conteo capturado', anterior: null, nuevo: filas[1].contado, comentario: '', fecha: ahora(38) }
+  ];
+  var siguienteLog = 7;
+
+  var cerrado = false;
+
+  function redondear(n, d) {
+    var f = Math.pow(10, d);
+    return Math.round(n * f) / f;
+  }
+
+  function kpis() {
+    var materiales = filas.length;
+    var contados = 0, conDif = 0, difPiezas = 0, difValor = 0, valorContado = 0, valorSistema = 0;
+    var personas = {};
+    filas.forEach(function (f) {
+      valorSistema += f.sistema * f.costo;
+      if (f.contado === null) return;
+      contados++;
+      valorContado += f.contado * f.costo;
+      if (f.contado_por_id) personas[f.contado_por_id] = true;
+      var dif = f.contado - f.sistema;
+      if (Math.abs(dif) > 0.0005) {
+        conDif++;
+        difPiezas += dif;
+        difValor += dif * f.costo;
+      }
+    });
+    return {
+      materiales: materiales,
+      contados: contados,
+      pendientes: materiales - contados,
+      personas: Object.keys(personas).length,
+      con_diferencia: conDif,
+      dif_piezas: redondear(difPiezas, 3),
+      dif_valor: redondear(difValor, 2),
+      valor_contado: redondear(valorContado, 2),
+      valor_sistema: redondear(valorSistema, 2),
+      porcentaje: materiales ? redondear((contados / materiales) * 100, 3) : 0
+    };
+  }
+
+  function personasCierre() {
+    var mapa = {};
+    filas.forEach(function (f) {
+      if (f.contado === null || !f.contado_por_id) return;
+      if (!mapa[f.contado_por_id]) mapa[f.contado_por_id] = { id: f.contado_por_id, nombre: f.contado_por, materiales: 0 };
+      mapa[f.contado_por_id].materiales++;
+    });
+    return Object.keys(mapa).map(function (k) { return mapa[k]; });
+  }
+
+  function json(datos) {
+    return { ok: true, json: function () { return Promise.resolve(datos); } };
+  }
+
+  function respuestaError(codigo, mensaje) {
+    return {
+      ok: false, status: 409,
+      json: function () { return Promise.resolve({ ok: false, error: codigo, mensaje: mensaje }); }
+    };
+  }
+
+  function sesion() { return YO; }
+
+  function contexto() {
+    return json({
+      ok: true,
+      sesion: sesion(),
+      almacen: B.almacen,
+      mes: MES,
+      kpis: kpis(),
+      presencia: presencia,
+      bitacora: true,
+      ultimo_ajuste: cerrado ? ahora(1) : null
+    });
+  }
+
+  function listado() {
+    return json({ ok: true, almacen: B.almacen, mes: MES, filas: filas.map(clonarFila) });
+  }
+
+  function clonarFila(f) {
+    return {
+      id: f.id, descripcion: f.descripcion, marca: f.marca, modelo: f.modelo,
+      unidad: f.unidad, sistema: f.sistema, costo: f.costo,
+      contado: f.contado, contado_por: f.contado_por, contado_por_id: f.contado_por_id,
+      contado_en: f.contado_en, mio: f.mio
+    };
+  }
+
+  function guardar(cuerpo) {
+    if (cerrado) return respuestaError('no_hay_conteo_abierto');
+    var items = (cuerpo && cuerpo.items) || [];
+    var guardados = 0, sinCambio = 0;
+    var motivo = cuerpo && cuerpo.motivo === 'todo_cuadra' ? 'todo_cuadra' : 'captura';
+    items.forEach(function (item) {
+      var f = null;
+      for (var i = 0; i < filas.length; i++) if (filas[i].id === item.id) { f = filas[i]; break; }
+      if (!f || item.valor === null || item.valor === undefined) return;
+      var valor = Number(item.valor);
+      if (!isFinite(valor) || valor < 0) return;
+      if (f.contado !== null && Math.abs(f.contado - valor) < 0.0005) { sinCambio++; return; }
+      var anterior = f.contado;
+      f.contado = valor;
+      f.contado_por = YO.nombre;
+      f.contado_por_id = YO.id;
+      f.contado_en = ahora(0);
+      f.mio = true;
+      guardados++;
+      var idx = -1;
+      for (var j = 0; j < presencia.length; j++) if (presencia[j].id === YO.id) { idx = j; break; }
+      if (idx === -1) presencia.unshift({ id: YO.id, nombre: YO.nombre, ultima: ahora(0), movimientos: 1, capturas: 1 });
+      else { presencia[idx].ultima = ahora(0); presencia[idx].movimientos++; presencia[idx].capturas++; }
+      movimientos.unshift({
+        id: siguienteLog++, material: f.id, descripcion: f.descripcion, unidad: f.unidad,
+        admin: YO.id, nombre: YO.nombre,
+        accion: motivo, accion_texto: motivo === 'todo_cuadra' ? 'Se dio por cuadrado' : 'Conteo capturado',
+        anterior: anterior, nuevo: valor, comentario: '', fecha: ahora(0)
+      });
+    });
+    return json({ ok: true, guardados: guardados, sin_cambio: sinCambio, rechazados: [], kpis: kpis(), presencia: presencia });
+  }
+
+  function anticipo() {
+    var detalle = [];
+    var difPiezas = 0, difValor = 0, conDif = 0, contados = 0;
+    filas.forEach(function (f) {
+      if (f.contado === null) return;
+      contados++;
+      var dif = f.contado - f.sistema;
+      if (Math.abs(dif) > 0.0005) {
+        conDif++; difPiezas += dif; difValor += dif * f.costo;
+        detalle.push({ id: f.id, anterior: f.sistema, nuevo: f.contado, dif_piezas: dif, dif_valor: redondear(dif * f.costo, 2) });
+      }
+    });
+    if (contados === 0) return respuestaError('no_hay_conteo_abierto');
+    return json({
+      ok: true, requiere_confirmacion: true, ya_cerradas: 0,
+      resumen: {
+        materiales: contados, con_diferencia: conDif,
+        dif_piezas: redondear(difPiezas, 3), dif_valor: redondear(difValor, 2),
+        pendientes: filas.length - contados, personas: personasCierre()
+      },
+      detalle: detalle
+    });
+  }
+
+  function cerrar() {
+    if (cerrado) return respuestaError('no_hay_conteo_abierto');
+    var a = anticipo();
+    var datos = null;
+    a.json().then(function (r) { datos = r; });
+    // anticipo() es síncrono en la práctica; se reconstruye aquí para no encadenar promesas.
+    var contados = 0;
+    filas.forEach(function (f) {
+      if (f.contado === null) return;
+      contados++;
+      if (Math.abs(f.contado - f.sistema) > 0.0005) {
+        movimientos.unshift({
+          id: siguienteLog++, material: f.id, descripcion: f.descripcion, unidad: f.unidad,
+          admin: YO.id, nombre: YO.nombre, accion: 'cerrar', accion_texto: 'Conteo cerrado',
+          anterior: f.sistema, nuevo: f.contado, comentario: 'capturado por ' + (f.contado_por || YO.nombre), fecha: ahora(0)
+        });
+      }
+      f.sistema = f.contado; // el stock queda como se contó
+    });
+    cerrado = true;
+    var k = kpis();
+    return json({
+      ok: true, cerrado: true, materiales: contados,
+      dif_piezas: 0, dif_valor: 0,
+      personas: personasCierre(), kpis: k
+    });
+  }
+
+  function descartar() {
+    var quitadas = 0;
+    filas.forEach(function (f) {
+      if (f.contado !== null && f.contado_por_id === YO.id) {
+        movimientos.unshift({
+          id: siguienteLog++, material: f.id, descripcion: f.descripcion, unidad: f.unidad,
+          admin: YO.id, nombre: YO.nombre, accion: 'descartar', accion_texto: 'Conteo descartado',
+          anterior: f.contado, nuevo: null, comentario: '', fecha: ahora(0)
+        });
+        f.contado = null; f.contado_por = null; f.contado_por_id = null; f.contado_en = null; f.mio = false;
+        quitadas++;
+      }
+    });
+    if (!quitadas) return respuestaError('no_hay_capturas_propias');
+    presencia = presencia.filter(function (p) { return p.id !== YO.id; });
+    return json({ ok: true, descartadas: quitadas, kpis: kpis() });
+  }
+
+  function auditoria() {
+    var totales = {};
+    movimientos.forEach(function (m) { totales[m.accion] = (totales[m.accion] || 0) + 1; });
+    return json({
+      ok: true, disponible: true,
+      movimientos: movimientos.slice(0, 200),
+      presencia: presencia,
+      acciones: {
+        captura: 'Conteo capturado', todo_cuadra: 'Se dio por cuadrado',
+        ajuste_manual: 'Ajuste manual', cerrar: 'Conteo cerrado', descartar: 'Conteo descartado'
+      },
+      totales: totales
+    });
+  }
+
+  // Interceptor: todo lo que vaya a php/ajustes_v2/* se responde con datos de ejemplo.
+  var fetchOriginal = window.fetch ? window.fetch.bind(window) : null;
+  window.fetch = function (url, opciones) {
+    var texto = String(url || '');
+    var cuerpo = null;
+    if (opciones && typeof opciones.body === 'string') {
+      try { cuerpo = JSON.parse(opciones.body); } catch (e) { cuerpo = null; }
+    }
+    if (texto.indexOf('php/ajustes_v2/') === -1) {
+      return fetchOriginal ? fetchOriginal(url, opciones) : Promise.reject(new Error('fetch no disponible'));
+    }
+    if (texto.indexOf('contexto.php') !== -1) return Promise.resolve(contexto());
+    if (texto.indexOf('listar.php') !== -1) return Promise.resolve(listado());
+    if (texto.indexOf('guardar.php') !== -1) return Promise.resolve(guardar(cuerpo));
+    if (texto.indexOf('finalizar.php') !== -1) {
+      return Promise.resolve(cuerpo && cuerpo.confirmar === true ? cerrar() : anticipo());
+    }
+    if (texto.indexOf('descartar.php') !== -1) return Promise.resolve(descartar());
+    if (texto.indexOf('auditoria.php') !== -1) return Promise.resolve(auditoria());
+    return Promise.resolve(contexto());
+  };
+
+  // Aviso discreto de que es un prototipo.
+  window.addEventListener('DOMContentLoaded', function () {
+    var aviso = document.createElement('div');
+    aviso.setAttribute('style', 'position:fixed;right:18px;bottom:18px;z-index:2000;' +
+      'background:#fff;border:1px solid #dce3eb;border-radius:8px;padding:8px 12px;' +
+      'box-shadow:0 10px 26px rgba(10,20,35,.18);font-family:Segoe UI,Tahoma,sans-serif;' +
+      'font-size:11px;color:#5f6b7a;max-width:250px;line-height:1.45');
+    aviso.innerHTML = '<strong style="color:#1f4675">Prototipo visual</strong> · datos de ejemplo en memoria: ' +
+      'puedes capturar, cerrar y descartar sin tocar la base.';
+    document.body.appendChild(aviso);
+  });
+})();
+
+</script>
+  <script>window.AJ_MANUAL_SRCDOC = "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta name=\"color-scheme\" content=\"light\">\n<meta name=\"supported-color-schemes\" content=\"light\">\n<title>Manual del ajuste de inventario · SIAM</title>\n<style>\n  @font-face{ font-family:\"Eurostar\"; src:url(\"styles/preventivos/Eurostar%20Regular.ttf\") format(\"truetype\"); font-weight:400; font-display:swap; }\n  :root{\n    --navy:#1f4675; --navy-tenue:#eaf1fa;\n    --tinta:#1c2430; --suave:#5f6b7a; --linea:#dce3eb; --linea-tenue:#eef2f7; --palido:#f4f6f9;\n    --verde:#1e7d45; --verde-tenue:#e7f4ec; --ambar:#a85b00; --ambar-tenue:#fdf1e0; --rojo:#c62828; --rojo-tenue:#fbeaea;\n  }\n  html{ background:#f4f6f9; color-scheme:light; }\n  *{ box-sizing:border-box; }\n  body{ margin:0; background:#f4f6f9; color:var(--tinta); font-family:\"Eurostar\",\"Segoe UI\",Tahoma,sans-serif; font-size:14px; line-height:1.6; }\n  a{ color:var(--navy); }\n  .barra{ background:#fff; border-bottom:1px solid var(--linea); }\n  .barra-int{ max-width:1200px; margin:0 auto; padding:12px 22px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }\n  .marca{ display:flex; align-items:center; gap:10px; }\n  .marca b{ font-size:19px; color:var(--navy); letter-spacing:.06em; font-weight:400; }\n  .marca span{ font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--suave); border-left:1px solid var(--linea); padding-left:12px; }\n  .barra a.volver{ margin-left:auto; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; text-decoration:none; color:var(--navy); border:1px solid var(--linea); padding:8px 14px; }\n  .barra a.volver:hover{ background:var(--navy-tenue); border-color:#cbd9ea; }\n  .envoltura{ max-width:1200px; margin:0 auto; padding:22px; display:grid; grid-template-columns:250px 1fr; gap:26px; align-items:start; }\n  nav.menu{ position:sticky; top:18px; background:#fff; border:1px solid var(--linea); }\n  nav.menu h2{ margin:0; padding:12px 14px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--suave); border-bottom:1px solid var(--linea); font-weight:700; }\n  nav.menu a{ display:block; padding:9px 14px; font-size:12.5px; text-decoration:none; color:var(--tinta); border-bottom:1px solid var(--linea-tenue); }\n  nav.menu a:hover{ background:#f7f9fc; }\n  nav.menu a.es-activo{ background:var(--navy-tenue); color:var(--navy); font-weight:700; border-left:3px solid var(--navy); }\n  main{ background:#fff; border:1px solid var(--linea); padding:26px 30px 34px; min-width:0; }\n  .migas{ font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--suave); margin:0 0 6px; }\n  h1{ font-size:28px; font-weight:400; color:var(--navy); margin:0 0 6px; letter-spacing:-.01em; }\n  .intro{ color:var(--suave); font-size:14px; margin:0 0 20px; max-width:760px; }\n  h2{ font-size:15px; text-transform:uppercase; letter-spacing:.08em; color:var(--navy); margin:30px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--linea); }\n  h3{ font-size:14px; margin:18px 0 6px; color:var(--tinta); }\n  p{ margin:0 0 10px; }\n  ul,ol{ margin:0 0 12px; padding-left:20px; }\n  li{ margin-bottom:6px; }\n  code{ font-family:Consolas,monospace; font-size:12.5px; background:#f2f5f9; border:1px solid var(--linea); padding:0 4px; }\n  .caja{ border:1px solid var(--linea); border-left:3px solid var(--navy); background:#fbfcfe; padding:11px 14px; margin:12px 0; font-size:13px; }\n  .caja--ok{ border-left-color:var(--verde); background:var(--verde-tenue); }\n  .caja--ojo{ border-left-color:var(--ambar); background:var(--ambar-tenue); }\n  .caja--no{ border-left-color:var(--rojo); background:var(--rojo-tenue); }\n  .caja b{ text-transform:uppercase; font-size:10.5px; letter-spacing:.08em; display:block; margin-bottom:4px; }\n  table{ width:100%; border-collapse:collapse; font-size:12.5px; margin:8px 0 14px; }\n  th{ text-align:left; background:var(--navy); color:#fff; font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:8px 10px; font-weight:700; }\n  td{ padding:8px 10px; border-bottom:1px solid var(--linea-tenue); vertical-align:top; }\n  .roles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:12px 0 18px; }\n  .rol{ border:1px solid var(--linea); padding:12px 14px; background:#fbfcfe; }\n  .rol b{ display:block; color:var(--navy); font-size:13px; }\n  .rol span{ display:block; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--suave); margin-bottom:6px; }\n  .rol p{ font-size:12.5px; margin:0; color:var(--suave); }\n  .pregunta{ border-top:1px solid var(--linea-tenue); padding-top:12px; margin-top:12px; }\n  .pregunta h3{ color:var(--navy); }\n  .pie{ max-width:1200px; margin:0 auto; padding:18px 22px 30px; color:var(--suave); font-size:11px; }\n  @media (max-width:900px){\n    .envoltura{ grid-template-columns:1fr; }\n    nav.menu{ position:static; }\n  }\n  @media print{\n    body{ background:#fff; }\n    .barra, nav.menu{ display:none; }\n    .envoltura{ display:block; max-width:none; padding:0; }\n    main{ border:0; padding:0; }\n    h2{ break-after:avoid; }\n    table{ font-size:11px; }\n  }\n</style>\n</head>\n<body>\n\n<div class=\"barra\">\n  <div class=\"barra-int\">\n    <div class=\"marca\">\n      <b>SIAM</b><span>Ajuste de inventario · Manual</span>\n    </div>\n    <a class=\"volver\" href=\"ajustes_inv_v2.html\">Volver al ajuste</a>\n  </div>\n</div>\n\n<div class=\"envoltura\">\n  <nav class=\"menu\" aria-label=\"Contenido del manual\">\n    <h2>Contenido</h2>\n    <a class=\"es-activo\" href=\"#inicio\">Inicio</a>\n    <a href=\"#empezar\">Empezar</a>\n    <a href=\"#capturar\">Capturar</a>\n    <a href=\"#operador\">Operador (almacenista)</a>\n    <a href=\"#encargado\">Encargado de almacén</a>\n    <a href=\"#administrador\">Administrador</a>\n    <a href=\"#consulta\">Consulta (solo lectura)</a>\n    <a href=\"#preguntas\">Preguntas frecuentes</a>\n    <a href=\"#glosario\">Glosario de botones</a>\n  </nav>\n\n  <main>\n    <p class=\"migas\">SIAM · Ayuda</p>\n    <h1 id=\"inicio\">Manual del ajuste de inventario</h1>\n    <p class=\"intro\">\n      Esta guía explica, paso a paso y con palabras sencillas, cómo usar el ajuste de inventario\n      nuevo. Está dividida por rol: busca el tuyo y sigue los pasos. Si algo no aparece, pregunta\n      a tu administrador de almacén.\n    </p>\n\n    <h2>¿Qué es el ajuste de inventario?</h2>\n    <p>\n      Es el conteo físico que se hace cada mes en el almacén. Tú cuentas las piezas que hay\n      realmente en el anaquel y escribes esa cantidad en la pantalla. El sistema la compara con\n      lo que tiene registrado y te marca la diferencia. Cuando el conteo está listo, se\n      <b>cierra el mes</b> y el inventario del sistema queda ajustado a lo que contaste.\n    </p>\n    <div class=\"caja\">\n      <b>En una frase</b>\n      Cuentas lo que hay, lo escribes, revisas las diferencias y cierras el mes.\n    </div>\n\n    <h2 id=\"empezar\">Antes de empezar</h2>\n    <ol>\n      <li>Verifica que el <b>almacén activo</b> sea el tuyo (se ve arriba a la derecha del sistema).</li>\n      <li>Revisa el <b>mes</b> que aparece junto al nombre del almacén. El ajuste siempre es del mes en curso.</li>\n      <li>Listo: escribe en la columna <b>Conteo físico</b>. No hay botón de guardar: cada dato se guarda solo.</li>\n    </ol>\n\n    <h2 id=\"capturar\">Cómo capturar</h2>\n    <ol>\n      <li>Busca el material con el buscador (puedes escribir la descripción, la marca, el modelo o el ID).</li>\n      <li>Escribe la cantidad contada en <b>Conteo físico</b>. La diferencia se calcula al instante.</li>\n      <li>Presiona <b>Enter</b> para saltar al siguiente material (o el botón con la flecha).</li>\n      <li>Repite hasta terminar. Verás cómo suben <b>Contados</b> y la barra de avance.</li>\n    </ol>\n    <p>\n      <b>¿Dónde está el botón guardar?</b> No existe: el sistema guarda solo en cuanto escribes.\n      Arriba de la tabla aparece el sello <b>Guardado · hora</b> cuando tu cambio ya quedó.\n      Si dice <b>No se pudo guardar</b>, revisa la red y vuelve a escribir.\n    </p>\n    <div class=\"caja caja--ok\">\n      <b>Trucos</b>\n      La tecla <code>/</code> salta al buscador. Los filtros <b>Pendientes</b> y <b>Con diferencia</b>\n      sirven para no perderte. La <b>Bitácora</b> muestra todo lo que pasó en el mes.\n    </div>\n\n    <h3>Cuando ya terminaste</h3>\n    <ol>\n      <li>Si no vas a contar el resto porque no hay movimientos, usa <b>Todo cuadra</b>: da por revisados los materiales pendientes (quedan iguales al sistema).</li>\n      <li>Revisa los que están <b>Con diferencia</b>: o corregiste el conteo o el sistema tiene otro número.</li>\n      <li>Oprime <b>Cerrar el mes</b>. La ventana te enseña cuántas piezas y cuánto dinero se ajusta. Confirma.</li>\n    </ol>\n    <div class=\"caja caja--ojo\">\n      <b>Ojo</b>\n      Cerrar el mes no se puede deshacer. Si te equivocaste antes de confirmar, cierra la ventana y revisa.\n    </div>\n\n    <h2>Roles: qué puede hacer cada quien</h2>\n    <div class=\"roles\">\n      <div class=\"rol\"><span>Nivel 3</span><b>Operador</b><p>Captura conteos, usa «Todo cuadra» y consulta la bitácora. Cierra el mes solo si se le autoriza.</p></div>\n      <div class=\"rol\"><span>Nivel 2</span><b>Encargado</b><p>Todo lo del operador, más revisar diferencias y cerrar el mes de su almacén.</p></div>\n      <div class=\"rol\"><span>Nivel 1</span><b>Administrador</b><p>Administra el módulo: cierra el mes, descarta capturas abiertas y apoya a los demás almacenes.</p></div>\n      <div class=\"rol\"><span>Nivel 4+</span><b>Consulta</b><p>Ve el avance y la bitácora, pero no captura ni cierra. Es solo lectura.</p></div>\n    </div>\n\n    <h2 id=\"operador\">Si eres operador (almacenista)</h2>\n    <table>\n      <thead><tr><th>Puedes</th><th>No puedes</th></tr></thead>\n      <tbody>\n        <tr>\n          <td>Capturar tu conteo, revisar diferencias, ver la bitácora y pedir apoyo a la compañera.</td>\n          <td>Cambiar usuarios, abrir el conteo de otro almacén o editar lo ya cerrado.</td>\n        </tr>\n      </tbody>\n    </table>\n    <p>\n      Si tu usuario aparece como <b>Solo lectura</b> (chip rojo), pide que te suban de nivel o que\n      un encargado capture por ti. Si el sistema dice que no tienes un solo almacén activo, usa el\n      selector de almacén de arriba a la derecha.\n    </p>\n\n    <h2 id=\"encargado\">Si eres encargado de almacén</h2>\n    <p>\n      Además de contar, te toca revisar y cerrar. Antes de cerrar:\n    </p>\n    <ul>\n      <li>Filtra <b>Con diferencia</b> y revisa material por material: puede ser un error de conteo o un movimiento que no se registró.</li>\n      <li>Revisa la <b>Bitácora</b>: quién capturó, quién corrigió y cuándo.</li>\n      <li>Si dos personas están contando el mismo almacén, no pasa nada: las dos capturan y el sistema muestra a cada quien en «Capturó».</li>\n    </ul>\n\n    <h2>¿Dos personas a la vez? Sí, y es seguro</h2>\n    <p>\n      El conteo es <b>compartido</b>: varias personas pueden capturar el mismo almacén y mes al\n      mismo tiempo, desde equipos distintos. Cada material tiene un solo renglón; si dos capturan\n      el mismo, el último valor queda y aparece su nombre. Todo cambio queda en la <b>Bitácora</b>.\n    </p>\n    <div class=\"caja\">\n      <b>Recomendación</b>\n      Repártanse los pasillos o los bloques de materiales para no contar dos veces el mismo anaquel.\n    </div>\n\n    <h2 id=\"administrador\">Si eres administrador</h2>\n    <p>\n      Tu papel es dejar el módulo listo y vigilar que el conteo se cierre en tiempo:\n    </p>\n    <ul>\n      <li><b>Cerrar el mes</b> cuando el conteo ya está completo (solo se ajusta lo capturado).</li>\n      <li><b>Descartar capturas abiertas</b> cuando alguien dejó un conteo a medias; solo borra lo que no está cerrado.</li>\n      <li>Revisar la <b>Bitácora</b> para auditar quién movió qué.</li>\n      <li>Pedir el despliegue: la migración <code>12_ajuste_blindaje.sql</code> es requisito para producción.</li>\n    </ul>\n    <div class=\"caja caja--no\">\n      <b>Muy importante</b>\n      No compartas un usuario entre varias personas. Cada quien debe entrar con su propio usuario:\n      así la bitácora dice la verdad y el índice único evita duplicados.\n    </div>\n\n    <h2 id=\"consulta\">Si eres de consulta (solo lectura)</h2>\n    <p>\n      Puedes entrar, ver el avance, los KPIs y la bitácora, pero los campos de conteo están\n      bloqueados y los botones de cierre/descarte apagados. Si necesitas capturar, pide a un\n      administrador que cambie tu nivel.\n    </p>\n\n    <h2 id=\"preguntas\">Preguntas frecuentes</h2>\n    <div class=\"pregunta\">\n      <h3>¿Se puede contar entre dos personas?</h3>\n      <p>Sí. Abre el ajuste en los dos equipos, con una sesión cada quien. El conteo es compartido y todo queda en la bitácora.</p>\n    </div>\n    <div class=\"pregunta\">\n      <h3>¿Qué pasa si cierro sin contar todo?</h3>\n      <p>Solo se ajusta lo que capturaste. Los materiales sin contar quedan igual que estaba el sistema.</p>\n    </div>\n    <div class=\"pregunta\">\n      <h3>¿Dónde veo quién cambió un valor?</h3>\n      <p>En <b>Bitácora</b>: material, persona, hora, valor anterior y valor nuevo.</p>\n    </div>\n    <div class=\"pregunta\">\n      <h3>Cerré la pestaña, ¿perdí mi conteo?</h3>\n      <p>No. El sistema guarda solo mientras escribes; al volver a entrar verás lo que ya estaba guardado.</p>\n    </div>\n    <div class=\"pregunta\">\n      <h3>¿Por qué se apagan los botones de capturar?</h3>\n      <p>Porque tu usuario es de solo lectura, porque hay varias personas en el mismo almacén sin un almacén activo único, o porque hay un guardado en curso. Espera un momento y recarga.</p>\n    </div>\n    <div class=\"pregunta\">\n      <h3>¿Puedo deshacer el cierre del mes?</h3>\n      <p>No. Si se cerró por error, un administrador debe corregirlo con un ajuste manual.</p>\n    </div>\n\n    <h2 id=\"glosario\">Glosario de botones y columnas</h2>\n    <table>\n      <thead><tr><th>Elemento</th><th>Qué hace</th></tr></thead>\n      <tbody>\n        <tr><td>Conteo físico</td><td>Aquí escribes las piezas contadas. Se guarda solo.</td></tr>\n        <tr><td>Diferencia</td><td>Lo contado menos el sistema. Verde cuadra, ámbar no cuadra.</td></tr>\n        <tr><td>Capturó</td><td>Quién dejó ese valor y hace cuánto.</td></tr>\n        <tr><td>Todo cuadra</td><td>Da por revisados los pendientes (quedan iguales al sistema).</td></tr>\n        <tr><td>Cerrar el mes</td><td>Aplica el ajuste al inventario y cierra el conteo.</td></tr>\n        <tr><td>Descartar mis capturas</td><td>Borra tus capturas sin cerrar. No toca lo de otras personas.</td></tr>\n        <tr><td>Bitácora</td><td>Historial del mes: quién hizo qué y cuándo.</td></tr>\n        <tr><td>?</td><td>Ayuda corta de ese elemento (aparece al pasar el ratón).</td></tr>\n      </tbody>\n    </table>\n\n    <div class=\"caja caja--ok\">\n      <b>Manual en una línea</b>\n      Cuenta, escribe, revisa diferencias y cierra el mes. Todo lo demás lo hace el sistema por ti.\n    </div>\n  </main>\n</div>\n\n<p class=\"pie\">SIAM · Módulo de ajuste de inventario · Este manual vive en <code>manual_ajustes.html</code> y también se abre con el botón «Manual» del módulo.</p>\n</body>\n</html>\n";</script>
+<script>
+/* SIAM · ajuste de inventario v2 — generado desde _trabajo/ajustes-v2/src, no editar a mano */
+"use strict";
+(() => {
+  // _trabajo/ajustes-v2/src/api.ts
+  var BASE = "php/ajustes_v2/";
+  var MENSAJES = {
+    sin_sesion: "La sesión se cerró. Vuelve a iniciar sesión.",
+    sin_permiso_para_contar: "Tu usuario no puede capturar conteos.",
+    sin_permiso_para_cerrar: "Tu usuario no puede cerrar el conteo.",
+    sin_permiso_para_descartar: "Tu usuario no puede descartar el conteo.",
+    no_hay_conteo_abierto: "Ya no hay conteo abierto: alguien más lo cerró o lo descartó.",
+    no_hay_capturas_propias: "No hay capturas tuyas sin cerrar que descartar.",
+    sin_items: "No hay cambios que guardar.",
+    demasiados_items: "El lote es demasiado grande; guarda por partes.",
+    valor_invalido: "Hay una cantidad inválida.",
+    no_es_del_almacen: "Un material no pertenece al almacén activo.",
+    no_se_pudo_guardar: "No se pudo guardar. Intenta de nuevo.",
+    no_se_pudo_cerrar: "No se pudo cerrar el conteo. Intenta de nuevo.",
+    no_se_pudo_descartar: "No se pudo descartar. Intenta de nuevo."
+  };
+  var ApiError = class extends Error {
+    constructor(mensaje, codigo, estado2) {
+      super(mensaje);
+      this.codigo = codigo;
+      this.estado = estado2;
+    }
+  };
+  async function pedir(ruta, opciones = {}) {
+    var _a, _b, _c;
+    const respuesta = await fetch(BASE + ruta, {
+      method: (_a = opciones.metodo) != null ? _a : "GET",
+      credentials: "same-origin",
+      headers: opciones.cuerpo ? { "Content-Type": "application/json" } : void 0,
+      body: opciones.cuerpo ? JSON.stringify(opciones.cuerpo) : void 0
+    });
+    let datos = null;
+    try {
+      datos = await respuesta.json();
+    } catch (e) {
+      throw new ApiError(`Respuesta inválida del servidor (${respuesta.status}).`, "respuesta_invalida", respuesta.status);
+    }
+    if (!respuesta.ok) {
+      const codigo = (_b = datos == null ? void 0 : datos.error) != null ? _b : "error";
+      throw new ApiError((_c = MENSAJES[codigo]) != null ? _c : `No se pudo completar (${codigo}).`, codigo, respuesta.status);
+    }
+    return datos;
+  }
+  var api = {
+    contexto: () => pedir("contexto.php"),
+    listar: () => pedir("listar.php"),
+    guardar: (items, motivo = "captura") => pedir("guardar.php", { metodo: "POST", cuerpo: { items, motivo } }),
+    anticipo: () => pedir("finalizar.php", { metodo: "POST", cuerpo: { confirmar: false } }),
+    cerrar: () => pedir("finalizar.php", { metodo: "POST", cuerpo: { confirmar: true } }),
+    descartar: () => pedir("descartar.php", { metodo: "POST", cuerpo: { confirmar: true } }),
+    auditoria: (limite = 200) => pedir(`auditoria.php?limite=${limite}`)
+  };
+  function mensajeDeError(error) {
+    if (error instanceof ApiError) return error.message;
+    if (error instanceof Error) return error.message;
+    return "Ocurrió un error inesperado.";
+  }
+
+  // _trabajo/ajustes-v2/src/main.ts
+  var TAMANO_LOTE = 100;
+  var ESPERA_AUTOGUARDADO = 700;
+  var REFRESCO_MS = 2e4;
+  var fmtNumero = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 2 });
+  var fmtDinero = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 2 });
+  var estado;
+  var temporizadorRefresco = null;
+  var $ = (selector) => {
+    const nodo = document.querySelector(selector);
+    if (!nodo) throw new Error(`Falta el nodo ${selector}`);
+    return nodo;
+  };
+  var escapar = (texto) => texto.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  var AYUDAS = {
+    pantalla: "Conteo físico del almacén. Escribes lo que hay realmente y el sistema te muestra la diferencia. Al cerrar el mes, el stock se ajusta con lo que contaste.",
+    materiales: "Materiales activos que tiene tu almacén en este momento.",
+    contados: "Materiales con conteo capturado. Se guarda solo: no hay botón de guardar.",
+    diferencia: "Materiales donde lo contado no coincide con el sistema. Revísalos antes de cerrar.",
+    valor_sistema: "Valor del inventario según el sistema: existencias por costo.",
+    valor_contado: "Valor del inventario según lo que se ha contado.",
+    dif_valor: "Diferencia en pesos entre el sistema y el conteo. Las piezas indican a favor (+) o en contra (−).",
+    compartido: "Varias personas pueden contar el mismo almacén y mes a la vez. El renglón es compartido: quien capture al final deja su nombre en «Capturó» y la bitácora guarda cada cambio.",
+    en_linea: "Otras personas capturando este mismo conteo ahora mismo.",
+    solo_lectura: "Tu usuario puede ver el ajuste, pero no capturar ni cerrar. Pide apoyo a un administrador de almacén.",
+    buscar: "Filtra por material, marca, modelo o ID mientras escribes. La tecla / lleva el cursor al buscador.",
+    filtros: "Todos: el almacén completo. Pendientes: lo que falta capturar. Con diferencia: solo lo que no cuadra.",
+    sello: "Estado del autoguardado: guardando, guardado con hora, o error.",
+    bitacora: "Historial de este mes: quién capturó, quién cambió un valor, quién cuadró y quién cerró.",
+    conteo: "Escribe la cantidad que contaste (piezas). Deja vacío para no capturar. Se guarda solo al escribir.",
+    dif_col: "Lo contado menos el sistema. Verde: cuadra. Ámbar: hay diferencia.",
+    capturo: "Quién dejó ese valor y cuándo (hace X minutos).",
+    todo_cuadra: "Da por revisados (iguales al sistema) todos los materiales que faltan de capturar. Úsalo al final, cuando el conteo ya está completo.",
+    cerrar: "Aplica el ajuste al stock y cierra el mes. Solo se toma lo que está capturado; lo demás queda como está.",
+    descartar: "Borra tus capturas de este mes que aún no se han cerrado. No toca lo de otras personas.",
+    manual: "Manual del usuario: qué puede hacer cada rol, paso a paso y con preguntas frecuentes."
+  };
+  var ayuda = (clave) => `<button type="button" class="aj-ayuda" data-ayuda="${clave}" aria-label="Ayuda">?</button>`;
+  var tituloMes = (ctx) => {
+    var _a, _b;
+    const meses = [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ];
+    return `${(_b = meses[((_a = ctx.mes.mes) != null ? _a : 1) - 1]) != null ? _b : "mes"} ${ctx.mes.anio}`;
+  };
+  function horaCorta(fecha) {
+    var _a;
+    if (!fecha) return "";
+    const partes = fecha.replace("T", " ").split(" ");
+    const hora = ((_a = partes[1]) != null ? _a : "").slice(0, 5);
+    return hora || "";
+  }
+  function hace(fecha) {
+    if (!fecha) return "";
+    const cuando = new Date(fecha.replace(" ", "T")).getTime();
+    if (!Number.isFinite(cuando)) return "";
+    const minutos = Math.max(0, Math.round((Date.now() - cuando) / 6e4));
+    if (minutos < 1) return "ahora";
+    if (minutos < 60) return `hace ${minutos} min`;
+    const horas = Math.round(minutos / 60);
+    if (horas < 24) return `hace ${horas} h`;
+    return `hace ${Math.round(horas / 24)} d`;
+  }
+  function valorFila(fila) {
+    const valor = estado.valores.get(fila.id);
+    return valor === void 0 ? fila.contado : valor;
+  }
+  function diferenciaFila(fila) {
+    const valor = valorFila(fila);
+    if (valor === null) return 0;
+    return Math.round((valor - fila.sistema) * 100) / 100;
+  }
+  function estadoFila(fila) {
+    const valor = valorFila(fila);
+    if (valor === null) return "pendiente";
+    const dif = diferenciaFila(fila);
+    if (dif === 0) return "listo";
+    return dif > 0 ? "sobra" : "rev";
+  }
+  var SEMAFORO = {
+    pendiente: { texto: "Falta capturar" },
+    listo: { texto: "Cuadra con el sistema" },
+    sobra: { texto: "Sobra material: revisar" },
+    rev: { texto: "Falta material: revisar antes de cerrar" }
+  };
+  function filasFiltradas() {
+    const texto = estado.busqueda.trim().toLowerCase();
+    return estado.filas.filter((fila) => {
+      if (texto) {
+        const pajar = `${fila.descripcion} ${fila.marca} ${fila.modelo} ${fila.id}`.toLowerCase();
+        if (!pajar.includes(texto)) return false;
+      }
+      const marca = estadoFila(fila);
+      if (estado.filtro === "pendientes") return marca === "pendiente";
+      if (estado.filtro === "diferencias") return marca === "sobra" || marca === "rev";
+      return true;
+    });
+  }
+  function quienCapturo(fila) {
+    if (valorFila(fila) === null) return "—";
+    if (estado.sucios.has(fila.id)) return "Tú · sin guardar";
+    if (fila.mio) return `Tú · ${hace(fila.contado_en)}`;
+    if (fila.contado_por) return `${fila.contado_por} · ${hace(fila.contado_en)}`;
+    return "—";
+  }
+  function pintarCabecera() {
+    const { ctx } = estado;
+    const presencia = ctx.presencia.filter((p) => p.id !== ctx.sesion.id);
+    const companeras = presencia.length ? presencia.map((p) => escapar(p.nombre)).join(", ") : "";
+    $("#aj-cabecera").innerHTML = `
+    <div class="aj-cabecera__fila">
+      <div>
+        <p class="aj-sobre">Administración · Inventarios</p>
+        <h1 class="aj-titulo">Ajuste de inventario${ayuda("pantalla")}</h1>
+        <p class="aj-sub">Conteo físico de <strong>${escapar(ctx.almacen.nombre)}</strong>
+          para <strong>${tituloMes(ctx)}</strong>. Se guarda solo; cierra el mes cuando esté completo.</p>
+      </div>
+      <div class="aj-cabecera__lado">
+        <span class="aj-chip aj-chip--navy">${escapar(ctx.sesion.nombre)} · ${escapar(ctx.sesion.rol)}</span>
+        ${ctx.sesion.solo_lectura ? `<span class="aj-chip aj-chip--rojo">Solo lectura${ayuda("solo_lectura")}</span>` : ""}
+        ${companeras ? `<span class="aj-chip aj-chip--verde">En línea: ${companeras}${ayuda("en_linea")}</span>` : ""}
+        <button type="button" class="aj-boton aj-boton--fantasma aj-boton--chico" id="aj-manual" data-ayuda="manual">Manual</button>
+      </div>
+    </div>`;
+  }
+  function pintarKpis() {
+    const { ctx } = estado;
+    const k = ctx.kpis;
+    const partes = [
+      ["Materiales", fmtNumero.format(k.materiales), "en el almacén", false, "materiales"],
+      ["Contados", `${fmtNumero.format(k.contados)}`, `${k.porcentaje.toFixed(0)}% del total`, false, "contados"],
+      ["Con diferencia", fmtNumero.format(k.con_diferencia), k.con_diferencia ? "por revisar" : "todo cuadra", k.con_diferencia > 0, "diferencia"],
+      ["Valor del sistema", fmtDinero.format(k.valor_sistema), "según sistema", false, "valor_sistema"],
+      ["Valor contado", fmtDinero.format(k.valor_contado), "según conteo", false, "valor_contado"],
+      [
+        "Diferencia",
+        fmtDinero.format(k.dif_valor),
+        Math.abs(k.dif_valor) < 5e-3 ? "cuadra" : `${k.dif_piezas > 0 ? "+" : ""}${fmtNumero.format(k.dif_piezas)} piezas`,
+        Math.abs(k.dif_valor) >= 5e-3,
+        "dif_valor"
+      ]
+    ];
+    $("#aj-kpis").innerHTML = partes.map(([titulo, valor, nota, alerta, clave]) => `
+    <div class="aj-kpi">
+      <span class="aj-kpi__titulo">${titulo}${ayuda(clave)}</span>
+      <strong class="aj-kpi__valor${alerta ? " es-alerta" : clave === "dif_valor" ? " es-bien" : ""}">${valor}</strong>
+      <span class="aj-kpi__nota">${nota}</span>
+    </div>`).join("");
+    const progreso = Math.max(0, Math.min(100, k.porcentaje));
+    $("#aj-progreso").innerHTML = `
+    <div class="aj-barra"><span style="width:${progreso.toFixed(1)}%"></span></div>
+    <span class="aj-progreso__texto">${fmtNumero.format(k.contados)} de ${fmtNumero.format(k.materiales)} capturados</span>
+    ${k.personas > 1 ? `<span class="aj-progreso__texto aj-suave">· ${k.personas} personas en este conteo</span>` : ""}
+    ${ctx.ultimo_ajuste ? `<span class="aj-progreso__texto aj-suave">· último cierre: ${escapar(ctx.ultimo_ajuste)}</span>` : ""}`;
+  }
+  function pintarAvisos() {
+    const avisos = [];
+    if (estado.ctx.sesion.solo_lectura) {
+      avisos.push("Tu usuario está en <strong>solo lectura</strong>: puedes revisar, pero no capturar ni cerrar.");
+    }
+    if (!estado.ctx.bitacora) {
+      avisos.push("La bitácora todavía no está instalada (falta la migración 12). Todo lo demás funciona normal.");
+    }
+    const otras = estado.ctx.presencia.filter((p) => p.id !== estado.ctx.sesion.id);
+    if (otras.length > 0) {
+      const nombres = otras.map((p) => `${escapar(p.nombre)} (${p.capturas} capturas)`).join(", ");
+      avisos.push(`También está capturando: <strong>${nombres}</strong>. El conteo es compartido: lo que ella/él guarde aparece aquí solo.${ayuda("compartido")}`);
+    }
+    const bloque = $("#aj-avisos");
+    bloque.innerHTML = avisos.map((texto) => `<div class="aj-aviso">${texto}</div>`).join("");
+  }
+  function pintarSello() {
+    const nodo = document.querySelector("#aj-sello");
+    if (!nodo) return;
+    const textos = {
+      sin_cambios: "Sin cambios",
+      guardando: "Guardando…",
+      guardado: "Guardado",
+      error: "No se pudo guardar"
+    };
+    nodo.textContent = estado.sello === "guardado" && estado.selloHora ? `Guardado · ${estado.selloHora}` : textos[estado.sello];
+    nodo.className = `aj-sello aj-sello--${estado.sello}`;
+  }
+  function pintarTabla(reiniciar) {
+    if (reiniciar) estado.limite = TAMANO_LOTE;
+    const visibles = filasFiltradas();
+    const cuerpo = $("#aj-cuerpo");
+    const envoltura = document.querySelector(".aj-tabla-envoltura");
+    const scroll = envoltura ? envoltura.scrollTop : 0;
+    const total = Math.min(visibles.length, estado.limite);
+    const bloque = visibles.slice(0, total);
+    cuerpo.innerHTML = bloque.map((fila) => {
+      const valor = valorFila(fila);
+      const dif = diferenciaFila(fila);
+      const estadoActual = estadoFila(fila);
+      const semaforo = SEMAFORO[estadoActual];
+      const claseValor = estadoActual === "sobra" ? " es-malo" : estadoActual === "listo" ? " es-bien" : "";
+      const captura = valor === null ? "" : String(valor);
+      const difTexto = valor === null ? "—" : `${dif > 0 ? "+" : ""}${fmtNumero.format(dif)}`;
+      const autor = quienCapturo(fila);
+      return `
+      <tr class="aj-fila aj-fila--${estadoActual}">
+        <td class="aj-celda-semaforo"><span class="aj-semaforo aj-semaforo--${estadoActual}"
+          title="${semaforo.texto}" aria-label="${semaforo.texto}"></span></td>
+        <td class="aj-celda-id">${fila.id}</td>
+        <td class="aj-celda-material">
+          <span class="aj-nombre">${escapar(fila.descripcion)}</span>
+          <span class="aj-detalle">${escapar([fila.marca, fila.modelo, fila.unidad].filter(Boolean).join(" · "))}</span>
+        </td>
+        <td class="aj-celda-num">${fmtNumero.format(fila.sistema)}</td>
+        <td class="aj-celda-num aj-suave">${fmtDinero.format(fila.costo)}</td>
+        <td class="aj-celda-captura">
+          <input class="aj-captura${claseValor}" data-id="${fila.id}" type="number" inputmode="decimal"
+                 min="0" step="1" value="${captura}" placeholder="—" ${estado.ctx.sesion.solo_lectura ? "disabled" : ""}>
+        </td>
+        <td class="aj-celda-dif">${difTexto}</td>
+        <td class="aj-celda-autor"><span class="aj-autor${fila.mio && !estado.sucios.has(fila.id) ? " aj-autor--mio" : ""}">${escapar(autor)}</span></td>
+      </tr>`;
+    }).join("");
+    if (envoltura) envoltura.scrollTop = scroll;
+    const pie = $("#aj-mas");
+    if (total < visibles.length) {
+      pie.innerHTML = `<button class="aj-boton aj-boton--fantasma" id="aj-cargar-mas" type="button">
+        Mostrar ${Math.min(TAMANO_LOTE, visibles.length - total)} más
+        <span class="aj-suave">(${fmtNumero.format(total)} de ${fmtNumero.format(visibles.length)})</span>
+      </button>`;
+      $("#aj-cargar-mas").addEventListener("click", () => {
+        estado.limite += TAMANO_LOTE;
+        pintarTabla(false);
+      });
+    } else {
+      pie.innerHTML = visibles.length === 0 ? '<p class="aj-vacio">No hay materiales que coincidan con el filtro.</p>' : `<p class="aj-suave aj-centro">${fmtNumero.format(visibles.length)} material(es) en la vista</p>`;
+    }
+    $("#aj-contador-vista").textContent = fmtNumero.format(visibles.length);
+  }
+  function pintarLeyenda() {
+    const conteo = { pendiente: 0, listo: 0, sobra: 0, rev: 0 };
+    for (const fila of estado.filas) conteo[estadoFila(fila)] += 1;
+    const bloque = document.querySelector("#aj-leyenda");
+    if (!bloque) return;
+    const orden = [
+      ["rev", "Por revisar"],
+      ["sobra", "En proceso"],
+      ["listo", "Listos"],
+      ["pendiente", "Pendientes"]
+    ];
+    bloque.innerHTML = orden.map(([clave, texto]) => `
+    <span class="aj-leyenda__item" title="${SEMAFORO[clave].texto}">
+      <span class="aj-semaforo aj-semaforo--${clave}"></span>${texto}
+      <strong>${fmtNumero.format(conteo[clave])}</strong>
+    </span>`).join("");
+  }
+  function pintarSegmentos() {
+    document.querySelectorAll("[data-filtro]").forEach((boton) => {
+      boton.classList.toggle("es-activo", boton.dataset.filtro === estado.filtro);
+    });
+  }
+  function pintarTodo() {
+    pintarCabecera();
+    pintarKpis();
+    pintarAvisos();
+    pintarSello();
+    pintarSegmentos();
+    pintarLeyenda();
+    pintarTabla(true);
+    actualizarBotones();
+  }
+  function actualizarBotones() {
+    const soloLectura = estado.ctx.sesion.solo_lectura;
+    const ocupado = estado.ocupado || estado.guardando;
+    const cerrar = document.querySelector("#aj-cerrar");
+    if (cerrar) cerrar.disabled = soloLectura || ocupado || estado.ctx.kpis.contados === 0;
+    const cuadra = document.querySelector("#aj-cuadra");
+    if (cuadra) {
+      cuadra.disabled = soloLectura || ocupado || estado.ctx.kpis.pendientes === 0;
+      cuadra.textContent = estado.ctx.kpis.pendientes > 0 ? `Todo cuadra (${fmtNumero.format(estado.ctx.kpis.pendientes)})` : "Todo cuadrado";
+    }
+    const descartar = document.querySelector("#aj-descartar");
+    if (descartar) descartar.disabled = soloLectura || ocupado;
+  }
+  function leerEntrada(entrada) {
+    const texto = entrada.value.trim();
+    if (texto === "") return null;
+    const numero = Number(texto.replace(",", "."));
+    return Number.isFinite(numero) && numero >= 0 ? Math.round(numero * 100) / 100 : null;
+  }
+  function alEscribir(evento) {
+    var _a;
+    const entrada = evento.target;
+    if (!entrada.classList.contains("aj-captura")) return;
+    const id = Number(entrada.dataset.id);
+    const fila = estado.filas.find((f) => f.id === id);
+    if (!fila || estado.ctx.sesion.solo_lectura) return;
+    const valor = leerEntrada(entrada);
+    estado.valores.set(id, valor);
+    estado.sucios.add(id);
+    estado.sello = "sin_cambios";
+    if (valor !== null) entrada.value = String(valor);
+    const dif = diferenciaFila(fila);
+    const filaHtml = entrada.closest("tr");
+    const celdaDif = filaHtml == null ? void 0 : filaHtml.querySelector(".aj-celda-dif");
+    if (celdaDif) celdaDif.textContent = valor === null ? "—" : `${dif > 0 ? "+" : ""}${fmtNumero.format(dif)}`;
+    const autor = filaHtml == null ? void 0 : filaHtml.querySelector(".aj-autor");
+    if (autor) {
+      autor.textContent = valor === null ? (_a = fila.contado_por) != null ? _a : "—" : "Tú · sin guardar";
+      autor.classList.remove("aj-autor--mio");
+    }
+    entrada.classList.toggle("es-malo", valor !== null && dif !== 0);
+    entrada.classList.toggle("es-bien", valor !== null && dif === 0);
+    pintarSello();
+    programarGuardado();
+  }
+  function programarGuardado() {
+    if (estado.ctx.sesion.solo_lectura) return;
+    if (estado.temporizador !== null) window.clearTimeout(estado.temporizador);
+    estado.temporizador = window.setTimeout(() => {
+      estado.temporizador = null;
+      void guardarPendientes("captura", true);
+    }, ESPERA_AUTOGUARDADO);
+  }
+  async function guardarPendientes(motivo, silencioso) {
+    if (estado.guardando || estado.sucios.size === 0 || estado.ctx.sesion.solo_lectura) return;
+    const items = [...estado.sucios].map((id) => {
+      var _a;
+      return {
+        id,
+        valor: (_a = estado.valores.get(id)) != null ? _a : null
+      };
+    });
+    estado.guardando = true;
+    estado.sello = "guardando";
+    pintarSello();
+    actualizarBotones();
+    try {
+      const resultado = await api.guardar(items, motivo);
+      items.forEach((item) => {
+        estado.sucios.delete(item.id);
+        const fila = estado.filas.find((f) => f.id === item.id);
+        if (!fila) return;
+        fila.contado = item.valor;
+        fila.contado_por = estado.ctx.sesion.nombre;
+        fila.contado_por_id = estado.ctx.sesion.id;
+        fila.contado_en = (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", " ");
+        fila.mio = true;
+        estado.valores.delete(item.id);
+        estado.firmas.set(item.id, `${fila.contado}|${fila.contado_en}`);
+      });
+      estado.ctx.kpis = resultado.kpis;
+      estado.ctx.presencia = resultado.presencia;
+      estado.sello = "guardado";
+      estado.selloHora = (/* @__PURE__ */ new Date()).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", hour12: false });
+      estado.guardando = false;
+      pintarKpis();
+      pintarAvisos();
+      pintarSello();
+      pintarTabla(false);
+      actualizarBotones();
+      if (!silencioso) avisar(`${resultado.guardados} material(es) guardados.`, "exito");
+    } catch (error) {
+      estado.sello = "error";
+      estado.guardando = false;
+      pintarSello();
+      actualizarBotones();
+      avisar(mensajeDeError(error), "error");
+    }
+  }
+  function pedirTodoCuadra() {
+    if (estado.ocupado || estado.ctx.sesion.solo_lectura) return;
+    const pendientes = estado.filas.filter((f) => valorFila(f) === null && !estado.sucios.has(f.id));
+    if (pendientes.length === 0) {
+      avisar("No queda ningún material pendiente.", "info");
+      return;
+    }
+    abrirModal(
+      "Poner “todo cuadra”",
+      `<p>Se llenarán <strong>${fmtNumero.format(pendientes.length)}</strong> material(es) pendientes
+       con el stock del sistema, como si el conteo físico hubiera coincidido.</p>
+     <p class="aj-suave">Los materiales que ya capturaste (tú o alguien más) no se tocan.</p>`,
+      [
+        { texto: "Volver", alHacer: cerrarModal },
+        { texto: "Sí, todo cuadra", principal: true, alHacer: () => {
+          void ejecutarTodoCuadra(pendientes);
+        } }
+      ]
+    );
+  }
+  async function ejecutarTodoCuadra(pendientes) {
+    estado.ocupado = true;
+    actualizarBotones();
+    const items = pendientes.map((fila) => ({ id: fila.id, valor: fila.sistema }));
+    try {
+      const resultado = await api.guardar(items, "todo_cuadra");
+      estado.ctx.kpis = resultado.kpis;
+      estado.ctx.presencia = resultado.presencia;
+      avisar(`${resultado.guardados} material(es) quedaron en “todo cuadra”.`, "exito");
+      await recargarFilas();
+      pintarKpis();
+      pintarAvisos();
+      pintarTabla(true);
+    } catch (error) {
+      avisar(mensajeDeError(error), "error");
+    } finally {
+      estado.ocupado = false;
+      actualizarBotones();
+    }
+  }
+  function abrirModal(titulo, cuerpo, acciones) {
+    const modal = $("#aj-modal");
+    modal.querySelector("#aj-modal-titulo").textContent = titulo;
+    modal.querySelector("#aj-modal-cuerpo").innerHTML = cuerpo;
+    modal.querySelector("#aj-modal-acciones").innerHTML = acciones.map((accion, indice) => `
+    <button type="button" class="aj-boton${accion.principal ? " aj-boton--principal" : ""}${accion.peligro ? " aj-boton--peligro" : ""}"
+            data-modal="${indice}">${escapar(accion.texto)}</button>`).join("");
+    modal.hidden = false;
+    modal.querySelectorAll("[data-modal]").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const accion = acciones[Number(boton.dataset.modal)];
+        modal.hidden = true;
+        accion == null ? void 0 : accion.alHacer();
+      });
+    });
+    modal.querySelector("#aj-modal-cerrar").onclick = () => {
+      modal.hidden = true;
+    };
+  }
+  function cerrarModal() {
+    const modal = document.querySelector("#aj-modal");
+    if (modal) modal.hidden = true;
+  }
+  var ayudaVisible = null;
+  function mostrarAyuda(disparador) {
+    var _a;
+    const clave = (_a = disparador.dataset.ayuda) != null ? _a : "";
+    const texto = AYUDAS[clave];
+    const tip = document.querySelector("#aj-tip");
+    if (!texto || !tip) return;
+    ayudaVisible = disparador;
+    tip.innerHTML = texto;
+    tip.classList.add("es-visible");
+    const caja = disparador.getBoundingClientRect();
+    const ancho = tip.offsetWidth;
+    const alto = tip.offsetHeight;
+    const margen = 8;
+    let x = caja.left + caja.width / 2 - ancho / 2;
+    x = Math.max(margen, Math.min(x, window.innerWidth - ancho - margen));
+    let y = caja.top - alto - margen;
+    if (y < margen) y = caja.bottom + margen;
+    tip.style.left = `${Math.round(x)}px`;
+    tip.style.top = `${Math.round(y)}px`;
+  }
+  function ocultarAyuda() {
+    const tip = document.querySelector("#aj-tip");
+    if (tip) tip.classList.remove("es-visible");
+    ayudaVisible = null;
+  }
+  function abrirManual() {
+    const srcdoc = window.AJ_MANUAL_SRCDOC;
+    if (typeof srcdoc === "string" && srcdoc.trim()) {
+      const ventana = window.open("", "_blank");
+      if (ventana) {
+        ventana.document.open();
+        ventana.document.write(srcdoc);
+        ventana.document.close();
+        return;
+      }
+    }
+    const embebido = window.AJ_MANUAL_HTML;
+    if (typeof embebido === "string" && embebido.trim()) {
+      abrirModal(
+        "Manual del ajuste de inventario",
+        `<div class="aj-manual-html">${embebido}</div>`,
+        [{ texto: "Entendido", principal: true, alHacer: () => void 0 }]
+      );
+      return;
+    }
+    window.open("manual_ajustes.html", "_blank", "noopener");
+  }
+  function filaDetalle(detalle) {
+    const signo = detalle.dif_piezas > 0 ? "+" : "";
+    return `<tr>
+      <td class="aj-celda-id">${detalle.id}</td>
+      <td class="aj-celda-num">${fmtNumero.format(detalle.anterior)}</td>
+      <td class="aj-celda-num">${fmtNumero.format(detalle.nuevo)}</td>
+      <td class="aj-celda-num es-malo">${signo}${fmtNumero.format(detalle.dif_piezas)}</td>
+      <td class="aj-celda-num">${fmtDinero.format(detalle.dif_valor)}</td>
+    </tr>`;
+  }
+  function bloquePersonas(anticipo) {
+    const personas = anticipo.resumen.personas;
+    if (personas.length === 0) return "";
+    return `<p class="aj-suave">Capturas de: ${personas.map((p) => `<strong>${escapar(p.nombre)}</strong> (${fmtNumero.format(p.materiales)})`).join(" · ")}</p>`;
+  }
+  async function pedirCierre() {
+    if (estado.ocupado) return;
+    if (estado.sucios.size > 0) {
+      await guardarPendientes("captura", true);
+      if (estado.sucios.size > 0) return;
+    }
+    estado.ocupado = true;
+    actualizarBotones();
+    try {
+      const anticipo = await api.anticipo();
+      const resumen = anticipo.resumen;
+      const detalle = anticipo.detalle.map(filaDetalle).join("");
+      const pendientesTexto = resumen.pendientes > 0 ? `<p class="aj-aviso aj-aviso--ambar">Quedan <strong>${fmtNumero.format(resumen.pendientes)}</strong> materiales sin contar:
+         su stock <strong>no se ajusta</strong>. Si deben quedar igual, usa antes “Todo cuadra”.</p>` : "";
+      abrirModal(
+        "Cerrar el mes",
+        `<p>Esto aplica el conteo al stock de <strong>${escapar(estado.ctx.almacen.nombre)}</strong> y cierra el mes.</p>
+       <div class="aj-resumen">
+         <div><span>Materiales</span><strong>${fmtNumero.format(resumen.materiales)}</strong></div>
+         <div><span>Con diferencia</span><strong class="${resumen.con_diferencia ? "es-alerta" : ""}">${fmtNumero.format(resumen.con_diferencia)}</strong></div>
+         <div><span>Diferencia en piezas</span><strong>${resumen.dif_piezas > 0 ? "+" : ""}${fmtNumero.format(resumen.dif_piezas)}</strong></div>
+         <div><span>Diferencia en valor</span><strong>${fmtDinero.format(resumen.dif_valor)}</strong></div>
+       </div>
+       ${bloquePersonas(anticipo)}
+       ${detalle ? `<p class="aj-suave">Mayores diferencias:</p>
+         <div class="aj-tabla-envoltura aj-tabla-envoltura--modal"><table class="aj-tabla-detalle"><thead><tr>
+           <th>ID</th><th>Antes</th><th>Contado</th><th>Dif.</th><th>Valor</th>
+         </tr></thead><tbody>${detalle}</tbody></table></div>` : ""}
+       ${pendientesTexto}
+       <p class="aj-aviso aj-aviso--ambar">El cierre <strong>no se puede deshacer</strong>. Revisa las diferencias antes de continuar.</p>`,
+        [
+          { texto: "Volver", alHacer: cerrarModal },
+          { texto: "Sí, cerrar mes", principal: true, alHacer: () => {
+            void ejecutarCierre();
+          } }
+        ]
+      );
+    } catch (error) {
+      avisar(mensajeDeError(error), "error");
+    } finally {
+      estado.ocupado = false;
+      actualizarBotones();
+    }
+  }
+  async function ejecutarCierre() {
+    if (estado.ocupado) return;
+    estado.ocupado = true;
+    actualizarBotones();
+    try {
+      const resultado = await api.cerrar();
+      const personas = resultado.personas.length ? `<p class="aj-suave">Capturas de: ${resultado.personas.map((p) => `<strong>${escapar(p.nombre)}</strong> (${fmtNumero.format(p.materiales)})`).join(" · ")}</p>` : "";
+      abrirModal(
+        "Mes cerrado",
+        `<p>Se ajustaron <strong>${fmtNumero.format(resultado.materiales)}</strong> materiales
+        (${resultado.dif_piezas > 0 ? "+" : ""}${fmtNumero.format(resultado.dif_piezas)} piezas,
+        ${fmtDinero.format(resultado.dif_valor)}).</p>
+       ${personas}
+       <p class="aj-suave">El stock ya refleja el conteo. En cuanto haya un movimiento nuevo se abre el conteo siguiente.</p>`,
+        [{ texto: "Entendido", principal: true, alHacer: () => location.reload() }]
+      );
+      avisar("Mes cerrado y aplicado al stock.", "exito");
+    } catch (error) {
+      avisar(mensajeDeError(error), "error");
+    } finally {
+      estado.ocupado = false;
+      actualizarBotones();
+    }
+  }
+  function pedirDescarte() {
+    if (estado.ocupado || estado.ctx.sesion.solo_lectura) return;
+    abrirModal(
+      "Descartar mis capturas",
+      `<p>Se borrarán <strong>solo tus capturas sin cerrar</strong> de este almacén y mes.</p>
+     <p class="aj-suave">Lo que capturó otra persona y lo que ya está en el historial no se toca.</p>`,
+      [
+        { texto: "Volver", alHacer: cerrarModal },
+        {
+          texto: "Sí, descartar",
+          peligro: true,
+          alHacer: () => {
+            void (async () => {
+              estado.ocupado = true;
+              actualizarBotones();
+              try {
+                const resultado = await api.descartar();
+                avisar(`Se descartaron ${resultado.descartadas} captura(s).`, "exito");
+                estado.ctx.kpis = resultado.kpis;
+                estado.valores.clear();
+                estado.sucios.clear();
+                await recargarFilas();
+                pintarKpis();
+                pintarTabla(true);
+              } catch (error) {
+                avisar(mensajeDeError(error), "error");
+              } finally {
+                estado.ocupado = false;
+                actualizarBotones();
+              }
+            })();
+          }
+        }
+      ]
+    );
+  }
+  function pintarAuditoria(datos) {
+    var _a, _b;
+    const caja = $("#aj-auditoria-cuerpo");
+    if (!datos.disponible) {
+      caja.innerHTML = `<p class="aj-vacio">${escapar((_a = datos.nota) != null ? _a : "La bitácora no está disponible todavía.")}</p>`;
+      return;
+    }
+    const totales = Object.entries((_b = datos.totales) != null ? _b : {}).map(([clave, n]) => {
+      var _a2, _b2;
+      return `<span class="aj-chip">${escapar((_b2 = (_a2 = datos.acciones) == null ? void 0 : _a2[clave]) != null ? _b2 : clave)}: ${n}</span>`;
+    }).join(" ");
+    const filas = datos.movimientos.map((m) => {
+      const valores = m.anterior === null && m.nuevo === null ? "" : `<span class="aj-auditoria__valores">${m.anterior === null ? "—" : fmtNumero.format(m.anterior)} → ${m.nuevo === null ? "—" : fmtNumero.format(m.nuevo)}</span>`;
+      return `<li class="aj-auditoria__fila">
+        <span class="aj-auditoria__hora">${horaCorta(m.fecha)}</span>
+        <span class="aj-auditoria__quien">${escapar(m.nombre)}</span>
+        <span class="aj-auditoria__accion aj-auditoria__accion--${m.accion}">${escapar(m.accion_texto)}</span>
+        <span class="aj-auditoria__material">${escapar(m.descripcion)}</span>
+        ${valores}
+      </li>`;
+    }).join("");
+    caja.innerHTML = `
+    <div class="aj-auditoria__totales">${totales || '<span class="aj-suave">Sin movimientos este mes.</span>'}</div>
+    ${filas ? `<ul class="aj-auditoria__lista">${filas}</ul>` : '<p class="aj-vacio">Sin movimientos este mes.</p>'}`;
+  }
+  async function abrirAuditoria() {
+    const caja = $("#aj-auditoria");
+    caja.hidden = false;
+    estado.auditoriaAbierta = true;
+    $("#aj-auditoria-cuerpo").innerHTML = '<p class="aj-vacio">Cargando bitácora…</p>';
+    try {
+      const datos = await api.auditoria();
+      pintarAuditoria(datos);
+    } catch (error) {
+      $("#aj-auditoria-cuerpo").innerHTML = `<p class="aj-vacio">${escapar(mensajeDeError(error))}</p>`;
+    }
+  }
+  function cerrarAuditoria() {
+    const caja = document.querySelector("#aj-auditoria");
+    if (caja) caja.hidden = true;
+    estado.auditoriaAbierta = false;
+  }
+  async function recargarFilas() {
+    const listado = await api.listar();
+    const avisos = [];
+    listado.filas.forEach((nueva) => {
+      var _a;
+      const vieja = estado.filas.find((f) => f.id === nueva.id);
+      if (!vieja) return;
+      const firmaNueva = `${nueva.contado}|${nueva.contado_en}`;
+      const firmaVieja = estado.firmas.get(nueva.id);
+      if (!estado.sucios.has(nueva.id)) {
+        if (firmaVieja !== void 0 && firmaVieja !== firmaNueva && nueva.contado_por_id !== estado.ctx.sesion.id) {
+          avisos.push((_a = nueva.contado_por) != null ? _a : "Alguien");
+        }
+        vieja.contado = nueva.contado;
+        vieja.contado_por = nueva.contado_por;
+        vieja.contado_por_id = nueva.contado_por_id;
+        vieja.contado_en = nueva.contado_en;
+        vieja.mio = nueva.mio;
+        estado.firmas.set(nueva.id, firmaNueva);
+      }
+    });
+    estado.filas = listado.filas.map((nueva) => {
+      const actual = estado.filas.find((f) => f.id === nueva.id);
+      return actual != null ? actual : nueva;
+    });
+    if (avisos.length > 0) {
+      const nombres = [...new Set(avisos)];
+      avisar(`${nombres.join(", ")} actualizó ${avisos.length} material(es).`, "info");
+    }
+  }
+  async function refrescar() {
+    if (document.hidden || estado.ocupado || estado.guardando) return;
+    try {
+      const [contexto] = await Promise.all([api.contexto(), recargarFilas()]);
+      estado.ctx = contexto;
+      pintarKpis();
+      pintarAvisos();
+      pintarCabecera();
+      actualizarBotones();
+      const enfocado = document.activeElement;
+      const escribiendo = enfocado instanceof HTMLInputElement && enfocado.classList.contains("aj-captura");
+      if (!escribiendo) pintarTabla(false);
+      if (estado.auditoriaAbierta) void abrirAuditoria();
+    } catch (e) {
+    }
+  }
+  function programarRefresco() {
+    if (temporizadorRefresco !== null) window.clearInterval(temporizadorRefresco);
+    temporizadorRefresco = window.setInterval(() => {
+      void refrescar();
+    }, REFRESCO_MS);
+  }
+  function avisar(texto, tipo = "info") {
+    const contenedor = $("#aj-toasts");
+    const nodo = document.createElement("div");
+    nodo.className = `aj-toast aj-toast--${tipo}`;
+    nodo.textContent = texto;
+    contenedor.appendChild(nodo);
+    setTimeout(() => nodo.classList.add("es-visible"), 10);
+    setTimeout(() => {
+      nodo.classList.remove("es-visible");
+      setTimeout(() => nodo.remove(), 250);
+    }, 4200);
+  }
+  function conectarEventos() {
+    $("#aj-buscar").addEventListener("input", (evento) => {
+      estado.busqueda = evento.target.value;
+      pintarTabla(true);
+    });
+    document.querySelectorAll("[data-filtro]").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        var _a;
+        estado.filtro = (_a = boton.dataset.filtro) != null ? _a : "todos";
+        pintarSegmentos();
+        pintarTabla(true);
+      });
+    });
+    $("#aj-cuerpo").addEventListener("input", alEscribir);
+    $("#aj-cuerpo").addEventListener("focusout", (evento) => {
+      const entrada = evento.target;
+      if (!(entrada instanceof HTMLInputElement) || !entrada.classList.contains("aj-captura")) return;
+      if (estado.temporizador !== null) {
+        window.clearTimeout(estado.temporizador);
+        estado.temporizador = null;
+      }
+      if (estado.sucios.size > 0) void guardarPendientes("captura", true);
+    });
+    $("#aj-cuerpo").addEventListener("keydown", (evento) => {
+      const entrada = evento.target;
+      if (!(entrada instanceof HTMLInputElement) || !entrada.classList.contains("aj-captura")) return;
+      if (evento.key !== "Enter") return;
+      evento.preventDefault();
+      const entradas = [...document.querySelectorAll("#aj-cuerpo .aj-captura:not([disabled])")];
+      const siguiente = entradas[entradas.indexOf(entrada) + 1];
+      if (siguiente) {
+        siguiente.focus();
+        siguiente.select();
+      }
+    });
+    $("#aj-cuadra").addEventListener("click", pedirTodoCuadra);
+    $("#aj-cerrar").addEventListener("click", () => {
+      void pedirCierre();
+    });
+    $("#aj-descartar").addEventListener("click", pedirDescarte);
+    $("#aj-bitacora").addEventListener("click", () => {
+      void abrirAuditoria();
+    });
+    $("#aj-auditoria-cerrar").addEventListener("click", cerrarAuditoria);
+    $("#aj-auditoria-refrescar").addEventListener("click", () => {
+      void abrirAuditoria();
+    });
+    document.addEventListener("click", (evento) => {
+      const objetivos = evento.target.closest("#aj-manual, [data-manual]");
+      if (objetivos) abrirManual();
+    });
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape") {
+        ocultarAyuda();
+        cerrarModal();
+        cerrarAuditoria();
+        return;
+      }
+      const destino = evento.target;
+      const escribiendo = destino instanceof HTMLInputElement || destino instanceof HTMLTextAreaElement;
+      if (evento.key === "/" && !escribiendo) {
+        evento.preventDefault();
+        $("#aj-buscar").focus();
+      }
+    });
+    document.addEventListener("pointerover", (evento) => {
+      const disparador = evento.target.closest("[data-ayuda]");
+      if (disparador) mostrarAyuda(disparador);
+    });
+    document.addEventListener("pointerout", (evento) => {
+      const disparador = evento.target.closest("[data-ayuda]");
+      if (disparador && disparador === ayudaVisible) ocultarAyuda();
+    });
+    document.addEventListener("focusin", (evento) => {
+      const disparador = evento.target.closest("[data-ayuda]");
+      if (disparador) mostrarAyuda(disparador);
+    });
+    document.addEventListener("focusout", () => ocultarAyuda());
+    document.addEventListener("scroll", () => ocultarAyuda(), true);
+    window.addEventListener("resize", () => ocultarAyuda());
+    window.addEventListener("beforeunload", (evento) => {
+      if (estado.sucios.size > 0) {
+        eventual(evento);
+      }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !estado.guardando && !estado.sucios.size) void refrescar();
+    });
+  }
+  function eventual(evento) {
+    evento.preventDefault();
+    evento.returnValue = "";
+  }
+  function pintarEsqueleto() {
+    const app = $("#aj-app");
+    app.innerHTML = `
+    <section class="aj-panel">
+      <div id="aj-cabecera"></div>
+      <div class="aj-kpis" id="aj-kpis"></div>
+      <div id="aj-avisos"></div>
+      <div class="aj-progreso" id="aj-progreso"></div>
+    </section>
+
+    <section class="aj-panel aj-panel--tabla">
+      <div class="aj-toolbar">
+        <label class="aj-buscador">
+          <span class="aj-buscador__icono" aria-hidden="true">⌕</span>
+          <input id="aj-buscar" type="search" placeholder="Buscar por material, marca, modelo o ID" autocomplete="off">
+          <kbd>/</kbd>
+        </label>${ayuda("buscar")}
+        <div class="aj-segmentos" role="tablist">
+          <button type="button" data-filtro="todos" class="es-activo">Todos</button>
+          <button type="button" data-filtro="pendientes">Pendientes</button>
+          <button type="button" data-filtro="diferencias">Con diferencia</button>
+        </div>${ayuda("filtros")}
+        <div class="aj-toolbar__meta">
+          <span id="aj-sello" class="aj-sello aj-sello--sin_cambios">Sin cambios</span>${ayuda("sello")}
+          <span><span id="aj-contador-vista">0</span> en vista</span>
+          <button type="button" class="aj-boton aj-boton--fantasma aj-boton--chico" id="aj-bitacora" data-ayuda="bitacora">Bitácora</button>
+        </div>
+      </div>
+
+      <div id="aj-leyenda" class="aj-leyenda"></div>
+
+      <div class="aj-tabla-envoltura">
+        <table class="aj-tabla">
+          <colgroup>
+            <col class="aj-col-semaforo">
+            <col class="aj-col-id">
+            <col>
+            <col class="aj-col-num">
+            <col class="aj-col-num">
+            <col class="aj-col-captura">
+            <col class="aj-col-dif">
+            <col class="aj-col-autor">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="aj-celda-semaforo" aria-label="Estado"><span class="aj-sr">Estado</span></th>
+              <th class="aj-celda-id">ID</th>
+              <th>Material</th>
+              <th class="aj-celda-num">Sistema</th>
+              <th class="aj-celda-num">Costo</th>
+              <th class="aj-celda-captura">Conteo físico${ayuda("conteo")}</th>
+              <th class="aj-celda-dif">Diferencia${ayuda("dif_col")}</th>
+              <th class="aj-celda-autor">Capturó${ayuda("capturo")}</th>
+            </tr>
+          </thead>
+          <tbody id="aj-cuerpo"></tbody>
+        </table>
+      </div>
+      <div id="aj-mas" class="aj-mas"></div>
+
+      <footer class="aj-pie">
+        <div class="aj-pie__izq">
+          <button type="button" class="aj-boton aj-boton--rojo" id="aj-descartar" data-ayuda="descartar">Descartar mis capturas</button>
+        </div>
+        <div class="aj-pie__der">
+          <button type="button" class="aj-boton aj-boton--verde" id="aj-cuadra" data-ayuda="todo_cuadra">Todo cuadra</button>
+          <button type="button" class="aj-boton aj-boton--principal aj-boton--grande" id="aj-cerrar" data-ayuda="cerrar">Cerrar el mes</button>
+        </div>
+      </footer>
+    </section>
+
+    <div class="aj-modal" id="aj-modal" hidden>
+      <div class="aj-modal__fondo"></div>
+      <div class="aj-modal__caja" role="dialog" aria-modal="true" aria-labelledby="aj-modal-titulo">
+        <header class="aj-modal__cabecera">
+          <h2 id="aj-modal-titulo"></h2>
+          <button type="button" class="aj-modal__cerrar" id="aj-modal-cerrar" aria-label="Cerrar">×</button>
+        </header>
+        <div class="aj-modal__cuerpo" id="aj-modal-cuerpo"></div>
+        <footer class="aj-modal__acciones" id="aj-modal-acciones"></footer>
+      </div>
+    </div>
+
+    <aside class="aj-auditoria" id="aj-auditoria" hidden>
+      <header class="aj-auditoria__cabecera">
+        <div>
+          <p class="aj-sobre">Bitácora del mes</p>
+          <h2 class="aj-auditoria__titulo">Todo lo que pasó</h2>
+        </div>
+        <div class="aj-auditoria__acciones">
+          <button type="button" class="aj-boton aj-boton--fantasma aj-boton--chico" id="aj-auditoria-refrescar">Actualizar</button>
+          <button type="button" class="aj-modal__cerrar" id="aj-auditoria-cerrar" aria-label="Cerrar">×</button>
+        </div>
+      </header>
+      <div class="aj-auditoria__cuerpo" id="aj-auditoria-cuerpo"></div>
+    </aside>
+
+    <div class="aj-toasts" id="aj-toasts"></div>
+    <div class="aj-tip" id="aj-tip" role="tooltip" aria-live="polite"></div>
+
+    <div class="aj-cargando" id="aj-cargando"><span class="aj-spin"></span> Cargando el ajuste de inventario…</div>`;
+  }
+  async function arrancar() {
+    var _a, _b;
+    pintarEsqueleto();
+    try {
+      const [contexto, listado] = await Promise.all([api.contexto(), api.listar()]);
+      estado = {
+        ctx: contexto,
+        filas: listado.filas,
+        valores: /* @__PURE__ */ new Map(),
+        sucios: /* @__PURE__ */ new Set(),
+        filtro: "todos",
+        busqueda: "",
+        limite: TAMANO_LOTE,
+        guardando: false,
+        ocupado: false,
+        temporizador: null,
+        sello: "sin_cambios",
+        selloHora: "",
+        firmas: new Map(listado.filas.map((f) => [f.id, `${f.contado}|${f.contado_en}`])),
+        auditoriaAbierta: false
+      };
+      $("#aj-cargando").remove();
+      const app = $("#aj-app");
+      (_a = app.querySelector(".aj-cargando")) == null ? void 0 : _a.remove();
+      conectarEventos();
+      pintarTodo();
+      programarRefresco();
+    } catch (error) {
+      (_b = $("#aj-cargando")) == null ? void 0 : _b.remove();
+      const app = $("#aj-app");
+      app.innerHTML = `<section class="aj-panel aj-panel--error">
+        <h1>No se pudo abrir el ajuste</h1>
+        <p>${escapar(mensajeDeError(error))}</p>
+        <button class="aj-boton aj-boton--principal" onclick="location.reload()">Reintentar</button>
+      </section>`;
+    }
+  }
+  void arrancar();
+})();
+//# sourceMappingURL=ajustes_inv_v2.js.map
+
+</script>
+</body>
+</html>

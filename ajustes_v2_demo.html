@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SIAM · Ajuste de inventario (prototipo visual)</title>
+  <link rel="stylesheet" href="styles/estilos_ajustes_v2.css">
+  <style>
+    /* Marco de página del prototipo: misma banda superior del sistema real. */
+    html, body { background:#f4f7fb; }
+    body { margin:0; font-family:"Eurostile LT Pro Unicode","Eurostar","Segoe UI",Tahoma,sans-serif; color:#1c2430; }
+    .demo-banda { background:#fff; border-bottom:1px solid #e3e9f1; }
+    .demo-fila { display:flex; align-items:center; justify-content:space-between; padding:10px 26px; gap:16px; }
+    .demo-marca { display:flex; align-items:center; gap:10px; background:#1f4675; color:#fff;
+      padding:8px 22px; font-weight:700; letter-spacing:.06em; font-size:20px; }
+    .demo-marca img { width:22px; height:22px; }
+    .demo-pass { display:flex; flex-direction:column; align-items:flex-end; line-height:1; }
+    .demo-pass img { height:34px; }
+    .demo-sesion { display:flex; align-items:center; gap:12px; padding:7px 26px;
+      border-top:1px solid #eef2f7; color:#34465c; font-size:12px; letter-spacing:.06em; }
+    .demo-sesion .etiqueta { color:#8593a6; font-size:11px; text-transform:uppercase; letter-spacing:.12em; }
+    .demo-rol { background:#1f4675; color:#fff; font-size:10px; font-weight:700; letter-spacing:.08em;
+      padding:2px 7px; }
+    .demo-almacen { margin-left:auto; display:flex; align-items:center; gap:10px; }
+    .demo-almacen strong { color:#1f4675; font-size:12px; letter-spacing:.06em; }
+    .demo-nota { max-width:1180px; margin:14px auto 0; padding:0 24px; color:#7b8798; font-size:12px; }
+  </style>
+</head>
+<body>
+  <header class="demo-banda">
+    <div class="demo-fila">
+      <div class="demo-marca">SIAM <img src="images/icon.webp" alt=""></div>
+      <div class="demo-pass"><img src="images/Logo_pass_bueno.svg" alt="PASS · Flexibility to advance"></div>
+    </div>
+    <div class="demo-sesion">
+      <span class="etiqueta">Sesión</span>
+      <span>Hola, <strong id="demo-usuario">Oscar Vaca</strong></span>
+      <span class="demo-rol">ADMINISTRADOR</span>
+      <span class="demo-almacen">
+        <span class="etiqueta">Almacén activo</span>
+        <strong id="demo-almacen">RESORTES</strong>
+      </span>
+    </div>
+  </header>
+
+  <p class="demo-nota">
+    Prototipo visual del módulo nuevo: datos de ejemplo, sin servidor ni base de datos.
+    Todo lo que captures aquí vive solo en esta pestaña mientras la tengas abierta.
+  </p>
+
+  <div id="aj-app" class="aj-app"></div>
+
+  <script>
+    // Mientras se arma el prototipo: si algo falla, que se vea en la página.
+    window.addEventListener('error', function (e) {
+      var p = document.createElement('pre');
+      p.setAttribute('style', 'margin:16px;padding:12px;background:#fff3f3;border:1px solid #e6b3b3;color:#8a1f1f;font-size:12px;white-space:pre-wrap');
+      p.textContent = 'ERROR: ' + e.message + '\n' + (e.filename || '') + ':' + (e.lineno || 0);
+      document.body.appendChild(p);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      var p = document.createElement('pre');
+      p.setAttribute('style', 'margin:16px;padding:12px;background:#fff3f3;border:1px solid #e6b3b3;color:#8a1f1f;font-size:12px;white-space:pre-wrap');
+      p.textContent = 'PROMESA SIN ATENDER: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason);
+      document.body.appendChild(p);
+    });
+  </script>
+  <script src="js/ajustes_v2_demo_datos.js"></script>
+  <script src="js/ajustes_v2_demo_fake.js"></script>
+  <script src="js/ajustes_inv_v2.js"></script>
+</body>
+</html>
