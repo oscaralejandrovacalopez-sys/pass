@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="../images/icon.webp">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/bootstrap_5_3_7/bootstrap.min.css">
+    <link rel="stylesheet" href="../styles/preventivos/style_principal_prev.css">
+    <link rel="stylesheet" href="../styles/preventivos/style_lideres_prev.css">
+
+    <script src="../js/exceljs_library.js"></script>
+<title>SIAM</title>
+
+</head>  
+<body onload="reiniciar_tabla()" class="body_hidden">
+<div class="contenedor">
+
+    <menu-personalizado></menu-personalizado>
+    <div class="contenedor_titulo">
+            <div class="form_titulo">
+                <h5 class="display-5">Preventivos por revision</h5>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-hammer tamaño_img_icon" viewBox="0 0 16 16">
+                    <path d="M9.972 2.508a.5.5 0 0 0-.16-.556l-.178-.129a5 5 0 0 0-2.076-.783C6.215.862 4.504 1.229 2.84 3.133H1.786a.5.5 0 0 0-.354.147L.146 4.567a.5.5 0 0 0 0 .706l2.571 2.579a.5.5 0 0 0 .708 0l1.286-1.29a.5.5 0 0 0 .146-.353V5.57l8.387 8.873A.5.5 0 0 0 14 14.5l1.5-1.5a.5.5 0 0 0 .017-.689l-9.129-8.63c.747-.456 1.772-.839 3.112-.839a.5.5 0 0 0 .472-.334"/>
+                </svg>
+            </div>
+        </div>
+  <div class="mb-3 buscador">
+    <!-- <div class="fechas_mod">
+        <div class="contenedor_fecha" style="margin-bottom: 0; min-height: 20px;">
+            <label for="fecha_in">Fecha inicial:</label>
+            <input type="date" id="fecha_in" name="fecha_inicio" value="2025-01-23">
+          </div>
+          <div class="contenedor_fecha" style="margin-bottom: 0; min-height: 20px;" >
+            <label for="fecha_fin">Fecha final:</label>
+            <input type="date" id="fecha_fin" name="fecha_final" value="2025-01-23">
+          </div>
+        </div> -->
+    <div class="input_busqueda" style="margin-bottom: 0; min-height: 20px;" >
+      <!-- <input type="text"id="adir_input" autocomplete="off" class="input_actualizar" placeholder="Selecc. o escriba la refaccion o modelo"  > -->
+      <input
+      type="text"
+      class="form-control input_actualizar"
+      name=""
+      id="adir_input"
+      autocomplete="off"
+      aria-describedby="helpId"
+      placeholder="Haga click en buscar para realizar su busqueda..."
+    />
+       <!-- <div class="selector_busqueda dropdown">
+                        <button class="btn btn-secondary dropdown-toggle button_drop_busq" type="button" data-bs-toggle="dropdown" aria-expanded="false">Seleccione busqueda</button>
+                                      <ul class="dropdown-menu lista_drop_busq p-0">
+                                      </ul>
+          </div> -->
+          <div class="Btn_Buscar">
+             <button class="btn btn-secondary" >
+                <p>Buscar</p>
+         </button>
+      </div>
+           <div class="Btn_descargar">
+                    <button class="btn btn-success">
+                        <img src="../images/icon_download.png">
+                        Descargar Excel
+                    </button>
+                </div>
+    </div>
+</div >
+     <div class="titulo_salidas">
+        <label>Preventivos de la semana NA del NA</label>
+      </div>
+    <!-- <label class="numero"></label> -->
+    <div class="tabla table-responsive">
+        <table>
+            <thead>
+              <tr class="titulos_tabla" style="width: 200px">
+                <th scope="col">
+                  <div class="Titulo_mover">
+                  <label >MAQUINA</label>
+                  </div>
+                     <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="MAQUINA" checked>
+                    <label class="label_filtro"></label>
+                  </div>
+                </th>
+                <th scope="col"><div class="Titulo_mover">
+                  <label >CODIGO</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="CODIGO">
+                    <label class="label_filtro"></label>
+                  </div></th>
+                 <th scope="col"><div class="Titulo_mover">
+                  <label >LINEA</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="LINEA">
+                    <label class="label_filtro"></label>
+                  </div></th>
+                 <th scope="col"><div class="Titulo_mover">
+                  <label >ESTACION</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="ESTACION" >
+                    <label class="label_filtro"></label>
+                  </div></th>
+                 <th scope="col"><div class="Titulo_mover">
+                  <label >ENCARGADO</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="ENCARGADO">
+                    <label class="label_filtro"></label>
+                  </div></th>
+                 <th scope="col"><div class="Titulo_mover">
+                  <label >AREA (1,0)</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="REALIZADO_TECNICO">
+                    <label class="label_filtro"></label>
+                  </div></th>
+              </th>
+              </tr>
+            </thead>
+            <tbody class="tabla_cuerpo">
+            </tbody>
+             <tfoot>
+                <th class="nueva_fila" scope="row" colspan="2">
+                  <div >
+                    <label>Cantidad total:</label>
+                  </div>
+                  <div>
+                    <label class="total_cantidad">0</label>
+                  </div>
+          </th>
+          <th class="nueva_fila" scope="row" colspan="2">
+                  <div>
+                    <label>Cantidad realizada:</label>
+                  </div>
+                   <div>
+                    <label class="total_precio">0</label>
+                  </div>
+          </th>
+          <th class="nueva_fila" scope="row" colspan="2">
+          </th>
+      </tfoot>
+    </table>
+  </div> 
+   
+</div>
+<!-- <div id="ayuda_dialog" class="modal fade"  role="dialog" tabindex="-1">
+   <div class="modal-dialog"> -->
+  <!-- <form  class="dialogo_ayuda modal-dialog"> -->
+    <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1">
+  <div class=" dialogo_ayuda modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header p-3 mb-2 text-white">
+        <h3 class="modal-title fs-5">Informacion adicional</h3>
+      </div>
+   <div class="user_salida_d modal-footer">
+
+       <p>
+         En este apartado se cargan todas las refacciones que hay en Stock,
+         se cuentan los ítems, el número de stock total y su costo total.
+       </p>
+       <p>
+         En color rojo están todas las refacciones por debajo del punto de
+         reorden, en color azul las que están por encima del punto máximo.
+       </p>
+       <p>
+         En el campo de búsqueda se selecciona el campo por el cual se quiera buscar y se actualiza
+         la tabla según todos los elementos que coincidan con el texto que se añada en el cuadro.
+       </p>
+       <p>
+        Ademas de otro boton que delimita el cliente por el cual se realizara la busqueda, donde se 
+        tiene que guardar por su nombre o VW para volkswagen
+      </p>
+       <p>
+        Además, en la columna final de la tabla se encuentra un botón para editar y borrar
+        todos los elementos de la refacción a como sea necesario.
+       </p>
+
+     </div>
+     </div>
+     </div>
+  <!-- </form> -->
+</div> 
+<div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1" aria-hidden="true">
+      <!-- <form method="dialog" class="dialogo_añadir">
+        <div class="confirmacion_delete">
+          <label>Esta accion no puede desacerse</label>
+          <label>¿Esta seguro que desea continuar?</label>
+        </div> -->
+        <div class="dialogo_añadir modal-dialog">
+          <div class="modal-content">
+            
+         <div class="modal-header confirmacion_delete">
+          <label>Esta accion no puede desacerse</label>
+          <!-- <label for="colFormLabelSm" class="row-sm-2 row-form-label row-form-label-sm">Esta accion no puede desacerse</label> -->
+          <label>¿Esta seguro que desea continuar?</label>
+         
+        </div>
+      <div class="modal-footer">
+      <menu class="button_form" style="padding-left: 20px;">
+        <button id="cancel_anadir" class="btn btn-default" data-bs-dismiss="modal" type="reset">Cancel</button>
+        <button id="conf_Prod" class="btn btn-default" type="submit" data-bs-dismiss="modal">Eliminar material</button>
+        </menu>
+      </div>
+      </div>
+    </div>
+    </div>
+   <div class="modal fade" id="spinner" role="dialog" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog">
+        <div class='spinner_d' id="spinner_d">
+  </div>
+
+</div>
+</div>
+<div class="modal fade" id="modal_iniciar_actividad" role="dialog" tabindex="-1">
+  <div class="dialogo_añadir modal-dialog">
+    <div class="modal-content cuerpo_id_actividad">     
+       <div class="user_start modal-body ">
+        <label>¿Esta seguro que desea inciar la actividad?</label>
+      </div>
+      <menu class="button_form" style="padding-left: 20px;">
+        <button id="cancel_iniciar" class="btn btn-default" data-bs-dismiss="modal" type="reset">Cancel</button>
+        <button id="conf_Iniciar" class="btn btn-default" type="submit" data-bs-dismiss="modal">Iniciar actividad</button>
+      </menu>
+      
+    </div>
+  </div>
+</div>
+ <script src="../js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
+ <script src="../js/preventivos/js_modulos.js"> </script>
+<script src="../js/preventivos/js_principal.js"> </script>
+<script src="../js/preventivos/lideres_prev.js"></script>
+
+<!-- <script src="../js/info_inv.js"></script>
+<script src="../js/jquery.js"></script>
+
+<script src="../js/bootstrap_funciones.js"></script>
+<script src="../js/js_final.js"></script> -->
+<script src="../js/covertidor_tabla_excel.js"></script>
+</body>
+
+<div class="container">
+    <footer class="align-items-center py-3 my-4 border-top">
+        <p class="text-center text-muted">
+            Pass Automotive Mexico S.A de C.V @2025
+        </p>
+    </footer>
+</div>
+</html>

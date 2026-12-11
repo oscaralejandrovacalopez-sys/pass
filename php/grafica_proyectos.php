@@ -33,8 +33,8 @@ if($ID_AD["ID_ADMIN"]){
         // echo $nombre_temp;
 
         $query = $connection->prepare("
-        SELECT concat(tb_mes.YEAR,'-',tb_mes.MES) as FECHA, sum(tb_pedido_salida.PRECIO_PEDIDO) as PRECIO_PROYECTO, tb_pedido_salida.PROYECTO FROM  
-        tb_pedido_salida inner JOIN tb_mes ON tb_pedido_salida.ID_MES = tb_mes.ID_MES where CONCAT(tb_mes.YEAR,'-',tb_mes.MES)='$fecha_p' GROUP BY tb_pedido_salida.PROYECTO ORDER by PRECIO_PEDIDO ASC ;
+                SELECT concat(tb_mes.YEAR,'-',tb_mes.MES) as FECHA, sum(tb_pedido_salida.PRECIO_PEDIDO) as PRECIO_PROYECTO, tb_pedido_salida.PROYECTO FROM  
+        tb_pedido_salida inner JOIN tb_mes ON tb_pedido_salida.ID_MES = tb_mes.ID_MES where CONCAT(tb_mes.YEAR,'-',tb_mes.MES)='$fecha_p' GROUP BY tb_pedido_salida.PROYECTO ORDER by PRECIO_PROYECTO DESC;
         "); 
            $query->execute();
            $result_salidas_nombres_proyect = $query->fetch(PDO::FETCH_ASSOC);

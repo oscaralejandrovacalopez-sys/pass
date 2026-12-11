@@ -19,10 +19,25 @@ if($ID_AD["consulta"]){
    $query = $connection->prepare("SELECT ID_VALOR_MEN FROM tb_valor_men INNER JOIN tb_mes on tb_mes.ID_MES=tb_valor_men.ID_MES Where  mes=$mess and year=$yearsss"); 
 $query->execute();
 $respuesta = $query->fetch(PDO::FETCH_ASSOC);
+$dia_semana=date('N', strtotime("$yearsss-$mess-1"));
 if( !$respuesta){
+    $query = $connection->prepare("SELECT ID_MES FROM tb_mes where dia=1 and mes=$mess and year=$yearsss"); //"SELECT ID_MES from tb_mes  WHERE year=$yearss and mes=$mes and dia=$dia);");
+$query->execute();
+$result = $query->fetch(PDO::FETCH_ASSOC);
+if ($result){
+    
+}else{
+    //Si no existe se inserta uno nuevo y se selecciona
+    $query = $connection->prepare("INSERT INTO tb_mes (tb_mes.YEAR,tb_mes.MES,tb_mes.DIA, tb_mes.DIA_SEMANA) VALUES ($yearsss,$mess, 1,$dia_semana)");
+    $query->execute();
+    $query = $connection->prepare("SELECT ID_MES FROM tb_mes where dia=1 and mes=$mess and year=$yearsss"); //"SELECT ID_MES from tb_mes  WHERE year=$yearss and mes=$mes and dia=$dia);");
+$query->execute();
+$result = $query->fetch(PDO::FETCH_ASSOC);
+
+}
     // if(true){
     //Si no hay respuesta se seleccionan los materiales junto su stock y su costo
-    $query = $connection->prepare("SELECT ID_MATERIAL,STOCK_ACTUAL,COSTO_UNITARIO FROM tb_material");
+    $query = $connection->prepare("SELECT ID_MATERIAL,STOCK_ACTUAL,COSTO_UNITARIO FROM tb_material WHERE MATERIAL_ACTIVO=1");
     $query->execute();
     $result_material = $query->fetchAll(PDO::FETCH_ASSOC);
 
@@ -39,6 +54,15 @@ if( !$respuesta){
         $query = $connection->prepare("SELECT SUM(UNIDADES_NUEVAS) AS UNIDADES_NUEVAS,SUM(VALOR_UNITARIO_ENTRADA) AS VALOR_UNITARIO_ENTRADA FROM tb_pedido_entrada INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_entrada.ID_MES WHERE tb_mes.MES=$mess and tb_mes.YEAR=$yearsss AND ID_MATERIAL=$valorid");
     $query->execute();
     $pedidos_entrada = $query->fetch(PDO::FETCH_ASSOC);
+
+    $query = $connection->prepare("SELECT SUM(UNIDADES_NUEVAS) AS UNIDADES_NUEVAS,SUM(VALOR_UNITARIO_ENTRADA) AS VALOR_UNITARIO_ENTRADA FROM tb_pedido_entrada INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_entrada.ID_MES WHERE tb_mes.MES=$mes and tb_mes.YEAR=$yearsss AND ID_MATERIAL=$valorid");
+    $query->execute();
+    $entrada_restar = $query->fetch(PDO::FETCH_ASSOC);
+
+     $query = $connection->prepare("SELECT SUM(CANTIDAD_SOLICITADA) AS CANTIDAD_SOLICITADA,SUM(PRECIO_PEDIDO) AS PRECIO_PEDIDO FROM tb_pedido_salida INNER JOIN tb_mes on tb_mes.ID_MES=tb_pedido_salida.ID_MES WHERE tb_mes.MES=$mes and tb_mes.YEAR=$yearsss AND ID_MATERIAL=$valorid");
+        $query->execute();
+        $sumar_salida = $query->fetch(PDO::FETCH_ASSOC);
+
 //Se agregan los valores al array
         $array_valor["PIEZAS_T_ENTRADA"]=$pedidos_entrada["UNIDADES_NUEVAS"];
         $array_valor["VALOR_T_ENTRADA"]=$pedidos_entrada["VALOR_UNITARIO_ENTRADA"];
@@ -50,6 +74,13 @@ if( !$respuesta){
             $array_valor["PIEZAS_T_SALIDA"]=$pedidos_entrada["CANTIDAD_SOLICITADA"];
             $array_valor["VALOR_T_SALIDA"]=$pedidos_entrada["PRECIO_PEDIDO"];
        
+        $stock_real=$value["STOCK_ACTUAL"]-(($entrada_restar["UNIDADES_NUEVAS"])?$entrada_restar["UNIDADES_NUEVAS"]:0)+(($sumar_salida["CANTIDAD_SOLICITADA"])?$sumar_salida["CANTIDAD_SOLICITADA"]:0);
+        $valor_total_real=$value["STOCK_ACTUAL"]*$value["COSTO_UNITARIO"];
+        $valor_total_real=$valor_total_real-(($entrada_restar["VALOR_UNITARIO_ENTRADA"])? $entrada_restar["VALOR_UNITARIO_ENTRADA"]:0)+(($sumar_salida["PRECIO_PEDIDO"])?$sumar_salida["PRECIO_PEDIDO"]:0);
+        $array_valor["VALOR_TOTAL"]=$valor_total_real;
+        $array_valor["NUMERO_PIEZAS"]=$stock_real;
+        // $array_valor["VALOR_TOTAL"]=$value["STOCK_ACTUAL"]*$value["COSTO_UNITARIO"] ;
+        // $array_valor["NUMERO_PIEZAS"]=$value["STOCK_ACTUAL"];
         $lista[$key]=$array_valor;
     }
     // echo $lista[0]["ID_MATERIAL"];

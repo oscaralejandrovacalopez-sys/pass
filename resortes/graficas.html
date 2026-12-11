@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_graficas.css"></link>
+    <title>SIAM</title>
+    
+    <link rel="icon" href="images/icon.webp">
+    <script src="./js/exceljs_library.js"></script>
+</head>
+
+
+
+<body>
+<div class="contenedor">
+    <div class="encabezado" style="margin: 3px 2px;">
+      <div class="dropdown menu_operaciones">
+        <div class="menu_contenedor dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+          <div class="linea_b"></div>
+          <div class="linea_b"></div>
+          <div class="linea_b"></div>
+        </div>
+        <!-- <img src="images/Menu.png" alt="pass_image" class="imagenMenu btn-secondary dropdown-toggle figure-img img-fluid rounded" draggable="false" data-toggle="dropdown" aria-expanded="false"> -->
+        <ul class="dropdown-menu barra_operaciones" >
+          <li>
+            <a href="./info_materiales.html" class="dropdown-item">
+              <p>
+              Inicio
+            </p>
+          </a>
+          </li>
+          <li>
+            <a href="./Gestor_usuarios.html" class="dropdown-item">
+              <p>
+              Gestor de usuarios
+            </p>
+          </a>
+          </li>
+        <li>
+          <a href="./salidas.html" class="dropdown-item">
+            <p>
+            Salidas
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./ajustes_inv.html" class="dropdown-item">
+            <p>
+            Ajuste de inventario
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./entradas.html" class="dropdown-item">
+            <p>
+            Entradas
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./graficas.html" class="dropdown-item">
+            <p>
+            Reportes
+          </p>
+        </a>
+        </li>
+        <li>
+            <a href="./descarga_info.html" class="dropdown-item">
+                <p>
+                 Informacion salidas
+              </p>
+            </a>
+            </li>
+        <li>
+          <a href="./historial_ajust.html" class="dropdown-item">
+            <p style="z-index: 2;">
+            Historial ajustes
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./visualizacion_reportes.html" class="dropdown-item">
+            <p style="z-index: 2;">
+              Mantenimientos
+          </p>
+        </a>
+        </li>
+        <li id="salir_s">
+          <a  onclick="salir_ventana()" class="salir dropdown-item">
+            <p>
+            Salir
+          </p>
+        </a>
+        </li>
+    </ul>
+  </div>
+  <figure class="figure">
+    <img src="images/Logo pass.png" class="figure-img img-fluid rounded imagenPrincipal" alt="pass_image">
+  </figure>
+
+          <h1 class="display-6 pestaña">Graficas de los reportes</h1>
+        <div class="ayuda"> 
+          <button type="button" class="btn btn-outline-info ayuda_button" data-toggle="modal" data-target="#ayuda_dialog">?</button>
+        </div>
+    </div>
+    <div class="mb-2 mr-2">
+      <a href="../info_materiales.html" style="    width: 12vw;
+          height: 20px;" class="badge badge-success">Refacciones</a>
+        </div>
+    <div class="form">
+      <div class="menu_lateral">
+        <div class="boton_totales">
+          <button class="totales btn ">
+            Totales
+          </button>
+        </div>
+        <div class="input_busqueda">
+          <input type="text"id="adir_input"   autocomplete="off" class="input_actualizar form-control" placeholder="Escriba el modelo o el producto"  >
+        </div>
+        <div class="lista">
+          <ul id="resultados" class="resultados_busqueda"></ul>
+        </div>
+      
+      </div>
+      <div class="formulario_ajus">
+        <div class="Titulos">
+         
+        <div class="nombre_titulo" id="nombre_titulo_id">
+          <h3> 
+            Reportes de fecha ----- a la fecha------
+          </h3>
+        </div>
+        <div id="espacio_fechas">
+          <label for="fecha_in" class="form-label">Fecha inicial</label>
+         <input type="date" id="fecha_in"name="fecha_inicio" value="2025-01-23">
+              
+      </div>
+        <div class="Boton_guardar_reportes">
+
+          <button class="Guardar btn btn-secondary" data-toggle="modal" data-target="#spinner">
+            Guardar reporte
+          </button>
+          <div class="Btn_descargar">
+                    <button class="btn btn-success">
+                        <img src="./images/icon_download.png">
+                        Descargar Excel
+                    </button>
+                </div>
+        </div>
+       
+        </div>
+
+        <div class="valores_globales" id="valores_g">
+          <div class="tabla_info" id="tablas_p">
+              
+        <table>
+       
+          <thead>
+            <tr class="titulos_tabla" style="width: 200px">
+              <th scope="col" style="
+              left: 0;
+              z-index: 0;
+              flex-shrink: 0;
+              position: -webkit-sticky;
+              position: sticky;">Fecha</th>
+               <th scope="col">Descripcion</th>
+               <th scope="col">Marca</th>
+               <th scope="col">Cliente</th>
+              <th scope="col">N-Entrada</th>
+              <th scope="col">N-Salida</th>
+              <th scope="col">Stock-T</th>
+               <!-- <th scope="col">Valor Entrada</th>
+              <th scope="col">Valor Salidas</th>
+              <th scope="col">Valor Total</th> -->
+            </tr>
+          </thead>
+          <tbody class="tabla_cuerpo">
+          </tbody>
+          <tfoot>
+          </tfoot>
+        </table>
+          </div>
+          <div class="grafica" id="grafica_id">
+            <canvas id="grafica_entradas" width="800px" height="450px" style="max-width: 100%; max-height: 500px;"></canvas>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+      
+
+  <div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1">
+    <div class="dialogo_añadir modal-dialog">
+      <div class="modal-content">     
+         <div class=".user_salida_ayuda modal-body ">
+          <label>¿Esta seguro que desea continuar?</label>
+        </div>
+        <menu class="button_form" style="padding-left: 20px;">
+          <button id="cancel_anadir" data-dismiss="modal" type="reset">Cancel</button>
+          <button id="conf_Prod" type="submit" data-dismiss="modal">Generar ajuste</button>
+        </menu>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1" aria-hidden="true">
+    <div class="dialogo_ayuda modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header p-3 mb-2 text-white">
+          <h3 class="modal-title fs-5">Informacion adicional</h3>
+        </div>
+     <div class="user_salida_ayuda modal-body">
+        <p>
+          En este apartado se mostrarán los inventarios totales según un periodo de 1
+          año a partir de donde se seleccione, tanto total, como de cada ítem del inventario.
+        </p>
+        <p>
+          El botón verde de totales mostrara y graficara, las entradas, las salidas y el stock,
+          que se haya guardado según la fecha puesta en el calendario.
+        </p>
+        <p>
+          En el campo de búsqueda se escribe el nombre de la pieza y se mostraran las opciones para
+          cargar la información de la refacción seleccionada; una vez elegida la pieza, se tiene que
+          seleccionar una fecha para cargar la gráfica.
+        </p>
+        <p>
+          En caso de no haber registros, se mandará la alerta de que no existen registros.
+        </p>
+        <p>
+          Al dar clic en el botón de guardar reporte se guardarán todas las entradas y salidas realizadas
+          del mes anterior al actual y no permitirá realizar registros posteriores de ese mismo mes.
+        </p>
+      </div>
+    </div>
+    </div>
+
+   
+
+</div>
+<div class="modal fade" id="spinner" role="dialog" tabindex="-1" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog">
+    <!-- <div class="modal-content"> -->
+      <div class='spinner_d' id="spinner_d">
+<!-- </div> -->
+</div>
+</div>
+<!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
+<script src="js/covertidor_tabla_excel.js"></script>
+<script src="./js/chart.js"></script>
+<script src="./js/graficas.js"></script>
+<script src="./js/jquery.js"></script>
+<script src="./js/bootstrap.bundle.min.js"></script>
+<script src="./js/bootstrap_funciones.js"></script>
+</body>
+</html>

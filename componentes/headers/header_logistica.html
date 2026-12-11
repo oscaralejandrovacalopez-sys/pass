@@ -1,0 +1,62 @@
+<div class="encabezado" style="
+      display: flex;
+      flex-direction: row;
+      background-color: #fff;
+      font-size: 14px;
+      color:#202020;
+
+" >
+
+    <nav class="menu_operaciones navbar" style="
+    width: 100%;
+    display: flex;
+    margin-left: 2%;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 15px;
+    /* background-color: var(--main-color); */
+    padding: 0px !important;
+    position: relative;">       
+<div class="titulo_app" onclick="Menu_principal()" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                        data-bs-custom-class="custom-tooltip"
+                        data-bs-title="Menu principal">
+                <h1 class="display-8 pestaña" style="
+                    display: flex;
+                    flex-grow: 1;
+                    align-items: center;
+                    justify-content: center;
+                    margin: 0;
+                    padding-right: 10%;
+                ">SCAL
+                <!-- Sistema de control de almacenes de logistica -->
+                <div class="" style="display: flex;
+    align-items: center;
+    text-align: center;
+    margin-left: 20px;
+    background-color: var(--logistica-color);
+    border-radius: 20px;
+    "><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-box-seam" viewBox="0 0 16 16">
+                <path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2zm3.564 1.426L5.596 5 8 5.961 14.154 3.5zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464z"/>
+                </svg>
+                </div>
+                </h1>
+</div>
+                <ul class="navbar-nav px-3" id="Salir_sistema" style="
+                 border-radius: 15px;
+                line-height: 60px;
+                ">
+                    <li class="nav-item text-nowrap">
+                        <a class="nav-link link_salida" onclick="salir_ventana()" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                        data-bs-custom-class="custom-tooltip"
+                                        data-bs-title="Cerrar sesion" style="
+                                        height: 100%;
+                                        ">
+                            <img src="../images/pass-logo.png" alt="Logo" class="imagenPrincipal">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+          
+</div>
+<hr class="linea_separacion">

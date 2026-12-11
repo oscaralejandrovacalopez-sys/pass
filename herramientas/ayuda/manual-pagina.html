@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mapa de pantallas, campos, estados y acciones del módulo.">
+    <title>Manual de la página · Ayuda SIAM Herramientas</title>
+    <link rel="icon" href="../img/herramientas.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/tailwind.css">
+</head>
+<body class="herr-body">
+<header class="herr-header">
+    <div class="herr-topbar">
+        <div class="herr-topbar-inner">
+            <div class="herr-brand">
+                <a class="herr-brand-siam" href="../../menu_principal.html" title="Volver al menú principal de SIAM">
+                    <span class="herr-brand-title">SIAM</span>
+                    <span class="herr-brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/></svg>
+                    </span>
+                </a>
+                <span class="herr-brand-divider"></span>
+                <span class="herr-brand-module">Herramientas</span>
+            </div>
+            <span class="herr-pass">
+                <img src="../../images/pass-logo.png" alt="Pass Automotive" class="herr-pass-logo"
+                     onerror="this.closest('.herr-pass').classList.add('herr-pass--texto'); this.remove();">
+                <span class="herr-pass-texto">PASS</span>
+            </span>
+        </div>
+    </div>
+    <div class="herr-subbar">
+        <div class="herr-subbar-inner">
+            <nav class="herr-nav" aria-label="Ayuda de SIAM Herramientas">
+                <a class="herr-nav-link is-active" href="index.html">Ayuda</a>
+                <a class="herr-nav-link" href="../index.html">Volver al panel</a>
+            </nav>
+            <div class="herr-user">
+                <a class="herr-btn herr-btn--ghost herr-btn--sm" href="../index.html">Ir a Herramientas</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="herr-main">
+    <div class="herr-page-head">
+        <div>
+            <h1>Ayuda</h1>
+            <p>Manuales, guías y video del módulo SIAM Herramientas.</p>
+        </div>
+    </div>
+
+    <div class="herr-wiki-layout">
+        <aside class="herr-wiki-nav" aria-label="Documentos de ayuda">
+            <h2>Documentos</h2>
+                <a class="herr-wiki-link" href="index.html">Inicio</a>
+                <a class="herr-wiki-link" href="manual-usuario.html">Guía del usuario</a>
+                <a class="herr-wiki-link is-active" href="manual-pagina.html">Manual de la página</a>
+                <a class="herr-wiki-link" href="manual-tecnico.html">Manual técnico</a>
+                <a class="herr-wiki-link" href="video.html">Video tutorial</a>
+        </aside>
+        <article class="herr-wiki-doc">
+            <div class="herr-prosa">
+<h1 id="manual-de-la-página-siam-herramientas">Manual de la página · SIAM Herramientas</h1>
+<p><strong>Versión:</strong> 1.0 <strong>Fecha:</strong> noviembre de 2026 <strong>Módulo:</strong> SIAM Herramientas <strong>Audiencia:</strong> responsables del proyecto, soporte, administradores de SIAM y personal de sistemas.</p>
+<blockquote>Este documento describe <strong>qué contiene la página y cómo está organizada</strong>.   Para realizar tareas paso a paso consulta el <a href="./manual-usuario.html">Manual de usuario final</a>.   Para instalación, base de datos y API consulta el <a href="./manual-tecnico.html">Manual técnico</a>.</blockquote>
+<hr>
+<h2 id="1-qué-es-siam-herramientas">1. Qué es SIAM Herramientas</h2>
+<p>SIAM Herramientas es el módulo de pañol que se abre desde el menú principal de SIAM. Su propósito es responder tres preguntas:</p>
+<ol><li><strong>¿Qué herramientas existen?</strong></li><li><strong>¿En qué estado está cada una?</strong></li><li><strong>¿Quién la tiene y desde cuándo?</strong></li></ol>
+<p>El módulo no duplica usuarios ni sesiones: reutiliza el inicio de sesión de SIAM, la tabla <code>tb_admin</code> y el catálogo de personal <code>tb_usuario</code>.</p>
+<p><img src="./img/01-panel-estado.png" alt="Panel principal" loading="lazy"></p>
+<hr>
+<h2 id="2-cómo-se-entra">2. Cómo se entra</h2>
+<p>El acceso se agrega manualmente como un botón o tarjeta dentro del menú de SIAM:</p>
+<pre><code class="language-text">Menú principal de SIAM → Herramientas</code></pre>
+<p>La dirección directa del módulo es:</p>
+<pre><code class="language-text">https://&lt;servidor&gt;/SIAM/herramientas/index.html</code></pre>
+<p>Si el usuario no tiene sesión activa, el módulo muestra una pantalla de aviso con el botón <strong>Ir al inicio de sesión</strong>. No existe un login propio.</p>
+<hr>
+<h2 id="3-encabezado-de-dos-niveles">3. Encabezado de dos niveles</h2>
+<p>El encabezado conserva la identidad visual de SIAM y se divide en dos franjas fijas.</p>
+<h3 id="31-franja-de-identidad">3.1 Franja de identidad</h3>
+<table><thead><tr><th>Zona</th><th>Elemento</th><th>Función</th></tr></thead><tbody><tr><td>Izquierda</td><td><strong>SIAM</strong> + icono de llave + <strong>Herramientas</strong></td><td>Identifica el módulo. El bloque SIAM regresa al menú principal.</td></tr><tr><td>Derecha</td><td><strong>Logo de Pass Automotive</strong></td><td>Solo identidad visual; no es un botón.</td></tr></tbody></table>
+<p>La franja cierra con una línea azul gruesa, igual que el encabezado original de SIAM.</p>
+<h3 id="32-franja-de-navegación">3.2 Franja de navegación</h3>
+<table><thead><tr><th>Zona</th><th>Elemento</th><th>Función</th></tr></thead><tbody><tr><td>Izquierda</td><td><strong>Estado / Historial / Administración</strong></td><td>Navegación interna. Administración solo aparece con privilegio 1.</td></tr><tr><td>Derecha</td><td>Nombre del usuario y almacén</td><td>Confirma la sesión activa.</td></tr><tr><td>Derecha</td><td>Icono de salida</td><td>Cierra la sesión de SIAM.</td></tr></tbody></table>
+<p><img src="./img/02-barra-superior.png" alt="Barra superior" loading="lazy"></p>
+<h3 id="comportamiento-responsive">Comportamiento responsive</h3>
+<ul><li>En escritorio se ven las dos franjas completas.</li><li>En móvil se reduce el tamaño del logotipo y de la tipografía; el nombre del usuario se oculta y queda visible el icono de salida.</li><li>El logo tiene un texto de respaldo (<code>PASS</code>) si la imagen no se encuentra en <code>../images/pass-logo.png</code>.</li></ul>
+<hr>
+<h2 id="4-pantalla-estado">4. Pantalla Estado</h2>
+<p>Es la pantalla principal. Archivo: <code>index.html</code>.</p>
+<h3 id="41-indicadores-kpis">4.1 Indicadores (KPIs)</h3>
+<table><thead><tr><th>Indicador</th><th>Qué cuenta</th></tr></thead><tbody><tr><td><strong>Herramientas activas</strong></td><td>Total de herramientas que no están dadas de baja: disponibles + prestadas + en mantenimiento.</td></tr><tr><td><strong>Disponibles</strong></td><td>Herramientas listas para prestar.</td></tr><tr><td><strong>En uso</strong></td><td>Herramientas con estado <code>PRESTADA</code>.</td></tr><tr><td><strong>En mantenimiento</strong></td><td>Herramientas fuera de servicio temporalmente.</td></tr><tr><td><strong>Préstamos vencidos</strong></td><td>Herramientas prestadas cuya fecha límite ya pasó.</td></tr></tbody></table>
+<p>Los números se animan al cargar y se actualizan con el botón <strong>Actualizar</strong>.</p>
+<p>Cada KPI es además un <strong>botón de filtro</strong> (<code>button.herr-kpi[data-filtro]</code>):</p>
+<table><thead><tr><th>KPI</th><th>Filtro que aplica</th></tr></thead><tbody><tr><td>Herramientas activas</td><td>Quita el filtro de estado (<code>data-filtro=""</code>).</td></tr><tr><td>Disponibles</td><td><code>estado=DISPONIBLE</code>.</td></tr><tr><td>En uso</td><td><code>estado=PRESTADA</code>.</td></tr><tr><td>En mantenimiento</td><td><code>estado=MANTENIMIENTO</code>.</td></tr><tr><td>Préstamos vencidos</td><td><code>estado=VENCIDAS</code> (envía <code>vencidos=1</code>).</td></tr></tbody></table>
+<p>Al hacer clic se sincroniza el selector <strong>Estado</strong>, se recarga la lista y el KPI queda marcado con <code>.is-activo</code> y <code>aria-pressed="true"</code>: fondo del color del KPI, borde y una barra lateral más gruesa. Un <strong>segundo clic</strong> sobre el mismo KPI quita el filtro y devuelve la vista completa. El estado se mantiene también cuando el usuario cambia el selector o usa <strong>Limpiar</strong>.</p>
+<h3 id="42-filtros">4.2 Filtros</h3>
+<table><thead><tr><th>Control</th><th>Función</th></tr></thead><tbody><tr><td>Buscador</td><td>Busca por código, nombre, serie, marca, modelo, ubicación, usuario, nómina o categoría.</td></tr><tr><td>Categoría</td><td>Filtra por categoría del catálogo.</td></tr><tr><td>Estado</td><td>Todos, Disponibles, Prestadas, En mantenimiento, <strong>Solo vencidas</strong> o Dadas de baja.</td></tr><tr><td>Limpiar</td><td>Restablece los filtros.</td></tr><tr><td>Contador</td><td>Muestra cuántas herramientas coinciden.</td></tr><tr><td><strong>?</strong></td><td>Explica qué revisa el buscador y cómo funcionan los filtros.</td></tr></tbody></table>
+<h3 id="43-tarjeta-de-herramienta">4.3 Tarjeta de herramienta</h3>
+<p>Cada tarjeta muestra:</p>
+<ul><li>Código de inventario.</li><li>Estado con color.</li><li>Nombre.</li><li>Categoría, marca y modelo.</li><li>Si está prestada: nombre del usuario, nómina y departamento.</li><li>Fechas de préstamo y límite.</li><li><strong>Días restantes</strong> calculados: <code>Vence en 2 días</code>, <code>Vence hoy</code> o <code>Vencido hace 3 días</code>.</li><li>Acciones permitidas según el estado y el privilegio.</li></ul>
+<h3 id="44-estados-y-colores">4.4 Estados y colores</h3>
+<table><thead><tr><th>Estado visual</th><th>Significado</th><th>Color</th></tr></thead><tbody><tr><td><strong>Disponible</strong></td><td>Lista para prestar.</td><td>Verde</td></tr><tr><td><strong>Prestada</strong></td><td>En poder de un usuario.</td><td>Azul</td></tr><tr><td><strong>Vencida</strong></td><td>Prestada y con fecha límite pasada. Es un estado calculado, no se guarda en la base.</td><td>Rojo</td></tr><tr><td><strong>Mantenimiento</strong></td><td>Fuera de servicio temporal.</td><td>Ámbar</td></tr><tr><td><strong>Baja</strong></td><td>Retirada del inventario activo.</td><td>Gris</td></tr></tbody></table>
+<h3 id="45-acciones-de-la-tarjeta">4.5 Acciones de la tarjeta</h3>
+<table><thead><tr><th>Estado</th><th>Acciones</th></tr></thead><tbody><tr><td>Disponible</td><td><strong>Prestar</strong>, <strong>Enviar a mantenimiento</strong>, <strong>Ver ficha</strong> y <strong>Editar</strong> (solo administrador).</td></tr><tr><td>Prestada</td><td><strong>Devolver</strong>, <strong>Renovar</strong>, <strong>Ver ficha</strong> y <strong>Editar</strong> (solo administrador).</td></tr><tr><td>Mantenimiento</td><td><strong>Reactivar</strong>, <strong>Ver ficha</strong> y <strong>Editar</strong> (solo administrador).</td></tr><tr><td>Baja</td><td><strong>Reactivar</strong> (solo administrador), <strong>Ver ficha</strong> y <strong>Editar</strong> (solo administrador).</td></tr></tbody></table>
+<h3 id="46-panel-de-préstamos-activos">4.6 Panel de préstamos activos</h3>
+<p>A la derecha se muestra la lista de herramientas prestadas:</p>
+<ul><li>Ordenada por fecha límite, primero las más urgentes.</li><li>Los préstamos vencidos aparecen en rojo.</li><li>Al hacer clic en un préstamo se abre la ficha de la herramienta.</li><li>El contador superior indica cuántos préstamos hay activos.</li></ul>
+<hr>
+<h2 id="4-a-reglas-de-la-versión-11">4-A. Reglas de la versión 1.1</h2>
+<ul><li><strong>Baja con caducidad visual</strong>: la herramienta dada de baja se muestra 30 días en las listas y luego se oculta. El historial permanece.</li><li><strong>Nota obligatoria</strong> en préstamo, devolución, renovación, mantenimiento, reactivación y baja (mínimo 5 caracteres).</li><li><strong>Estado físico (semáforo)</strong>: <code>VERDE</code> buen estado, <code>AMARILLO</code> requiere atención, <code>ROJO</code> requiere reparación. Se captura en cada movimiento y se guarda en el historial.</li><li><strong>Periodicidad de mantenimiento</strong>: <strong>obligatoria</strong>, en semanas; se envía al calendario de reportes.</li><li><strong>Calendario de mantenimiento</strong>: al dar de alta o cambiar la periodicidad, el</li></ul>
+<p>módulo programa las semanas del año en <code>visualizacion_reportes.html</code> (pestaña HERRAMIENTAS). Al dar de baja se cortan las semanas que faltaban y la herramienta deja de aparecer en el calendario.</p>
+<ul><li><strong>Próximo mantenimiento</strong>: el campo antes llamado “próxima calibración”.</li><li><strong>Ubicaciones</strong>: catálogo <code>tb_herr_ubicacion</code> con NAVE 1, NAVE 2.1 y NAVE 2.2; el formulario usa una lista.</li><li><strong>Etiquetas QR</strong>: <code>etiquetas.html</code>, con impresión, filtro por almacén y código</li></ul>
+<p>único <code>CODIGO_QR</code>. La etiqueta imprime el almacén y el estante como texto; el QR y el código de barras llevan solo el identificador.</p>
+<ul><li><strong>Duración de mantenimiento</strong> visible en el historial.</li></ul>
+<hr>
+<h2 id="5-modales-de-operación">5. Modales de operación</h2>
+<h3 id="51-registrar-préstamo">5.1 Registrar préstamo</h3>
+<p>Se abre desde <strong>Registrar préstamo</strong> o desde el botón <strong>Prestar</strong> de una tarjeta.</p>
+<table><thead><tr><th>Campo</th><th>Obligatorio</th><th>Regla</th></tr></thead><tbody><tr><td>Herramienta</td><td>Sí</td><td>Solo aparecen herramientas disponibles.</td></tr><tr><td>Usuario que la recibe</td><td>Sí</td><td>Se busca por nombre o nómina; solo personal activo de SIAM.</td></tr><tr><td>Días de préstamo</td><td>No</td><td>Valor por defecto: 1. Rango: 1 a 60 días.</td></tr><tr><td>Fecha límite</td><td>No</td><td>Si se captura, tiene prioridad sobre los días. No puede ser anterior a hoy ni superar 60 días.</td></tr><tr><td>Observaciones</td><td>No</td><td>Máximo 255 caracteres.</td></tr></tbody></table>
+<p>Al guardar, la herramienta pasa a <code>PRESTADA</code>, se registra el movimiento <code>PRESTAMO</code> y se actualiza el panel de préstamos activos.</p>
+<p><img src="./img/03-registrar-prestamo.png" alt="Registrar préstamo" loading="lazy"></p>
+<h3 id="52-devolver">5.2 Devolver</h3>
+<p>Se abre desde el botón <strong>Devolver</strong> de una tarjeta prestada.</p>
+<ul><li>Muestra al usuario que tenía la herramienta.</li><li>Permite indicar si <strong>requiere mantenimiento</strong>.</li><li>Si no requiere mantenimiento, la herramienta queda <code>DISPONIBLE</code>.</li><li>Si requiere mantenimiento, queda <code>MANTENIMIENTO</code>.</li><li>Registra el movimiento <code>DEVOLUCION</code>.</li></ul>
+<h3 id="53-renovar-préstamo">5.3 Renovar préstamo</h3>
+<p>Se abre desde el icono de calendario de una tarjeta prestada o desde <strong>Renovar</strong> en la ficha.</p>
+<table><thead><tr><th>Campo</th><th>Obligatorio</th><th>Regla</th></tr></thead><tbody><tr><td>Días de prórroga</td><td>No</td><td>Valor por defecto: 3. Rango: 1 a 60 días.</td></tr><tr><td>Nueva fecha límite</td><td>No</td><td>Si se captura, tiene prioridad sobre los días y debe ser posterior al límite actual.</td></tr><tr><td>Motivo</td><td>No</td><td>Máximo 255 caracteres.</td></tr></tbody></table>
+<ul><li>Solo aplica a herramientas en estado <code>PRESTADA</code>.</li><li>Actualiza <code>FECHA_LIMITE</code> sin devolver la herramienta.</li><li>Registra un movimiento <code>PRESTAMO</code> con la leyenda <code>Renovación: nueva fecha límite …</code>.</li></ul>
+<p><img src="./img/09-renovar-prestamo.png" alt="Renovar préstamo" loading="lazy"></p>
+<h3 id="54-enviar-a-mantenimiento">5.4 Enviar a mantenimiento</h3>
+<p>Se abre desde el botón de llave de una tarjeta disponible.</p>
+<ul><li>Solo aplica a herramientas disponibles.</li><li>Pasa la herramienta a <code>MANTENIMIENTO</code>.</li><li>Registra el movimiento <code>MANTENIMIENTO</code>.</li></ul>
+<h3 id="55-reactivar-mantenimiento">5.5 Reactivar mantenimiento</h3>
+<p>Se abre desde el botón <strong>Reactivar</strong> de una tarjeta en mantenimiento.</p>
+<ul><li>Pasa la herramienta a <code>DISPONIBLE</code>.</li><li>Registra el movimiento <code>REACTIVACION</code>.</li></ul>
+<h3 id="55-a-préstamo-múltiple">5.5-A Préstamo múltiple</h3>
+<p>Se abre con el botón <strong>Préstamo múltiple</strong> de la cabecera (acción <code>prestar_multiple</code>).</p>
+<table><thead><tr><th>Campo</th><th>Obligatorio</th><th>Regla</th></tr></thead><tbody><tr><td>Usuario</td><td>Sí</td><td>Se busca por nombre o nómina; debe estar activo.</td></tr><tr><td>Herramientas</td><td>Sí</td><td>Casillas de las herramientas <code>DISPONIBLE</code>; máximo 50 por lote.</td></tr><tr><td>Días / Fecha límite</td><td>No</td><td>Igual que el préstamo individual; se aplican a todo el lote.</td></tr><tr><td>Estado físico</td><td>No</td><td>Semáforo inicial del lote (por defecto <code>VERDE</code>).</td></tr><tr><td>Nota</td><td>Sí</td><td>Mínimo 5 caracteres; se copia en el movimiento de cada herramienta.</td></tr></tbody></table>
+<ul><li>Todo el lote se procesa en <strong>una transacción</strong>: si una herramienta deja de</li></ul>
+<p>estar disponible, no se presta ninguna y se devuelve <code>409</code> con el código que falló.</p>
+<ul><li>Genera un movimiento <code>PRESTAMO</code> por herramienta, con la misma fecha límite y</li></ul>
+<p>la misma nota.</p>
+<p><img src="./img/13-prestamo-multiple.png" alt="Préstamo múltiple" loading="lazy"></p>
+<h3 id="56-ficha-de-la-herramienta">5.6 Ficha de la herramienta</h3>
+<p>Se abre con el icono del ojo. Contiene:</p>
+<ul><li>Estado actual y ubicación.</li><li>Quién la tiene, nómina, puesto y departamento.</li><li>Fechas de préstamo y límite.</li><li>Datos generales: categoría, marca, modelo, serie, ubicación, calibración, alta y última actualización.</li><li>Descripción y notas.</li><li>Últimos 20 movimientos.</li><li>Acciones: devolver, renovar, editar, ver historial completo.</li></ul>
+<p><img src="./img/04-ficha-herramienta.png" alt="Ficha de la herramienta" loading="lazy"></p>
+<hr>
+<h2 id="5-a-ayuda-contextual-y-centro-de-ayuda">5-A. Ayuda contextual y centro de ayuda</h2>
+<h3 id="ayuda-en-campos">Ayuda en campos</h3>
+<p>Cada campo importante muestra un botón <strong>?</strong> junto a la etiqueta. Al hacer clic aparece un globo con el nombre del campo y una explicación de cómo llenarlo.</p>
+<ul><li>Cubre indicadores, filtros, formulario de préstamo, devolución, renovación, mantenimiento y catálogos de administración.</li><li>Se cierra con <strong>Escape</strong>, con un clic fuera del globo, al mover la página o al abrir un modal.</li></ul>
+<h3 id="centro-de-ayuda">Centro de ayuda</h3>
+<p>El botón <strong>Ayuda</strong> de la barra de acciones abre <code>ayuda/index.html</code>, un centro de ayuda dentro del módulo con:</p>
+<table><thead><tr><th>Documento</th><th>Contenido</th></tr></thead><tbody><tr><td>Inicio</td><td>Acciones rápidas y enlaces a cada documento.</td></tr><tr><td>Guía del usuario</td><td>Paso a paso con capturas.</td></tr><tr><td>Manual de la página</td><td>Esta misma referencia de pantallas y campos.</td></tr><tr><td>Manual técnico</td><td>Instalación, base de datos, API y seguridad.</td></tr><tr><td>Video tutorial</td><td>Reproductor del video de 40 segundos y su contenido.</td></tr></tbody></table>
+<p><img src="./img/10-centro-ayuda.png" alt="Centro de ayuda" loading="lazy"></p>
+<hr>
+<h2 id="6-pantalla-historial">6. Pantalla Historial</h2>
+<p>Archivo: <code>historial.html</code>.</p>
+<p>Muestra todos los movimientos del pañol:</p>
+<table><thead><tr><th>Columna</th><th>Contenido</th></tr></thead><tbody><tr><td>Fecha</td><td>Fecha y hora del movimiento.</td></tr><tr><td>Herramienta</td><td>Código y nombre.</td></tr><tr><td>Movimiento</td><td>Alta, préstamo, devolución, mantenimiento, reactivación, baja o edición.</td></tr><tr><td>Usuario</td><td>Persona relacionada con el movimiento.</td></tr><tr><td>Límite</td><td>Fecha límite del préstamo, si aplica.</td></tr><tr><td>Observaciones</td><td>Nota capturada por el usuario.</td></tr><tr><td>Registrado por</td><td>Usuario administrador que ejecutó la acción.</td></tr></tbody></table>
+<h3 id="filtros">Filtros</h3>
+<ul><li><strong>Desde / Hasta:</strong> por defecto los últimos 30 días.</li><li><strong>Movimiento:</strong> todos o un tipo específico.</li><li><strong>Buscar:</strong> código, herramienta, usuario, nómina, observaciones o administrador.</li><li><strong>Limpiar:</strong> restablece los filtros.</li><li><strong>Exportar CSV:</strong> descarga hasta 5000 movimientos con los filtros actuales.</li></ul>
+<p>La tabla se pagina y permite elegir 25, 50 o 100 filas por página.</p>
+<p><img src="./img/05-historial.png" alt="Historial de movimientos" loading="lazy"></p>
+<hr>
+<h2 id="6-a-pantalla-reportes">6-A. Pantalla Reportes</h2>
+<p>Archivo: <code>reportes.html</code> + <code>js/reportes.js</code>. Consume la acción <code>reportes</code> de la API.</p>
+<h3 id="periodo">Periodo</h3>
+<p><code>#rep-dias</code> admite 30, 90, 180 o 365 días. La API rechaza cualquier otro valor y usa 90 por defecto. El préstamo cuenta como <em>retraso</em> si la devolución ocurrió después de <code>FECHA_LIMITE</code>, o si sigue abierto y la fecha límite ya pasó.</p>
+<h3 id="indicadores">Indicadores</h3>
+<table><thead><tr><th>KPI</th><th>Cálculo</th></tr></thead><tbody><tr><td>Préstamos</td><td>Movimientos <code>PRESTAMO</code> del periodo, excluyendo las renovaciones (<code>OBSERVACIONES LIKE 'Renovacion:%'</code>).</td></tr><tr><td>Siguen activos</td><td>Préstamos sin movimiento de cierre (<code>DEVOLUCION</code>, <code>MANTENIMIENTO</code> o <code>BAJA</code>) posterior.</td></tr><tr><td>Retrasos</td><td>Préstamos cerrados tarde o abiertos con la fecha límite vencida.</td></tr><tr><td>Días promedio</td><td>Promedio de días transcurridos entre el préstamo y su cierre (o hoy si sigue abierto).</td></tr></tbody></table>
+<p>La leyenda de la derecha muestra el <strong>cumplimiento</strong>: porcentaje de préstamos devueltos a tiempo.</p>
+<h3 id="tablas">Tablas</h3>
+<table><thead><tr><th>Pestaña</th><th>Agrupación</th></tr></thead><tbody><tr><td>Por usuario</td><td>Nombre, nómina y departamento.</td></tr><tr><td>Por departamento</td><td><code>tb_usuario.DEPARTAMENTO</code>.</td></tr><tr><td>Por herramienta</td><td>Código y nombre de la herramienta.</td></tr></tbody></table>
+<p>Cada fila muestra préstamos, activos, devueltos, retrasos y días promedio. Ordenadas de mayor a menor número de préstamos.</p>
+<p><img src="./img/12-reportes-uso.png" alt="Reportes de uso" loading="lazy"></p>
+<hr>
+<h2 id="7-pantalla-administración">7. Pantalla Administración</h2>
+<p>Archivo: <code>administracion.html</code>. Solo visible para usuarios con <code>NIVEL_PRIVILEGIO = 1</code>.</p>
+<h3 id="71-pestaña-herramientas">7.1 Pestaña Herramientas</h3>
+<ul><li>Lista todas las herramientas, incluidas las dadas de baja.</li><li>Busca por código, nombre o serie.</li><li>Permite <strong>crear</strong>, <strong>editar</strong>, <strong>dar de baja</strong>, <strong>reactivar</strong> y <strong>ver ficha</strong>.</li><li>Crear una herramienta genera automáticamente el movimiento <code>ALTA</code>.</li></ul>
+<p>Campos del formulario:</p>
+<table><thead><tr><th>Campo</th><th>Obligatorio</th></tr></thead><tbody><tr><td>Código</td><td>Sí. Letras, números, espacio, punto, guion y guion bajo. Se guarda en mayúsculas y con espacios simples. Se sugiere solo (<code>XXX-0000</code>) mientras se captura el nombre o la categoría, y el botón <strong>Sugerir</strong> lo recalcula.</td></tr><tr><td>Nombre</td><td>Sí.</td></tr><tr><td>Categoría</td><td>No. Solo categorías activas.</td></tr><tr><td>Ubicación de almacén</td><td>No. Combo con el catálogo <code>tb_herr_ubicacion</code> (NAVE 1, NAVE 2.1…).</td></tr><tr><td>Ubicación de estante</td><td>No. Campo con sugerencias del catálogo <code>tb_ubicacion</code> de SIAM, formato <code>ESTANTE A-5 · NIVEL 2</code>.</td></tr><tr><td><strong>Periodicidad (semanas)</strong></td><td><strong>Sí.</strong> Cada cuántas semanas se le da mantenimiento (1 a 520). Se envía al calendario de reportes.</td></tr><tr><td>Marca / Modelo</td><td>No.</td></tr><tr><td>Número de serie</td><td>No.</td></tr><tr><td>Próximo mantenimiento</td><td>No.</td></tr><tr><td>Descripción</td><td>No.</td></tr><tr><td>Notas</td><td>No.</td></tr></tbody></table>
+<p>Debajo de código y nombre está <strong>Identificación visual</strong>: se dibuja el <strong>QR</strong> (<code>QRious</code>) y el <strong>código de barras Code128</strong> (<code>JsBarcode</code>) del código tecleado. El QR definitivo lo genera el servidor al guardar y se imprime en <code>etiquetas.html</code>.</p>
+<p><img src="./img/15-alta-dos-ubicaciones.png" alt="Alta con almacén y estante" loading="lazy"></p>
+<p><img src="./img/06-administracion-herramientas.png" alt="Administración de herramientas" loading="lazy"></p>
+<h3 id="72-pestaña-categorías">7.2 Pestaña Categorías</h3>
+<ul><li>Alta, edición, baja y reactivación de categorías.</li><li>No se puede desactivar una categoría que tenga herramientas activas.</li><li>Las categorías iniciales son: Herramienta manual, Torque, Medición, Eléctrica, Neumática y Corte.</li></ul>
+<h3 id="73-pestaña-personal">7.3 Pestaña Personal</h3>
+<ul><li>Es <strong>solo lectura</strong>.</li><li>Muestra nómina, nombre, puesto, departamento, préstamos activos y estado.</li><li>El botón <strong>Gestionar en SIAM</strong> abre el gestor de usuarios original.</li><li>Al hacer clic en el número de préstamos se filtran las herramientas de esa persona en la pantalla Estado.</li></ul>
+<p><img src="./img/07-administracion-personal.png" alt="Personal de SIAM" loading="lazy"></p>
+<hr>
+<h2 id="7-a-vista-general-tablero-público">7-A. Vista general (tablero público)</h2>
+<p>Archivo: <code>tablero.html</code>. <strong>No requiere sesión de SIAM.</strong></p>
+<p>Es una pantalla de solo lectura pensada para un monitor en el pañol o para consultarla desde el celular:</p>
+<table><thead><tr><th>Elemento</th><th>Contenido</th></tr></thead><tbody><tr><td>Indicadores</td><td>En uso, vencidas, disponibles y en mantenimiento. <strong>Cada uno es un botón</strong> que cambia la vista.</td></tr><tr><td>Buscador</td><td>Herramienta, persona, nómina, área, ubicación o referencia de uso.</td></tr><tr><td><strong>Solo vencidas</strong></td><td>Alterna entre la vista de uso y la de vencidas.</td></tr><tr><td>Tarjetas</td><td>Código, nombre, estado, usuario y nómina, <strong>área</strong>, <strong>ubicación</strong>, fechas, días restantes y referencia de uso. En las vistas <em>Disponibles</em> y <em>Mantenimiento</em> la tarjeta muestra código, nombre, semáforo, categoría, periodicidad y ubicación (sin datos de personas).</td></tr><tr><td>Refresco</td><td>Automático cada 30 segundos; también con el botón de actualizar.</td></tr><tr><td>Pantalla completa</td><td>Botón con cuatro esquinas para usar la vista en un monitor.</td></tr></tbody></table>
+<p>Vistas del tablero (<code>data-vista</code>):</p>
+<table><thead><tr><th>Botón</th><th>Lista que muestra</th></tr></thead><tbody><tr><td>En uso</td><td>Herramientas <code>PRESTADA</code> con persona, área y fechas.</td></tr><tr><td>Vencidas</td><td>Solo los préstamos con fecha límite pasada.</td></tr><tr><td>Disponibles</td><td>Herramientas <code>DISPONIBLE</code> (máximo 150).</td></tr><tr><td>En mantenimiento</td><td>Herramientas <code>MANTENIMIENTO</code> (máximo 150).</td></tr></tbody></table>
+<p>Reglas:</p>
+<ul><li>Solo lectura: no permite prestar, devolver ni editar.</li><li>No muestra notas internas ni datos de administración.</li><li>Se puede deshabilitar desde <code>php/tablero.php</code> con la constante <code>TABLERO_PUBLICO</code>.</li><li>Se abre desde el enlace <strong>Vista general</strong> de la navegación o directamente en <code>herramientas/tablero.html</code>.</li></ul>
+<p><img src="./img/11-tablero-publico.png" alt="Vista general" loading="lazy"></p>
+<hr>
+<h2 id="7-b-modo-flash-flashhtml">7-B. Modo flash (<code>flash.html</code>)</h2>
+<p>Pantalla para el pañol: presta y devuelve escaneando el QR de la credencial y el de las herramientas. Funciona en <strong>celular</strong> (cámara) y en <strong>laptop/PC con lector USB o Bluetooth</strong>.</p>
+<p>Es un <strong>asistente de una sola ventana</strong> con tres pasos que se van solos:</p>
+<table><thead><tr><th>Paso</th><th>Qué pasa</th><th>Cómo se avanza</th></tr></thead><tbody><tr><td>1 · Persona</td><td>Espera el QR de la credencial</td><td>Al leerla pasa solo al paso 2</td></tr><tr><td>2 · Herramientas</td><td>Cada QR se agrega a la lista (se pueden escanear varias)</td><td><strong>Continuar</strong> cuando ya no haya más</td></tr><tr><td>3 · Confirmar</td><td>Resumen de persona y herramientas</td><td>Días (1 por defecto) + nota → <strong>Registrar</strong></td></tr><tr><td>4 · Listo</td><td>Confirma el movimiento</td><td><strong>Escanear otro movimiento</strong></td></tr></tbody></table>
+<p>Controles:</p>
+<table><thead><tr><th>Paso</th><th>Control</th><th>Función</th></tr></thead><tbody><tr><td>—</td><td><code>[data-modo]</code></td><td>Alterna <strong>Prestar</strong> / <strong>Devolver</strong>.</td></tr><tr><td>—</td><td><code>#btn-iniciar</code></td><td>Abre el asistente.</td></tr><tr><td>1</td><td>Cámara / lector</td><td>Lee el QR de la credencial (automático).</td></tr><tr><td>1</td><td><code>#btn-nomina-manual</code></td><td>Captura la nómina a mano si no hay cámara ni lector.</td></tr><tr><td>1</td><td><code>#btn-omitir-persona</code></td><td>Solo en <em>Devolver</em>: seguir sin identificar persona.</td></tr><tr><td>2</td><td>Cámara / lector</td><td>Lee el QR de cada herramienta.</td></tr><tr><td>2</td><td><code>#btn-codigo-manual</code></td><td>Captura el código a mano.</td></tr><tr><td>2</td><td><code>#btn-identificar-persona</code></td><td>Solo en <em>Devolver</em>: asignar persona (opcional).</td></tr><tr><td>3</td><td><code>#flash-dias</code>, <code>#flash-nota</code>, <code>#flash-confirmar</code></td><td>Días (1 por defecto), nota obligatoria y confirmación.</td></tr><tr><td>4</td><td><code>#flash-otra</code></td><td>Empezar otro movimiento.</td></tr><tr><td>—</td><td><code>#flash-cerrar</code></td><td>Cierra el asistente (también con <code>Esc</code>).</td></tr></tbody></table>
+<p><strong>Diagnóstico</strong> (sección <em>Ayudas y diagnóstico</em>, fuera del flujo): buscar persona por nómina, probar un token/URL y <code>#btn-diagnostico</code> para ver la conexión con la tabla de RH.</p>
+<h3 id="lector-usb-bluetooth">Lector USB / Bluetooth</h3>
+<p>Los lectores de código de barras se comportan como un teclado: escriben el código y mandan <code>Enter</code>. El asistente escucha esas teclas y las procesa según el paso, así que <strong>no hay que enfocar ningún campo</strong>: basta con apuntar y disparar. Funciona igual en Windows, Mac o Linux con cualquier lector HID.</p>
+<h3 id="cámara-cuándo-sí-y-cuándo-no">Cámara: cuándo sí y cuándo no</h3>
+<ul><li>La cámara del navegador <strong>solo funciona en HTTPS</strong> (o en <code>localhost</code>). En</li></ul>
+<p><code>http://172.32.1.14/...</code> el navegador la bloquea; la pantalla lo avisa y ofrece el lector o la captura manual. Para usar la cámara en el celular, IT debe habilitar HTTPS.</p>
+<ul><li>Si el navegador no trae <code>BarcodeDetector</code>, se usa <strong>jsQR</strong> (incluido en</li></ul>
+<p><code>js/vendor/jsqr.min.js</code>), así la lectura funciona también en navegadores antiguos con HTTPS.</p>
+<h3 id="reglas">Reglas</h3>
+<ul><li>Del QR de la credencial se extrae el token (<code>?token=</code>, <code>?t=</code>, último segmento</li></ul>
+<p>de la URL o el texto tal cual) y se resuelve con la acción <code>empleado_token</code>.</p>
+<ul><li>En <em>Prestar</em> solo entran herramientas <code>DISPONIBLE</code>; en <em>Devolver</em>, solo</li></ul>
+<p><code>PRESTADA</code> y, si hay persona elegida, que sea suya.</p>
+<ul><li>Al confirmar se usa <code>prestar_multiple</code> (un solo movimiento por herramienta) o</li></ul>
+<p><code>devolver</code> por cada herramienta escaneada.</p>
+<ul><li>Vibra y suena un tono corto al leer bien; otro distinto si la herramienta no</li></ul>
+<p>aplica.</p>
+<ul><li>Si la persona de la credencial no está en SIAM, aparece <strong>Agregar a SIAM</strong> (solo</li></ul>
+<p>administradores): crea el registro en <code>tb_usuario</code> con la nómina y el nombre de RH, sin tocar nada más.</p>
+<ul><li>La ubicación se muestra siempre como <code>ALMACÉN · ESTANTE</code>.</li></ul>
+<p><img src="./img/14-modo-flash.png" alt="Modo flash" loading="lazy"></p>
+<p>Paso 1, esperando la credencial (la cámara se abre al iniciar):</p>
+<p><img src="./img/17-flash-paso1.png" alt="Paso 1 del modo flash" loading="lazy"></p>
+<p>Paso 3, confirmación con los días en 1 y la nota lista:</p>
+<p><img src="./img/18-flash-confirmar.png" alt="Confirmar en modo flash" loading="lazy"></p>
+<hr>
+<h2 id="8-confirmaciones-y-avisos">8. Confirmaciones y avisos</h2>
+<ul><li>Las acciones destructivas o importantes piden confirmación en un modal propio.</li><li>Los resultados aparecen como avisos flotantes:<ul><li>Verde: operación correcta.</li><li>Rojo: error.</li><li>Ámbar: aviso.</li></ul></li><li>Los avisos desaparecen solos; los errores duran más tiempo.</li></ul>
+<hr>
+<h2 id="9-animaciones-y-accesibilidad">9. Animaciones y accesibilidad</h2>
+<p>El módulo usa animaciones discretas para dar contexto:</p>
+<p><strong>Animaciones de interacción</strong></p>
+<ul><li>Entrada escalonada de indicadores y tarjetas.</li><li>Los indicadores (KPIs) se elevan y cambian de color al pasar el cursor; al quedar activos se pintan con el color de su grupo.</li><li>Línea inferior que crece al pasar el cursor por una tarjeta.</li><li>Subrayado animado en la navegación.</li><li>Aparición de filas de tablas y del panel de préstamos.</li><li>Rebote suave de modales, avisos y globos de ayuda.</li><li>Brillo deslizante en botones principales.</li><li>Barra de progreso superior durante las peticiones.</li><li>Pulso del punto rojo en préstamos vencidos y del chip de días restantes.</li></ul>
+<p><strong>Animaciones pasivas</strong></p>
+<ul><li>Fondo con degradado azul que se desplaza lentamente.</li><li>Aparición de la segunda franja del encabezado.</li><li>Movimiento suave del icono en los estados vacíos.</li></ul>
+<p>Si el sistema operativo tiene activada la opción <strong>reducir movimiento</strong>, todas las animaciones y transiciones se desactivan automáticamente.</p>
+<hr>
+<h2 id="10-glosario">10. Glosario</h2>
+<table><thead><tr><th>Término</th><th>Significado</th></tr></thead><tbody><tr><td><strong>Herramienta</strong></td><td>Artículo físico del pañol, identificado por un código único.</td></tr><tr><td><strong>Categoría</strong></td><td>Agrupación del catálogo: torque, medición, corte, etc.</td></tr><tr><td><strong>Préstamo</strong></td><td>Entrega de una herramienta a un usuario con fecha límite.</td></tr><tr><td><strong>Renovación</strong></td><td>Ampliación de la fecha límite de un préstamo sin devolver la herramienta.</td></tr><tr><td><strong>Devolución</strong></td><td>Regreso de la herramienta al pañol.</td></tr><tr><td><strong>Mantenimiento</strong></td><td>Estado temporal en el que la herramienta no se puede prestar.</td></tr><tr><td><strong>Baja</strong></td><td>Herramienta retirada del inventario activo.</td></tr><tr><td><strong>Movimiento</strong></td><td>Registro histórico de un alta, préstamo, devolución, mantenimiento, reactivación, baja o edición.</td></tr><tr><td><strong>Vencida</strong></td><td>Préstamo cuya fecha límite ya pasó.</td></tr><tr><td><strong>Días restantes</strong></td><td>Diferencia entre hoy y la fecha límite, mostrada en la tarjeta.</td></tr><tr><td><strong>Nómina</strong></td><td>Identificador del empleado en SIAM (<code>tb_usuario.N_NOMINA</code>).</td></tr><tr><td><strong>Almacén</strong></td><td>Área o almacén asociado al usuario de SIAM.</td></tr></tbody></table>
+<hr>
+<h2 id="11-documentos-relacionados">11. Documentos relacionados</h2>
+<ul><li><a href="./video/tutorial_siam_herramientas.mp4">Video tutorial</a> — recorrido de 40 segundos.</li><li><a href="./manual-usuario.html">Manual de usuario final</a></li><li><a href="./manual-tecnico.html">Manual técnico</a></li><li><a href="../LEEME.txt">Instalación rápida</a></li><li><a href="index.html">Documentación general del proyecto</a></li></ul>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer class="herr-footer">
+    SIAM Herramientas · Pass Automotive Mexico S.A. de C.V. @2025
+</footer>
+</body>
+</html>

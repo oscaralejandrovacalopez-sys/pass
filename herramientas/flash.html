@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Modo flash: presta y devuelve herramientas escaneando el QR de la credencial y el de la herramienta.">
+    <meta name="theme-color" content="#1F4675">
+    <title>SIAM Herramientas · Modo flash</title>
+    <link rel="icon" href="img/herramientas.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="herr-body herr-flash" data-pagina="flash">
+
+<header class="herr-header">
+    <div class="herr-topbar">
+        <div class="herr-topbar-inner">
+            <div class="herr-brand">
+                <a class="herr-brand-siam" href="index.html" title="Volver al panel de herramientas">
+                    <span class="herr-brand-title">SIAM</span>
+                    <span class="herr-brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/>
+                        </svg>
+                    </span>
+                </a>
+                <span class="herr-brand-divider"></span>
+                <span class="herr-brand-module">Herramientas</span>
+            </div>
+            <span class="herr-pass">
+                <img src="../images/pass-logo.png" alt="Pass Automotive" class="herr-pass-logo"
+                     onerror="this.closest('.herr-pass').classList.add('herr-pass--texto'); this.remove();">
+                <span class="herr-pass-texto">PASS</span>
+            </span>
+        </div>
+    </div>
+    <div class="herr-subbar">
+        <div class="herr-subbar-inner">
+            <nav class="herr-nav" aria-label="Secciones de SIAM Herramientas">
+                <a class="herr-nav-link" href="index.html">Estado</a>
+                <a class="herr-nav-link" href="reportes.html">Reportes</a>
+                <a class="herr-nav-link is-active" href="flash.html">Modo flash</a>
+            </nav>
+            <div class="herr-user">
+                <span class="herr-user-name" data-usuario>—</span>
+                <a class="herr-icon-btn" href="../php/sesion/salir_sesion.php" title="Cerrar sesión en SIAM" aria-label="Cerrar sesión en SIAM">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="herr-main herr-flash-main animate-fade-in">
+    <div class="herr-flash-head">
+        <div>
+            <h1>Modo flash</h1>
+            <p>Escanea la credencial y el QR de cada herramienta. Todo queda registrado igual que en el panel.</p>
+        </div>
+        <div class="herr-flash-modos" role="group" aria-label="Tipo de movimiento">
+            <button type="button" class="herr-flash-modo is-active" data-modo="prestar" aria-pressed="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/></svg>
+                Prestar
+            </button>
+            <button type="button" class="herr-flash-modo" data-modo="devolver" aria-pressed="false">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                Devolver
+            </button>
+        </div>
+    </div>
+
+    <section class="herr-flash-hero">
+        <button type="button" class="herr-flash-boton herr-flash-boton--grande" id="btn-iniciar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg>
+            <span id="btn-iniciar-texto">Iniciar escaneo</span>
+        </button>
+
+        <p class="herr-flash-pista" id="flash-pista">
+            Funciona con la cámara del celular y con lectores USB o Bluetooth de código de barras.
+        </p>
+        <p class="herr-alerta herr-alerta--aviso" id="flash-aviso" hidden></p>
+    </section>
+
+    <details class="herr-flash-ayudas">
+        <summary>Ayudas y diagnóstico</summary>
+
+        <div class="herr-field">
+            <label for="flash-nomina">Buscar persona por nómina</label>
+            <div class="herr-buscador">
+                <div class="herr-input-grupo">
+                    <input type="text" inputmode="numeric" class="herr-input" id="flash-nomina" placeholder="Nómina del empleado" autocomplete="off">
+                    <button type="button" class="herr-btn herr-btn--ghost" id="btn-buscar-nomina">Buscar</button>
+                </div>
+                <div class="herr-resultados" id="flash-nomina-resultados" hidden></div>
+            </div>
+            <p class="herr-help">Si la credencial no se puede escanear, la persona se puede buscar a mano.</p>
+        </div>
+
+        <div class="herr-field">
+            <label for="flash-token">Probar un token de credencial</label>
+            <div class="herr-input-grupo">
+                <input type="text" class="herr-input" id="flash-token" placeholder="Pega el token o la URL completa del QR" autocomplete="off">
+                <button type="button" class="herr-btn herr-btn--ghost" id="btn-probar-token">Probar</button>
+            </div>
+            <div class="herr-diag" id="flash-token-resultado" hidden></div>
+        </div>
+
+        <p class="herr-help">
+            <button type="button" class="herr-link-btn" id="btn-diagnostico">Ver diagnóstico de la tabla de credenciales</button>
+        </p>
+        <div class="herr-diag" id="flash-diag" hidden></div>
+    </details>
+</main>
+
+<!-- ===================== Asistente (una sola ventana) ===================== -->
+<div class="herr-flash-overlay" id="flash-wizard" hidden>
+    <div class="herr-flash-panel" role="dialog" aria-modal="true" aria-labelledby="flash-panel-titulo">
+        <header class="herr-flash-panel-head">
+            <div>
+                <h2 id="flash-panel-titulo">Modo flash · Prestar</h2>
+                <ol class="herr-flash-pasos" aria-label="Pasos">
+                    <li data-indicador="1" class="is-activo">Persona</li>
+                    <li data-indicador="2">Herramientas</li>
+                    <li data-indicador="3">Confirmar</li>
+                </ol>
+            </div>
+            <button type="button" class="herr-modal-close" id="flash-cerrar" aria-label="Cerrar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </header>
+
+        <div class="herr-flash-camara" id="flash-camara" hidden>
+            <video id="flash-video" playsinline muted></video>
+            <div class="herr-flash-guia" aria-hidden="true"></div>
+        </div>
+
+        <!-- Paso 1 -->
+        <section class="herr-flash-pane" data-paso="1">
+            <h3>Escanea la credencial</h3>
+            <p class="herr-flash-espera" id="flash-espera-persona">Esperando el QR de la credencial…</p>
+
+            <div id="flash-persona-vacia">
+                <button type="button" class="herr-flash-boton herr-flash-boton--secundario" id="btn-nomina-manual">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+                    Capturar nómina
+                </button>
+                <button type="button" class="herr-flash-skip" id="btn-omitir-persona" hidden>Omitir persona</button>
+            </div>
+
+            <div id="flash-persona" class="herr-flash-persona" hidden></div>
+        </section>
+
+        <!-- Paso 2 -->
+        <section class="herr-flash-pane" data-paso="2" hidden>
+            <h3 id="flash-titulo-herramientas">Escanea las herramientas</h3>
+            <p class="herr-flash-espera" id="flash-espera-herramienta">Esperando el QR de la herramienta…</p>
+
+            <p class="herr-flash-persona-linea" id="flash-persona-devolver" hidden>
+                <span id="flash-persona-devolver-texto">Sin persona asignada</span>
+                <button type="button" class="herr-link-btn" id="btn-identificar-persona">Identificar persona</button>
+            </p>
+
+            <ul class="herr-flash-lista" id="flash-lista" aria-live="polite"></ul>
+
+            <div class="herr-flash-pane-acciones">
+                <button type="button" class="herr-flash-boton herr-flash-boton--secundario" id="btn-codigo-manual">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M7 9h2M11 9h2M15 9h2M7 13h10M7 16h6"/></svg>
+                    Capturar código
+                </button>
+                <button type="button" class="herr-flash-boton" id="flash-continuar" disabled>
+                    Continuar
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Paso 3 -->
+        <section class="herr-flash-pane" data-paso="3" hidden>
+            <h3>Confirmar movimiento</h3>
+
+            <div class="herr-flash-resumen" id="flash-resumen"></div>
+
+            <div class="herr-field-row">
+                <div class="herr-field" id="flash-campo-dias">
+                    <label for="flash-dias">Días de préstamo</label>
+                    <input type="number" class="herr-input" id="flash-dias" min="1" max="60" value="1">
+                </div>
+                <div class="herr-field">
+                    <label for="flash-nota">Nota <span class="herr-requerido">*</span></label>
+                    <input type="text" class="herr-input" id="flash-nota" maxlength="255" value="Prestamo por escaneo QR">
+                </div>
+            </div>
+
+            <div class="herr-flash-pane-acciones">
+                <button type="button" class="herr-btn herr-btn--ghost" id="flash-regresar">Regresar</button>
+                <button type="button" class="herr-flash-boton herr-flash-boton--confirmar" id="flash-confirmar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+                    <span id="flash-confirmar-texto">Registrar préstamo</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Paso 4: listo -->
+        <section class="herr-flash-pane herr-flash-exito" data-paso="4" hidden>
+            <div class="herr-flash-exito-icono">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+            </div>
+            <h3 id="flash-exito-titulo">Listo</h3>
+            <p id="flash-exito-texto"></p>
+            <button type="button" class="herr-flash-boton" id="flash-otra">Escanear otro movimiento</button>
+        </section>
+    </div>
+</div>
+
+<div class="herr-toast-wrap" id="herr-toasts" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/api.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/vendor/jsqr.min.js"></script>
+<script src="js/flash.js"></script>
+</body>
+</html>

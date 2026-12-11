@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="images/icon.webp">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_info.css"></link>
+<title>SIAM</title>
+
+</head>  
+<body>
+<div class="contenedor">
+  <div class="modal fade" id="Entrada_form" role="dialog" tabindex="-1">
+    <div class="dialogo_añadir modal-dialog">
+      <div class="modal-content">     
+        <div class="modal-header p-3 mb-2 text-white">
+          <h2 class="titulo_form">Formulario para actualizar material </h2>
+        </div>
+      
+         <div class="user_salida_d modal-body ">
+     
+                <div class="Material_formulario mb-2" style=" margin: 0px 10px;" >
+                  <div class="Descripcion" style="margin-bottom: 0px;">
+                    <label class="form-label">Descripcion: </label>
+                    <input type="text" placeholder="Descripcion de el material" class="Input_fomulario form-control" required>
+                  </div>
+                <div class="Marca mb-2" style="margin-bottom: 0px;">
+                    <label class="form-label">Marca: </label>
+                    <input type="text" placeholder="Marca de el material" class="Input_fomulario form-control" required>
+                </div>
+                <div class="Modelo mb-2" style="margin-bottom: 0px;">
+                    <label class="form-label">Modelo: </label>
+                    <input type="text" placeholder="Modelo de el material" class="Input_fomulario form-control" required>
+                  </div>
+                   <div class="Sobrenombre mb-2" style="margin-bottom: 0px;">
+                    <label class="form-label">Sobrenombre: </label>
+                    <input type="text" placeholder="Sobrenombre de el material" class="Input_fomulario form-control" required>
+                  </div>
+                  <div class="Tipo_refaccion mb-2">
+                    <label class="form-label">Tipo de refaccion: </label>
+                    <div class="dropdown" style="width: 100%;">
+                            
+                      <button id="Refaccion" class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-toggle="dropdown" aria-expanded="false">MECANICA</button>
+                      <ul class="dropdown-menu lista_puestos p-0 select_aumentar refaccion_lista">
+                        <li class="dropdown-item" >MECANICA</li>
+                        <li class="dropdown-item" >ELECTRICA</li>  
+                        <li class="dropdown-item" >HIDRAULICA</li>      
+                        <li class="dropdown-item" >EDIFICIOS</li>  
+                        <li class="dropdown-item" >MECANICA / ELECTRICA</li>
+                        <li class="dropdown-item" >S/N</li>    
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="Ubicacion mb-2">
+                    <label class="form-label">Ubicacion: </label>
+                    <select class="Input_fomulario select_ubicacion"  placeholder="En que estante se ubica" required >
+                    
+                    </select>
+                  </div>
+                  <div class="Cliente mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Cliente: </label>
+                      <input type="text" placeholder="Cliente de el material" class="Input_fomulario form-control" required>
+                  </div>
+                  <div class="Tiempo_entrega mb-2" style="margin-bottom: 0px;">
+                    <label class="form-label">Tiempo de entrega: </label>
+                    <input type="number" value="1" min="1" class="Input_fomulario form-control"  placeholder="Cuantos dias tardan en surtir material" required>
+                  </div>
+                  <div class="Cricticidad mb-2">
+                      <label class="form-label" >Cricticidad: </label>
+
+                      <div class="dropdown" style="width: 100%;">
+                            
+                        <button id="Cricticidad" class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-toggle="dropdown" aria-expanded="false" style="background-color: rgb(86, 255, 86);">Bajo</button>
+                        <ul class="dropdown-menu lista_puestos p-0 select_aumentar cricticidad_lista">
+                          <li class="dropdown-item" style="background-color: rgb(86, 255, 86);">Bajo</li>
+                          <li class="dropdown-item" style="background-color: rgb(255, 252, 97);">Medio</li>  
+                          <li class="dropdown-item" style="background-color: rgb(247, 107, 107);">Alto</li>      
+                          
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="Stock_minimo mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Stock minimo: </label>
+                        <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Stock minimo" required>
+                      </div>
+                      <div class="Punto_reorden mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Punto de reorden: </label>
+                        <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Punto de reorden" required>
+                      </div>
+                      <div class="Stock_optimo mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Stock optimo: </label>
+                        <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Stock optimo" required>
+                    </div>
+                      <div class="Stock_maximo mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Stock maximo: </label>
+                          <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Stock maximo" required>
+                    </div>
+                    <div class="Tipo_unidad mb-2">
+                      <label class="form-label">Tipo de unidad: </label>
+
+                      <div class="dropdown" style="width: 100%;">
+                            
+                        <button id="Unidad" class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-toggle="dropdown" aria-expanded="false">Piezas</button>
+                        <ul class="dropdown-menu lista_puestos p-0 select_aumentar unidad_lista">
+                          <li class="dropdown-item" >Piezas</li>
+                          <li class="dropdown-item" >Litros</li>  
+                          <li class="dropdown-item" >Metros</li>   
+                          <li class="dropdown-item" >Kilogramos</li>       
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="Costo_unitario mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Costo unitario: </label>
+                        <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Costo unitario del material" required>
+                    </div>
+                    <div class="Consumo_mes mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Consumo/mes: </label>
+                      <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Consumo por mes" required>
+                    </div>
+                    <div class="Tiempo_consumo mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Tiempo de consumo (dias): </label>
+                      <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Tiempo del consumo" required>
+                    </div>
+                 
+                  </div>
+                  <menu class="button_nuevo" style="padding-left: 20px;">
+                    <button id="cancel_nuevo" class="btn btn-default"  type="reset" data-dismiss="modal">Cancel</button>
+                    <button id="anadir_nuevo"type="btn btn-default" data-dismiss="modal">Añadir</button>
+                  </menu>
+                </div>
+              </div>
+    </div>
+  </div>
+
+    <div class="encabezado" >
+       <div class="dropdown menu_operaciones">
+        <!-- menu_operaciones -->
+        <div class="menu_contenedor dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+          <div class="linea_b"></div>
+          <div class="linea_b"></div>
+          <div class="linea_b"></div>
+        </div>
+
+        <ul class="dropdown-menu barra_operaciones" >
+          <!-- barra_operaciones  -->
+            <li>
+                <a href="./info_materiales.html" class="dropdown-item">
+                  <p>
+                  Inicio
+                </p>
+              </a>
+              </li>
+              <li>
+                <a href="./Gestor_usuarios.html" class="dropdown-item">
+                  <p>
+                  Gestor de usuarios
+                </p>
+              </a>
+              </li>
+            <li>
+              <a href="./salidas.html" class="dropdown-item">
+                <p>
+                Salidas
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./ajustes_inv.html" class="dropdown-item">
+                <p>
+                Ajuste de inventario
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./entradas.html" class="dropdown-item">
+                <p>
+                Entradas
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./graficas.html" class="dropdown-item">
+                <p>
+                Reportes
+              </p>
+            </a>
+            </li>
+              <li>
+              <a href="./descarga_info.html" class="dropdown-item">
+                <p>
+                 Informacion salidas
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./historial_ajust.html" class="dropdown-item">
+                <p style="z-index: 2;">
+                Historial ajustes
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./visualizacion_reportes.html" class="dropdown-item">
+                <p style="z-index: 2;">
+                Mantenimientos
+              </p>
+            </a>
+            </li>
+            <li id="salir_s">
+              <a  onclick="salir_ventana()" class="salir dropdown-item">
+                <p>
+                Salir
+              </p>
+            </a>
+            </li>
+        </ul>
+      </div>
+
+       <figure class="figure">
+        <img src="images/Logo pass.png" class="figure-img img-fluid rounded imagenPrincipal" alt="pass_image">
+      </figure>
+        <h1 class="display-6 pestaña">Inventario disponible</h1>
+        <div class="ayuda"> 
+          <button type="button" class="btn btn-outline-info ayuda_button" data-toggle="modal" data-target="#ayuda_dialog">?</button>
+        </div>
+       
+    </div>
+      <div class="mb-2 mr-2">
+      <a href="../info_materiales.html" style="    width: 12vw;
+          height: 20px;" class="badge badge-success">Refacciones</a>
+        </div>
+      <div class="mb-3 buscador">
+        <div class="input_busqueda" style="margin-bottom: 0; min-height: 20px;" >
+          <input
+          type="text"
+          class="form-control input_actualizar"
+          name=""
+          id="adir_input"
+          autocomplete="off"
+          aria-describedby="helpId"
+          placeholder="Busqueda por: Descripcion y Modelo"
+        />
+          <div class="selector_busqueda dropdown">
+                        <button class="btn btn-secondary dropdown-toggle button_drop_busq" type="button" data-toggle="dropdown" aria-expanded="false">Descripcion y Modelo</button>
+                                      <ul class="dropdown-menu lista_drop_busq p-0">
+                                        <li class="dropdown-item" >Descripcion y Modelo</li>
+                                        <li class="dropdown-item" >Ubicacion</li> 
+                                        <li class="dropdown-item" >Sobrenombre</li>  
+                                        <li class="dropdown-item" >Stock</li>
+                                        <li class="dropdown-item" >Cricticidad</li>  
+                                      </ul>
+          </div>
+           <div class="selector_cliente dropdown">
+                        <button class="btn btn-dark dropdown-toggle button_drop_clientes" type="button" data-toggle="dropdown" aria-expanded="false">Todos los inventarios</button>
+                                      <ul class="dropdown-menu lista_drop_clientes p-0">
+                                        <li class="dropdown-item" >Todos los inventarios</li>
+                                      </ul>
+          </div>
+
+
+        </div>
+      
+      
+      
+    <div class="Total_producto" style="width: 6rem; margin-top: 10px; ">
+      <label class="Texto_material style_texto">Materia T.</label>
+      <div class="info_totales">
+      <label class="Valor_material style_valor"></label>
+    </div>
+    </div>
+    <div class="Total_piezas" style="width: 6rem; margin-top: 10px;">
+      <label class="Texto_piezas style_texto">Piezas T. </label>
+      <div class="info_totales">
+   
+      <label class="Valor_piezas style_valor"></label>
+    </div>
+    </div>
+    <div class="Total_valor" style="width: 6rem; margin-top: 10px; ">
+      <label class="Texto_valor style_texto">Valor T.</label>
+      <div class="info_totales" >
+        <label class="style_valor">$</label >
+      <label class="Valor_valor style_valor"></label>
+    </div>
+  </div>
+    </div >
+
+
+    <div class="tabla">
+  
+        <table>
+          
+       
+            <thead>
+              <tr class="titulos_tabla" style="width: 200px">
+                <th scope="col">Ubicacion</th>
+                <th scope="col"style="width:250px;  left: 0;
+                z-index: 0;
+                flex-shrink: 0;
+                position: -webkit-sticky;
+                position: sticky;">Descripcion</th>
+                <th scope="col">Marca</th>
+                <th scope="col">Modelo</th>
+                <th scope="col">Sobrenombre</th>
+                <th scope="col">Tipo/refaccion</th>
+                <th scope="col">Cliente</th>
+                <th scope="col">Tiempo de entrega (dias)</th>
+                <th scope="col">Cricticidad</th>
+                <th scope="col">Stock actual</th>
+                <th scope="col">Stock minimo</th>
+                <th scope="col">Punto de reorden</th>
+                <th scope="col">Stock optimo</th>
+                <th scope="col">Stock maximo</th>
+                <th scope="col">Unidad de medida</th>
+                <th scope="col">Costo unitario</th>
+                <th scope="col" style="width:200px">Costo Total</th>
+                <th scope="col">Consumo de piezas</th>
+                <th scope="col">Tiempo de consumo (dias)</th>
+                <th scope="col">Editar</th>
+                <th scope="col">Borrar material</th>
+              </tr>
+            </thead>
+            <tbody class="tabla_cuerpo">
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="3">Numero de elementos cargados: </th>
+                <th scope="row" class="Numero_cargados"></th>
+              </tr>
+            </tfoot>
+          </table>
+          
+    </div>  
+   
+</div>
+<!-- <div id="ayuda_dialog" class="modal fade"  role="dialog" tabindex="-1">
+   <div class="modal-dialog"> -->
+  <!-- <form  class="dialogo_ayuda modal-dialog"> -->
+    <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1">
+  <div class=" dialogo_ayuda modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header p-3 mb-2 text-white">
+        <h3 class="modal-title fs-5">Informacion adicional</h3>
+      </div>
+   <div class="user_salida_d modal-footer">
+
+       <p>
+         En este apartado se cargan todas las refacciones que hay en Stock,
+         se cuentan los ítems, el número de stock total y su costo total.
+       </p>
+       <p>
+         En color rojo están todas las refacciones por debajo del punto de
+         reorden, en color azul las que están por encima del punto máximo.
+       </p>
+       <p>
+         En el campo de búsqueda se selecciona el campo por el cual se quiera buscar y se actualiza
+         la tabla según todos los elementos que coincidan con el texto que se añada en el cuadro.
+       </p>
+       <p>
+        Ademas de otro boton que delimita el cliente por el cual se realizara la busqueda, donde se 
+        tiene que guardar por su nombre o VW para volkswagen
+      </p>
+       <p>
+        Además, en la columna final de la tabla se encuentra un botón para editar y borrar
+        todos los elementos de la refacción a como sea necesario.
+       </p>
+
+     </div>
+     </div>
+     </div>
+  <!-- </form> -->
+</div> 
+<div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1">
+      <!-- <form method="dialog" class="dialogo_añadir">
+        <div class="confirmacion_delete">
+          <label>Esta accion no puede desacerse</label>
+          <label>¿Esta seguro que desea continuar?</label>
+        </div> -->
+        <div class="dialogo_añadir modal-dialog">
+          <div class="modal-content">
+            
+         <div class="modal-header confirmacion_delete">
+          <label>Esta accion no puede desacerse</label>
+          <!-- <label for="colFormLabelSm" class="row-sm-2 row-form-label row-form-label-sm">Esta accion no puede desacerse</label> -->
+          <label>¿Esta seguro que desea continuar?</label>
+         
+        </div>
+      <div class="modal-footer">
+      <menu class="button_form" style="padding-left: 20px;">
+        <button id="cancel_anadir" class="btn btn-default" data-dismiss="modal" type="reset">Cancel</button>
+        <button id="conf_Prod" class="btn btn-default" type="submit" data-dismiss="modal">Eliminar material</button>
+        </menu>
+      </div>
+      </div>
+    </div>
+    </div>
+
+
+
+<script src="./js/info_inv.js"></script>
+<script src="./js/jquery.js"></script>
+<script src="./js/bootstrap.bundle.min.js"></script>
+<script src="./js/bootstrap_funciones.js"></script>
+</body>
+</html>

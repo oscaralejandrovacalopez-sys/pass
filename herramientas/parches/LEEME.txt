@@ -1,0 +1,50 @@
+PARCHE PARA EL SIAM (no es parte del modulo de herramientas)
+=============================================================
+
+Archivo: visualizacion_mantenimiento.php
+Destino: SIAM/php/peticiones/visualizacion_mantenimiento.php
+
+POR QUE
+-------
+El calendario anual de visualizacion_reportes.html lee los mantenimientos de
+tb_reporte_mantenimiento sin revisar si el equipo sigue activo. Cuando una
+herramienta se da de baja (tb_maquina.MAQUINA_ACTIVA = 0), sus semanas ya
+programadas se seguian mostrando en el calendario como si nada.
+
+El modulo SIAM Herramientas ya marca MAQUINA_ACTIVA = 0 al dar de baja y
+corta las semanas que faltaban, pero el calendario no lo tomaba en cuenta.
+
+QUE CAMBIA
+----------
+Solo las dos consultas de lectura del archivo, agregando esta condicion:
+
+    AND (tb_maquina.ID_MANTENIMIENTO <> 22 OR tb_maquina.MAQUINA_ACTIVA = 1)
+
+Es decir: cuando el formato que se esta viendo es HERRAMIENTAS (22) solo se
+muestran las herramientas activas. Los demas formatos de mantenimiento
+(PREVENTIVO GENERAL, HORNO, RAMPA, etc.) NO cambian su comportamiento, para
+no alterar su historial ni sus indicadores de cumplimiento.
+
+No se toca ninguna tabla ni se borra informacion.
+
+COMO SE APLICA
+--------------
+1. Respaldar el archivo actual:
+
+   copy SIAM\php\peticiones\visualizacion_mantenimiento.php
+        SIAM\php\peticiones\visualizacion_mantenimiento.php.bak
+
+2. Reemplazarlo por este archivo.
+
+3. Recargar visualizacion_reportes.html. Las herramientas dadas de baja ya
+   no aparecen en la pestana de HERRAMIENTAS.
+
+Para revertir: se restaura el .bak. Nada queda modificado en la base.
+
+ALTERNATIVA (si no se puede reemplazar el archivo)
+--------------------------------------------------
+Ejecutar herramientas/sql/actualizacion_1_4.sql, que marca como
+REPROGRAMADO = 1 los mantenimientos pendientes de las herramientas dadas de
+baja. Con eso desaparecen las semanas futuras, pero la herramienta puede
+seguir apareciendo por las semanas que ya pasaron. El reemplazo del archivo
+es la forma limpia de ocultarla por completo.

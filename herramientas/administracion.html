@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Administración del inventario de herramientas de SIAM Herramientas.">
+    <title>SIAM Herramientas · Administración</title>
+    <link rel="icon" href="img/herramientas.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="herr-body" data-pagina="administracion">
+
+<header class="herr-header">
+    <div class="herr-topbar">
+        <div class="herr-topbar-inner">
+            <div class="herr-brand">
+                <a class="herr-brand-siam" href="../menu_principal.html" title="Volver al menú principal de SIAM">
+                    <span class="herr-brand-title">SIAM</span>
+                    <span class="herr-brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/>
+                    </svg>
+                    </span>
+                </a>
+                <span class="herr-brand-divider"></span>
+                <span class="herr-brand-module">Herramientas</span>
+            </div>
+            <span class="herr-pass">
+                <img src="../images/pass-logo.png" alt="Pass Automotive" class="herr-pass-logo"
+                     onerror="this.closest('.herr-pass').classList.add('herr-pass--texto'); this.remove();">
+                <span class="herr-pass-texto">PASS</span>
+            </span>
+        </div>
+    </div>
+    <div class="herr-subbar">
+        <div class="herr-subbar-inner">
+            <nav class="herr-nav" aria-label="Secciones de SIAM Herramientas">
+                <a class="herr-nav-link" href="index.html">Estado</a>
+                <a class="herr-nav-link" href="tablero.html" title="Vista general de solo lectura">Vista general</a>
+                <a class="herr-nav-link" href="historial.html">Historial</a>
+                <a class="herr-nav-link" href="reportes.html">Reportes</a>
+                <a class="herr-nav-link" href="flash.html" title="Prestar y devolver escaneando QR">Modo flash</a>
+                <a class="herr-nav-link is-active" href="administracion.html" data-solo-admin hidden>Administración</a>
+            </nav>
+            <div class="herr-user">
+                <span class="herr-user-name" data-usuario>—</span>
+                <a class="herr-icon-btn" href="../php/sesion/salir_sesion.php" title="Cerrar sesión en SIAM" aria-label="Cerrar sesión en SIAM">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="herr-main animate-fade-in">
+    <div class="herr-page-head">
+        <div>
+            <h1>Administración</h1>
+            <p>Alta y control del inventario. El personal se toma directamente del gestor de usuarios de SIAM.</p>
+        </div>
+        <div class="herr-head-actions">
+            <a class="herr-btn herr-btn--ghost" href="ayuda/index.html" title="Abrir la ayuda: manuales y video">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.6"/><path d="M12 17.2h.01"/></svg>
+                Ayuda
+            </a>
+            <a class="herr-btn herr-btn--ghost" href="etiquetas.html" title="Imprimir etiquetas con código QR">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 14h2M14 19h2M19 19h2"/></svg>
+                Etiquetas QR
+            </a>
+            <button type="button" class="herr-btn herr-btn--primary" id="btn-nueva-herramienta">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Nueva herramienta
+            </button>
+        </div>
+    </div>
+
+    <div id="admin-restringido" hidden>
+        <div class="herr-alerta herr-alerta--aviso">
+            <div>
+                <strong>Acceso restringido.</strong><br>
+                Solo los administradores de SIAM pueden modificar el inventario. Si necesitas dar de alta una herramienta, contacta al área de mantenimiento.
+            </div>
+        </div>
+        <a class="herr-btn herr-btn--ghost" href="index.html">Volver al estado de las herramientas</a>
+    </div>
+
+    <div id="admin-contenido">
+        <nav class="herr-tabs" aria-label="Catálogos de administración">
+            <button type="button" class="herr-tab is-active" data-tab="herramientas">Herramientas</button>
+            <button type="button" class="herr-tab" data-tab="categorias">Categorías</button>
+            <button type="button" class="herr-tab" data-tab="personal">Personal</button>
+        </nav>
+
+        <!-- ===================== Herramientas ===================== -->
+        <section class="herr-panel-tab is-active" data-panel="herramientas">
+            <div class="herr-card">
+                <div class="herr-card-head">
+                    <h2>Inventario de herramientas</h2>
+                    <div class="herr-search max-w-[360px] flex-1">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                        <input type="search" id="admin-buscar-herramientas" placeholder="Buscar por código, nombre o serie" autocomplete="off" aria-label="Buscar herramienta">
+                    </div>
+                </div>
+                <div class="herr-table-wrap">
+                    <table class="herr-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Herramienta</th>
+                                <th>Categoría</th>
+                                <th>Estado</th>
+                                <th>Almacén</th>
+                                <th>Estante</th>
+                                <th>Calibración</th>
+                                <th class="text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-herramientas"></tbody>
+                    </table>
+                </div>
+                <div class="herr-tabla-vacia" id="vacio-herramientas-admin" hidden></div>
+            </div>
+        </section>
+
+        <!-- ===================== Categorias ===================== -->
+        <section class="herr-panel-tab" data-panel="categorias">
+            <div class="herr-card">
+                <div class="herr-card-head">
+                    <h2>Categorías</h2>
+                    <button type="button" class="herr-btn herr-btn--soft herr-btn--sm" id="btn-nueva-categoria">+ Nueva categoría</button>
+                </div>
+                <div class="herr-table-wrap">
+                    <table class="herr-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Herramientas</th>
+                                <th>Estado</th>
+                                <th class="text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-categorias"></tbody>
+                    </table>
+                </div>
+                <div class="herr-tabla-vacia" id="vacio-categorias-admin" hidden></div>
+            </div>
+        </section>
+
+        <!-- ===================== Personal ===================== -->
+        <section class="herr-panel-tab" data-panel="personal">
+            <div class="herr-card">
+                <div class="herr-card-head">
+                    <div>
+                        <h2>Personal de SIAM</h2>
+                        <p class="mt-1 text-[10.5px] text-soft">Se administra desde el gestor de usuarios de SIAM; aquí solo se consulta y se ve qué tiene prestado.</p>
+                    </div>
+                    <a class="herr-btn herr-btn--ghost herr-btn--sm" href="../Gestor_usuarios.html" target="_blank" rel="noopener">Gestionar en SIAM</a>
+                </div>
+                <div class="herr-card-head">
+                    <div class="herr-search w-full max-w-[380px]">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                        <input type="search" id="admin-buscar-personal" placeholder="Buscar por nombre, nómina, puesto o departamento" autocomplete="off" aria-label="Buscar personal">
+                    </div>
+                </div>
+                <div class="herr-table-wrap">
+                    <table class="herr-table">
+                        <thead>
+                            <tr>
+                                <th>Nómina</th>
+                                <th>Nombre</th>
+                                <th>Puesto</th>
+                                <th>Departamento</th>
+                                <th>Préstamos</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-personal"></tbody>
+                    </table>
+                </div>
+                <div class="herr-tabla-vacia" id="vacio-personal-admin" hidden></div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="herr-footer">
+    SIAM Herramientas · Pass Automotive Mexico S.A. de C.V. @2025
+</footer>
+
+<!-- ===================== Modal herramienta ===================== -->
+<div class="herr-modal" id="modal-herramienta" role="dialog" aria-modal="true" aria-labelledby="herramienta-modal-titulo" aria-hidden="true">
+    <div class="herr-modal-backdrop" data-cerrar-modal></div>
+    <div class="herr-modal-panel herr-modal-panel--lg">
+        <div class="herr-modal-head">
+            <div>
+                <h2 id="herramienta-modal-titulo">Nueva herramienta</h2>
+                <p>Los datos ayudan a identificar la herramienta y a quién se le entrega.</p>
+            </div>
+            <button type="button" class="herr-modal-close" data-cerrar-modal aria-label="Cerrar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <form id="form-herramienta" novalidate>
+            <div class="herr-modal-body">
+                <input type="hidden" id="herr-id">
+                <div class="herr-field-row">
+                    <div class="herr-field">
+                        <label for="herr-codigo" data-ayuda="Identificador único de la herramienta, por ejemplo HERR-0016. Puedes escribirlo o usar el botón Sugerir, que arma el código con la categoría y el siguiente número libre. Solo letras, números, punto, guion y guion bajo. Se guarda en mayúsculas." data-ayuda-titulo="Código">Código <span class="herr-requerido">*</span></label>
+                        <div class="herr-input-grupo">
+                            <input type="text" class="herr-input" id="herr-codigo" maxlength="40" placeholder="Ej. HERR-0016" required>
+                            <button type="button" class="herr-btn herr-btn--ghost" id="btn-sugerir-codigo" title="Generar un código con la categoría y el siguiente número libre">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+                                Sugerir
+                            </button>
+                        </div>
+                        <p class="herr-help">Letras, números, punto, guion y guion bajo.</p>
+                    </div>
+                    <div class="herr-field">
+                        <label for="herr-nombre" data-ayuda="Cómo identifica el personal a la herramienta, por ejemplo Llave de torque 1/2&quot;." data-ayuda-titulo="Nombre">Nombre <span class="herr-requerido">*</span></label>
+                        <input type="text" class="herr-input" id="herr-nombre" maxlength="120" placeholder="Ej. Llave de torque 1/2&quot;" required>
+                    </div>
+                </div>
+                <div class="herr-field" id="campo-preview-codigo">
+                    <label>Identificación visual</label>
+                    <div class="herr-preview">
+                        <div class="herr-preview-qr">
+                            <canvas id="herr-preview-qr" width="118" height="118" aria-label="Vista previa del código QR"></canvas>
+                            <span>QR</span>
+                        </div>
+                        <div class="herr-preview-barras">
+                            <svg id="herr-preview-barras" aria-label="Vista previa del código de barras"></svg>
+                            <span class="herr-mono" id="herr-preview-texto">Escribe el código para ver la vista previa</span>
+                        </div>
+                    </div>
+                    <p class="herr-help">Se actualiza mientras capturas. El QR definitivo se asigna al guardar y se imprime desde <strong>Etiquetas QR</strong>.</p>
+                </div>
+                <div class="herr-field-row">
+                    <div class="herr-field">
+                        <label for="herr-categoria" data-ayuda="Agrupa la herramienta para encontrarla más rápido. Se administra en la pestaña Categorías." data-ayuda-titulo="Categoría">Categoría</label>
+                        <select class="herr-input" id="herr-categoria"></select>
+                    </div>
+                    <div class="herr-field">
+                        <label for="herr-ubicacion" data-ayuda="Nave o almacén donde se guarda la herramienta: NAVE 1, NAVE 2.1, NAVE 2.2… Se administra en el catálogo de almacenes." data-ayuda-titulo="Ubicación de almacén">Ubicación de almacén</label>
+                        <select class="herr-input" id="herr-ubicacion">
+                            <option value="">Sin almacén</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="herr-field">
+                    <label for="herr-ubicacion-estante" data-ayuda="Estante exacto del catálogo de SIAM (nivel, letra y número). Empieza a escribir el código del estante, por ejemplo A5 o B3, y elige una de las sugerencias." data-ayuda-titulo="Ubicación de estante">Ubicación de estante</label>
+                    <input type="text" class="herr-input" id="herr-ubicacion-estante" list="herr-ubicacion-opciones" maxlength="120" autocomplete="off" placeholder="Ej. ESTANTE A-5 · NIVEL 2">
+                    <datalist id="herr-ubicacion-opciones"></datalist>
+                    <p class="herr-help">Catálogo de SIAM (<span class="herr-mono">tb_ubicacion</span>). Ejemplo: escribe <span class="herr-mono">A5</span> para ver todos sus niveles.</p>
+                </div>
+                <div class="herr-field-row">
+                    <div class="herr-field">
+                        <label for="herr-marca" data-ayuda="Fabricante de la herramienta. Ayuda a distinguir piezas con el mismo nombre." data-ayuda-titulo="Marca">Marca</label>
+                        <input type="text" class="herr-input" id="herr-marca" maxlength="80">
+                    </div>
+                    <div class="herr-field">
+                        <label for="herr-modelo" data-ayuda="Modelo o referencia del fabricante." data-ayuda-titulo="Modelo">Modelo</label>
+                        <input type="text" class="herr-input" id="herr-modelo" maxlength="80">
+                    </div>
+                </div>
+                <div class="herr-field-row">
+                    <div class="herr-field">
+                        <label for="herr-serie" data-ayuda="Número de serie del fabricante. Sirve para identificar la pieza exacta." data-ayuda-titulo="Número de serie">Número de serie</label>
+                        <input type="text" class="herr-input" id="herr-serie" maxlength="80">
+                    </div>
+                    <div class="herr-field">
+                        <label for="herr-calibracion" data-ayuda="Fecha del próximo mantenimiento. Si ya pasó, la ficha de la herramienta la marca en rojo." data-ayuda-titulo="Próximo mantenimiento">Próximo mantenimiento</label>
+                        <input type="date" class="herr-input" id="herr-calibracion">
+                    </div>
+                </div>
+                <div class="herr-field-row">
+                    <div class="herr-field">
+                        <label for="herr-periodicidad" data-ayuda="Obligatorio. Cada cuántas semanas se le hace mantenimiento a la herramienta (por ejemplo 4 para herramienta eléctrica de uso diario, 8 para kits y escaleras, 52 para instrumentos de medición). Se envía al calendario de reportes de mantenimiento." data-ayuda-titulo="Periodicidad">Periodicidad <span class="herr-requerido">*</span></label>
+                        <input type="number" class="herr-input" id="herr-periodicidad" min="1" max="520" placeholder="Ej. 8" required>
+                        <p class="herr-help">Obligatorio. Cada cuántas semanas se le da mantenimiento.</p>
+                    </div>
+                    <div class="herr-field">
+                        <label for="herr-semaforo" data-ayuda="Estado físico con el que queda registrada la herramienta. Se puede cambiar en cada movimiento." data-ayuda-titulo="Estado físico">Estado físico</label>
+                        <select class="herr-input herr-semaforo-select" id="herr-semaforo">
+                            <option value="VERDE">Buen estado</option>
+                            <option value="AMARILLO">Regular · requiere atención</option>
+                            <option value="ROJO">Requiere reparación</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="herr-field">
+                    <label for="herr-descripcion" data-ayuda="Características o rango de trabajo, por ejemplo 40-250 Nm." data-ayuda-titulo="Descripción">Descripción</label>
+                    <input type="text" class="herr-input" id="herr-descripcion" maxlength="255" placeholder="Características o rango de trabajo">
+                </div>
+                <div class="herr-field">
+                    <label for="herr-notas" data-ayuda="Accesorios incluidos, cuidados especiales o cualquier detalle importante." data-ayuda-titulo="Notas">Notas</label>
+                    <textarea class="herr-textarea" id="herr-notas" rows="3" maxlength="1000" placeholder="Accesorios, cuidados especiales, etc."></textarea>
+                </div>
+            </div>
+            <div class="herr-modal-footer">
+                <button type="button" class="herr-btn herr-btn--ghost" data-cerrar-modal>Cancelar</button>
+                <button type="submit" class="herr-btn herr-btn--primary" id="herr-guardar">Guardar herramienta</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===================== Modal categoria ===================== -->
+<div class="herr-modal" id="modal-categoria" role="dialog" aria-modal="true" aria-labelledby="categoria-modal-titulo" aria-hidden="true">
+    <div class="herr-modal-backdrop" data-cerrar-modal></div>
+    <div class="herr-modal-panel">
+        <div class="herr-modal-head">
+            <div>
+                <h2 id="categoria-modal-titulo">Nueva categoría</h2>
+                <p>Agrupa las herramientas para encontrarlas más rápido.</p>
+            </div>
+            <button type="button" class="herr-modal-close" data-cerrar-modal aria-label="Cerrar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <form id="form-categoria" novalidate>
+            <div class="herr-modal-body">
+                <input type="hidden" id="cat-id">
+                <div class="herr-field">
+                    <label for="cat-nombre" data-ayuda="Nombre de la categoría, por ejemplo Torque o Medición. No puede repetirse." data-ayuda-titulo="Nombre">Nombre <span class="herr-requerido">*</span></label>
+                    <input type="text" class="herr-input" id="cat-nombre" maxlength="80" required>
+                </div>
+                <div class="herr-field">
+                    <label for="cat-descripcion" data-ayuda="Para qué sirve esta categoría. Ayuda a otros usuarios a clasificar correctamente." data-ayuda-titulo="Descripción">Descripción</label>
+                    <textarea class="herr-textarea" id="cat-descripcion" rows="3" maxlength="255"></textarea>
+                </div>
+            </div>
+            <div class="herr-modal-footer">
+                <button type="button" class="herr-btn herr-btn--ghost" data-cerrar-modal>Cancelar</button>
+                <button type="submit" class="herr-btn herr-btn--primary" id="cat-guardar">Guardar categoría</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="herr-toasts" id="herr-toasts"></div>
+
+<script src="../js/qrious.js"></script>
+<script src="../js/barcode.js"></script>
+<script src="js/api.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/administracion.js"></script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+    <link rel="stylesheet" href="./styles/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_visualizacion.css"></link>
+    <title>SIAM</title>
+    <link rel="icon" href="images/icon.webp">
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.2.0/exceljs.min.js"></script> -->
+     <script src="./js/exceljs_library.js"></script>
+</head>
+<body onload="fetch_inicializar_t(1,'Tecnico')" >
+
+    <div class="modal fade" id="Actualizar_r" role="dialog" tabindex="-1">
+      <div class="dialogo_añadir modal-dialog">
+        <div class="modal-content">     
+          <div class="modal-header p-3 mb-2 text-white">
+            <h2 class="titulo_form">Formulario para actualizar formato</h2>
+          </div>
+           <div class="user_salida_d modal-body ">
+            <h5>Posiciones de la informacion</h5>
+                    <div class="Actu_archi mb-2">
+                    
+                      <div class="Codigo" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Codigo de maquina: </label>
+                        <select class="Input_fomulario custom-select select_codigo"  placeholder="Posicion del excel">
+                    
+                        </select>
+                      </div>
+                      <div class="Encargado" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Encargado: </label>
+                        <select class="Input_fomulario custom-select select_encargado"  placeholder="Posicion del excel">
+                    
+                        </select>
+                      </div>
+                      <div class="Periodo" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Periodicidad </label>
+                        <select class="Input_fomulario custom-select select_periodo"  placeholder="Posicion del excel">
+                    
+                        </select>
+                      </div>
+                      <div class="Seguridad" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Equipo de seguridad: </label>
+                        <select class="Input_fomulario custom-select select_seguridad"  placeholder="Posicion del excel">
+                    
+                        </select>
+                      </div>
+                      <div class="Semana" style="margin-bottom: 0px;">
+                        <label class="form-label">P_#Semana: </label>
+                        <select class="Input_fomulario custom-select select_semana"  placeholder="Posicion del excel">
+                    
+                        </select>
+                      </div>
+                      <div class="Fecha" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Fecha: </label>
+                        <select class="Input_fomulario custom-select select_fecha"  placeholder="Posicion del excel">
+                    
+                        </select>
+                      </div>
+                      <div class="Proyecto" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Proyecto: </label>
+                        <select class="Input_fomulario custom-select select_proyecto"  placeholder="Posicion del excel">
+                    
+                        </select>
+                      </div>
+                      <div class="Linea" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Linea: </label>
+                        <select class="Input_fomulario custom-select select_linea"  placeholder="Posicion del excel">
+                    
+                        </select>
+                      </div>
+                      <div class="Estacion" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Estacion: </label>
+                        <select class="Input_fomulario custom-select select_estacion"  placeholder="Posicion del excel">
+                    
+                        </select>
+                      </div>
+                      <div class="Titulo" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Titulo: </label>
+                        <select class="Input_fomulario custom-select select_titulo"  placeholder="Posicion del excel">
+                    
+                        </select>
+                      </div>
+                      <div class="Inspeccion_ad" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Inspeccion: </label>
+                        <select class="Input_fomulario custom-select select_inspeccion"  placeholder="Posicion del excel">
+                    
+                        </select> 
+                      </div>
+                      <div class="Pasos" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Pasos: </label>
+                        <select class="Input_fomulario custom-select select_pasos"  placeholder="Posicion del excel">
+                    
+                        </select>  
+                      </div>
+                      <div class="Informacion" style="margin-bottom: 0px;">
+                        <label class="form-label">P_Informacion extra: </label>
+                        <select class="Input_fomulario custom-select select_informacion"  placeholder="Posicion del excel">
+                    
+                        </select> 
+                      </div>
+                      <div class="custom-file">
+                        <input type="file" class="custom-file-input" id="customFileLang" lang="es">
+                        <label id="selec_archivo" class="custom-file-label" for="customFileLang">Seleccionar Archivo</label>
+                      </div>
+                    </div>
+                    </div>
+                    <menu class="button_nuevo" style="padding-left: 20px;">
+                      <button id="Cancel_actu" class="btn btn-default"  type="reset" data-dismiss="modal">Cancel</button>
+                      <button type="submit" id="Aceptar_actu"  type="btn btn-default" data-dismiss="modal">Añadir</button>
+                    </menu>
+                  </div>
+                </div>
+      </div>
+    <div class="modal fade" id="Actualizar_reporte" role="dialog" tabindex="-1" data-backdrop="static">
+      <div class="dialogo_añadir modal-dialog">
+        <div class="modal-content">     
+          <div class="modal-header p-3 mb-2 text-white">
+            <h2 class="titulo_form">Formulario para actualizar datos de maquina</h2>
+          </div>
+        
+           <div class="user_salida_d modal-body ">
+       
+                  <div class="Maquina_formulario mb-2" style=" margin: 0px 10px;" >
+                    <div class="Maquina" style="margin-bottom: 0px;">
+                      <label class="form-label">Maquina: </label>
+                      <input type="text" placeholder="Nombre de la maquina" onchange="Modificar_valor(0)" class="Input_fomulario form-control" required>
+                    </div>
+                    <div class="Codigo" style="margin-bottom: 0px;">
+                      <label class="form-label">Codigo: </label>
+                      <input type="text" placeholder="Codigo de la maquina" onchange="Modificar_valor(0)" class="Input_fomulario form-control" required>
+                    </div>
+                    <div class="Periodicidad mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Periodicidad (Semanal): </label>
+                      <input type="number" value="1" min="1" max="52" class="Input_fomulario form-control" onchange="Modificar_valor(1)" placeholder="Periodicidad (cada cuando se realiza)" required>
+                    </div>
+                    <div class="Encargado" style="margin-bottom: 0px;">
+                      <label class="form-label">Encargado del mantenimiento mas proximo: </label>
+                      <div class="dropdown" style="width: 100%;">
+                        <button  class="btn btn-secondary dropdown-toggle button_encargado"  style="background-color: #1F4675;" type="button" data-toggle="dropdown" aria-expanded="false"></button>
+                        <ul class="dropdown-menu lista_encargado p-0 select_aumentar encargado_lista">
+
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="Reprogramar mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Semana del mantenimiento mas proximo:</label>
+                      <input type="number" value="1" min="1" max="52" class="Input_fomulario form-control" onchange="Modificar_valor(1)" placeholder="Fecha para reprogramar" required>
+                  </div>
+                    <div class="Equipo_seguridad" style="margin-bottom: 0px;">
+                      <label class="form-label">Equipo de seguridad</label>
+                      <input type="text" placeholder="Equipo de seguridad" onchange="Modificar_valor(0)" class="Input_fomulario form-control" required>
+                    </div>
+                    <div class="Proyecto" style="margin-bottom: 0px;">
+                      <!-- <label class="form-label">Proyecto</label>
+                      <input type="text" placeholder="Proyecto" class="Input_fomulario form-control" required> -->
+
+                      <label class="form-label">Proyecto: </label>
+                      <div class="dropdown" style="width: 100%;">
+                        <button class="btn btn-secondary dropdown-toggle button_proyecto"  type="button" data-toggle="dropdown" aria-expanded="false">AUDI</button>
+                        <ul class="dropdown-menu lista_proyectos p-0 select_aumentar proyecto_lista">
+
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="Linea" style="margin-bottom: 0px;">
+                      <label class="form-label">Linea: </label>
+                      <select class="Input_fomulario select_linea_change" onchange="Modificar_valor(2)"  placeholder="En que linea se ubica" required >
+                      
+                      </select>
+                      <!-- <label class="form-label">Linea</label>
+                      <input type="text" placeholder="Linea" class="Input_fomulario form-control" required> -->
+                    </div>
+                    <div class="Estacion" style="margin-bottom: 0px;">
+                      <label class="form-label">Estacion: </label>
+                      <select class="Input_fomulario select_estacion_change" onchange="Modificar_valor(2)" placeholder="En que estacion se ubica" required >
+                      
+                      </select>
+
+                    </div>
+
+                    <div class="Inspeccion mb-2">
+                      <button class="btn btn-default Ver_insp" onclick="agregar_input()">Ver inspeccion</button>
+                      <div class="nueva_fila">
+                        <label>Añadir nueva fila</label>
+                        <button class="btn nueva_insp" onclick="agregar_inspeccion()">+</button>
+                      </div>
+                    </div>
+                    <menu class="button_nuevo" style="padding-left: 20px;">
+                      <button id="cancel_nuevo" onclick="eliminar_datos()" class="btn btn-default"  type="reset" data-dismiss="modal">Cancel</button>
+                      <button id="Actualizar_rep" type="btn btn-default" data-dismiss="modal">Añadir</button>
+                    </menu>
+                  </div>
+                </div>
+      </div>
+    </div>
+  </div>
+        <div class="encabezado" >
+          <div class="dropdown menu_operaciones">
+            <div class="menu_contenedor dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+              <div class="linea_b"></div>
+              <div class="linea_b"></div>
+              <div class="linea_b"></div>
+            </div>
+            <ul class="dropdown-menu barra_operaciones" >
+              <li>
+                <a href="./info_materiales.html" class="dropdown-item">
+                  <p>
+                  Inicio
+                </p>
+              </a>
+              </li>
+              <li>
+                <a href="./Gestor_usuarios.html" class="dropdown-item">
+                  <p>
+                  Gestor de usuarios
+                </p>
+              </a>
+              </li>
+            <li>
+              <a href="./salidas.html" class="dropdown-item">
+                <p>
+                Salidas
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./ajustes_inv.html" class="dropdown-item">
+                <p>
+                Ajuste de inventario
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./entradas.html" class="dropdown-item">
+                <p>
+                Entradas
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./graficas.html" class="dropdown-item">
+                <p>
+                Reportes
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./descarga_info.html" class="dropdown-item">
+                <p>
+                Informacion salidas
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./historial_ajust.html" class="dropdown-item">
+                <p style="z-index: 2;">
+                Historial ajustes
+              </p>
+            </a>
+            </li>
+            <li>
+              <a href="./visualizacion_reportes.html" class="dropdown-item">
+                <p style="z-index: 2;">
+                Mantenimientos
+              </p>
+            </a>
+            </li>
+            <li id="salir_s">
+              <a  onclick="salir_ventana()" class="salir dropdown-item">
+                <p>
+                Salir
+              </p>
+            </a>
+            </li>
+        </ul>
+      </div>
+   
+      <figure class="figure">
+        <img src="images/Logo pass.png" class="figure-img img-fluid rounded imagenPrincipal" alt="pass_image">
+      </figure>
+            <h1 class="display-6 pestaña">Programa de mantenimiento</h1>
+        <div class="ayuda"> 
+          <button type="button" class="btn btn-outline-info ayuda_button" data-toggle="modal" data-target="#ayuda_dialog">?</button>
+        </div>
+        </div>
+        <div class="mb-2 mr-2">
+      <a href="../info_materiales.html" style="    width: 12vw;
+          height: 20px;" class="badge badge-success">Refacciones</a>
+        </div>
+        <div class="navbar_n">
+            <label class="nav-item label_titulo_nav">Tipos de mantenimientos</label>
+
+             <ul class="nav nav-pills" id="pills-tab" role="tablist">
+            </ul>
+        </div>
+        <div class="titulo_mantenimiento">
+          <div class="responsable_div">
+            <label>Responsable:</label>
+            <label class="responsable"></label>
+          </div>
+          <div class="tipo_mantenimiento">NA</div>
+          <div class="codigo_mantenimiento">NA</div>
+
+        </div>
+
+        <div id="carouselExampleControls" class="carousel slide" data-interval="false". data-ride="carousel">
+          <div class="carousel-inner">
+          
+            
+             
+          </div>
+          <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+          </a>
+          <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+          </a>
+        </div>
+
+
+
+
+        
+      <div class="menu">
+      <div class="contenedor_fecha" style="margin-bottom: 0; min-height: 20px;">
+        <label for="fecha_fin">Fecha final:</label>
+        <input type="date" id="fecha_fin" name="fecha_final" value="2025-01-23">
+      </div>
+
+        <button class="btn_ajuste btn btn-secondary btn_mezcla" data-toggle="modal" data-target="#Entrada_form">
+          <p>Mezclar usuarios</p>
+      </button>
+
+      <button class="btn_ajuste btn btn-secondary" id="Modificar_reporte" data-toggle="modal" data-target="#Actualizar_r">
+        <p>Modificar reporte</p>
+    </button>
+
+        <button class="btn_ajuste btn btn-secondary" data-toggle="modal" data-target="#spinner"  id="Entrada">
+         <p>Generar archivo de mantenimientos</p>
+            
+        </button>
+  </div> 
+    
+             <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1" aria-hidden="true">
+              <div class="dialogo_ayuda modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header p-3 mb-2 text-white">
+                    <h3 class="modal-title fs-5">Informacion adicional</h3>
+                  </div>
+               <div class="user_salida_d modal-body">
+                <p>
+                  En este apartado se carga el historial de los mantenimientos realizados
+                  a las maquinas, pudiendo actualizar cualquiera en cualquier momento.
+                </p>
+                <p>
+                  Con un 1 se representarán las ya realizadas y con 0 las que aún faltan por
+                  realizar.
+                </p>
+                <p>
+                  Tiene un botón para mezclar el orden según los usuarios tienen que realizar
+                  los mantenimientos.
+                </p>
+                <p>
+                   Se puede modificar el formato, determinar qué elementos se escribirán y en que parte
+                   del Excel se posicionarán.
+               </p>
+               <p>
+                 Finalmente, se podrá descargar el formato y elegir de que fecha se quiere visualizar y 
+                 descargar los formatos.
+             </p> 
+              </div>
+            </div>
+            </div>
+        
+        
+  </div>
+<div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1" data-backdrop="static" data-keyboard="false">
+  <div class="dialogo_añadir modal-dialog">
+    <div class="modal-content">     
+       <div class=".user_salida_ayuda modal-body ">
+        
+        <label class="form-label">Agregue un comentario respecto al reporte subido</label>
+         <textarea class="form-control textarea_comen"   
+         autocomplete="off"
+          aria-describedby="helpId"
+          placeholder="Comentarios"
+           aria-label="With textarea"
+           ></textarea>
+      
+    </div>
+      <menu class="button_form" style="padding-left: 20px;">
+        <button id="cancel_anadir" data-dismiss="modal" type="reset" onclick="cancelar_actu(this)">Cancelar</button>
+        <button class="conf_Prod" type="submit" data-dismiss="modal" onclick="actualizar_mantenimiento(this)">Guardar cambios</button>
+      </menu>
+      
+    </div>
+  </div>
+</div>
+
+  <div class="modal fade" id="spinner" role="dialog" tabindex="-1" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+        <div class='spinner_d' id="spinner_d">
+  </div>
+
+
+</div>
+</div>
+</body>
+<!-- <script type="text/javascript" src="./js/jspdf.min.js"></script> -->
+<script src="js/generator_excel.js"></script>
+<script src="js/visualizacion_reportes.js"></script>
+<script src="./js/jquery.js"></script>
+
+<script src="./js/bootstrap.bundle.min.js"></script>
+<script src="./js/bootstrap_funciones.js">
+</script>
+<script>
+  // Habilitar y deshabilitar la funcion del cambio entre pestañas
+  $('#carouselExampleControls').on('slide.bs.carousel', function () {
+    disable_button("none")
+})
+$('#carouselExampleControls').on('slid.bs.carousel', function () {
+  disable_button("")
+})
+
+// Escribir en la pantalla como se llama el archivo subido
+document.getElementById('customFileLang').addEventListener('change', function(e) {
+  console.log(e)
+let valor_content=e.target.value.split("\\")
+  document.querySelector("#selec_archivo").textContent=valor_content[valor_content.length-1]
+});
+</script>
+</html>
+

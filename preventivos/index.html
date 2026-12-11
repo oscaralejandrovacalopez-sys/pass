@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" href="../images/icon.webp">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../styles/preventivos/style.css">
+
+
+    <!-- <link rel="stylesheet" type="text/css" href="../styles/style_principal.css"></link> -->
+    
+    <link rel="stylesheet" type="text/css" href="../styles/style.css"></link>
+    <link rel="stylesheet" href="../styles/bootstrap_5_3_7/bootstrap.min.css">
+    <title>SIAM</title>
+    <style>
+        body{
+    background:#f5f6f8;
+    font-family: 'Segoe UI', sans-serif;
+}
+    </style>
+</head>
+<body>
+        <menu-personalizado></menu-personalizado>
+    <div class="contenedor">
+        <form class="formularioIn formulario_ajus form mb-3" style="height:35rem" method="post" action="../php/preventivos/iniciar_sesion_preventivos.php">
+        <label for="" style="    font-weight: bold;
+    color: #1F4675;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 10px;
+    margin-top: 30px;
+    background-color: #eee;">
+           <p style="font-size: 2em; margin-bottom: 0px;">SIAM preventivos <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" class="bi bi-file-ruled-fill" viewBox="0 0 16 16">
+  <path d="M12 0H4a2 2 0 0 0-2 2v4h12V2a2 2 0 0 0-2-2m2 7H6v2h8zm0 3H6v2h8zm0 3H6v3h6a2 2 0 0 0 2-2zm-9 3v-3H2v1a2 2 0 0 0 2 2zm-3-4h3v-2H2zm0-3h3V7H2z"/>
+</svg></p>
+ <div class="imagenPrincipal_prev">
+                <img class="img_imagen img-fluid max-width: 100%; and height: auto; " src="../images/mantenimiento.png" alt="user">
+            </div>
+        </label>
+           
+            <div class="inputs mb-3">
+                <div class="usuario_in mb-3">
+                    <img src="../images/avatar.svg" draggable="false" alt="user"   class="imagen_input img-fluid">
+                    <input type="text" name="username" class="form-control" placeholder="Puesto (Cada primera letra mayuscula)" required >
+                   
+                </div>
+                <div class="usuario_in mb-3">
+                    <img src="../images/padlock.svg" draggable="false" alt="password" class="imagen_input img-fluid max-width: 100%; and height: auto;"> 
+                    <input type="password" class="form-control" name="password" placeholder="Num. nomina" required >
+                </div>
+            </div>
+            <div class="buttonInicio btn">
+                <button class="botonIniciarSesion" name="iniciar_sesion" value="iniciar_sesion"> 
+                    <p>
+                        Iniciar sesion
+                    </p>
+                </button>
+            </div>
+        </form>
+    </div>
+    <script src="../js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
+
+    <!-- <script src="../js/bootstrap_5_3_7_js/bootstrap.min.js"></script> -->
+    <script src="../js/jquery.js"></script>
+ <script src="../js/preventivos/js_modulos.js"> </script>
+
+     <script src="../js/preventivos/js_principal.js"></script>
+    
+</body>
+<Script> 
+window.addEventListener('pageshow', (event) => {
+   if (event.persisted || localStorage.length === 0) {
+    document.querySelector(".formularioIn").reset();
+   }})
+</Script>
+</html>
+<!-- Codigo de color:
+    --bg-color: #1F4675;
+    --second-color: #5779A3;
+    --btn-color: #3B82D9;
+Tipo de letra Pass!
+font-family: 'Eurostile LT Pro Unicode', -->

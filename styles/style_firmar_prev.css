@@ -1,0 +1,16 @@
+.checkmark {
+  position: relative;
+  top: 0;
+  left: 0;
+  height: 1.3em;
+  width: 1.3em;
+  border-radius: 1rem;
+  background-color: #00de00;
+  box-shadow: 0 0 10px #00ff00;
+  
+  transition: 0.1s;
+}
+
+.container_check input:checked ~ .checkmark {
+   background-color: #004000;
+}

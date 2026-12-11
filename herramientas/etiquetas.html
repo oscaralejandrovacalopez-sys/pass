@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Etiquetas con código QR para las herramientas de SIAM.">
+    <title>Etiquetas QR · SIAM Herramientas</title>
+    <link rel="icon" href="img/herramientas.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="herr-body" data-pagina="etiquetas">
+
+<header class="herr-header">
+    <div class="herr-topbar">
+        <div class="herr-topbar-inner">
+            <div class="herr-brand">
+                <a class="herr-brand-siam" href="../menu_principal.html" title="Volver al menú principal de SIAM">
+                    <span class="herr-brand-title">SIAM</span>
+                    <span class="herr-brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/></svg>
+                    </span>
+                </a>
+                <span class="herr-brand-divider"></span>
+                <span class="herr-brand-module">Herramientas</span>
+            </div>
+            <span class="herr-pass">
+                <img src="../images/pass-logo.png" alt="Pass Automotive" class="herr-pass-logo"
+                     onerror="this.closest('.herr-pass').classList.add('herr-pass--texto'); this.remove();">
+                <span class="herr-pass-texto">PASS</span>
+            </span>
+        </div>
+    </div>
+    <div class="herr-subbar">
+        <div class="herr-subbar-inner">
+            <nav class="herr-nav" aria-label="Etiquetas">
+                <a class="herr-nav-link" href="index.html">Estado</a>
+                <a class="herr-nav-link" href="administracion.html">Administración</a>
+                <span class="herr-nav-link is-active">Etiquetas QR</span>
+            </nav>
+            <div class="herr-user">
+                <span class="herr-user-name" data-usuario>—</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="herr-main">
+    <div class="herr-page-head">
+        <div>
+            <h1>Etiquetas QR</h1>
+            <p>Imprime el código de cada herramienta y pégalo en la pieza. Al escanearlo se identificará la herramienta para préstamos y devoluciones.</p>
+        </div>
+        <div class="herr-head-actions no-impresion">
+            <a class="herr-btn herr-btn--ghost" href="administracion.html">Volver</a>
+            <button type="button" class="herr-btn herr-btn--primary" id="btn-imprimir">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8"/><path d="M6 17h12v4H6z"/></svg>
+                Imprimir
+            </button>
+        </div>
+    </div>
+
+    <section class="herr-toolbar no-impresion" aria-label="Filtros de etiquetas">
+        <div class="herr-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input type="search" id="etiquetas-q" placeholder="Buscar por código, nombre, almacén o estante" autocomplete="off" aria-label="Buscar herramienta">
+        </div>
+        <select class="herr-select" id="etiquetas-almacen" aria-label="Filtrar por almacén">
+            <option value="">Todos los almacenes</option>
+        </select>
+        <button type="button" class="herr-btn herr-btn--ghost herr-btn--sm" id="btn-qr" aria-pressed="true">
+            Mostrar QR
+        </button>
+        <span class="herr-toolbar-count" id="etiquetas-contador"></span>
+    </section>
+
+    <p class="herr-alerta herr-alerta--aviso no-impresion" id="etiquetas-aviso" hidden></p>
+
+    <section class="herr-etiquetas" id="etiquetas-lista" aria-label="Etiquetas de herramientas"></section>
+
+    <div class="herr-vacio" id="etiquetas-vacio" hidden></div>
+</main>
+
+<footer class="herr-footer no-impresion">
+    SIAM Herramientas · Etiquetas QR · Pass Automotive Mexico S.A. de C.V. @2025
+</footer>
+
+<script src="../js/qrious.js"></script>
+<script src="js/api.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/etiquetas.js"></script>
+</body>
+</html>

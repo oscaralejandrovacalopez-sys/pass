@@ -3,199 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    
+   
+     <link rel="stylesheet" href="./styles/bootstrap_5_3_7/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_principal.css"></link>
     <link rel="stylesheet" type="text/css" href="./styles/style_graficas.css"></link>
-    <link
-  href="https://fonts.googleapis.com/css?family=Rock+Salt"
-  rel="stylesheet"
-  type="text/css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles/bootstrap.min.css">
+    <link rel="stylesheet" href="./styles/preventivos/style_principal_prev.css">
+
+    <title>SIAM</title>
+    
+    <link rel="icon" href="images/icon.webp">
 </head>
-
-
-
-<body>
+<body class="body_hidden">
 <div class="contenedor">
-    <div class="encabezado">
-        
-       <nav class="menu_operaciones">
-        <img src="images/Menu.png" alt="pass_image" class="imagenMenu" draggable="false">
-        <ul class="barra_operaciones">
-          <li>
-            <a href="./info_materiales.html">
-              <p>
-              Inicio
-            </p>
-          </a>
-          </li>
-          <li>
-            <a href="./Gestor_usuarios.html">
-              <p>
-              Gestor de usuarios
-            </p>
-          </a>
-          </li>
-            <li>
-              <a href="./salidas.html">
-                <p>
-                Salidas
-              </p>
-            </a>
-            </li>
-            <li>
-              <a href="./ajustes_inv.html">
-                <p>
-                Ajuste de inventario
-              </p>
-            </a>
-            </li>
-            <li>
-              <a href="./entradas.html">
-                <p>
-                Entradas
-              </p>
-            </a>
-            </li>
-            <li>
-              <a href="./graficas.html">
-                <p>
-                Reportes
-              </p>
-            </a>
-            </li>
-            <li>
-              <a href="./historial_ajust.html">
-                <p style="z-index: 2;">
-                Historial ajustes
-              </p>
-            </a>
-            </li>
-            <li>
-              <a  onclick="salir_ventana()" class="salir">
-                <p>
-                Salir
-              </p>
-            </a>
-            </li>
-        </ul>
-       </nav>
-       <img src="images/Pass_automative.jpg" draggable="false" alt="pass_image" class="imagenPrincipal">
-       <h1 class="pestaña">
-        <p>Graficas de los reportes</p>
-        </h1>
-        <div class="ayuda">
-          <button class="ayuda_button">?</button>
-          </div>
-    </div>
+  <menu-personalizado></menu-personalizado>
+    <div class="contenedor_titulo">
+            <div class="form_titulo">
+                <h5 class="display-5">Reportes mensuales</h5>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-bar-chart tamaño_img_icon" viewBox="0 0 16 16">
+                                            <path d="M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/>
+                                        </svg>
+            </div>
+        </div>
     <div class="form">
       <div class="menu_lateral">
         <div class="boton_totales">
-          <button class="totales">
+          <button class="totales btn ">
             Totales
           </button>
         </div>
         <div class="input_busqueda">
-          <input type="text"id="adir_input"  autocomplete="off" class="input_actualizar" placeholder="Escriba el modelo o el producto"  >
+          <input type="text"id="adir_input"   autocomplete="off" class="input_actualizar form-control" placeholder="Escriba el modelo o el producto"  >
         </div>
         <div class="lista">
           <ul id="resultados" class="resultados_busqueda"></ul>
         </div>
-      
       </div>
-      <div class="formulario_ajus">
+    <div class="formulario_ajus">
         <div class="Titulos">
-         
-        <div class="nombre_titulo" id="nombre_titulo_id">
-          <h3> 
-            Reportes de fecha ----- a la fecha------
-          </h3>
+          <div class="nombre_titulo" id="nombre_titulo_id">
+            <h3> 
+              Reportes de fecha ----- a la fecha------
+            </h3>
+          </div>
+          <div id="espacio_fechas">
+            <label for="fecha_in" class="form-label">Fecha inicial</label>
+            <input type="date" id="fecha_in"name="fecha_inicio" value="2025-01-23">   
+          </div>
+          <div class="Boton_guardar_reportes">
+            <button class="Guardar btn btn-secondary" data-bs-toggle="modal" data-bs-target="#spinner">
+              Guardar reporte
+            </button>
+          </div>
         </div>
-        <div id="espacio_fechas">
-          <label for="fecha_in">Fecha inicial</label>
-         <input type="date" id="fecha_in" name="fecha_inicio" value="2025-01-23">
-              
-      </div>
-        <div class="Boton_guardar_reportes">
-          <button class="Guardar">
-            Guardar reporte
-          </button>
-        </div>
-       
-        </div>
-
         <div class="valores_globales" id="valores_g">
           <div class="tabla_info" id="tablas_p">
-              
-        <table>
-       
-          <thead>
-            <tr class="titulos_tabla" style="width: 200px">
-              <th scope="col">Mes</th>
-              <th scope="col">N-Salida</th>
-              <th scope="col">Valor Salidas</th>
-              <th scope="col">N-Entrada</th>
-              <th scope="col">Valor Entrada</th>
-              <th scope="col">Stock-T</th>
-              <th scope="col">Valor Total</th>
-            </tr>
-          </thead>
-          <tbody class="tabla_cuerpo">
-          </tbody>
-          <tfoot>
-          </tfoot>
-        </table>
+            <table>
+              <thead>
+                <tr class="titulos_tabla" >
+                  <th scope="col" style="
+                    left: 0;
+                    z-index: 0;
+                    flex-shrink: 0;
+                    position: -webkit-sticky;
+                    position: sticky;">Mes</th>
+                  <!-- <th scope="col">N-Entrada</th>
+                  <th scope="col">N-Salida</th>
+                  <th scope="col">Stock-T</th> -->
+                  <!-- <th scope="col">Valor Entrada</th>
+                  <th scope="col">Valor Salidas</th> -->
+                  <th scope="col">Valor Total</th>
+                </tr>
+              </thead>
+              <tbody class="tabla_cuerpo">
+              </tbody>
+              <tfoot>
+              </tfoot>
+            </table>
           </div>
           <div class="grafica" id="grafica_id">
-            <canvas id="grafica_entradas" width="500px" height="400px" style="max-width: 500px; max-height: 400px;"></canvas>
+            <canvas id="grafica_total" width="800px" height="500px" style="max-width: 800px; max-height: 500px;"></canvas>
           </div>
-
-
         </div>
-      
-<dialog id="añadirDialog">
-    <form method="dialog" class="dialogo_añadir">
-        <label>¿Esta seguro que desea continuar?</label>
-      <menu class="button_form" style="padding-left: 20px;">
-        <button id="cancel_añadir" type="reset">Cancel</button>
-        <button id="conf_Prod"type="submit" >Generar ajuste</button>
-      </menu>
-    </form>
-  </dialog>
-  <dialog id="ayuda_dialog">
-    <form method="dialog" class="dialogo_ayuda">
-     
-      <div class="user_salida_d">
-        <h3>Información adicional</h3>
-        <p>
-          En este apartado se mostrarán los inventarios totales según un periodo de 1
-          año a partir de donde se seleccione, tanto total, como de cada ítem del inventario.
-        </p>
-        <p>
-          El botón verde de totales mostrara y graficara, las entradas, las salidas y el stock,
-          que se haya guardado según la fecha puesta en el calendario.
-        </p>
-        <p>
-          En el campo de búsqueda se escribe el nombre de la pieza y se mostraran las opciones para
-          cargar la información de la refacción seleccionada; una vez elegida la pieza, se tiene que
-          seleccionar una fecha para cargar la gráfica.
-        </p>
-        <p>
-          En caso de no haber registros, se mandará la alerta de que no existen registros.
-        </p>
-        <p>
-          Al dar clic en el botón de guardar reporte se guardarán todas las entradas y salidas realizadas
-          del mes anterior al actual y no permitirá realizar registros posteriores de ese mismo mes.
-        </p>
-       </div>
-   </form>
- </dialog> 
+        <div class="valores_globales" id="valores_g">
+          <div class="tabla_info" id="tablas_p">
+            <table>
+              <thead>
+                <tr class="titulos_tabla" style="width: 200px">
+                  <th scope="col" style="
+                    left: 0;
+                    z-index: 0;
+                    flex-shrink: 0;
+                    position: -webkit-sticky;
+                    position: sticky;">Mes</th>
+                  <th scope="col">Valor Entrada</th>
+                  <th scope="col">Valor Salidas</th>
+                </tr>
+              </thead>
+              <tbody class="tabla_entradas_salidas">
+              </tbody>
+              <tfoot>
+              </tfoot>
+            </table>
+          </div>
+          <div class="grafica" id="grafica_id">
+            <canvas id="grafica_entradas" width="800px" height="500px" style="max-width: 800px; max-height: 500px;"></canvas>
+          </div>
+        </div>
+        <div class="valores_globales" id="valores_g">
+          <div class="tabla_info" id="tablas_p">
+            <table>
+              <thead>
+                <tr class="titulos_tabla" >
+                  <th scope="col" style="
+                    left: 0;
+                    z-index: 0;
+                    flex-shrink: 0;
+                    position: -webkit-sticky;
+                    position: sticky;">Mes</th>
+                  <th scope="col">Criticos</th>
+                  <th scope="col">Bajo de reorden</th>
+                  <th scope="col">Optimo</th>
+                  <th scope="col">%</th>
+                </tr>
+              </thead>
+              <tbody class="tabla_criticos">
+              </tbody>
+              <tfoot>
+              </tfoot>
+            </table>
+          </div>
+          <div class="grafica" id="grafica_id">
+            <canvas id="grafica_criticos" width="800px" height="500px" style="max-width: 800px; max-height: 500px;"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1">
+      <div class="dialogo_añadir modal-dialog">
+        <div class="modal-content">     
+          <div class=".user_salida_ayuda modal-body ">
+            <label>¿Esta seguro que desea continuar?</label>
+          </div>
+          <menu class="button_form" style="padding-left: 20px;">
+            <button id="cancel_anadir" data-bs-dismiss="modal" type="reset">Cancel</button>
+            <button id="conf_Prod" type="submit" data-bs-dismiss="modal">Generar ajuste</button>
+          </menu>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1" aria-hidden="true">
+      <div class="dialogo_ayuda modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header p-3 mb-2 text-white">
+            <h3 class="modal-title fs-5">Informacion adicional</h3>
+          </div>
+          <div class="user_salida_ayuda modal-body">
+            <p>
+              En este apartado se mostrarán los inventarios totales según un periodo de 1
+              año a partir de donde se seleccione, tanto total, como de cada ítem del inventario.
+            </p>
+            <p>
+              El botón verde de totales mostrara y graficara, las entradas, las salidas y el stock,
+              que se haya guardado según la fecha puesta en el calendario.
+            </p>
+            <p>
+              En el campo de búsqueda se escribe el nombre de la pieza y se mostraran las opciones para
+              cargar la información de la refacción seleccionada; una vez elegida la pieza, se tiene que
+              seleccionar una fecha para cargar la gráfica.
+            </p>
+            <p>
+              En caso de no haber registros, se mandará la alerta de que no existen registros.
+            </p>
+            <p>
+              Al dar clic en el botón de guardar reporte se guardarán todas las entradas y salidas realizadas
+              del mes anterior al actual y no permitirá realizar registros posteriores de ese mismo mes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="spinner" role="dialog" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+      <div class="modal-dialog">
+        <div class='spinner_d' id="spinner_d">
+        </div>
+      </div>
+    </div>
 </div>
 <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
+ <script src="./js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
 <script src="./js/chart.js"></script>
+ <script src="./js/js_modulos.js"> </script>
+<script src="./js/js_principal.js"> </script>
 <script src="./js/graficas.js"></script>
+<script src="./js/jquery.js"></script>
+
+
+<script src="./js/bootstrap_funciones.js"></script>
+<script src="./js/js_final.js"></script>
 </body>
+<div class="container">
+    <footer class="align-items-center py-3 my-4 border-top">
+        <p class="text-center text-muted">
+            Pass Automotive Mexico S.A de C.V @2025
+        </p>
+    </footer>
+</div>
 </html>

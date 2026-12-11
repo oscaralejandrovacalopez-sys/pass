@@ -1,0 +1,27 @@
+<?php
+include "../query_general/conexion.php";
+// Definir el uso horario de mexico
+date_default_timezone_set('America/Mexico_City');
+   $mes=date('n');
+   $dia=date('j');
+   $yearss=date('Y');
+   //1 lunes 7 domingo
+   $dia_semana=date('N');
+   
+//Seleccionar el dia que corresponda con hoy
+$query = $connection->prepare("SELECT ID_MES FROM tb_mes where tb_mes.DIA=$dia and tb_mes.MES=$mes and tb_mes.YEAR=$yearss"); //"SELECT ID_MES from tb_mes  WHERE year=$yearss and mes=$mes and dia=$dia);");
+$query->execute();
+$result = $query->fetch(PDO::FETCH_ASSOC);
+if ($result){
+    
+}else{
+    //Si no existe se inserta uno nuevo y se selecciona
+    $query = $connection->prepare("INSERT INTO tb_mes (tb_mes.YEAR,tb_mes.MES,tb_mes.DIA, tb_mes.DIA_SEMANA) VALUES ($yearss,$mes, $dia,$dia_semana)");
+    $query->execute();
+    $query = $connection->prepare("SELECT ID_MES FROM tb_mes where tb_mes.DIA=$dia and tb_mes.MES=$mes and tb_mes.YEAR=$yearss"); //"SELECT ID_MES from tb_mes  WHERE year=$yearss and mes=$mes and dia=$dia);");
+    $query->execute();
+    $result = $query->fetch(PDO::FETCH_ASSOC);
+
+}
+
+?>

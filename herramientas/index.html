@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SIAM Herramientas: estado del inventario y responsable de cada herramienta.">
+    <title>SIAM Herramientas · Estado</title>
+    <link rel="icon" href="img/herramientas.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="herr-body" data-pagina="estado">
+
+<header class="herr-header">
+    <div class="herr-topbar">
+        <div class="herr-topbar-inner">
+            <div class="herr-brand">
+                <a class="herr-brand-siam" href="../menu_principal.html" title="Volver al menú principal de SIAM">
+                    <span class="herr-brand-title">SIAM</span>
+                    <span class="herr-brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/>
+                    </svg>
+                    </span>
+                </a>
+                <span class="herr-brand-divider"></span>
+                <span class="herr-brand-module">Herramientas</span>
+            </div>
+            <span class="herr-pass">
+                <img src="../images/pass-logo.png" alt="Pass Automotive" class="herr-pass-logo"
+                     onerror="this.closest('.herr-pass').classList.add('herr-pass--texto'); this.remove();">
+                <span class="herr-pass-texto">PASS</span>
+            </span>
+        </div>
+    </div>
+    <div class="herr-subbar">
+        <div class="herr-subbar-inner">
+            <nav class="herr-nav" aria-label="Secciones de SIAM Herramientas">
+                <a class="herr-nav-link is-active" href="index.html">Estado</a>
+                <a class="herr-nav-link" href="tablero.html" title="Vista general de solo lectura">Vista general</a>
+                <a class="herr-nav-link" href="historial.html">Historial</a>
+                <a class="herr-nav-link" href="reportes.html">Reportes</a>
+                <a class="herr-nav-link" href="flash.html" title="Prestar y devolver escaneando QR">Modo flash</a>
+                <a class="herr-nav-link" href="administracion.html" data-solo-admin hidden>Administración</a>
+            </nav>
+            <div class="herr-user">
+                <span class="herr-user-name" data-usuario>—</span>
+                <a class="herr-icon-btn" href="../php/sesion/salir_sesion.php" title="Cerrar sesión en SIAM" aria-label="Cerrar sesión en SIAM">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="herr-main animate-fade-in">
+    <div class="herr-page-head">
+        <div>
+            <h1>SIAM Herramientas</h1>
+            <p>Sistema para verificar el estado de la herramienta y quién la está ocupando.</p>
+        </div>
+        <div class="herr-head-actions">
+            <a class="herr-btn herr-btn--ghost" href="ayuda/index.html" title="Abrir la ayuda: manuales y video">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.6"/><path d="M12 17.2h.01"/></svg>
+                Ayuda
+            </a>
+            <button type="button" class="herr-btn herr-btn--ghost" id="btn-refrescar">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+                Actualizar
+            </button>
+            <button type="button" class="herr-btn herr-btn--ghost" id="btn-exportar">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+                Exportar
+            </button>
+            <button type="button" class="herr-btn herr-btn--soft" id="btn-nueva" data-solo-admin hidden>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Nueva herramienta
+            </button>
+            <button type="button" class="herr-btn herr-btn--ghost" id="btn-prestamo-multiple">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h9v9"/><path d="M4 8h9v9"/><path d="M14 14h6v6h-6z"/></svg>
+                Préstamo múltiple
+            </button>
+            <button type="button" class="herr-btn herr-btn--primary" id="btn-prestamo">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/></svg>
+                Registrar préstamo
+            </button>
+        </div>
+    </div>
+
+    <section class="herr-kpis" aria-label="Indicadores del inventario">
+        <button type="button" class="herr-kpi herr-kpi--boton herr-kpi--azul" data-filtro="" aria-pressed="false">
+            <div>
+                <span class="herr-kpi-label" data-ayuda="Total de herramientas del pañol: disponibles + prestadas + en mantenimiento. No incluye las que están dadas de baja." data-ayuda-titulo="Herramientas activas">Herramientas activas</span>
+                <span class="herr-kpi-value" id="kpi-total" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 8v9l9 5 9-5V8"/><path d="M12 13v9"/></svg>
+            </span>
+        </button>
+        <button type="button" class="herr-kpi herr-kpi--boton herr-kpi--verde" data-filtro="DISPONIBLE" aria-pressed="false">
+            <div>
+                <span class="herr-kpi-label" data-ayuda="Herramientas listas para prestar en este momento." data-ayuda-titulo="Disponibles">Disponibles</span>
+                <span class="herr-kpi-value" id="kpi-disponibles" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+            </span>
+        </button>
+        <button type="button" class="herr-kpi herr-kpi--boton herr-kpi--azul" data-filtro="PRESTADA" aria-pressed="false">
+            <div>
+                <span class="herr-kpi-label" data-ayuda="Herramientas que alguien tiene prestadas actualmente." data-ayuda-titulo="En uso">En uso</span>
+                <span class="herr-kpi-value" id="kpi-prestadas" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+            </span>
+        </button>
+        <button type="button" class="herr-kpi herr-kpi--boton herr-kpi--ambar" data-filtro="MANTENIMIENTO" aria-pressed="false">
+            <div>
+                <span class="herr-kpi-label" data-ayuda="Herramientas fuera de servicio temporalmente por reparación o calibración." data-ayuda-titulo="En mantenimiento">En mantenimiento</span>
+                <span class="herr-kpi-value" id="kpi-mantenimiento" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/></svg>
+            </span>
+        </button>
+        <button type="button" class="herr-kpi herr-kpi--boton herr-kpi--rojo" data-filtro="VENCIDAS" aria-pressed="false">
+            <div>
+                <span class="herr-kpi-label" data-ayuda="Préstamos cuya fecha límite ya pasó y todavía no se han devuelto. Aparecen en rojo." data-ayuda-titulo="Préstamos vencidos">Préstamos vencidos</span>
+                <span class="herr-kpi-value" id="kpi-vencidos" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5"/><path d="M12 17.5h.01"/></svg>
+            </span>
+        </button>
+    </section>
+
+    <section class="herr-toolbar" aria-label="Filtros del inventario">
+        <div class="herr-search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input type="search" id="filtro-q" placeholder="Buscar por código, nombre, serie, marca o usuario" autocomplete="off" aria-label="Buscar herramienta">
+        </div>
+        <select class="herr-select" id="filtro-categoria" aria-label="Filtrar por categoría">
+            <option value="">Todas las categorías</option>
+        </select>
+        <select class="herr-select" id="filtro-estado" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option value="DISPONIBLE">Disponibles</option>
+            <option value="PRESTADA">Prestadas</option>
+            <option value="MANTENIMIENTO">En mantenimiento</option>
+            <option value="VENCIDAS">Solo vencidas</option>
+            <option value="BAJA">Dadas de baja</option>
+        </select>
+        <button type="button" class="herr-btn herr-btn--ghost herr-btn--sm" id="btn-limpiar">Limpiar</button>
+        <button type="button" class="herr-help-dot"
+                data-ayuda="El buscador revisa código, nombre, serie, marca, modelo, ubicación, usuario y nómina. Los selectores filtran por categoría y por estado. Usa Limpiar para quitar todos los filtros de una vez."
+                data-ayuda-titulo="Filtros"
+                aria-label="Ayuda sobre los filtros">?</button>
+        <span class="herr-toolbar-count" id="contador-resultados"></span>
+    </section>
+
+    <div class="herr-layout">
+        <section aria-label="Inventario de herramientas">
+            <div class="herr-grid" id="grid-herramientas"></div>
+            <div id="vacio-herramientas" hidden></div>
+        </section>
+
+        <aside class="herr-panel" aria-label="Préstamos activos">
+            <div class="herr-panel-head">
+                <h2>Préstamos activos</h2>
+                <span class="herr-badge herr-badge--prestada herr-badge--sin-punto" id="prestamos-contador">0</span>
+            </div>
+            <div class="herr-panel-body" id="prestamos-lista"></div>
+        </aside>
+    </div>
+</main>
+
+<footer class="herr-footer">
+    SIAM Herramientas · Pass Automotive Mexico S.A. de C.V. @2025
+</footer>
+
+<!-- ===================== Préstamo ===================== -->
+<div class="herr-modal" id="modal-prestamo" role="dialog" aria-modal="true" aria-labelledby="prestamo-titulo" aria-hidden="true">
+    <div class="herr-modal-backdrop" data-cerrar-modal></div>
+    <div class="herr-modal-panel">
+        <div class="herr-modal-head">
+            <div>
+                <h2 id="prestamo-titulo">Registrar préstamo</h2>
+                <p>Indica quién se lleva la herramienta y cuándo debe regresarla.</p>
+            </div>
+            <button type="button" class="herr-modal-close" data-cerrar-modal aria-label="Cerrar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <form id="form-prestamo" novalidate>
+            <div class="herr-modal-body">
+                <div class="herr-field" id="campo-tool-chip" hidden>
+                    <label>Herramienta</label>
+                    <div class="herr-chip" id="prestamo-tool-chip"></div>
+                </div>
+                <div class="herr-field" id="campo-tool-select">
+                    <label for="prestamo-herramienta" data-ayuda="Solo aparecen las herramientas con estado Disponible. Si no ves la que buscas, revisa que no esté prestada o en mantenimiento." data-ayuda-titulo="Herramienta">Herramienta <span class="herr-requerido">*</span></label>
+                    <select class="herr-input" id="prestamo-herramienta">
+                        <option value="">Selecciona una herramienta disponible</option>
+                    </select>
+                </div>
+
+                <div class="herr-field">
+                    <label for="prestamo-empleado" data-ayuda="Escribe el nombre o la nómina (por ejemplo 5001) y elige a la persona de la lista. Solo se muestran usuarios activos dados de alta en SIAM." data-ayuda-titulo="Usuario">Usuario que la recibe <span class="herr-requerido">*</span></label>
+                    <div class="herr-buscador">
+                        <input type="text" class="herr-input" id="prestamo-empleado" placeholder="Busca por nombre o nómina" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="prestamo-resultados">
+                        <div class="herr-resultados" id="prestamo-resultados" hidden></div>
+                    </div>
+                    <div id="prestamo-empleado-elegido" class="herr-mt-18" hidden></div>
+                    <p class="herr-help">
+                        Escribe al menos 2 letras. Si no aparece,
+                        <a href="../Gestor_usuarios.html" target="_blank" rel="noopener" class="font-bold underline">agrégalo en el gestor de usuarios de SIAM</a>.
+                    </p>
+                </div>
+
+                <div class="herr-field-row">
+                    <div class="herr-field">
+                        <label for="prestamo-dias" data-ayuda="Cuántos días tendrá la herramienta la persona. Del 1 al 60. Si además capturas una fecha límite, la fecha tiene prioridad." data-ayuda-titulo="Días de préstamo">Días de préstamo</label>
+                        <input type="number" class="herr-input" id="prestamo-dias" min="1" value="1">
+                    </div>
+                    <div class="herr-field">
+                        <label for="prestamo-fecha" data-ayuda="Fecha compromiso de devolución. No puede ser anterior a hoy ni mayor a 60 días. Si la dejas vacía se usan los días indicados." data-ayuda-titulo="Fecha límite">Fecha límite</label>
+                        <input type="date" class="herr-input" id="prestamo-fecha">
+                    </div>
+                </div>
+                <p class="herr-help" id="prestamo-ayuda-fecha">Si dejas la fecha vacía se usan los días indicados.</p>
+
+                <div class="herr-field">
+                    <label for="prestamo-semaforo" data-ayuda="Indica el estado físico con el que se entrega. Se guarda en el historial y se puede cambiar en cada movimiento." data-ayuda-titulo="Estado físico">Estado físico</label>
+                    <select class="herr-input herr-semaforo-select" id="prestamo-semaforo">
+                        <option value="VERDE">Buen estado</option>
+                        <option value="AMARILLO">Regular · requiere atención</option>
+                        <option value="ROJO">Requiere reparación</option>
+                    </select>
+                </div>
+
+                <div class="herr-field">
+                    <label for="prestamo-obs" data-ayuda="Obligatorio. Anota para qué se usará, en qué área o máquina y en qué condición se entrega." data-ayuda-titulo="Nota del movimiento">Nota del movimiento <span class="herr-requerido">*</span></label>
+                    <textarea class="herr-textarea" id="prestamo-obs" rows="2" maxlength="255" required placeholder="Para qué se usa, en qué máquina o área, condición en que se entrega…"></textarea>
+                </div>
+            </div>
+            <div class="herr-modal-footer">
+                <button type="button" class="herr-btn herr-btn--ghost" data-cerrar-modal>Cancelar</button>
+                <button type="submit" class="herr-btn herr-btn--primary" id="prestamo-guardar">Registrar préstamo</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===================== Prestamo multiple ===================== -->
+<div class="herr-modal" id="modal-prestamo-multiple" role="dialog" aria-modal="true" aria-labelledby="multiple-titulo" aria-hidden="true">
+    <div class="herr-modal-backdrop" data-cerrar-modal></div>
+    <div class="herr-modal-panel herr-modal-panel--ancho">
+        <div class="herr-modal-head">
+            <div>
+                <h2 id="multiple-titulo">Préstamo múltiple</h2>
+                <p>Entrega varias herramientas a la misma persona en un solo movimiento.</p>
+            </div>
+            <button type="button" class="herr-modal-close" data-cerrar-modal aria-label="Cerrar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <form id="form-multiple" novalidate>
+            <div class="herr-modal-body">
+                <div class="herr-field">
+                    <label for="multiple-empleado" data-ayuda="Escribe el nombre o la nómina y elige a la persona. Todas las herramientas seleccionadas quedarán a su nombre." data-ayuda-titulo="Usuario">Usuario que las recibe <span class="herr-requerido">*</span></label>
+                    <div class="herr-buscador">
+                        <input type="text" class="herr-input" id="multiple-empleado" placeholder="Busca por nombre o nómina" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="multiple-resultados">
+                        <div class="herr-resultados" id="multiple-resultados" hidden></div>
+                    </div>
+                    <div id="multiple-empleado-elegido" class="herr-mt-18" hidden></div>
+                </div>
+
+                <div class="herr-field">
+                    <label for="multiple-buscar" data-ayuda="Solo se listan herramientas disponibles. Marca todas las que entregarás; el buscador filtra por código, nombre o categoría." data-ayuda-titulo="Herramientas">Herramientas a prestar <span class="herr-requerido">*</span></label>
+                    <input type="search" class="herr-input" id="multiple-buscar" placeholder="Filtrar herramientas disponibles" autocomplete="off">
+                    <div class="herr-multiple-lista" id="multiple-lista" role="group" aria-label="Herramientas disponibles"></div>
+                    <p class="herr-help"><span id="multiple-contador">0</span> herramienta(s) seleccionada(s).</p>
+                </div>
+
+                <div class="herr-field-row">
+                    <div class="herr-field">
+                        <label for="multiple-dias">Días de préstamo</label>
+                        <input type="number" class="herr-input" id="multiple-dias" min="1" max="60" value="1">
+                    </div>
+                    <div class="herr-field">
+                        <label for="multiple-fecha">Fecha límite</label>
+                        <input type="date" class="herr-input" id="multiple-fecha">
+                    </div>
+                </div>
+
+                <div class="herr-field">
+                    <label for="multiple-semaforo" data-ayuda="Se aplica a todas las herramientas del lote. Puedes ajustar el semáforo de cada una después, desde su ficha." data-ayuda-titulo="Estado físico">Estado físico</label>
+                    <select class="herr-input herr-semaforo-select" id="multiple-semaforo">
+                        <option value="VERDE">Buen estado</option>
+                        <option value="AMARILLO">Regular · requiere atención</option>
+                        <option value="ROJO">Requiere reparación</option>
+                    </select>
+                </div>
+
+                <div class="herr-field">
+                    <label for="multiple-obs" data-ayuda="Obligatorio. Se guarda igual en el historial de cada herramienta del lote." data-ayuda-titulo="Nota del movimiento">Nota del movimiento <span class="herr-requerido">*</span></label>
+                    <textarea class="herr-textarea" id="multiple-obs" rows="2" maxlength="255" required placeholder="Para qué se usan, en qué máquina o área, condición en que se entregan…"></textarea>
+                </div>
+            </div>
+            <div class="herr-modal-footer">
+                <button type="button" class="herr-btn herr-btn--ghost" data-cerrar-modal>Cancelar</button>
+                <button type="submit" class="herr-btn herr-btn--primary" id="multiple-guardar">Prestar seleccionadas</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===================== Renovar préstamo ===================== -->
+<div class="herr-modal" id="modal-renovar" role="dialog" aria-modal="true" aria-labelledby="renovar-titulo" aria-hidden="true">
+    <div class="herr-modal-backdrop" data-cerrar-modal></div>
+    <div class="herr-modal-panel">
+        <div class="herr-modal-head">
+            <div>
+                <h2 id="renovar-titulo">Renovar préstamo</h2>
+                <p>Amplía la fecha límite sin registrar una devolución.</p>
+            </div>
+            <button type="button" class="herr-modal-close" data-cerrar-modal aria-label="Cerrar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <form id="form-renovar" novalidate>
+            <div class="herr-modal-body">
+                <div class="herr-field">
+                    <label>Herramienta</label>
+                    <div class="herr-chip" id="renovar-tool-chip"></div>
+                </div>
+                <div id="renovar-quien" class="mb-4"></div>
+                <div class="herr-field">
+                    <label for="renovar-dias" data-ayuda="Días adicionales a partir de hoy. Del 1 al 60. Si capturas una fecha límite, esa fecha tiene prioridad." data-ayuda-titulo="Días de prórroga">Días de prórroga</label>
+                    <input type="number" class="herr-input" id="renovar-dias" min="1" value="3">
+                </div>
+                <div class="herr-field">
+                    <label for="renovar-fecha" data-ayuda="Nueva fecha compromiso de devolución. Debe ser posterior a la fecha límite actual y no mayor a 60 días." data-ayuda-titulo="Nueva fecha límite">Nueva fecha límite</label>
+                    <input type="date" class="herr-input" id="renovar-fecha">
+                </div>
+                <div class="herr-field">
+                    <label for="renovar-semaforo" data-ayuda="Estado físico actual de la herramienta. Cámbialo si la condición cambió desde el último movimiento." data-ayuda-titulo="Estado físico">Estado físico</label>
+                    <select class="herr-input herr-semaforo-select" id="renovar-semaforo">
+                        <option value="VERDE">Buen estado</option>
+                        <option value="AMARILLO">Regular · requiere atención</option>
+                        <option value="ROJO">Requiere reparación</option>
+                    </select>
+                </div>
+                <div class="herr-field">
+                    <label for="renovar-obs" data-ayuda="Obligatorio. Explica por qué se amplía el plazo." data-ayuda-titulo="Motivo de la prórroga">Motivo de la prórroga <span class="herr-requerido">*</span></label>
+                    <textarea class="herr-textarea" id="renovar-obs" rows="2" maxlength="255" required placeholder="Trabajo pendiente, retraso de turno, etc."></textarea>
+                </div>
+            </div>
+            <div class="herr-modal-footer">
+                <button type="button" class="herr-btn herr-btn--ghost" data-cerrar-modal>Cancelar</button>
+                <button type="submit" class="herr-btn herr-btn--primary" id="renovar-guardar">Renovar préstamo</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===================== Devolución ===================== -->
+<div class="herr-modal" id="modal-devolver" role="dialog" aria-modal="true" aria-labelledby="devolver-titulo" aria-hidden="true">
+    <div class="herr-modal-backdrop" data-cerrar-modal></div>
+    <div class="herr-modal-panel">
+        <div class="herr-modal-head">
+            <div>
+                <h2 id="devolver-titulo">Registrar devolución</h2>
+                <p>Confirma quién entrega y en qué condición queda la herramienta.</p>
+            </div>
+            <button type="button" class="herr-modal-close" data-cerrar-modal aria-label="Cerrar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <form id="form-devolver" novalidate>
+            <div class="herr-modal-body">
+                <div class="herr-field">
+                    <label>Herramienta</label>
+                    <div class="herr-chip" id="devolver-tool-chip"></div>
+                </div>
+                <div id="devolver-quien"></div>
+                <div class="herr-field">
+                    <label for="devolver-estado" data-ayuda="Elige &quot;Requiere mantenimiento&quot; si la herramienta regresó dañada o necesita revisión: quedará fuera de servicio hasta que la reactiven." data-ayuda-titulo="Condición de retorno">Condición de retorno</label>
+                    <select class="herr-input" id="devolver-estado">
+                        <option value="DISPONIBLE">Buen estado · queda disponible</option>
+                        <option value="MANTENIMIENTO">Requiere mantenimiento</option>
+                    </select>
+                </div>
+                <div class="herr-field">
+                    <label for="devolver-semaforo" data-ayuda="Estado físico en el que regresa la herramienta. Si está dañada, cámbialo a rojo y marca que requiere mantenimiento." data-ayuda-titulo="Estado físico">Estado físico de retorno</label>
+                    <select class="herr-input herr-semaforo-select" id="devolver-semaforo">
+                        <option value="VERDE">Buen estado</option>
+                        <option value="AMARILLO">Regular · requiere atención</option>
+                        <option value="ROJO">Requiere reparación</option>
+                    </select>
+                </div>
+                <div class="herr-field">
+                    <label for="devolver-obs" data-ayuda="Obligatorio. Describe cómo regresa la herramienta, golpes, piezas faltantes o el motivo del mantenimiento." data-ayuda-titulo="Nota del movimiento">Nota del movimiento <span class="herr-requerido">*</span></label>
+                    <textarea class="herr-textarea" id="devolver-obs" rows="3" maxlength="255" required placeholder="Golpes, piezas faltantes, motivo del mantenimiento, etc."></textarea>
+                </div>
+            </div>
+            <div class="herr-modal-footer">
+                <button type="button" class="herr-btn herr-btn--ghost" data-cerrar-modal>Cancelar</button>
+                <button type="submit" class="herr-btn herr-btn--primary" id="devolver-guardar">Registrar devolución</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===================== Mantenimiento ===================== -->
+<div class="herr-modal" id="modal-mantenimiento" role="dialog" aria-modal="true" aria-labelledby="mantenimiento-titulo" aria-hidden="true">
+    <div class="herr-modal-backdrop" data-cerrar-modal></div>
+    <div class="herr-modal-panel">
+        <div class="herr-modal-head">
+            <div>
+                <h2 id="mantenimiento-titulo">Enviar a mantenimiento</h2>
+                <p>La herramienta dejará de estar disponible hasta que la liberes.</p>
+            </div>
+            <button type="button" class="herr-modal-close" data-cerrar-modal aria-label="Cerrar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <form id="form-mantenimiento" novalidate>
+            <div class="herr-modal-body">
+                <div class="herr-field">
+                    <label>Herramienta</label>
+                    <div class="herr-chip" id="mantenimiento-tool-chip"></div>
+                </div>
+                <div class="herr-field">
+                    <label for="mantenimiento-semaforo" data-ayuda="Estado físico con el que entra a mantenimiento. Normalmente amarillo o rojo." data-ayuda-titulo="Estado físico">Estado físico</label>
+                    <select class="herr-input herr-semaforo-select" id="mantenimiento-semaforo">
+                        <option value="VERDE">Buen estado</option>
+                        <option value="AMARILLO">Regular · requiere atención</option>
+                        <option value="ROJO">Requiere reparación</option>
+                    </select>
+                </div>
+                <div class="herr-field">
+                    <label for="mantenimiento-obs" data-ayuda="Obligatorio. Explica qué mantenimiento necesita: afilado, calibración, reparación, etc. Queda guardado en el historial." data-ayuda-titulo="Motivo">Motivo / trabajo a realizar <span class="herr-requerido">*</span></label>
+                    <textarea class="herr-textarea" id="mantenimiento-obs" rows="3" maxlength="255" required placeholder="Afilado, calibración, reparación, etc."></textarea>
+                </div>
+            </div>
+            <div class="herr-modal-footer">
+                <button type="button" class="herr-btn herr-btn--ghost" data-cerrar-modal>Cancelar</button>
+                <button type="submit" class="herr-btn herr-btn--ambar" id="mantenimiento-guardar">Enviar a mantenimiento</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===================== Ficha ===================== -->
+<div class="herr-modal" id="modal-ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo" aria-hidden="true">
+    <div class="herr-modal-backdrop" data-cerrar-modal></div>
+    <div class="herr-modal-panel herr-modal-panel--lg">
+        <div class="herr-modal-head">
+            <div>
+                <h2 id="ficha-titulo">Ficha de la herramienta</h2>
+                <p id="ficha-subtitulo"></p>
+            </div>
+            <button type="button" class="herr-modal-close" data-cerrar-modal aria-label="Cerrar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div class="herr-modal-body" id="ficha-contenido"></div>
+        <div class="herr-modal-footer" id="ficha-acciones"></div>
+    </div>
+</div>
+
+<div class="herr-toasts" id="herr-toasts"></div>
+
+<script src="js/api.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

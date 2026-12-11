@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Historial de préstamos, devoluciones y mantenimientos de SIAM Herramientas.">
+    <title>SIAM Herramientas · Historial</title>
+    <link rel="icon" href="img/herramientas.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="herr-body" data-pagina="historial">
+
+<header class="herr-header">
+    <div class="herr-topbar">
+        <div class="herr-topbar-inner">
+            <div class="herr-brand">
+                <a class="herr-brand-siam" href="../menu_principal.html" title="Volver al menú principal de SIAM">
+                    <span class="herr-brand-title">SIAM</span>
+                    <span class="herr-brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/>
+                    </svg>
+                    </span>
+                </a>
+                <span class="herr-brand-divider"></span>
+                <span class="herr-brand-module">Herramientas</span>
+            </div>
+            <span class="herr-pass">
+                <img src="../images/pass-logo.png" alt="Pass Automotive" class="herr-pass-logo"
+                     onerror="this.closest('.herr-pass').classList.add('herr-pass--texto'); this.remove();">
+                <span class="herr-pass-texto">PASS</span>
+            </span>
+        </div>
+    </div>
+    <div class="herr-subbar">
+        <div class="herr-subbar-inner">
+            <nav class="herr-nav" aria-label="Secciones de SIAM Herramientas">
+                <a class="herr-nav-link" href="index.html">Estado</a>
+                <a class="herr-nav-link" href="tablero.html" title="Vista general de solo lectura">Vista general</a>
+                <a class="herr-nav-link is-active" href="historial.html">Historial</a>
+                <a class="herr-nav-link" href="reportes.html">Reportes</a>
+                <a class="herr-nav-link" href="flash.html" title="Prestar y devolver escaneando QR">Modo flash</a>
+                <a class="herr-nav-link" href="administracion.html" data-solo-admin hidden>Administración</a>
+            </nav>
+            <div class="herr-user">
+                <span class="herr-user-name" data-usuario>—</span>
+                <a class="herr-icon-btn" href="../php/sesion/salir_sesion.php" title="Cerrar sesión en SIAM" aria-label="Cerrar sesión en SIAM">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="herr-main animate-fade-in">
+    <div class="herr-page-head">
+        <div>
+            <h1>Historial de movimientos</h1>
+            <p>Quién tomó cada herramienta, cuándo la devolvió y qué pasó con ella.</p>
+        </div>
+        <div class="herr-head-actions">
+            <a class="herr-btn herr-btn--ghost" href="ayuda/index.html" title="Abrir la ayuda: manuales y video">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.6"/><path d="M12 17.2h.01"/></svg>
+                Ayuda
+            </a>
+            <a class="herr-btn herr-btn--ghost" href="index.html">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                Volver al estado
+            </a>
+            <button type="button" class="herr-btn herr-btn--primary" id="btn-exportar-historial">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+                Exportar CSV
+            </button>
+        </div>
+    </div>
+
+    <section class="herr-filtros" aria-label="Filtros del historial">
+        <div class="herr-filtro">
+            <label for="hist-desde" data-ayuda="Fecha inicial del rango. Por defecto se muestran los últimos 30 días." data-ayuda-titulo="Desde">Desde</label>
+            <input type="date" id="hist-desde">
+        </div>
+        <div class="herr-filtro">
+            <label for="hist-hasta" data-ayuda="Fecha final del rango. Incluye todos los movimientos de ese día." data-ayuda-titulo="Hasta">Hasta</label>
+            <input type="date" id="hist-hasta">
+        </div>
+        <div class="herr-filtro">
+            <label for="hist-tipo" data-ayuda="Filtra por tipo: alta, préstamo, devolución, mantenimiento, reactivación, baja o edición." data-ayuda-titulo="Movimiento">Movimiento</label>
+            <select id="hist-tipo">
+                <option value="">Todos</option>
+                <option value="PRESTAMO">Préstamos</option>
+                <option value="DEVOLUCION">Devoluciones</option>
+                <option value="MANTENIMIENTO">Mantenimientos</option>
+                <option value="ALTA">Altas</option>
+                <option value="REACTIVACION">Reactivaciones</option>
+                <option value="BAJA">Bajas</option>
+                <option value="EDICION">Ediciones</option>
+            </select>
+        </div>
+        <div class="herr-filtro herr-filtro--buscar">
+            <label for="hist-q" data-ayuda="Busca por código, nombre de la herramienta, usuario, nómina, observaciones o el usuario que registró el movimiento." data-ayuda-titulo="Buscar">Buscar</label>
+            <input type="search" id="hist-q" placeholder="Código, herramienta, usuario, nómina u observaciones" autocomplete="off">
+        </div>
+        <div class="herr-filtro">
+            <label>&nbsp;</label>
+            <button type="button" class="herr-btn herr-btn--ghost" id="btn-limpiar-historial">Limpiar</button>
+        </div>
+    </section>
+
+    <section class="herr-card" aria-label="Movimientos registrados">
+        <div class="herr-card-head">
+            <h2>Movimientos</h2>
+            <span class="herr-muted" id="hist-resumen"></span>
+        </div>
+        <div class="herr-table-wrap">
+            <table class="herr-table herr-table--historial">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Herramienta</th>
+                        <th>Movimiento</th>
+                        <th>Usuario</th>
+                        <th>Límite</th>
+                        <th>Observaciones</th>
+                        <th>Registrado por</th>
+                    </tr>
+                </thead>
+                <tbody id="hist-cuerpo"></tbody>
+            </table>
+        </div>
+        <div class="herr-tabla-vacia" id="hist-vacio" hidden></div>
+        <div class="herr-paginacion">
+            <div class="flex items-center gap-2">
+                <label for="hist-por-pagina">Filas por página</label>
+                <select id="hist-por-pagina" class="herr-select h-8 min-w-[76px] text-[11px]">
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </div>
+            <div class="herr-paginacion-botones">
+                <button type="button" class="herr-btn herr-btn--ghost herr-btn--sm" id="hist-anterior">Anterior</button>
+                <span id="hist-pagina">—</span>
+                <button type="button" class="herr-btn herr-btn--ghost herr-btn--sm" id="hist-siguiente">Siguiente</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="herr-footer">
+    SIAM Herramientas · Pass Automotive Mexico S.A. de C.V. @2025
+</footer>
+
+<div class="herr-toasts" id="herr-toasts"></div>
+
+<script src="js/api.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/historial.js"></script>
+</body>
+</html>

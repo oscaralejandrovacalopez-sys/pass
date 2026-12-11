@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Codigos de barra</title>
+        <link rel="icon" href="images/icon.webp">
+    <script src="./js/barcode.js"></script>
+
+    <style>
+        svg{
+            /* 154 */
+            /* 100 */
+            max-width: 100px;
+            /* 85 */
+            /* 130 */
+
+            max-height: 85px;
+            text-align: end;
+            /* align-items: center;
+            align-content: center; */
+        }
+        body{
+    font-family: 'Eurostile LT Pro Unicode' !important;
+    /* font-size: 10px; */
+    /* 8 */
+    /* 9 */
+    font: 10px monospace
+}
+        .Codigos{
+            display: flex;
+    flex-wrap: wrap;
+        }
+        .Codigos div{
+            display: flex;
+    flex-direction: row;
+    margin: 2px;
+    height: auto;
+        }
+        .Codigos label{
+            /* 130 */
+            width: 170px;
+    height: fit-content;
+    word-break: break-word;
+    margin-top: 15px;
+
+        }
+        #Texto_label{
+            display: flex;
+    flex-direction: column;
+     margin: 1px;
+    height: auto;
+    margin-top: 3px;
+        }
+        #Modelo_texto{
+            margin-top: 3px;
+        }
+        label{
+            align-items: center;
+            text-align: center;
+        }
+        /* .no-break {
+            display: flex;
+
+        } */
+        @media print {
+            /* body {
+                font-family: 'Eurostile LT Pro Unicode' !important;
+    
+    font: 9px monospace
+            } */
+            .no-break {
+                page-break-inside: avoid;
+              
+            }
+
+            /* div + div {
+	page-break-before: always;
+} */
+        }
+    </style>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.ean-upc.min.js"></script> -->
+</head>
+<body>
+    <div class="Codigos solo-imprimir">
+
+    </div>
+        
+    <!-- <svg id="barcode"></svg> -->
+    <script src="./js/codigo.js">
+
+        
+    </script>
+</body>
+</html>

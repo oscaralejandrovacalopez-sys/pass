@@ -1,0 +1,19 @@
+[
+{"field1":"Check list de Atornillador Neumático #3 LB5E (FORD)","field2":"","field3":"","field4":"","field5":"","field6":"","field7":"","field8":"","field9":"","field10":"","field11":"","field12":""},
+{"field1":"","field2":"","field3":"","field4":"","field5":"","field6":"","field7":"","field8":"","field9":"","field10":"","field11":"","field12":""},
+{"field1":"","field2":"","field3":"","field4":"","field5":"","field6":"","field7":"","field8":"","field9":"","field10":"","field11":"","field12":""},
+{"field1":"Personal de Mtto:","field2":"","field3":"","field4":"","field5":"","field6":"Obligatorio: Equipo de seguridad requerido para realizar esta actividad","field7":"","field8":"","field9":"","field10":"","field11":"","field12":""},
+{"field1":"Fecha:","field2":"","field3":"","field4":"","field5":"","field6":"# Semana","field7":"","field8":"","field9":"Periodicidad:","field10":"","field11":"","field12":""},
+{"field1":"Inspección","field2":"Descripción / paso del proceso","field3":"","field4":"","field5":"Condiciones( OK, si el equipo funciona correctamente  - NOK , si se encuentra anomalia en su funcionamiento o equipo).","field6":"","field7":"Refacción Necesaria","field8":"","field9":"Descripción de la Refacción o insumo para realizar el mantenimiento","field10":"Comentarios o notas","field11":"","field12":""}
+,
+{"field1":"","field2":"","field3":"","field4":"","field5":"OK","field6":"NOK","field7":"SI","field8":"NO","field9":"","field10":"","field11":"","field12":""},
+{"field1":"Si una falla es detectada, o se detectan piezas no conformes, se debe aplicar plan de reacción.","field2":"","field3":"","field4":"","field5":"","field6":"","field7":"","field8":"","field9":"","field10":"","field11":"","field12":""}
+,
+{"field1":"Entrega de Mantenimiento Realizado","field2":"","field3":"","field4":"","field5":"","field6":"","field7":"","field8":"","field9":"","field10":"","field11":"","field12":""},
+{"field1":"","field2":"","field3":"","field4":"","field5":"","field6":"","field7":"","field8":"","field9":"","field10":"","field11":"","field12":""},
+{"field1":"","field2":"","field3":"","field4":"","field5":"","field6":"","field7":"","field8":"","field9":"","field10":"","field11":"","field12":""},
+{"field1":"","field2":"","field3":"","field4":"","field5":"","field6":"","field7":"","field8":"","field9":"","field10":"","field11":"","field12":""},
+{"field1":"","field2":"","field3":"","field4":"","field5":"","field6":"","field7":"","field8":"","field9":"","field10":"","field11":"","field12":""},
+{"field1":"Responsable de llevar acabo el Mantenimiento","field2":"","field3":"","field4":"","field5":"","field6":"","field7":"Líder de mantenimiento","field8":"","field9":"","field10":"","field11":"","field12":""}
+]
+

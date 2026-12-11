@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="images/icon.webp">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/bootstrap_5_3_7/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_principal.css"></link>
+    <link rel="stylesheet" type="text/css" href="./styles/style_despacho.css"></link>
+    <link rel="stylesheet" href="./styles/preventivos/style_principal_prev.css">
+
+<title>SIAM</title>
+
+</head>  
+<body class="body_hidden">
+<div class="contenedor">
+  <menu-personalizado></menu-personalizado>
+    <div class="contenedor_titulo">
+            <div class="form_titulo">
+                <h5 class="display-5">Entrega de materiales por PO´s</h5>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-tags tamaño_img_icon" viewBox="0 0 16 16">
+                        <path d="M3 2v4.586l7 7L14.586 9l-7-7zM2 2a1 1 0 0 1 1-1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 2 6.586z"/>
+                        <path d="M5.5 5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1m0 1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M1 7.086a1 1 0 0 0 .293.707L8.75 15.25l-.043.043a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 0 7.586V3a1 1 0 0 1 1-1z"/>
+                    </svg>
+            </div>
+        </div>
+        <div>
+        <div class="mb-3 buscador">
+        <div class="input_busqueda" style="margin-bottom: 0; min-height: 20px;" >
+            <input type="text"id="adir_input" autocomplete="off" class="form-control input_actualizar" placeholder="Escriba el numero de nomina" 
+            aria-describedby="usuariosId"
+            placeholder="Escriba el numero de nomina">
+        </div>
+        <div class="tabla">
+            <table>
+                <thead>
+              <tr class="titulos_tabla" style="width: 200px">
+                <th scope="col" style="width:150px;  left: 0;
+                z-index: 0;
+                flex-shrink: 0;
+                position: -webkit-sticky;
+                position: sticky;">Numero Factura</th>
+                <th scope="col"style="width:150px;  left: 150px;
+                z-index: 0;
+                flex-shrink: 0;
+                position: -webkit-sticky;
+                position: sticky;">Orden de compra</th>
+              <th scope="col">Proveedor</th>
+              <th scope="col">Nombre de quien entrega:</th>
+              <th scope="col">Firma de quien entrega</th>
+              <th scope="col">Hora de recepcion:</th>
+              <th scope="col">Fecha de recepcion:</th>
+              <th scope="col">Area</th>
+              <th scope="col">Nombre de quien recibe:</th>
+              <th scope="col">Firma de quien recibe:</th>
+               <th scope="col">Hora de recibido:</th>
+              <th scope="col">Fecha de recibido:</th>
+              </tr>
+            </thead>
+            <tbody class="tabla_cuerpo">
+            </tbody>
+            <tfoot>
+              <tr class="foot_user">
+                 <td scope="row" colspan="2">Numero de elementos cargados: </td>
+                <td scope="row" class="Numero_cargados"></td>
+                <td colspan="2"> 
+                  <label class="texto_usuario_n">Nuevo Usuario</label>
+                <button class="btn nuevo_user" data-bs-toggle="modal" data-bs-target="#Entrada_form">+</button></td>
+                <td colspan="7"> 
+                  </td>
+              </tr>
+            </tfoot>
+          </table>
+          
+    </div>  
+   
+</div>
+<!-- <div id="ayuda_dialog" class="modal fade"  role="dialog" tabindex="-1">
+   <div class="modal-dialog"> -->
+  <!-- <form  class="dialogo_ayuda modal-dialog"> -->
+<!-- 
+<div class="modal fade" id="Firma_form" role="dialog" tabindex="-1">
+  <div class="modal-dialog">
+    
+        <div class="modal-content"> 
+          <div class="modal-header titulo_modal">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <h3 class="modal-title fs-5 imagen_titulo"></h3>
+          </div>   
+          <div class="modal-body contenedor_imagen">
+            <canvas id="signature" width="400" height="400"></canvas><br>
+          </div>
+          <div class="modal-footer footer_modal">
+          </div>
+        </div>
+      </div>
+</div>  -->
+
+<div id="Entrada_form" class="modal fade" role="dialog" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <!-- Modal content -->
+          <div class="dialogo_usuario modal-dialog">
+                  <div class="modal-content">
+                            <div class="user_salida_d modal-header">
+                              <h3 class="titulo_form">Formulario para nuevo usuario</h3>
+                            </div>
+                              <div  class="Material_formulario modal-body" style=" margin: 0px 10px;" >
+                               <div class="dropdown">
+                                      <label>Area:</label>
+                                      <button class="btn btn-secondary dropdown-toggle button_departamento" type="button" data-bs-toggle="dropdown" aria-expanded="false">MANTENIMIENTO</button>
+                                      <ul class="dropdown-menu lista_departamento p-0">
+                                        <li class="dropdown-item">MANTENIMIENTO</li>
+                                        <li class="dropdown-item">CALIDAD</li>
+                                        <li class="dropdown-item">METROLOGIA</li>
+                                        <li class="dropdown-item">IT</li>
+                                        <li class="dropdown-item">INGENIERIA</li>
+                                        <li class="dropdown-item">PRODUCCION</li>
+                                        <li class="dropdown-item">COMPRAS</li>
+                                        <li class="dropdown-item">FINANZAS</li>
+                                        <li class="dropdown-item">RH</li>
+                                        <li class="dropdown-item">DIRECCION</li>
+                                        <li class="dropdown-item">LOGISTICA</li>
+                                        <li class="dropdown-item">ALMACEN</li>
+                                      </ul>
+                                    </div>
+                                    <div class="Nombre" style="margin-bottom: 0px;">
+                                        <label>Nombre de representante: </label>
+                                        <input type="text" placeholder="Nombre de usuario" class="Input_fomulario form-control" required>
+                                    </div>
+                                      <div class="modal-body Firma">
+                                         <label>Area para firmar:</label>
+                                        <canvas id="miCanvas"></canvas><br>
+                                        <button id="limpiar_canva" onclick="Limpiar_canva()" type="submit"  class="btn btn-default btn-secondary">Limpiar</button>
+                                      </div>
+                                      <div class="dropdown">
+                                      <label>Autoriza salida:</label>
+                                      <button class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false">Principal</button>
+                                      <ul class="dropdown-menu lista_puestos p-0">
+                                        <li class="dropdown-item" >Principal</li>
+                                        <li class="dropdown-item" >Secundario</li>
+                                        <li class="dropdown-item" >Apoyo</li>
+                                      </ul>
+                                    </div>
+                                     <div class="Num_nomina" style="margin-bottom: 0px;">
+                                  <label>Numero de nomina:</label>
+                                      <input type="number" value="1" min="1" placeholder="Numero de nomina" class="Input_fomulario form-control" required>
+                                  </div>
+                                   <div class="Password" style="margin-bottom: 0px;">
+                                        <label>Contraseña: </label>
+                                        <input type="password" placeholder="Contraseña o nip de salida" class="Input_fomulario form-control" required>
+                                    </div>
+                                </div>
+                          <div class="modal-footer">
+                          <menu class="button_nuevo" style="padding-left: 20px;">
+                             <button id="cancel_nuevo" onclick="ajustarCanvas(document.querySelector('#miCanvas'))" type="reset" data-bs-dismiss="modal" class="btn btn-default">Cancel</button>
+                            <button id="anadir_nuevo" type="submit"  class="btn btn-default" data-bs-dismiss="modal" >Añadir</button>
+                          </menu>
+                          </div>
+                        </div>
+                      </div>
+        </div>
+
+
+    <div id="firma_entrega" class="modal fade" role="dialog" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <!-- Modal content -->
+          <div class="dialogo_usuario modal-dialog">
+                  <div class="modal-content">
+                            <div class="user_salida_d modal-header">
+                              <h3 class="titulo_form">Firma proveedor</h3>
+                            </div>
+                              <div  class="Material_formulario modal-body" style=" margin: 0px 10px;" >
+                                    <div class="n_proveedor" style="margin-bottom: 0px;">
+                                        <label>Nombre del proveedor: </label>
+                                        <input type="text" placeholder="Nombre del proveedor" class="Input_fomulario form-control" required>
+                                    </div> 
+                                      <div class="modal-body Firma_proveedor">
+                                         <label>Area para firmar:</label>
+                                        <canvas id="area_proveedor"></canvas><br>
+                                        <button id="limpiar_canva" onclick="Limpiar_canva()" type="submit"  class="btn btn-default btn-secondary">Limpiar</button>
+                                      </div>
+                                 
+                                </div>
+                          <div class="modal-footer">
+                          <menu class="button_nuevo" style="padding-left: 20px;">
+                             <button id="cancel_entrega" onclick="ajustarCanvas(document.querySelector('#area_proveedor'))" type="reset" data-bs-dismiss="modal" class="btn btn-default">Cancel</button>
+                            <button id="anadir_entrega" type="submit" onclick="subir_firma_proveedor()"  class="btn btn-default" data-bs-dismiss="modal" >Subir firma</button>
+                          </menu>
+                          </div>
+                        </div>
+                      </div>
+        </div>
+
+        <div id="firma_recibido" class="modal fade" role="dialog" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <!-- Modal content -->
+          <div class="dialogo_usuario modal-dialog">
+                  <div class="modal-content">
+                            <div class="user_salida_d modal-header">
+                              <h3 class="titulo_form">Entrega de material</h3>
+                            </div>
+                              <div  class="Material_formulario modal-body" style=" margin: 0px 10px;" >
+                                    <div class="numero_nomina" style="margin-bottom: 0px;">
+                                        <label>Numero de nomina: </label>
+                                        <input type="number" min="1" max="10000000" placeholder="Numero de nomina" class="Input_fomulario form-control" required>
+                                    </div> 
+                                    <div class="" style="margin-bottom: 0px;">
+                                        <label>Contraseña o nip: </label>
+                                        <input type="password" placeholder="Nombre del proveedor" class="Input_fomulario form-control" required>
+                                    </div> 
+                                    <div class="informacion_intentos">
+                                    </div>
+                                </div>
+                          <div class="modal-footer">
+                          <menu class="button_nuevo" style="padding-left: 20px;">
+                             <button id="cancel_recibido" type="reset" data-bs-dismiss="modal" class="btn btn-default">Cancel</button>
+                            <button id="anadir_recibido" onclick="subir_firma_area()"  type="submit"  class="btn btn-default" data-bs-dismiss="modal" >Guardar cambios</button>
+                          </menu>
+                          </div>
+                        </div>
+                      </div>
+        </div>
+
+
+
+
+
+    <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1">
+  <div class=" dialogo_ayuda modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header p-3 mb-2 text-white">
+        <h3 class="modal-title fs-5">Informacion adicional</h3>
+      </div>
+   <div class="user_salida_d modal-footer">
+
+       <p>
+         En este apartado se cargan todas las refacciones que hay en Stock,
+         se cuentan los ítems, el número de stock total y su costo total.
+       </p>
+       <p>
+         En color rojo están todas las refacciones por debajo del punto de
+         reorden, en color azul las que están por encima del punto máximo.
+       </p>
+       <p>
+         En el campo de búsqueda se selecciona el campo por el cual se quiera buscar y se actualiza
+         la tabla según todos los elementos que coincidan con el texto que se añada en el cuadro.
+       </p>
+       <p>
+        Ademas de otro boton que delimita el cliente por el cual se realizara la busqueda, donde se 
+        tiene que guardar por su nombre o VW para volkswagen
+      </p>
+       <p>
+        Además, en la columna final de la tabla se encuentra un botón para editar y borrar
+        todos los elementos de la refacción a como sea necesario.
+       </p>
+
+     </div>
+     </div>
+     </div>
+  <!-- </form> -->
+</div> 
+<div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1" aria-hidden="true">
+      <!-- <form method="dialog" class="dialogo_añadir">
+        <div class="confirmacion_delete">
+          <label>Esta accion no puede desacerse</label>
+          <label>¿Esta seguro que desea continuar?</label>
+        </div> -->
+        <div class="dialogo_añadir modal-dialog">
+          <div class="modal-content">
+            
+         <div class="modal-header confirmacion_delete">
+          <label>Esta accion no puede desacerse</label>
+          <!-- <label for="colFormLabelSm" class="row-sm-2 row-form-label row-form-label-sm">Esta accion no puede desacerse</label> -->
+          <label>¿Esta seguro que desea continuar?</label>
+         
+        </div>
+      <div class="modal-footer">
+      <menu class="button_form" style="padding-left: 20px;">
+        <button id="cancel_anadir" class="btn btn-default" data-bs-dismiss="modal" type="reset">Cancel</button>
+        <button id="conf_Prod" class="btn btn-default" type="submit" data-bs-dismiss="modal">Eliminar material</button>
+        </menu>
+      </div>
+      </div>
+    </div>
+    </div>
+ <script src="./js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
+  <script src="./js/js_modulos.js"> </script>
+<script src="./js/js_principal.js"> </script>
+<script src="./js/despacho.js"></script>
+<script src="./js/jquery.js"></script>
+
+<script src="./js/bootstrap_funciones.js"></script>
+<script src="./js/js_final.js"></script>
+</body>
+<div class="container">
+    <footer class="align-items-center py-3 my-4 border-top">
+        <p class="text-center text-muted">
+            Pass Automotive Mexico S.A de C.V @2025
+        </p>
+    </footer>
+</div>
+</html>

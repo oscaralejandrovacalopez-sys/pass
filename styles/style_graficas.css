@@ -1,25 +1,32 @@
-body{
+/* body{
     font-family: "Roboto", serif;
+  } */
+
+  body{
+    font-family: 'Eurostile LT Pro Unicode' !important;
+}
+  .selector-for-some-widget {
+    box-sizing: content-box;
   }
   .imagenPrincipal{
-    margin-top: 5px;
-    width:80px; 
-    height:80px;
-    margin-left: 100px;
-  
+    margin-top: 10px;
+    width:200px; 
+    height:65px;
+    margin-left: 2rem; 
+    max-width: 175px;
   }
   .imagenMenu{
-    padding: 25px;
-    width:40px; 
-
-    
-    height:40px;
+    padding: 1vh;
+    width:7vh; 
+    height:7vh;
+    margin-top: 25%;
+    cursor: pointer;
   
   }
   .encabezado{
       display: flex;
       flex-direction: row;
-      background-color: #002855;
+      background-color: #1F4675;
       font-size: 14px;
       color:#eee;
       border-radius: 15px;
@@ -34,12 +41,15 @@ body{
   top: 100%;
   padding: 0px;
   left: 0%;
-  background-color: #002855;
+  background-color: #1F4675;
      }
   
   .menu_operaciones{
+    display: flex;
+    margin-left: 2%;
+    align-items: center;
     cursor: pointer;
-    background-color: #002855;
+    /* background-color: #1F4675; */
     
   position: relative;
   border-radius: 15px;
@@ -52,22 +62,21 @@ body{
    text-decoration: none;
   }
   .barra_operaciones li{
-      float:none;
-      width:120px;
-      background-color: #6aa9c7;
-      
-      margin: 0px;
+    float:none;
+    width:100%;
+    background-color: #5779A3;
+    margin: 0px;
   }
   .barra_operaciones li p{
     margin-top: 0px;
     margin-bottom: 0px;
-    padding: 12px;
+    padding: 8px;
     text-decoration: none;
   }
   
   .menu_operaciones:hover{
     cursor: pointer;
-    filter: brightness(80%);
+    filter: brightness(90%);
   }
   
   .barra_operaciones :hover{
@@ -119,6 +128,9 @@ display: flex;
 flex-direction: column;
 justify-content: space-around;
 width: 100%;
+}
+.modal-dialog{
+  margin: 5.75rem auto;
 }
 
 .formulario_ajus div select{
@@ -213,11 +225,10 @@ width: 100%;
   border: 4px solid #92a5bc;
 }
 #grafica_id{
-  background-color: #d0d8e2;
+        background-color: #ffffff;
   border-radius: 10px;
-  width: 80%;
+  width: 60%;
   margin: 10px;
-  padding: 10px;
 }
       #tablas_p{
         overflow-x: auto;
@@ -225,10 +236,10 @@ width: 100%;
         /* white-space: nowrap; */
         /* align-items: center; */
         display: block;
-        padding: 10px;
-        width: 85%;
+        /* padding: 10px; */
+        width: 40%;
         align-items: start;
-        height: 400px;
+        height: 600px;
         margin: 10px;
         padding-top: 0px;
         background-color: #d0d8e2;
@@ -246,7 +257,7 @@ width: 100%;
       
       thead th {
        
-        background-color: #002855;
+        background-color: #1F4675;
         color: #eee;
         /* position: fixed; */
       
@@ -254,7 +265,7 @@ width: 100%;
         position: sticky; */
       }
       tbody {
-        background-color: #eee;
+        background-color: #ffffff;
         overflow: hidden;
       }
       .titulos_tabla {
@@ -262,6 +273,7 @@ width: 100%;
         position: -webkit-sticky;
         position: sticky;
         top: 2px;
+        z-index: 5;
       }
       /* th:,td:first-child{
         width: 20%;
@@ -283,16 +295,19 @@ width: 100%;
         text-align: center;
       }
       .grafica{
-        height: 400px;
+        height: 600px;
+    
+
+  padding: 10px;
        
       }
       
-      #grafica_entradas{
+      /* #grafica_entradas{
         margin-left: 20px;
-        /* height: 400px; */
-      }
+        height: 400px;
+      } */
       .Guardar{
-        background-color: #003470;
+        background-color: #1F4675;
     border-radius: 10px;
     cursor: pointer;
     color: #eee;
@@ -314,11 +329,12 @@ width: 100%;
         width: 40px;
         height: 40px;
       border-radius: 20px;
-      background-color: #6aa9c7;
+      background-color: #5779A3;
       color: #eee;
       cursor: pointer;
       font-size: 20px;
       border: 3px solid rgb(8, 8, 8);
+      line-height:0px;
       
       }
       .ayuda button:hover{
@@ -326,20 +342,62 @@ width: 100%;
       }
       .dialogo_ayuda{
         min-height: 150px;
-         width: 550px;
+        background-color: #3B82D9;
+
        }
        .user_salida_d{
         display: flex;
-        width: 500px;
+   
         flex-direction: column;
       
       
       }
+      .modal-header{
+        background-color: #3B82D9;
+      }
+      .dropdown-item {
+        padding: 0.25rem 0.5rem;
+      }
       #ayuda_dialog{
         border-radius: 20px;
-        background-color: #002855;
-        color: #eee;
+       
         border: 2px solid#000000;
       }
       #ayuda_dialog::backdrop {background: #0011253d;}
+      .menu_contenedor{
+        display: flex;
+        justify-content: space-around;
+    align-content: space-around;
+    flex-direction: column;
+    width: 45px;
+    height: 45px;
+      }
+      .linea_b{
+        background-color: #eee;
+        border-radius: 20px;
+        width: 100%;
+        height: 10px;
+
+        margin: 0px;
+        border: 1px solid #1F4675;
+      }
+      .spinner_d{
+        border: 16px solid #f3f3f3; /* Color de fondo */
+        border-top: 16px solid #3498db; /* Color del spinner */
+        border-radius: 50%;
+        width: 120px;
+        height: 120px;
+        animation: spin 2s linear infinite;
+        margin: auto;
+        /* position: absolute; */
+        /* top: 0; bottom: 0; left: 0; right: 0; */
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
       
+        100% {
+          transform: rotate(360deg);
+        }
+      }

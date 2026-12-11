@@ -1,0 +1,317 @@
+
+  
+  .dropdown-item {
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .barra_operaciones :hover{
+    z-index: 10;
+    background-color: rgb(231, 231, 231);
+    }
+
+  .tabla{
+    overflow: auto;
+    height: 80vh;
+    /* overflow-y:visible; */
+    /* white-space: nowrap; */
+    align-items: center;
+    /* padding: 10px; */
+    padding-top: 0px;
+    padding-left: 5px;
+    padding-right: 5px;
+    width: 90%;
+    margin-top: 15px;
+    margin-left: 3%;
+    margin-right: 3%;
+    margin-bottom: 20px;
+  }
+  table {
+  box-sizing: border-box;
+  table-layout: fixed;
+  width: 250px;
+    width: 100%;
+    border-collapse: collapse;
+    border: 3px solid rgb(8, 8, 8);
+   
+  }
+  
+  thead th {
+   
+    background-color: #1F4675;
+    color: #eee;
+
+  }
+  tbody {
+    background-color: #eee;
+    overflow: hidden;
+  }
+  .titulo_entradas{
+    display: flex;
+    text-align: center;
+    font-size: 22px;
+    background-color: #1F4675;
+    color: #eee;
+    width: 90%;
+    margin-left: 3%;
+    margin-right: 3%;
+    /* padding: 10px 5px; */
+    border-radius: 15px;
+    margin-bottom:10px;
+  }
+
+  tbody {
+    background-color: #eee;
+    overflow: hidden;
+  }
+  .titulos_tabla {
+    box-sizing: content-box;
+    padding: 2px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 2px;
+    z-index: 1;
+  }
+  th,
+  td {
+    padding: 15px;
+    width: 150px;
+    word-wrap: break-word;
+
+  }
+  .Titulo_mover label
+  {
+    overflow: hidden;
+    word-break: break-all;
+    height: 30px;
+  }
+  .Titulo_mover{
+      display: flex
+;
+    align-content: center;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+  }
+  /* .Titulo_mover label{
+      margin-right: 10px;
+  } */
+  .titulos_tabla th{
+    box-sizing: content-box;
+    text-align: center;
+    border:2px  solid black;
+  }
+  /* ----- */
+  
+  tbody td {
+    text-align: center;
+    
+    border-left:2px  solid black;
+    border-right:2px  solid black;
+  }
+  
+  tfoot th {
+    text-align: right;
+   
+  }
+  tfoot{
+    border:2px  solid black;
+    border-bottom: 0px;
+    border-collapse: collapse;
+    background-color: #eee;
+    position: -webkit-sticky;
+    position: sticky;
+    bottom: 0;
+    /* top: 2px; */
+    z-index: 1;
+  }
+  .triangulo-abajo {
+    background-color: #1F4675;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-right: 20px solid #5779A3;
+    border-bottom: 10px solid transparent;
+  }
+  .triangulo_arriba{
+    background-color: #1F4675;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 20px solid #5779A3;
+  }
+  #resultados{
+    cursor: pointer;
+    margin-left: 10px;
+    width: 410px;
+    list-style: none;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding-left: 5px;
+    margin-right: 100px;
+    }
+    #resultados li{
+      
+      padding: 5px;
+      box-shadow: 0px 0px 10px #c3c2c2;
+      background-color:#eee;
+      border-radius: 5px;
+      width: 410px;
+      }
+    
+    #resultados li:hover{
+      
+      background-color:#d0cbcb;
+      
+      }
+     
+      #adir_input{
+        margin-left: 10px;
+        width: 90%;
+        border-radius: 10px;
+        height: auto;
+        border:2px  solid black;}
+
+        .input_busqueda{
+          display: flex;
+          flex-wrap: nowrap;
+          width: 50rem;
+          max-width: 100%;
+          /* margin-left: 10%; */
+         margin-top: 20px;
+          margin-bottom: 40px;
+        }
+        .buscador{
+          display: flex;
+          flex-direction: row;
+          /* justify-content: space-around; */
+          margin-left: 5%;
+          margin-right: 5%;
+          font-weight: bold; 
+          text-align: center;
+          justify-content: center;
+          
+        }
+        .button_drop_busq{
+   
+        word-wrap: break-word;
+    white-space: normal;
+    width: 100%;
+    margin-left: 7px;
+    height: auto;
+    margin-right: 7px;
+}
+
+
+    .texto_usuario_n{
+        font-size:18px;
+        text-align: center;
+        padding: 10px 5px;
+      }
+      #ayuda_dialog{
+        border-radius: 20px;
+     
+        border: 2px solid#000000;
+      }
+
+
+      .contenedor_fecha{
+        display: flex;
+        flex-direction: row;
+      }
+      
+      #fecha_in{
+          margin: 10px;
+      }
+      .contenedor_fecha label{
+        align-content: center;
+      justify-items: center;
+      }
+      .fechas_mod{
+        display: flex;
+        justify-content: space-around;
+        flex-direction: column;
+      }
+      #fecha_fin{
+        margin: 10px;
+    }
+    .Formato_busqueda{
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+    }
+    .Opciones_salidas_1,.Opciones_salidas_2{
+            display: flex;
+            align-items: flex-end;
+    }
+    
+
+    .Contenedor_inspecciones{
+  justify-content: space-around;
+                display: flex;
+                text-align: center;
+
+}
+.Inspeccion{
+  margin-top: 15px;
+}
+.nueva_insp, .nueva_maq:hover{
+  background-color: #aaa;
+
+}
+
+.nueva_fila{
+  text-align: start;
+  margin-top: 15px;
+}
+.fila_n_pasos{
+  max-width: 70px;
+    margin-left: 5px;
+}
+.Contenedor_eliminar_i{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#cancel_nuevo,.Delete_insp{
+  cursor: pointer;
+  background-color: rgb(236, 92, 92);
+  margin-right: 25px;
+  border-radius: 5px;
+}
+#cancel_nuevo,.Delete_insp{
+  background-color: rgb(199, 65, 65) ;
+}
+.Btn_descargar{
+  width: 32%;
+  margin-left: 15px;
+  margin-right: 5px;
+}
+.titulo_salidas{
+        text-align: center;
+        font-size: 22px;
+        background-color: #1F4675;
+        color: #eee;
+        width: 90%;
+        margin-left: 3%;
+        margin-right: 3%;
+        padding: 15px 5px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        margin-top: 10px;
+      }
+
+      .nueva_fila{
+                        background-color: #1F4675; color: #eee; writing-mode:horizontal-tb;  left: 0px;
+                        z-index: 0;
+                        flex-shrink: 0;
+                        border: 1.5px solid rgb(8, 8, 8);
+      }
+      .label_filtro{
+        text-decoration: underline;
+        display: inline-block;
+        padding: 5px 10px;
+        white-space: pre-wrap;
+      }
+      .Btn_Buscar{
+        margin-left: 10px;
+      }

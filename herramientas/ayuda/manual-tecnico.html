@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Instalación, base de datos, API y seguridad.">
+    <title>Manual técnico · Ayuda SIAM Herramientas</title>
+    <link rel="icon" href="../img/herramientas.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/tailwind.css">
+</head>
+<body class="herr-body">
+<header class="herr-header">
+    <div class="herr-topbar">
+        <div class="herr-topbar-inner">
+            <div class="herr-brand">
+                <a class="herr-brand-siam" href="../../menu_principal.html" title="Volver al menú principal de SIAM">
+                    <span class="herr-brand-title">SIAM</span>
+                    <span class="herr-brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/></svg>
+                    </span>
+                </a>
+                <span class="herr-brand-divider"></span>
+                <span class="herr-brand-module">Herramientas</span>
+            </div>
+            <span class="herr-pass">
+                <img src="../../images/pass-logo.png" alt="Pass Automotive" class="herr-pass-logo"
+                     onerror="this.closest('.herr-pass').classList.add('herr-pass--texto'); this.remove();">
+                <span class="herr-pass-texto">PASS</span>
+            </span>
+        </div>
+    </div>
+    <div class="herr-subbar">
+        <div class="herr-subbar-inner">
+            <nav class="herr-nav" aria-label="Ayuda de SIAM Herramientas">
+                <a class="herr-nav-link is-active" href="index.html">Ayuda</a>
+                <a class="herr-nav-link" href="../index.html">Volver al panel</a>
+            </nav>
+            <div class="herr-user">
+                <a class="herr-btn herr-btn--ghost herr-btn--sm" href="../index.html">Ir a Herramientas</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="herr-main">
+    <div class="herr-page-head">
+        <div>
+            <h1>Ayuda</h1>
+            <p>Manuales, guías y video del módulo SIAM Herramientas.</p>
+        </div>
+    </div>
+
+    <div class="herr-wiki-layout">
+        <aside class="herr-wiki-nav" aria-label="Documentos de ayuda">
+            <h2>Documentos</h2>
+                <a class="herr-wiki-link" href="index.html">Inicio</a>
+                <a class="herr-wiki-link" href="manual-usuario.html">Guía del usuario</a>
+                <a class="herr-wiki-link" href="manual-pagina.html">Manual de la página</a>
+                <a class="herr-wiki-link is-active" href="manual-tecnico.html">Manual técnico</a>
+                <a class="herr-wiki-link" href="video.html">Video tutorial</a>
+        </aside>
+        <article class="herr-wiki-doc">
+            <div class="herr-prosa">
+<h1 id="manual-técnico-siam-herramientas">Manual técnico · SIAM Herramientas</h1>
+<p><strong>Versión:</strong> 1.0 <strong>Fecha:</strong> noviembre de 2026 <strong>Módulo:</strong> SIAM Herramientas <strong>Audiencia:</strong> personal de sistemas, desarrollo y soporte técnico.</p>
+<blockquote>Este manual cubre instalación, integración con SIAM, base de datos, API, seguridad y mantenimiento.   Para la descripción de pantallas consulta el <a href="./manual-pagina.html">Manual de la página</a>.   Para las tareas del usuario final consulta el <a href="./manual-usuario.html">Manual de usuario final</a>.</blockquote>
+<hr>
+<h2 id="1-resumen">1. Resumen</h2>
+<p>SIAM Herramientas es un módulo web que se instala <strong>dentro de la carpeta de SIAM</strong> y reutiliza:</p>
+<ul><li>La sesión de SIAM (<code>$_SESSION['user_id']</code>, <code>['almacen']</code>, <code>['privilegios']</code>).</li><li>La conexión existente <code>php/query_general/conexion.php</code>.</li><li>La tabla de administradores <code>tb_admin</code>.</li><li>El catálogo de personal <code>tb_usuario</code>.</li><li>La imagen corporativa <code>images/pass-logo.png</code>.</li></ul>
+<p>No crea usuarios, empleados ni un login paralelo. Solo agrega tres tablas propias para el inventario de herramientas y su historial.</p>
+<h3 id="arquitectura">Arquitectura</h3>
+<pre><code class="language-text">Navegador
+  │
+  ├── herramientas/index.html          Panel de estado
+  ├── herramientas/historial.html      Historial
+  ├── herramientas/administracion.html Catálogos (solo admin)
+  │
+  ├── js/api.js                        Cliente fetch + CSRF
+  ├── js/comun.js                      UI, modales, avisos, sesión
+  └── js/index.js / historial.js / administracion.js
+        │
+        ▼
+  php/api.php                          API JSON
+        ├── php/sesion.php             Sesión SIAM + tb_admin
+        └── php/conexion.php           PDO compartido
+              │
+              ▼
+  ../php/query_general/conexion.php    Conexión original de SIAM
+              │
+              ▼
+  MariaDB / MySQL · bd_refacciones</code></pre>
+<hr>
+<h2 id="2-requisitos">2. Requisitos</h2>
+<table><thead><tr><th>Componente</th><th>Requisito</th></tr></thead><tbody><tr><td>PHP</td><td>8.1 o superior (probado con PHP 8.2 y 8.5).</td></tr><tr><td>Extensiones PHP</td><td><code>pdo_mysql</code>, <code>mbstring</code>, <code>json</code>, <code>session</code>.</td></tr><tr><td>Base de datos</td><td>MySQL 5.7+ o MariaDB 10.4+.</td></tr><tr><td>Servidor web</td><td>Apache o Nginx con PHP habilitado.</td></tr><tr><td>SIAM</td><td>Instalación funcional con <code>php/query_general/conexion.php</code> y <code>tb_admin</code>.</td></tr><tr><td>Ubicación</td><td>La carpeta <code>herramientas/</code> debe quedar dentro de la carpeta de SIAM.</td></tr><tr><td>Navegador</td><td>Chrome, Edge, Firefox o Safari actualizados.</td></tr></tbody></table>
+<blockquote>El módulo usa <code>match</code>, tipos <code>mixed</code> y <code>never</code>, por lo que <strong>no funciona en PHP 7.x</strong>.</blockquote>
+<hr>
+<h2 id="3-estructura-de-archivos">3. Estructura de archivos</h2>
+<p>Solo se sube la carpeta <code>herramientas/</code> y se ejecuta un script SQL.</p>
+<pre><code class="language-text">SIAM/
+├── images/
+│   └── pass-logo.png                 Logo de la franja de identidad
+├── php/
+│   └── query_general/
+│       └── conexion.php              Conexión existente de SIAM
+└── herramientas/
+    ├── index.html                    Panel Estado
+    ├── historial.html                Historial
+    ├── reportes.html                 Reportes de uso
+    ├── administracion.html           Administración
+    ├── tablero.html                  Vista general pública (sin sesión)
+    ├── etiquetas.html                Etiquetas QR imprimibles
+    ├── flash.html                    Modo flash para celular (escaneo QR)
+    ├── LEEME.txt                     Instalación rápida
+    ├── ayuda/                        Centro de ayuda (estático)
+    │   ├── index.html
+    │   ├── manual-usuario.html
+    │   ├── manual-pagina.html
+    │   ├── manual-tecnico.html
+    │   ├── video.html
+    │   ├── img/                      Capturas de los manuales
+    │   └── video/
+    │       ├── tutorial_siam_herramientas.mp4
+    │       └── poster.png
+    ├── css/
+    │   └── tailwind.css              Tailwind compilado
+    ├── fonts/
+    │   └── Eurostar-Regular.ttf      Tipografía de SIAM
+    ├── img/
+    │   └── herramientas.svg          Icono del módulo
+    ├── js/
+    │   ├── api.js
+    │   ├── comun.js
+    │   ├── index.js
+    │   ├── historial.js
+    │   ├── reportes.js
+    │   ├── administracion.js
+    │   ├── etiquetas.js
+    │   ├── flash.js
+    │   └── tablero.js
+    ├── php/
+    │   ├── api.php
+    │   ├── conexion.php
+    │   ├── sesion.php
+    │   ├── local_dev.php             Solo copia local (no se publica)
+    │   └── tablero.php               Endpoint público de solo lectura
+    └── sql/
+        ├── instalacion.sql
+        ├── actualizacion_1_1.sql
+        └── actualizacion_1_2.sql</code></pre>
+<p>Los archivos de <code>dev/</code> (fuente de Tailwind y de TypeScript) <strong>no se suben al servidor</strong>. Solo se usan para recompilar estilos o el código migrado.</p>
+<p>La carpeta <code>ayuda/</code> es HTML estático: no consulta la base ni la sesión. Si no se quiere publicar la ayuda en el servidor, se puede omitir y el botón <strong>Ayuda</strong> dará error 404; el resto del módulo funciona igual.</p>
+<hr>
+<h2 id="4-instalación">4. Instalación</h2>
+<h3 id="paso-1-respaldo">Paso 1. Respaldo</h3>
+<p>Respalda la base de datos y la carpeta de SIAM antes de cualquier cambio.</p>
+<pre><code class="language-bash">mysqldump -u root -p bd_refacciones &gt; respaldo_siam_antes_herramientas.sql</code></pre>
+<h3 id="paso-2-copiar-el-módulo">Paso 2. Copiar el módulo</h3>
+<p>Copia la carpeta <code>herramientas/</code> completa dentro de la carpeta de SIAM:</p>
+<pre><code class="language-text">&lt;ruta de SIAM&gt;/herramientas/</code></pre>
+<p>Debe quedar al mismo nivel que <code>php/</code>, <code>images/</code>, <code>styles/</code> y <code>menu_principal.html</code>.</p>
+<h3 id="paso-3-ejecutar-el-sql">Paso 3. Ejecutar el SQL</h3>
+<p>Abre phpMyAdmin, selecciona la base <code>bd_refacciones</code> y ejecuta:</p>
+<pre><code class="language-text">herramientas/sql/instalacion.sql</code></pre>
+<p>También se puede ejecutar por consola:</p>
+<pre><code class="language-bash">mysql -u root -p bd_refacciones &lt; herramientas/sql/instalacion.sql</code></pre>
+<p>El script crea:</p>
+<ul><li><code>tb_herr_categoria</code></li><li><code>tb_herr_ubicacion</code></li><li><code>tb_herr_herramienta</code> (incluye <code>UBICACION</code> = almacén y <code>UBICACION_ESTANTE</code>)</li><li><code>tb_herr_movimiento</code></li><li>Seis categorías iniciales y las naves <code>NAVE 1</code> a <code>NAVE 2.5</code></li></ul>
+<p><strong>Si ya tenías una versión anterior instalada</strong>, ejecuta en orden los scripts de actualización que falten:</p>
+<pre><code class="language-text">herramientas/sql/actualizacion_1_1.sql   (v1.0 -&gt; v1.1)
+herramientas/sql/actualizacion_1_2.sql   (v1.1 -&gt; v1.2, agrega UBICACION_ESTANTE)</code></pre>
+<p>Ambos son idempotentes: se pueden volver a ejecutar sin perder datos.</p>
+<p>No modifica <code>tb_admin</code> ni <code>tb_usuario</code> (salvo que un administrador use <em>Agregar a SIAM</em> desde el modo flash, que da de alta a una persona de RH).</p>
+<h3 id="paso-4-verificar-la-conexión-de-siam">Paso 4. Verificar la conexión de SIAM</h3>
+<p>El módulo busca la conexión en este orden:</p>
+<ol><li><code>DOCUMENT_ROOT/php/query_general/conexion.php</code></li><li><code>&lt;SIAM&gt;/php/query_general/conexion.php</code> (dos niveles arriba del módulo)</li><li><code>herramientas/../php/query_general/conexion.php</code></li><li><code>DOCUMENT_ROOT/&lt;ruta de la URL&gt;/php/query_general/conexion.php</code> (sirve cuando</li></ol>
+<p><code>herramientas</code> es un acceso directo o junction)</p>
+<p>Si la conexión de SIAM usa otro host, puerto, usuario o base, <strong>no hay que cambiar el módulo</strong>: se reutiliza el archivo existente. Solo asegúrate de que <code>conexion.php</code> cargue correctamente.</p>
+<h3 id="paso-5-verificar-el-logo">Paso 5. Verificar el logo</h3>
+<p>La barra superior usa:</p>
+<pre><code class="language-text">../images/pass-logo.png</code></pre>
+<p>Desde <code>herramientas/</code>, esa ruta apunta a <code>SIAM/images/pass-logo.png</code>.</p>
+<p>Si el archivo no existe:</p>
+<ol><li>Copia el logo oficial a <code>SIAM/images/pass-logo.png</code>, o</li><li>cambia el <code>src</code> en los tres HTML (<code>index.html</code>, <code>historial.html</code>, <code>administracion.html</code>).</li></ol>
+<p>Si la imagen falla, el módulo muestra el texto <strong>PASS</strong> como respaldo; no se rompe la página.</p>
+<h3 id="paso-6-agregar-el-acceso-en-el-menú-de-siam">Paso 6. Agregar el acceso en el menú de SIAM</h3>
+<p>El botón <strong>Herramientas</strong> se agrega manualmente en el menú principal. Un ejemplo de enlace:</p>
+<pre><code class="language-html">&lt;a href="herramientas/index.html" class="btn btn-primary"&gt;
+    Herramientas
+&lt;/a&gt;</code></pre>
+<p>También puede ser una tarjeta o un elemento del menú lateral, según el diseño actual de SIAM. Lo importante es que el enlace apunte a <code>herramientas/index.html</code>.</p>
+<h3 id="paso-7-probar">Paso 7. Probar</h3>
+<ol><li>Inicia sesión en SIAM con un usuario administrador.</li><li>Abre <code>herramientas/index.html</code>.</li><li>Verifica que la barra superior muestre <strong>SIAM</strong>, el módulo y el logo de Pass.</li><li>Crea una herramienta de prueba desde <strong>Administración</strong>.</li><li>Regístrala como préstamo y devuélvela.</li><li>Revisa el historial.</li></ol>
+<hr>
+<h2 id="5-integración-con-siam">5. Integración con SIAM</h2>
+<h3 id="51-sesión">5.1 Sesión</h3>
+<p>SIAM crea la sesión en <code>php/sesion/iniciar_sesion.php</code>:</p>
+<table><thead><tr><th>Clave</th><th>Origen</th><th>Uso en el módulo</th></tr></thead><tbody><tr><td><code>$_SESSION['user_id']</code></td><td><code>tb_admin.ID_ADMIN</code></td><td>Identifica al usuario.</td></tr><tr><td><code>$_SESSION['almacen']</code></td><td><code>tb_admin.ALMACENES_VISTA</code></td><td>Almacén visible.</td></tr><tr><td><code>$_SESSION['privilegios']</code></td><td><code>tb_admin.NIVEL_PRIVILEGIO</code></td><td><code>1</code> = administrador.</td></tr></tbody></table>
+<p><code>herramientas/php/sesion.php</code> lee esas claves, consulta <code>tb_admin</code> y expone:</p>
+<pre><code class="language-json">{
+  "id": 31,
+  "usuario": "HMSDark",
+  "nombre": "Oscar Vaca",
+  "almacen": "MANTENIMIENTO",
+  "privilegios": 1,
+  "es_admin": true
+}</code></pre>
+<p>El nombre visible del almacén se toma de <code>tb_admin.ALMACEN</code>; si no existe, se usa <code>$_SESSION['almacen']</code>.</p>
+<h3 id="52-personal">5.2 Personal</h3>
+<p>El buscador de usuarios y la pestaña Personal consultan <code>tb_usuario</code>:</p>
+<table><thead><tr><th>Columna</th><th>Uso</th></tr></thead><tbody><tr><td><code>ID_USUARIO</code></td><td>Llave foránea del préstamo.</td></tr><tr><td><code>N_NOMINA</code></td><td>Nómina mostrada y búsqueda.</td></tr><tr><td><code>NOMBRE_USUARIO</code></td><td>Nombre mostrado.</td></tr><tr><td><code>ACTIVO</code></td><td>Solo se presta a usuarios activos.</td></tr><tr><td><code>PUESTO</code>, <code>DEPARTAMENTO</code></td><td>Información de la ficha y del buscador.</td></tr></tbody></table>
+<p>No se creó una tabla de empleados duplicada.</p>
+<h3 id="53-privilegios">5.3 Privilegios</h3>
+<table><thead><tr><th>Acción</th><th>Requiere</th></tr></thead><tbody><tr><td>Ver estado, historial y ficha</td><td>Sesión de SIAM.</td></tr><tr><td>Prestar, devolver, mantenimiento, reactivar mantenimiento</td><td>Sesión de SIAM.</td></tr><tr><td>Renovar un préstamo</td><td>Sesión de SIAM.</td></tr><tr><td>Crear/editar/dar de baja/reactivar herramientas</td><td><code>NIVEL_PRIVILEGIO = 1</code>.</td></tr><tr><td>Crear/editar/dar de baja/reactivar categorías</td><td><code>NIVEL_PRIVILEGIO = 1</code>.</td></tr></tbody></table>
+<p>Si se desea que <strong>solo administradores</strong> puedan prestar o devolver, agrega <code>prestar</code>, <code>devolver</code>, <code>renovar</code>, <code>mantenimiento</code> y <code>reactivar_mantenimiento</code> al arreglo <code>$accionesAdmin</code> de <code>php/api.php</code>.</p>
+<hr>
+<h2 id="6-base-de-datos">6. Base de datos</h2>
+<h3 id="61-tbherrcategoria">6.1 <code>tb_herr_categoria</code></h3>
+<table><thead><tr><th>Columna</th><th>Tipo</th><th>Notas</th></tr></thead><tbody><tr><td><code>ID_CATEGORIA</code></td><td>INT UNSIGNED, PK, AUTO_INCREMENT</td><td>Identificador.</td></tr><tr><td><code>NOMBRE</code></td><td>VARCHAR(80), UNIQUE</td><td>Nombre de la categoría.</td></tr><tr><td><code>DESCRIPCION</code></td><td>VARCHAR(255)</td><td>Opcional.</td></tr><tr><td><code>ACTIVO</code></td><td>TINYINT(1)</td><td><code>1</code> activa, <code>0</code> inactiva.</td></tr><tr><td><code>CREADO_EN</code></td><td>DATETIME</td><td>Alta.</td></tr></tbody></table>
+<h3 id="62-tbherrherramienta">6.2 <code>tb_herr_herramienta</code></h3>
+<table><thead><tr><th>Columna</th><th>Tipo</th><th>Notas</th></tr></thead><tbody><tr><td><code>ID_HERRAMIENTA</code></td><td>INT UNSIGNED, PK</td><td>Identificador.</td></tr><tr><td><code>CODIGO</code></td><td>VARCHAR(40), UNIQUE</td><td>Código de inventario.</td></tr><tr><td><code>NOMBRE</code></td><td>VARCHAR(120)</td><td>Nombre.</td></tr><tr><td><code>DESCRIPCION</code></td><td>VARCHAR(255)</td><td>Opcional.</td></tr><tr><td><code>ID_CATEGORIA</code></td><td>INT UNSIGNED, FK</td><td><code>tb_herr_categoria</code>, <code>ON DELETE SET NULL</code>.</td></tr><tr><td><code>MARCA</code>, <code>MODELO</code></td><td>VARCHAR(80)</td><td>Opcionales.</td></tr><tr><td><code>NUM_SERIE</code></td><td>VARCHAR(80)</td><td>Opcional.</td></tr><tr><td><code>UBICACION</code></td><td>VARCHAR(80)</td><td><strong>Almacén / nave</strong> (<code>NAVE 1</code>, <code>NAVE 2.1</code>…). Catálogo <code>tb_herr_ubicacion</code>.</td></tr><tr><td><code>UBICACION_ESTANTE</code></td><td>VARCHAR(120)</td><td><strong>Estante</strong> del catálogo de SIAM (<code>ESTANTE A-5 · NIVEL 2</code>). Catálogo <code>tb_ubicacion</code>.</td></tr><tr><td><code>ESTADO</code></td><td>ENUM</td><td><code>DISPONIBLE</code>, <code>PRESTADA</code>, <code>MANTENIMIENTO</code>, <code>BAJA</code>.</td></tr><tr><td><code>ID_USUARIO_ACTUAL</code></td><td>INT(11), FK</td><td><code>tb_usuario</code>, <code>ON DELETE SET NULL</code>.</td></tr><tr><td><code>FECHA_PRESTAMO</code></td><td>DATETIME</td><td>Fecha de entrega.</td></tr><tr><td><code>FECHA_LIMITE</code></td><td>DATETIME</td><td>Fecha compromiso de devolución.</td></tr><tr><td><code>CALIBRACION</code></td><td>DATE</td><td>Próximo mantenimiento.</td></tr><tr><td><code>PERIODICIDAD_SEMANAS</code></td><td>TINYINT UNSIGNED, <strong>NOT NULL</strong></td><td><strong>Obligatorio.</strong> Cada cuántas semanas se le da mantenimiento (1 a 520). Restricción <code>chk_herr_periodicidad</code>.</td></tr><tr><td><code>NOTAS</code></td><td>TEXT</td><td>Notas internas.</td></tr><tr><td><code>ACTIVO</code></td><td>TINYINT(1)</td><td>Se conserva por compatibilidad; el estado operativo es <code>ESTADO</code>.</td></tr><tr><td><code>CREADO_EN</code>, <code>ACTUALIZADO_EN</code></td><td>DATETIME</td><td>Auditoría.</td></tr></tbody></table>
+<h3 id="63-tbherrmovimiento">6.3 <code>tb_herr_movimiento</code></h3>
+<table><thead><tr><th>Columna</th><th>Tipo</th><th>Notas</th></tr></thead><tbody><tr><td><code>ID_MOVIMIENTO</code></td><td>BIGINT UNSIGNED, PK</td><td>Identificador.</td></tr><tr><td><code>ID_HERRAMIENTA</code></td><td>INT UNSIGNED, FK</td><td><code>ON DELETE CASCADE</code>.</td></tr><tr><td><code>ID_USUARIO</code></td><td>INT(11), FK</td><td><code>tb_usuario</code>, <code>ON DELETE SET NULL</code>.</td></tr><tr><td><code>TIPO</code></td><td>ENUM</td><td><code>ALTA</code>, <code>PRESTAMO</code>, <code>DEVOLUCION</code>, <code>MANTENIMIENTO</code>, <code>REACTIVACION</code>, <code>BAJA</code>, <code>EDICION</code>.</td></tr><tr><td><code>ESTADO_RESULTANTE</code></td><td>ENUM</td><td>Estado después del movimiento.</td></tr><tr><td><code>FECHA</code></td><td>DATETIME</td><td>Momento del movimiento.</td></tr><tr><td><code>FECHA_LIMITE</code></td><td>DATETIME</td><td>Solo para préstamos.</td></tr><tr><td><code>OBSERVACIONES</code></td><td>VARCHAR(255)</td><td>Nota.</td></tr><tr><td><code>ID_ADMIN</code></td><td>INT(11)</td><td>ID del administrador que ejecutó.</td></tr><tr><td><code>USUARIO_ADMIN</code></td><td>VARCHAR(80)</td><td>Nombre del administrador (histórico).</td></tr></tbody></table>
+<h3 id="64-reglas-de-estado">6.4 Reglas de estado</h3>
+<pre><code class="language-text">                 prestar                 devolver
+DISPONIBLE ───────────────► PRESTADA ───────────────► DISPONIBLE
+     │                          │
+     │ mantenimiento            │ devolver + requiere mantenimiento
+     ▼                          ▼
+MANTENIMIENTO ◄─────────────────┘
+     │
+     │ reactivar
+     ▼
+DISPONIBLE
+
+Cualquier estado no prestado ──► BAJA ──► DISPONIBLE</code></pre>
+<p>Reglas implementadas:</p>
+<ul><li>No se presta una herramienta que no esté <code>DISPONIBLE</code>.</li><li>No se devuelve una herramienta que no esté <code>PRESTADA</code>.</li><li>No se envía a mantenimiento una herramienta prestada.</li><li>No se da de baja una herramienta prestada.</li><li>Una categoría con herramientas activas no se puede desactivar.</li><li>El préstamo se registra en una transacción con <code>SELECT ... FOR UPDATE</code>.</li><li>La fecha límite no puede ser anterior a hoy ni superar 60 días.</li></ul>
+<hr>
+<h2 id="65-cambios-de-la-versión-11">6.5 Cambios de la versión 1.1</h2>
+<p>Estos cambios se aplican con <code>sql/actualizacion_1_1.sql</code> (o con una instalación nueva de <code>sql/instalacion.sql</code>).</p>
+<table><thead><tr><th>Cambio</th><th>Dónde</th></tr></thead><tbody><tr><td><code>CODIGO_QR</code> único por herramienta</td><td><code>tb_herr_herramienta</code></td></tr><tr><td><code>SEMAFORO</code> (<code>VERDE</code>, <code>AMARILLO</code>, <code>ROJO</code>)</td><td><code>tb_herr_herramienta</code> y <code>tb_herr_movimiento</code></td></tr><tr><td><code>PERIODICIDAD_SEMANAS</code></td><td><code>tb_herr_herramienta</code></td></tr><tr><td><code>FECHA_BAJA</code></td><td><code>tb_herr_herramienta</code></td></tr><tr><td>Catálogo de ubicaciones (<code>NAVE 1</code>, <code>NAVE 2.1</code>, <code>NAVE 2.2</code>)</td><td><code>tb_herr_ubicacion</code></td></tr></tbody></table>
+<p>Reglas nuevas:</p>
+<ul><li><strong>Baja invisible a los 30 días</strong>: las consultas excluyen <code>ESTADO = 'BAJA'</code> cuando <code>FECHA_BAJA</code> tiene más de 30 días. El historial se conserva.</li><li><strong>Nota obligatoria</strong>: préstamo, devolución, renovación, mantenimiento, reactivación y baja exigen <code>observaciones</code> de al menos 5 caracteres.</li><li><strong>Duración de mantenimiento</strong>: el historial calcula los días entre el movimiento <code>MANTENIMIENTO</code> y la siguiente <code>REACTIVACION</code>.</li><li><strong>Sincronización con reportes</strong>: al crear o editar una herramienta se replica en <code>tb_maquina</code> dentro de un formato <code>tb_mantenimiento</code> llamado <code>MANTTO PREVENTIVO HERRAMIENTAS</code>, usando <code>PERIODICIDAD_SEMANAS</code>. Al darla de baja se marca <code>MAQUINA_ACTIVA = 0</code>. Se puede desactivar con <code>SINCRONIZAR_REPORTES</code> en <code>php/conexion.php</code>.</li><li><strong>Etiquetas</strong>: <code>etiquetas.html</code> genera los QR con <code>../js/qrious.js</code> (ya incluido en SIAM).</li></ul>
+<hr>
+<h2 id="66-cambios-de-la-versión-12">6.6 Cambios de la versión 1.2</h2>
+<p>Se aplican con <code>sql/actualizacion_1_2.sql</code> (idempotente) o con una instalación nueva de <code>sql/instalacion.sql</code>.</p>
+<table><thead><tr><th>Cambio</th><th>Dónde</th></tr></thead><tbody><tr><td><code>UBICACION_ESTANTE</code> (estante de <code>tb_ubicacion</code>)</td><td><code>tb_herr_herramienta</code></td></tr><tr><td><code>UBICACION</code> queda como <strong>almacén / nave</strong> (<code>tb_herr_ubicacion</code>)</td><td><code>tb_herr_herramienta</code></td></tr><tr><td>Índice <code>idx_herr_herramienta_ubicacion</code></td><td><code>tb_herr_herramienta</code></td></tr><tr><td>Filtro de etiquetas por almacén</td><td><code>etiquetas.html</code></td></tr></tbody></table>
+<p>La migración también <strong>mueve los datos viejos</strong>: cualquier herramienta cuya <code>UBICACION</code> empiece con <code>ESTANTE </code> pasa ese valor a <code>UBICACION_ESTANTE</code> y deja el almacén vacío; además borra esos valores del catálogo <code>tb_herr_ubicacion</code>.</p>
+<p>Reglas nuevas:</p>
+<ul><li>En el alta/edición hay <strong>dos campos separados</strong>: <code>ubicacion_almacen</code> (combo con</li></ul>
+<p><code>tb_herr_ubicacion</code>) y <code>ubicacion_estante</code> (datalist con <code>tb_ubicacion</code>).</p>
+<ul><li>El API acepta <code>ubicacion_almacen</code> y, por compatibilidad, el viejo <code>ubicacion</code>.</li><li>La búsqueda (<code>q</code>) revisa ambos campos y <code>herramientas</code> acepta el filtro <code>almacen</code>.</li><li>La tarjeta, la ficha, el tablero, el modo flash y las etiquetas muestran</li></ul>
+<p><code>HerrUI.ubicacionTexto()</code> = <code>ALMACÉN · ESTANTE</code>.</p>
+<ul><li><code>credencial_estado</code> informa también la conexión y el usuario de MySQL usados, y</li></ul>
+<p>enmascara el token, <code>pw</code> y cualquier aparición del token en otros campos (<code>ligaQR</code>).</p>
+<h3 id="la-ubicación-va-dentro-del-qr-o-del-código-de-barras">¿La ubicación va dentro del QR o del código de barras?</h3>
+<p><strong>No.</strong> El QR y el código de barras llevan solo el identificador (<code>CODIGO_QR</code> / <code>CODIGO</code>), que no cambia nunca. Si se imprimiera la ubicación dentro del código, cada vez que la herramienta se mueva de estante habría que reimprimir la etiqueta y las etiquetas viejas quedarían apuntando a un lugar equivocado.</p>
+<p>La ubicación se imprime <strong>como texto</strong> en la etiqueta (<code>ALMACÉN: NAVE 1</code>, <code>ESTANTE A-5 · NIVEL 2</code>) y siempre está a la vista al escanear o buscar la herramienta. Cuando una herramienta cambia de lugar, basta filtrar por almacén en <code>etiquetas.html</code> e imprimir de nuevo esa hoja.</p>
+<hr>
+<h2 id="67-cambios-de-la-versión-13">6.7 Cambios de la versión 1.3</h2>
+<p>Se aplican con <code>sql/actualizacion_1_3.sql</code> (idempotente) o con una instalación nueva de <code>sql/instalacion.sql</code>.</p>
+<table><thead><tr><th>Cambio</th><th>Dónde</th></tr></thead><tbody><tr><td><code>PERIODICIDAD_SEMANAS</code> pasa a <strong>NOT NULL</strong> + <code>CHECK (1..520)</code></td><td><code>tb_herr_herramienta</code></td></tr><tr><td>Periodicidad rellenada con la del calendario de mantenimientos</td><td><code>tb_herr_herramienta</code> ← <code>tb_maquina</code></td></tr><tr><td>Alta automática de las herramientas que solo existían en el reporte</td><td><code>tb_herr_herramienta</code></td></tr><tr><td>El código de herramienta admite espacios (se normalizan)</td><td><code>php/api.php</code></td></tr></tbody></table>
+<p><strong>De dónde sale la periodicidad.</strong> El script la toma del calendario de mantenimientos (<code>tb_maquina</code> del formato <code>HERRAMIENTAS</code>). Para lo que no está en ese calendario se aplican estos criterios:</p>
+<table><thead><tr><th>Tipo de herramienta</th><th>Semanas</th></tr></thead><tbody><tr><td>Eléctrica/neumática de uso continuo (esmeril, pulidor, taladro, rotomartillo, caladora, soldadora)</td><td>4</td></tr><tr><td>Kits, escaleras, herramienta manual, etiquetadora, probador</td><td>8</td></tr><tr><td>Instrumentos de medición (multímetro, calibrador, torquímetro, micrómetro)</td><td>52</td></tr></tbody></table>
+<p><strong>Herramientas dadas de alta desde el reporte.</strong> El script inserta en <code>tb_herr_herramienta</code> todo lo que exista en el calendario <code>HERRAMIENTAS</code> y no esté en el módulo, conservando el mismo <code>CODIGO</code> (para no romper la sincronización con <code>tb_maquina</code>), con <code>ESTADO = DISPONIBLE</code>, <code>SEMAFORO = VERDE</code> y la periodicidad del calendario. En producción fueron 9:</p>
+<pre><code class="language-text">CALADORA DEWALT · ESMERIL DE PIEDRA TRUPER · MAQUINA DE SOLDAR TRUPER
+PULIDOR DE 4 1/2" · PULIDOR DE 7" BOSCH · ROTOMARTILLO BOSCH
+TALADRO ALAMBRICO TRUPER · TALADRO DE COLUMNA SILVERLINE · TALADRO INALAMBRICO DEWALT</code></pre>
+<p>Las que en el calendario tienen <code>MAQUINA_ACTIVA = 0</code> se importan igual, pero con una nota en <code>NOTAS</code> que lo advierte: si la herramienta ya no existe físicamente, se le da de baja desde el módulo.</p>
+<p>Cada herramienta importada recibe un movimiento <code>ALTA</code> con la observación <em>"Alta importada del reporte de mantenimientos"</em>, para que el historial no quede vacío.</p>
+<p><strong>Códigos con espacio.</strong> Los códigos del reporte traen espacios (<code>DL DP13N01</code>). El API ahora acepta espacio, lo normaliza (espacios múltiples → uno) y lo guarda en mayúsculas, así el código del módulo y el de <code>tb_maquina</code> siguen siendo el mismo.</p>
+<hr>
+<h2 id="68-cambios-de-la-versión-14-calendario-de-mantenimiento">6.8 Cambios de la versión 1.4 (calendario de mantenimiento)</h2>
+<p>Hasta la 1.3 el módulo solo mantenía la fila de la herramienta en <code>tb_maquina</code> (nombre, código y periodicidad). El calendario de <code>visualizacion_reportes.html</code> no la mostraba porque las semanas se programan en <strong><code>tb_reporte_mantenimiento</code></strong> y ese calendario <strong>solo se genera cuando el año no tiene ninguna fila</strong>; con el año ya programado, una herramienta nueva nunca aparecía.</p>
+<p>La 1.4 hace tres cosas:</p>
+<table><thead><tr><th>Cambio</th><th>Dónde</th></tr></thead><tbody><tr><td>El alta programa el calendario del año en curso</td><td><code>php/conexion.php</code></td></tr><tr><td>El cambio de periodicidad reprograma (cancela lo pendiente y vuelve a programar)</td><td><code>php/conexion.php</code></td></tr><tr><td>La baja corta las semanas que faltaban</td><td><code>php/conexion.php</code></td></tr><tr><td>Las herramientas dadas de baja salen del calendario</td><td><code>parches/visualizacion_mantenimiento.php</code></td></tr></tbody></table>
+<h3 id="cómo-se-programan-las-semanas">Cómo se programan las semanas</h3>
+<p><code>posiciones_calendario()</code> decide qué semanas toca, replicando el criterio de SIAM:</p>
+<ul><li>Si la herramienta tuvo mantenimientos <strong>el año pasado</strong>, el ciclo continúa:</li></ul>
+<p><code>siguiente = ((última + periodicidad - 1) mod 52) + 1</code>.</p>
+<ul><li>Si es equipo nuevo, la primera semana programada es la <strong>semana actual</strong>.</li><li>Nunca se programan semanas ya pasadas (no se generan "vencidos" falsos).</li><li>No se duplican semanas: si la semana ya tiene reporte pendiente, se salta.</li></ul>
+<p>Las personas se reparten en turnos entre el personal activo con <code>PUESTO = 'Herramental'</code> (constante <code>PUESTO_CALENDARIO</code> en <code>conexion.php</code>); si no hay nadie con ese puesto se usa el usuario que registró el movimiento.</p>
+<h3 id="baja-y-reactivación">Baja y reactivación</h3>
+<ul><li><strong>Baja:</strong> <code>MAQUINA_ACTIVA = 0</code> (lo que ya hacía) <strong>más</strong> <code>REPROGRAMADO = 1</code> en</li></ul>
+<p>las semanas pendientes de la semana actual en adelante, igual que el botón de pausa del propio SIAM.</p>
+<ul><li><strong>Reactivación:</strong> vuelve a <code>MAQUINA_ACTIVA = 1</code> y se programan las semanas que</li></ul>
+<p>faltan.</p>
+<h3 id="el-parche-del-calendario">El parche del calendario</h3>
+<p><code>parches/visualizacion_mantenimiento.php</code> es el archivo <code>SIAM/php/peticiones/visualizacion_mantenimiento.php</code> con <strong>dos líneas</strong> más, para que las consultas del calendario solo traigan equipo activo cuando el formato es <code>HERRAMIENTAS</code>:</p>
+<pre><code class="language-sql">AND (tb_maquina.ID_MANTENIMIENTO &lt;&gt; 22 OR tb_maquina.MAQUINA_ACTIVA = 1)</code></pre>
+<p>Va acotado a herramientas a propósito: aplicarlo a todos los formatos haría desaparecer el historial del año de cualquier equipo dado de baja en las otras 34 hojas de mantenimiento y alteraría sus indicadores de cumplimiento.</p>
+<p><strong>Alternativa sin tocar el core.</strong> <code>sql/actualizacion_1_4.sql</code> deja el mismo resultado a nivel de datos (marca <code>REPROGRAMADO = 1</code> lo pendiente de las herramientas dadas de baja), pero la herramienta puede seguir apareciendo por las semanas que ya pasaron.</p>
+<h3 id="migración-de-datos">Migración de datos</h3>
+<p><code>sql/actualizacion_1_4.sql</code> (idempotente, se puede correr varias veces):</p>
+<ol><li>Crea las semanas 1 a 52 del año si faltan.</li><li>Marca <code>REPROGRAMADO = 1</code> los mantenimientos pendientes de las herramientas con</li></ol>
+<p><code>MAQUINA_ACTIVA = 0</code> (desde la semana actual).</p>
+<ol><li>Programa el calendario a las herramientas <strong>activas</strong> que no tenían ninguna</li></ol>
+<p>semana programada, para que aparezcan de inmediato.</p>
+<ol><li>Muestra un diagnóstico con las pendientes por herramienta.</li></ol>
+<p>No borra nada: solo marca y agrega filas. Aplica sobre tablas del SIAM (<code>tb_maquina</code>, <code>tb_semana_mantenimiento</code>, <code>tb_reporte_mantenimiento</code>), así que conviene respaldarlas antes.</p>
+<hr>
+<p>Archivo: <code>herramientas/php/api.php</code>.</p>
+<h3 id="71-formato-de-respuesta">7.1 Formato de respuesta</h3>
+<p>Éxito:</p>
+<pre><code class="language-json">{
+  "ok": true,
+  "data": {},
+  "csrf": "token"
+}</code></pre>
+<p>Error:</p>
+<pre><code class="language-json">{
+  "ok": false,
+  "error": "Mensaje para el usuario."
+}</code></pre>
+<p>Todas las peticiones usan la sesión de SIAM (<code>credentials: same-origin</code>).</p>
+<h3 id="72-csrf">7.2 CSRF</h3>
+<ul><li>El token se genera en <code>sesion.php</code> con <code>random_bytes(32)</code>.</li><li>Se envía en la cabecera <code>X-CSRF-Token</code> en cada <code>POST</code>.</li><li>Se valida con <code>hash_equals</code>.</li><li>El token se renueva en cada respuesta exitosa de la API y el cliente lo guarda.</li></ul>
+<h3 id="73-endpoints">7.3 Endpoints</h3>
+<table><thead><tr><th>Acción</th><th>Método</th><th>Permiso</th><th>Parámetros principales</th></tr></thead><tbody><tr><td><code>sesion</code></td><td>GET</td><td>Sesión</td><td>—</td></tr><tr><td><code>resumen</code></td><td>GET</td><td>Sesión</td><td>—</td></tr><tr><td><code>herramientas</code></td><td>GET</td><td>Sesión</td><td><code>estado</code>, <code>categoria</code>, <code>q</code>, <code>vencidos=1</code>, <code>incluir_baja</code></td></tr><tr><td><code>herramienta</code></td><td>GET</td><td>Sesión</td><td><code>id</code></td></tr><tr><td><code>reportes</code></td><td>GET</td><td>Sesión</td><td><code>dias</code> (30, 90, 180, 365; cualquier otro valor usa 90)</td></tr><tr><td><code>estantes</code></td><td>GET</td><td>Sesión</td><td><code>q</code>, <code>limite</code> (máx. 100). Catálogo <code>tb_ubicacion</code> de SIAM como <code>ESTANTE A-5 · NIVEL 2</code></td></tr><tr><td><code>sugerir_codigo</code></td><td>GET</td><td>Sesión</td><td><code>nombre</code>, <code>categoria</code>. Devuelve <code>XXX-0000</code> con el siguiente número libre</td></tr><tr><td><code>herramienta_qr</code></td><td>GET</td><td>Sesión</td><td><code>codigo</code> (acepta <code>CODIGO</code> o <code>CODIGO_QR</code>)</td></tr><tr><td><code>empleado_token</code></td><td>GET</td><td>Sesión</td><td><code>token</code> del QR de la credencial de IT</td></tr><tr><td><code>credencial_estado</code></td><td>GET</td><td>Sesión</td><td>Diagnóstico: conexión usada, usuario de MySQL, columnas detectadas y muestra con token oculto</td></tr><tr><td><code>importar_empleado</code></td><td>POST</td><td>Admin</td><td><code>token</code>. Da de alta en <code>tb_usuario</code> a la persona de la credencial si no existe</td></tr><tr><td><code>historial</code></td><td>GET</td><td>Sesión</td><td><code>desde</code>, <code>hasta</code>, <code>tipo</code>, <code>q</code>, <code>id_herramienta</code>, <code>pagina</code>, <code>por_pagina</code></td></tr><tr><td><code>categorias</code></td><td>GET</td><td>Sesión</td><td><code>solo_activas=1</code></td></tr><tr><td><code>usuarios</code></td><td>GET</td><td>Sesión</td><td><code>q</code>, <code>incluir_inactivos=1</code></td></tr><tr><td><code>crear_herramienta</code></td><td>POST</td><td>Admin</td><td><code>codigo</code>, <code>nombre</code>, <code>id_categoria</code>, <code>marca</code>, <code>modelo</code>, <code>num_serie</code>, <code>ubicacion_almacen</code>, <code>ubicacion_estante</code>, <strong><code>periodicidad_semanas</code> (obligatorio)</strong>, <code>calibracion</code>, <code>descripcion</code>, <code>notas</code></td></tr><tr><td><code>editar_herramienta</code></td><td>POST</td><td>Admin</td><td><code>id</code> + campos anteriores</td></tr><tr><td><code>baja_herramienta</code></td><td>POST</td><td>Admin</td><td><code>id</code>, <code>observaciones</code></td></tr><tr><td><code>reactivar_baja</code></td><td>POST</td><td>Admin</td><td><code>id</code>, <code>observaciones</code></td></tr><tr><td><code>crear_categoria</code></td><td>POST</td><td>Admin</td><td><code>nombre</code>, <code>descripcion</code></td></tr><tr><td><code>editar_categoria</code></td><td>POST</td><td>Admin</td><td><code>id</code>, <code>nombre</code>, <code>descripcion</code></td></tr><tr><td><code>baja_categoria</code></td><td>POST</td><td>Admin</td><td><code>id</code></td></tr><tr><td><code>reactivar_categoria</code></td><td>POST</td><td>Admin</td><td><code>id</code></td></tr><tr><td><code>prestar</code></td><td>POST</td><td>Sesión</td><td><code>id_herramienta</code>, <code>id_usuario</code>, <code>dias</code> o <code>fecha_limite</code>, <code>observaciones</code></td></tr><tr><td><code>prestar_multiple</code></td><td>POST</td><td>Sesión</td><td><code>id_usuario</code>, <code>ids[]</code> (máx. 50), <code>dias</code> o <code>fecha_limite</code>, <code>observaciones</code>, <code>semaforo</code></td></tr><tr><td><code>renovar</code></td><td>POST</td><td>Sesión</td><td><code>id_herramienta</code>, <code>dias</code> o <code>fecha_limite</code>, <code>observaciones</code></td></tr><tr><td><code>devolver</code></td><td>POST</td><td>Sesión</td><td><code>id_herramienta</code>, <code>requiere_mantenimiento</code>, <code>observaciones</code></td></tr><tr><td><code>mantenimiento</code></td><td>POST</td><td>Sesión</td><td><code>id_herramienta</code>, <code>observaciones</code></td></tr><tr><td><code>reactivar_mantenimiento</code></td><td>POST</td><td>Sesión</td><td><code>id_herramienta</code>, <code>observaciones</code></td></tr></tbody></table>
+<h3 id="74-códigos-de-error">7.4 Códigos de error</h3>
+<table><thead><tr><th>Código</th><th>Significado</th></tr></thead><tbody><tr><td>400</td><td>Datos inválidos o campo obligatorio vacío.</td></tr><tr><td>401</td><td>No hay sesión de SIAM activa.</td></tr><tr><td>403</td><td>Sin privilegios de administrador o CSRF inválido.</td></tr><tr><td>404</td><td>Acción o registro inexistente.</td></tr><tr><td>405</td><td>Método incorrecto (las escrituras deben ser POST).</td></tr><tr><td>409</td><td>Conflicto de estado, código duplicado o usuario inactivo.</td></tr><tr><td>500</td><td>Error de base de datos o error inesperado.</td></tr></tbody></table>
+<h3 id="75-ejemplo-de-préstamo">7.5 Ejemplo de préstamo</h3>
+<pre><code class="language-javascript">const respuesta = await fetch('php/api.php?accion=prestar', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': token,
+    },
+    body: JSON.stringify({
+        id_herramienta: 12,
+        id_usuario: 9001,
+        dias: 3,
+        observaciones: 'Uso en línea 2',
+    }),
+});</code></pre>
+<h3 id="76-endpoint-público-del-tablero">7.6 Endpoint público del tablero</h3>
+<p>Archivo: <code>herramientas/php/tablero.php</code>. <strong>No requiere sesión</strong> y solo responde <code>GET</code>.</p>
+<pre><code class="language-text">GET herramientas/php/tablero.php</code></pre>
+<p>Respuesta:</p>
+<pre><code class="language-json">{
+  "ok": true,
+  "actualizado": "14:35:24",
+  "resumen": { "ocupadas": 6, "vencidas": 2, "disponibles": 4, "mantenimiento": 1 },
+  "items": [
+    {
+      "ID_HERRAMIENTA": 4,
+      "CODIGO": "HERR-0004",
+      "NOMBRE": "Pistola neumática 1/2\"",
+      "UBICACION": "D-01",
+      "FECHA_PRESTAMO": "2026-10-29 14:34:26",
+      "FECHA_LIMITE": "2026-11-05 14:34:26",
+      "CATEGORIA": "Neumatica",
+      "USUARIO": "Enriquez Laguna Victor Manuel",
+      "NOMINA": 1451,
+      "DEPARTAMENTO": "Almacén",
+      "PUESTO": "Almacenista",
+      "REFERENCIA": "Ensamble de bancada en celda 4",
+      "VENCIDO": 1
+    }
+  ]
+}</code></pre>
+<p>Notas:</p>
+<ul><li>Solo devuelve herramientas en estado <code>PRESTADA</code> y los conteos de disponibles y mantenimiento.</li><li>Incluye además las listas <code>disponibles</code> y <code>mantenimiento</code> (máximo 150 cada una) con <code>CODIGO</code>, <code>NOMBRE</code>, <code>UBICACION</code>, <code>SEMAFORO</code>, <code>PERIODICIDAD_SEMANAS</code> y <code>CATEGORIA</code>, que alimentan las vistas del tablero.</li><li>No expone notas internas, datos de administración ni identificadores de sesión.</li><li><code>REFERENCIA</code> es la observación del último préstamo: ahí se anota el área, la máquina o el trabajo.</li><li>Para deshabilitarlo, cambia <code>TABLERO_PUBLICO</code> a <code>false</code> al inicio de <code>php/tablero.php</code>.</li></ul>
+<h3 id="77-credencial-qr-del-personal-integración-con-rh">7.7 Credencial QR del personal (integración con RH)</h3>
+<p>El modo flash lee el QR de la credencial que ya usa RH/IT. El QR contiene una URL con el token, por ejemplo:</p>
+<pre><code class="language-text">https://passmex-rh.com/RH/index.php?controller=user&amp;action=qr_login&amp;token=b074c7f125adb0a0ee348f4dfc34fca6</code></pre>
+<p>El módulo toma el token (<code>?token=</code>), lo busca en <strong><code>bd_personal_pass.tokens_qr</code></strong> y de ahí obtiene la nómina con la que se cruza <code>tb_usuario</code>.</p>
+<p>Configuración en <code>herramientas/php/api.php</code> (arriba del archivo):</p>
+<pre><code class="language-php">const QR_EMPLEADO_BD     = 'bd_personal_pass';  // base de RH
+const QR_EMPLEADO_TABLA  = 'tokens_qr';         // tabla con los tokens
+const QR_EMPLEADO_HOST   = '';                  // '' = misma conexión de SIAM
+const QR_EMPLEADO_USER   = '';                  // solo si HOST no está vacío
+const QR_EMPLEADO_PASS   = '';
+
+const QR_EMPLEADO_COL_TOKEN  = '';  // '' = detectar
+const QR_EMPLEADO_COL_NOMINA = '';  // '' = detectar
+const QR_EMPLEADO_COL_NOMBRE = '';  // '' = detectar</code></pre>
+<p><strong>Detección automática de columnas.</strong> El módulo lee <code>information_schema</code> y elige:</p>
+<table><thead><tr><th>Campo</th><th>Candidatos (en orden)</th></tr></thead><tbody><tr><td>Token</td><td><code>token</code>, <code>tokens</code>, <code>codigo_qr</code>, <code>qr</code>, <code>hash</code>, <code>code</code>, <code>codigo</code></td></tr><tr><td>Nómina</td><td><code>no_empleado</code>, <code>num_empleado</code>, <code>numero_empleado</code>, <code>n_nomina</code>, <code>no_nomina</code>, <code>num_nomina</code>, <code>nomina</code>, <code>id_empleado</code>, <code>num_trabajador</code></td></tr><tr><td>Nombre</td><td><code>nombre_completo</code>, <code>nombre</code>, <code>nombres</code> (+ <code>apellido_paterno</code> / <code>apellido_materno</code> si existen)</td></tr><tr><td>Vigencia</td><td><code>activo</code>/<code>vigente</code>/<code>estatus</code> y <code>fecha_expiracion</code>/<code>vigencia</code></td></tr></tbody></table>
+<p>Si la tabla real usa otros nombres, se fuerzan en <code>QR_EMPLEADO_COL_*</code> sin tocar código.</p>
+<p><strong>Estructura real de <code>tokens_qr</code></strong> (verificada en SRVPASSMEX03):</p>
+<table><thead><tr><th>Columna</th><th>Tipo</th><th>Uso en el módulo</th></tr></thead><tbody><tr><td><code>idToken</code></td><td>int, PK</td><td>—</td></tr><tr><td><code>nomina</code></td><td>int, UNIQUE</td><td><strong>nómina</strong> (detectada)</td></tr><tr><td><code>nombre</code></td><td>varchar(50)</td><td><strong>nombre</strong> (detectada)</td></tr><tr><td><code>pw</code></td><td>varchar(10)</td><td>Se oculta en las respuestas (contiene la nómina)</td></tr><tr><td><code>token</code></td><td>varchar(64), UNIQUE</td><td><strong>token</strong> del QR (detectada)</td></tr><tr><td><code>ligaQR</code></td><td>text</td><td>URL del QR; el token se muestra enmascarado</td></tr><tr><td><code>modif</code>, <code>creacion</code></td><td>datetime</td><td>—</td></tr><tr><td><code>idGenero</code></td><td>int</td><td>—</td></tr><tr><td><code>n</code></td><td>tinyint</td><td>—</td></tr></tbody></table>
+<p>Con esa estructura la detección automática acierta sin configurar nada.</p>
+<p><strong>Cobertura RH ↔ SIAM.</strong> De 730 credenciales, 67 nóminas coinciden con <code>tb_usuario</code> (56 activas) y 8 usuarios activos de SIAM no tienen credencial. Por eso, cuando la credencial es válida pero la persona no existe en SIAM, el modo flash muestra <strong>Agregar a SIAM</strong> (<code>importar_empleado</code>, solo administradores), que crea el registro en <code>tb_usuario</code> con <code>N_NOMINA</code>, <code>NOMBRE_USUARIO</code> y <code>ACTIVO = 1</code>. Nunca se hace en automático: siempre requiere el clic del administrador.</p>
+<p>Comportamiento de <code>empleado_token</code>:</p>
+<table><thead><tr><th>Situación</th><th>Respuesta</th></tr></thead><tbody><tr><td>No se puede conectar o no existe la tabla</td><td><code>configurado: false</code> + mensaje. El front-end cae al modo manual por nómina.</td></tr><tr><td>Token encontrado y vigente</td><td><code>encontrado: true</code>, <code>vigente: true</code> y <code>empleado</code> con <code>nomina</code>, <code>nombre</code>, <code>id_usuario</code>, <code>departamento</code>, <code>puesto</code>, <code>activo</code> (cruzado con <code>tb_usuario</code>).</td></tr><tr><td>Token guardado como hash</td><td>Si no hay coincidencia directa se reintenta con <code>MD5</code>, <code>SHA1</code> y <code>SHA2(…,256)</code> del token.</td></tr><tr><td>Credencial inactiva o vencida</td><td><code>vigente: false</code> + <code>mensaje</code> ("La credencial venció el…").</td></tr><tr><td>Token desconocido</td><td><code>encontrado: false</code>.</td></tr><tr><td>Nómina sin registro en SIAM</td><td><code>empleado: null</code> + mensaje pidiendo darla de alta (se intenta también por nombre exacto).</td></tr></tbody></table>
+<p>Además devuelve <code>credencial</code> con el resto de columnas de la tabla (NSS, CURP, RFC, puesto, etc.) y el <strong>token enmascarado</strong>.</p>
+<p><strong>Diagnóstico rápido.</strong> La acción <code>credencial_estado</code> (y el botón <em>Ver diagnóstico</em> en Modo flash) muestra si la tabla está accesible, cuántos tokens hay, todas sus columnas, qué papel detectó en cada una, la <strong>conexión y el usuario de MySQL</strong> usados y los primeros registros con el token oculto. Es la forma más rápida de revisar la tabla cuando IT comparta el acceso.</p>
+<p><strong>Conexión.</strong> El módulo prueba en orden:</p>
+<ol><li>La conexión de SIAM (lo normal: <code>bd_refacciones</code> y <code>bd_personal_pass</code> viven en</li></ol>
+<p>el mismo MySQL).</p>
+<ol><li>Si SIAM apunta a otro puerto, el MySQL local de la misma máquina en <code>3306</code> con</li></ol>
+<p>las mismas credenciales de SIAM (caso típico de XAMPP).</p>
+<ol><li>Lo que se configure en <code>QR_EMPLEADO_HOST/USER/PASS</code>.</li></ol>
+<p>Se queda con la primera que <strong>vea la tabla</strong>. En SRVPASSMEX03 <code>root@localhost</code> tiene <code>ALL PRIVILEGES</code>, así que la opción 1 funciona.</p>
+<p><strong>Verificar sin acceso a la BD.</strong> El túnel de <code>kepka_ch/componentes/Modulos/api/</code> sirve para revisar la tabla desde fuera (solo lectura, requiere el header <code>X-Athena-Token</code>):</p>
+<pre><code class="language-bat">curl -H "X-Athena-Token: &lt;token&gt;" "http://172.32.1.14/kepka_ch/componentes/Modulos/api/tunel.php?accion=columnas&amp;db=bd_personal_pass&amp;tabla=tokens_qr"</code></pre>
+<p>El módulo <strong>no</strong> usa el túnel: al correr en el mismo servidor consulta la base directo.</p>
+<p>Notas:</p>
+<ul><li>Los nombres de base, tabla y columna <strong>no vienen del navegador</strong>: son constantes</li></ul>
+<p>del servidor, por eso se pueden interpolar con seguridad.</p>
+<ul><li>Si RH cifra el token con una llave propia (no un hash MD5/SHA), hay que</li></ul>
+<p>descifrarlo en el servidor antes de comparar; con los datos actuales el token viene en claro dentro de la URL del QR.</p>
+<hr>
+<h2 id="8-seguridad">8. Seguridad</h2>
+<table><thead><tr><th>Medida</th><th>Implementación</th></tr></thead><tbody><tr><td>Inyección SQL</td><td>PDO con consultas preparadas. Los <code>WHERE</code> dinámicos solo usan fragmentos fijos.</td></tr><tr><td>XSS</td><td>El front-end escapa todos los valores con <code>HerrUI.escapar</code> antes de insertarlos en HTML.</td></tr><tr><td>CSRF</td><td>Token de 32 bytes en sesión y cabecera <code>X-CSRF-Token</code>.</td></tr><tr><td>Sesión</td><td>Se reutiliza la sesión de SIAM; no hay login propio.</td></tr><tr><td>Autorización</td><td><code>requerir_sesion()</code> y <code>requerir_admin()</code> en el API.</td></tr><tr><td>Fuerza bruta</td><td>La maneja el login de SIAM, no este módulo.</td></tr><tr><td>Contraseñas</td><td>No se almacenan en el módulo.</td></tr><tr><td>Errores</td><td>Se registran en el log de PHP; al usuario se le devuelve un mensaje genérico.</td></tr><tr><td>Depuración</td><td><code>SIAM_HERR_DEBUG=1</code> agrega el detalle técnico solo en desarrollo.</td></tr><tr><td>Transporte</td><td>Se recomienda HTTPS en producción.</td></tr><tr><td>Cookies</td><td>Configura <code>session.cookie_httponly=1</code>, <code>session.cookie_secure=1</code> y <code>session.cookie_samesite=Lax</code> en el PHP de SIAM.</td></tr><tr><td>Tablero público</td><td><code>php/tablero.php</code> no requiere sesión y solo permite <code>GET</code>. Expone nombre, nómina, área y ubicación de quien tiene la herramienta. Si esa información no debe verse sin autenticación, pon <code>TABLERO_PUBLICO</code> en <code>false</code> o restringe la URL con la configuración de Apache/Nginx.</td></tr></tbody></table>
+<h3 id="recomendaciones">Recomendaciones</h3>
+<ul><li>No publiques la carpeta <code>dev/</code> ni archivos <code>.sql</code> en el servidor web.</li><li>Restringe el acceso a <code>php/</code> para que solo se ejecute, no se descargue.</li><li>Usa un usuario de base de datos con permisos mínimos sobre <code>bd_refacciones</code>.</li><li>Programa respaldos de las tres tablas <code>tb_herr_*</code>.</li><li>Revisa el log de PHP después de cada actualización.</li><li>Decide conscientemente si el tablero público puede mostrar nombres y nóminas dentro de la red de la planta.</li></ul>
+<hr>
+<h2 id="9-operación-y-mantenimiento">9. Operación y mantenimiento</h2>
+<h3 id="91-respaldo">9.1 Respaldo</h3>
+<pre><code class="language-bash">mysqldump -u root -p bd_refacciones \
+  tb_herr_categoria tb_herr_herramienta tb_herr_movimiento \
+  &gt; respaldo_herramientas.sql</code></pre>
+<h3 id="92-restauración">9.2 Restauración</h3>
+<pre><code class="language-bash">mysql -u root -p bd_refacciones &lt; respaldo_herramientas.sql</code></pre>
+<h3 id="93-recompilar-tailwind">9.3 Recompilar Tailwind</h3>
+<p>Solo si se modifican clases o estilos:</p>
+<pre><code class="language-bash">npx tailwindcss@3.4.17 -c dev/tailwind.config.js -i dev/entrada.css -o herramientas/css/tailwind.css --minify</code></pre>
+<p>Después copia <code>herramientas/css/tailwind.css</code> al servidor.</p>
+<h3 id="93-a-compilar-el-módulo-en-typescript">9.3-A Compilar el módulo en TypeScript</h3>
+<p>La lógica nueva se escribe en TypeScript dentro de <code>dev/ts/</code> y se compila al JavaScript publicado:</p>
+<table><thead><tr><th>Origen</th><th>Destino</th><th>Estado</th></tr></thead><tbody><tr><td><code>dev/ts/api.ts</code></td><td><code>herramientas/js/api.js</code></td><td>Migrado.</td></tr><tr><td><code>dev/ts/reportes.ts</code></td><td><code>herramientas/js/reportes.js</code></td><td>Migrado.</td></tr><tr><td><code>dev/ts/tipos.d.ts</code></td><td>—</td><td>Declaraciones compartidas de <code>HerrUI</code>, <code>HerrApi</code> y de la respuesta de la API.</td></tr><tr><td><code>herramientas/js/comun.js</code>, <code>index.js</code>, <code>flash.js</code>, etc.</td><td>—</td><td>Siguen en JavaScript.</td></tr></tbody></table>
+<pre><code class="language-bash">npm install          # instala TypeScript y Tailwind (devDependencies)
+npm run build:ts     # compila dev/ts → herramientas/js
+npm run build:css    # recompila Tailwind
+npm run build        # ambos</code></pre>
+<ul><li><code>tsconfig.json</code> usa <code>module: none</code> y <code>outDir: herramientas/js</code>, así que los</li></ul>
+<p>archivos generados se cargan con <code>&lt;script src="js/api.js"&gt;</code> igual que antes.</p>
+<ul><li><strong>No edites <code>herramientas/js/api.js</code> a mano</strong>: el siguiente <code>npm run build:ts</code></li></ul>
+<p>lo sobrescribe. Trabaja en <code>dev/ts/api.ts</code>.</p>
+<ul><li>Para migrar otro archivo basta con crear <code>dev/ts/&lt;nombre&gt;.ts</code> con el mismo</li></ul>
+<p>contenido y recompilar; los demás scripts siguen funcionando porque comparten el ámbito global de la página.</p>
+<ul><li>Al publicar solo se suben los <code>.js</code> resultantes; <code>dev/</code> y <code>node_modules/</code> se</li></ul>
+<p>quedan en la estación de trabajo.</p>
+<h3 id="94-cambiar-días-máximos-de-préstamo">9.4 Cambiar días máximos de préstamo</h3>
+<p>Actualmente el máximo es <strong>60 días</strong> y se valida en dos lugares:</p>
+<ol><li><code>php/api.php</code> → <code>calcular_fecha_limite()</code> → <code>$maxDias = 60</code>.</li><li><code>php/api.php</code> → <code>accion_sesion()</code> → <code>config.max_dias</code>.</li><li><code>js/index.js</code> usa <code>config.max_dias</code> para el campo de días.</li></ol>
+<p>Si cambias el límite, actualiza el valor del servidor y el de la configuración de sesión.</p>
+<h3 id="95-zona-horaria">9.5 Zona horaria</h3>
+<p><code>herramientas/php/conexion.php</code> establece:</p>
+<pre><code class="language-php">date_default_timezone_set('America/Mexico_City');</code></pre>
+<p>Si la planta está en otra zona, cámbiala allí. Esto afecta las fechas de préstamo, vencimiento e historial.</p>
+<h3 id="96-limpieza-de-datos-de-prueba">9.6 Limpieza de datos de prueba</h3>
+<p>El archivo <code>sql/instalacion.sql</code> trae datos de ejemplo <strong>comentados</strong>. Si ya cargaste herramientas de prueba, puedes eliminarlas desde Administración o con:</p>
+<pre><code class="language-sql">DELETE FROM tb_herr_herramienta WHERE CODIGO LIKE 'HERR-00%';</code></pre>
+<blockquote>Las llaves foráneas eliminan en cascada los movimientos de esas herramientas. Haz respaldo antes.</blockquote>
+<h3 id="97-entorno-local-en-xampp-para-revisar-cambios">9.7 Entorno local en XAMPP (para revisar cambios)</h3>
+<p>Para ver los cambios sin subirlos al servidor hay una copia local del sitio:</p>
+<pre><code class="language-text">C:\xampp\htdocs\SIAM\
+├── php\query_general\conexion.php   Copia local (localhost:3306, bd_refacciones)
+├── images\pass-logo.png
+├── js\qrious.js, barcode.js
+├── menu_principal.html              Menú mínimo de prueba
+├── Gestor_usuarios.html             Página de relleno
+└── herramientas                     Junction -&gt; (repositorio)\herramientas</code></pre>
+<ul><li><code>herramientas</code> es un <strong>junction</strong>: los archivos que se editan en el repositorio</li></ul>
+<p>son los mismos que sirve Apache, así que basta recargar el navegador (Ctrl+F5).</p>
+<ul><li><code>herramientas/php/local_dev.php</code> inicia sesión como administrador</li></ul>
+<p>automáticamente. Tiene dos candados: <strong>no se publica</strong> (está en <code>.gitignore</code> y el empaquetador lo excluye) y además solo actúa si el host es <code>localhost</code>/<code>127.0.0.1</code>.</p>
+<ul><li>Para levantar todo: <code>dev\iniciar_local.bat</code> (arranca MySQL y Apache si hace falta</li></ul>
+<p>y abre <code>http://localhost/SIAM/herramientas/index.html</code>).</p>
+<ul><li>La base local se restaura con el dump de SIAM:</li></ul>
+<pre><code class="language-bat">  C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE IF NOT EXISTS bd_refacciones"
+  C:\xampp\mysql\bin\mysql.exe -u root bd_refacciones -e "source C:/ruta/2026_11_06_bd_refacciones.sql"
+  C:\xampp\mysql\bin\mysql.exe -u root bd_refacciones -e "source C:/ruta/herramientas/sql/instalacion.sql"</code></pre>
+<ul><li>Para simular la tabla de RH en local:</li></ul>
+<pre><code class="language-sql">  CREATE DATABASE IF NOT EXISTS bd_personal_pass CHARACTER SET utf8mb4;
+  CREATE TABLE bd_personal_pass.tokens_qr (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      token VARCHAR(64) NOT NULL UNIQUE,
+      no_empleado INT NOT NULL,
+      nombre VARCHAR(200) NOT NULL,
+      activo TINYINT(1) NOT NULL DEFAULT 1,
+      fecha_expiracion DATETIME NULL
+  );</code></pre>
+<p>Con eso el botón <em>Ver diagnóstico</em> del Modo flash y el escaneo de credencial ya responden igual que en producción.</p>
+<h3 id="98-empaquetar-para-it">9.8 Empaquetar para IT</h3>
+<pre><code class="language-bat">dev\empaquetar.bat</code></pre>
+<p>Genera <code>dist\herramientas_AAAAMMDD_HHMM.zip</code> con la carpeta lista para subir, <strong>sin</strong> <code>php/local_dev.php</code> ni archivos de desarrollo. <code>dist/</code> está en <code>.gitignore</code>.</p>
+<hr>
+<h2 id="10-solución-de-problemas">10. Solución de problemas</h2>
+<table><thead><tr><th>Síntoma</th><th>Causa probable</th><th>Solución</th></tr></thead><tbody><tr><td>“Tu sesión de SIAM no está activa”</td><td>No hay sesión o la cookie no se comparte.</td><td>Inicia sesión en SIAM y abre el módulo desde el mismo dominio.</td></tr><tr><td>“No se pudo conectar con el servidor”</td><td>API o base de datos caída.</td><td>Revisa el log de PHP, el servicio de MySQL y <code>conexion.php</code>.</td></tr><tr><td>Error 500 al abrir el módulo</td><td>Faltan tablas o la conexión falla.</td><td>Ejecuta <code>sql/instalacion.sql</code> y revisa el log.</td></tr><tr><td>El logo no aparece</td><td>Falta <code>SIAM/images/pass-logo.png</code>.</td><td>Copia el logo o ajusta el <code>src</code> de los tres HTML.</td></tr><tr><td>La pestaña Administración no aparece</td><td>El usuario no tiene <code>NIVEL_PRIVILEGIO = 1</code>.</td><td>Usa un administrador o ajusta el privilegio en SIAM.</td></tr><tr><td>“Ya existe una herramienta con ese código”</td><td>Código duplicado.</td><td>Usa otro código.</td></tr><tr><td>“No se puede desactivar una categoría con herramientas activas”</td><td>Hay herramientas asociadas.</td><td>Reasigna o da de baja esas herramientas primero.</td></tr><tr><td>“La herramienta no está disponible”</td><td>Otro usuario la tomó o está en mantenimiento.</td><td>Actualiza la pantalla y revisa el estado.</td></tr><tr><td>Las fechas no coinciden</td><td>Zona horaria distinta.</td><td>Ajusta <code>date_default_timezone_set</code> en <code>conexion.php</code>.</td></tr><tr><td>Los acentos del CSV se ven mal</td><td>El archivo no se abre como UTF-8.</td><td>El CSV incluye BOM; ábrelo con Excel o importador UTF-8.</td></tr><tr><td>No se ven las animaciones</td><td><code>prefers-reduced-motion</code> activo.</td><td>Es el comportamiento esperado.</td></tr><tr><td>Los estilos no cargan</td><td>Falta <code>css/tailwind.css</code>.</td><td>Copia la carpeta <code>css/</code> completa.</td></tr></tbody></table>
+<hr>
+<h2 id="11-checklist-de-instalación">11. Checklist de instalación</h2>
+<ul><li>[ ] Respaldo de base de datos y carpeta de SIAM.</li><li>[ ] Carpeta <code>herramientas/</code> copiada dentro de SIAM.</li><li>[ ] <code>sql/instalacion.sql</code> ejecutado en <code>bd_refacciones</code>.</li><li>[ ] <code>tb_herr_categoria</code>, <code>tb_herr_herramienta</code> y <code>tb_herr_movimiento</code> existen.</li><li>[ ] <code>php/query_general/conexion.php</code> funciona.</li><li>[ ] <code>images/pass-logo.png</code> existe o el <code>src</code> fue ajustado.</li><li>[ ] El botón <strong>Herramientas</strong> apunta a <code>herramientas/index.html</code>.</li><li>[ ] Login de SIAM y apertura del módulo probados.</li><li>[ ] Préstamo, devolución e historial probados con un usuario real.</li><li>[ ] Pestaña Administración visible solo con privilegio 1.</li><li>[ ] Respaldo programado de las tablas <code>tb_herr_*</code>.</li></ul>
+<hr>
+<h2 id="12-documentos-relacionados">12. Documentos relacionados</h2>
+<ul><li><a href="./manual-pagina.html">Manual de la página</a></li><li><a href="./manual-usuario.html">Manual de usuario final</a></li><li><a href="../LEEME.txt">Instalación rápida</a></li><li><a href="index.html">Documentación general del proyecto</a></li></ul>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer class="herr-footer">
+    SIAM Herramientas · Pass Automotive Mexico S.A. de C.V. @2025
+</footer>
+</body>
+</html>

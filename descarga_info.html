@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAM</title>
+    <link rel="stylesheet" href="./styles/bootstrap_5_3_7/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_principal.css"></link>
+    <link rel="stylesheet" type="text/css" href="./styles/style_descargas.css"></link>
+    <link rel="stylesheet" href="./styles/preventivos/style_principal_prev.css">
+
+    <link rel="icon" href="images/icon.webp">
+    <script src="./js/exceljs_library.js"></script>
+</head>
+<body onload="reiniciar_tabla()" class="body_hidden">
+<div class="contenedor">
+   <div class="modal fade" id="mod_tabla_form" role="dialog" tabindex="-1">
+    <div class="dialogo_añadir modal-dialog">
+      <div class="modal-content">     
+        <div class="modal-header p-3 mb-2 text-white">
+          <h2 class="titulo_form">Formulario para visualizar salidas</h2>
+        </div>
+      
+         <div class="user_salida_d modal-body ">
+     
+                <div class="Material_formulario mb-2" style=" margin: 0px 10px;" >
+                 
+                  </div>
+                  <menu class="button_nuevo" style="padding-left: 20px;">
+                    <button id="cancel_nuevo" class="btn btn-default"  type="reset" data-dismiss="modal">Cancel</button>
+                    <button id="anadir_nuevo"type="btn btn-default" data-dismiss="modal">Añadir</button>
+                  </menu>
+                </div>
+              </div>
+    </div>
+  </div>
+  <menu-personalizado></menu-personalizado>
+   <div class="contenedor_titulo">
+            <div class="form_titulo">
+                <h5 class="display-5">Informacion de las salidas</h5>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-filetype-xlsx tamaño_img_icon" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd" d="M14 4.5V11h-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM7.86 14.841a1.13 1.13 0 0 0 .401.823q.195.162.479.252.284.091.665.091.507 0 .858-.158.355-.158.54-.44a1.17 1.17 0 0 0 .187-.656q0-.336-.135-.56a1 1 0 0 0-.375-.357 2 2 0 0 0-.565-.21l-.621-.144a1 1 0 0 1-.405-.176.37.37 0 0 1-.143-.299q0-.234.184-.384.188-.152.513-.152.214 0 .37.068a.6.6 0 0 1 .245.181.56.56 0 0 1 .12.258h.75a1.1 1.1 0 0 0-.199-.566 1.2 1.2 0 0 0-.5-.41 1.8 1.8 0 0 0-.78-.152q-.44 0-.777.15-.336.149-.527.421-.19.273-.19.639 0 .302.123.524t.351.367q.229.143.54.213l.618.144q.31.073.462.193a.39.39 0 0 1 .153.326.5.5 0 0 1-.085.29.56.56 0 0 1-.255.193q-.168.07-.413.07-.176 0-.32-.04a.8.8 0 0 1-.249-.115.58.58 0 0 1-.255-.384zm-3.726-2.909h.893l-1.274 2.007 1.254 1.992h-.908l-.85-1.415h-.035l-.853 1.415H1.5l1.24-2.016-1.228-1.983h.931l.832 1.438h.036zm1.923 3.325h1.697v.674H5.266v-3.999h.791zm7.636-3.325h.893l-1.274 2.007 1.254 1.992h-.908l-.85-1.415h-.035l-.853 1.415h-.861l1.24-2.016-1.228-1.983h.931l.832 1.438h.036z"/>
+                                        </svg>
+            </div>
+        </div>
+  <div class="Formato_busqueda">
+      
+         
+  </div>
+
+        
+  <div class="mb-3 buscador">
+    <div class="fechas_mod">
+        <div class="contenedor_fecha" style="margin-bottom: 0; min-height: 20px;">
+            <label for="fecha_in">Fecha inicial:</label>
+            <input type="date" id="fecha_in" name="fecha_inicio" value="2025-01-23">
+          </div>
+          <div class="contenedor_fecha" style="margin-bottom: 0; min-height: 20px;" >
+            <label for="fecha_fin">Fecha final:</label>
+            <input type="date" id="fecha_fin" name="fecha_final" value="2025-01-23">
+          </div>
+        </div>
+    <div class="input_busqueda" style="margin-bottom: 0; min-height: 20px;" >
+      <!-- <input type="text"id="adir_input" autocomplete="off" class="input_actualizar" placeholder="Selecc. o escriba la refaccion o modelo"  > -->
+      <input
+      type="text"
+      class="form-control input_actualizar"
+      name=""
+      id="adir_input"
+      autocomplete="off"
+      aria-describedby="helpId"
+      placeholder="Haga click en buscar para realizar su busqueda..."
+    />
+       <!-- <div class="selector_busqueda dropdown">
+                        <button class="btn btn-secondary dropdown-toggle button_drop_busq" type="button" data-bs-toggle="dropdown" aria-expanded="false">Seleccione busqueda</button>
+                                      <ul class="dropdown-menu lista_drop_busq p-0">
+                                      </ul>
+          </div> -->
+          <div class="Btn_Buscar">
+             <button class="btn btn-secondary" >
+                <p>Buscar</p>
+         </button>
+      </div>
+           <div class="Btn_descargar">
+                    <button class="btn btn-success">
+                        <img src="./images/icon_download.png">
+                        Descargar Excel
+                    </button>
+                </div>
+    </div>
+</div >
+     <div class="titulo_salidas">
+        <label>Salidas de: NA hasta: NA</label>
+      </div>
+    <!-- <label class="numero"></label> -->
+    <div class="tabla table-responsive">
+        <table>
+            <thead>
+              <tr class="titulos_tabla" style="width: 200px">
+                <th scope="col">
+                  <div class="Titulo_mover">
+                  <label >CANTIDAD</label>
+                  </div>
+                     <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="CANTIDAD">
+                    <label class="label_filtro"></label>
+                  </div>
+                </th>
+                <th scope="col"><div class="Titulo_mover">
+                  <label >PRECIO</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="PRECIO">
+                    <label class="label_filtro"></label>
+                  </div></th>
+                 <th scope="col"><div class="Titulo_mover">
+                  <label >USUARIO</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="USUARIO" >
+                    <label class="label_filtro"></label>
+                  </div></th>
+                 <th scope="col"><div class="Titulo_mover">
+                  <label >MATERIAL</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="MATERIAL" checked>
+                    <label class="label_filtro"></label>
+                  </div></th>
+                 <th scope="col"><div class="Titulo_mover">
+                  <label >MODELO</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="MODELO">
+                    <label class="label_filtro"></label>
+                  </div></th>
+                 <th scope="col"><div class="Titulo_mover">
+                  <label >AREA</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="AREA">
+                    <label class="label_filtro"></label>
+                  </div></th>
+                 <th scope="col"><div class="Titulo_mover">
+                  <label >PROYECTO</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="PROYECTO">
+                    <label class="label_filtro"></label>
+                  </div>
+                </th>
+                <th scope="col"><div class="Titulo_mover">
+                  <label >LINEA</label>
+                </div>
+                 <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="LINEA">
+                    <label class="label_filtro"></label>
+                  </div>
+              </th>
+                <th scope="col"><div class="Titulo_mover">
+                  <label >FECHA</label>
+                </div>
+                   <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="FECHA">
+                    <label class="label_filtro"></label>
+                  </div>
+              </th>
+                <th scope="col"><div class="Titulo_mover">
+                  <label >ADMINISTRADOR</label>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" onchange="busqueda(this)" type="checkbox" role="switch" id="ADMINISTRADOR">
+                    <label class="label_filtro"></label>
+                  </div>
+              </th>
+              </tr>
+            </thead>
+            <tbody class="tabla_cuerpo">
+            </tbody>
+             <tfoot>
+                <th class="nueva_fila" scope="row" colspan="3">
+                  <div >
+                    <label>Cantidad total:</label>
+                  </div>
+                  <div>
+                    <label class="total_cantidad">0</label>
+                  </div>
+          </th>
+          <th class="nueva_fila" scope="row" colspan="3">
+                  <div>
+                    <label>Precio total:</label>
+                  </div>
+                   <div>
+                    <label class="total_precio">0</label>
+                  </div>
+          </th>
+          <th class="nueva_fila" scope="row" colspan="4">
+          </th>
+      </tfoot>
+    </table>
+  </div> 
+</div>
+  <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1">
+  <div class=" dialogo_ayuda modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header p-3 mb-2 text-white">
+        <h3 class="modal-title fs-5">Informacion adicional</h3>
+      </div>
+        <div class="user_salida_d modal-footer">
+           <p>
+           Aqui se podran ver todas las salidas registradas dentro del rango de fechas especificado;
+          principalmente se visualiza la suma de ellas y el total de salidas.
+       </p>
+        <p>
+           En la parte mas baja se encuentra un boton para agregar nuevas columnas de visualizacion a la
+           tabla de los datos registrados en las salidas.
+       </p>
+        <p>
+          Una vez cargados los datos se añadira al campo de busqueda la posibilidad de filtrar los datos
+          segun la seleccion de dicho campo.
+       </p>
+       <p>
+          En la parte superior de la tabla se pueden filtrar los elementos por orden asendente y arriba de eso, 
+          se encuentra un texto con el rango de fechas de los datos cargados.
+       </p>
+       <p>
+          Finalmente hay 2 botones mas, uno "Reset" para regresar todo a la carga inicial, y otro para descargar 
+          la tabla actualmente cargada en la vista como en un excel.
+       </p>
+      </div>
+    </div>
+  </div>
+  <!-- </form> -->
+</div> 
+ <script src="./js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
+  <script src="./js/js_modulos.js"> </script>
+<script src="./js/js_principal.js"> </script>
+<script src="js/covertidor_tabla_excel.js"></script>
+<script src="./js/descarga_info.js"></script>
+
+<script src="./js/jquery.js"></script>
+
+<script src="./js/bootstrap_funciones.js"></script>
+<script src="./js/js_final.js"></script>
+</body>
+<div class="container">
+    <footer class="align-items-center py-3 my-4 border-top">
+        <p class="text-center text-muted">
+            Pass Automotive Mexico S.A de C.V @2025
+        </p>
+    </footer>
+</div>
+</html>

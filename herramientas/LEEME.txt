@@ -1,0 +1,101 @@
+SIAM HERRAMIENTAS - INSTALACION RAPIDA
+=====================================
+
+1) Copia esta carpeta completa en:
+   C:\xampp\htdocs\SIAM\herramientas
+
+2) En phpMyAdmin abre la base bd_refacciones e importa el archivo:
+   herramientas\sql\instalacion.sql
+
+   Si ya tenias la version 1.0 instalada, importa en su lugar:
+   herramientas\sql\actualizacion_1_1.sql
+
+3) Agrega el boton "Herramientas" en menu_principal.html con el enlace:
+   ./herramientas/index.html
+
+Listo. Entra a SIAM con tu usuario y abre Herramientas.
+
+NOTAS
+-----
+- No hay que configurar base de datos: el modulo usa la conexion de SIAM
+  (php/query_general/conexion.php) y la misma sesion.
+- El personal se toma de tb_usuario. Para altas o cambios usa el
+  "Gestor de usuarios" de SIAM.
+- Solo los usuarios con NIVEL_PRIVILEGIO = 1 pueden administrar el inventario.
+- La barra superior usa el logo de Pass en:
+  SIAM\images\pass-logo.png
+  Si no existe, copialo o cambia el src de los tres archivos HTML.
+- Vista general sin sesion (solo lectura, para monitor o celular):
+  herramientas/tablero.html
+  Se puede deshabilitar con TABLERO_PUBLICO = false en php/tablero.php.
+- Pantallas incluidas: index.html (Estado), historial.html (Historial),
+  reportes.html (Reportes de uso), flash.html (modo flash para celular) y
+  administracion.html (solo admin).
+
+VERSION 1.4
+-----------
+- El modulo ahora PROGRAMA el calendario de mantenimiento que se ve en
+  SIAM > visualizacion_reportes.html (pestana HERRAMIENTAS):
+    * Al dar de alta una herramienta se crean sus semanas del ano.
+    * Si cambias la periodicidad, el calendario se reprograma.
+    * Al dar de baja, se cortan las semanas que faltaban.
+  Si ya estaba instalada la 1.3, ejecuta:
+    herramientas\sql\actualizacion_1_4.sql
+  Ese script tambien programa de una vez las herramientas activas que no
+  tenian semanas y corta lo pendiente de las que ya estaban de baja.
+- Las herramientas dadas de baja ya no aparecen en el calendario. Para eso
+  hay que reemplazar UN archivo del SIAM:
+    SIAM\php\peticiones\visualizacion_mantenimiento.php
+  por
+    herramientas\parches\visualizacion_mantenimiento.php
+  Son dos lineas de diferencia y solo afecta el formato HERRAMIENTAS.
+  Respaldar el original antes de reemplazarlo (ver parches\LEEME.txt).
+
+VERSION 1.3
+-----------
+- La periodicidad (cada cuantas semanas se da mantenimiento) es OBLIGATORIA:
+  el formulario no deja guardar sin ella y la base la exige (1 a 520).
+- Se dieron de alta las herramientas que solo estaban en el reporte de
+  mantenimientos (MAQUINA DE SOLDAR TRUPER, TALADRO DE COLUMNA SILVERLINE, etc.)
+  con la periodicidad del calendario.
+- Si ya estaba instalada la 1.2, ejecuta:
+    herramientas\sql\actualizacion_1_3.sql
+- Modo flash: ahora es un asistente de una sola ventana (credencial ->
+  herramientas -> confirmar con 1 dia) y funciona con lector USB/Bluetooth
+  ademas de la camara. La camara solo trabaja en HTTPS.
+
+VERSION 1.2
+-----------
+- La ubicacion se separa en dos campos:
+    UBICACION          = almacen / nave  (catalogo tb_herr_ubicacion)
+    UBICACION_ESTANTE  = estante          (catalogo tb_ubicacion de SIAM)
+  Si ya estaba instalada la 1.1, ejecuta:
+    herramientas\sql\actualizacion_1_2.sql
+- Etiquetas QR: filtro por almacen. La etiqueta imprime almacen y estante como
+  texto; el QR y el codigo de barras llevan solo el identificador.
+- Modo flash: lee el QR de la credencial de RH contra
+  bd_personal_pass.tokens_qr y, si la nomina no existe en SIAM, permite darla
+  de alta (solo administradores).
+- Si necesitas cambiar textos, colores o estilos, edita los archivos de
+  herramientas/ y recompila Tailwind desde la carpeta dev/ del proyecto.
+- La logica nueva se escribe en TypeScript dentro de dev/ts/ y se compila con
+  "npm run build:ts" hacia herramientas/js/. No edites a mano el api.js
+  generado: se sobrescribe en cada compilacion.
+
+CREDENCIAL QR DEL PERSONAL (RH)
+-------------------------------
+El QR de la credencial contiene una URL con ?token=...
+El modulo lo busca en bd_personal_pass.tokens_qr y de ahi saca la nomina.
+La configuracion esta en herramientas/php/api.php (constantes QR_EMPLEADO_*).
+Las columnas se detectan solas. En Modo flash hay un boton "Ver diagnostico"
+para revisar la tabla.
+
+COMO REVISARLO EN TU EQUIPO (SIN SUBIR NADA)
+-------------------------------------------
+http://localhost/SIAM/herramientas/index.html
+  - Usa C:\xampp\htdocs\SIAM (ya creado).
+  - Entra sin contrasena: herramientas/php/local_dev.php
+  - Ese archivo NO se sube al servidor (esta en .gitignore).
+  - Para empaquetar limpio para IT: dev\empaquetar.bat
+- Los manuales y el video estan en la carpeta docs/ del proyecto; NO se suben
+  al servidor. La version que si se sube es herramientas/ayuda/ (boton Ayuda).

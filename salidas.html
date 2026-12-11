@@ -3,94 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="./styles/bootstrap.min.css">
+    
+    <link rel="icon" href="images/icon.webp">
+    <link rel="stylesheet" href="./styles/bootstrap_5_3_7/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_principal.css"></link>
     <link rel="stylesheet" type="text/css" href="./styles/style_salidas.css"></link>
-    <!-- <link
-  href="https://fonts.googleapis.com/css?family=Rock+Salt"
-  rel="stylesheet"
-  type="text/css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"> -->
+    <link rel="stylesheet" href="./styles/preventivos/style_principal_prev.css">
+
+    <style>
+  .custom-file-input {
+    display: none;
+  }
+
+  .custom-label {
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .custom-label img {
+    width: 150px;
+    height: auto;
+  }
+</style>
 
 
+
+<title>SIAM</title>
 </head>
 
-<body>
+<body class="body_hidden">
 <div class="contenedor">
-    <div class="encabezado" >
-      <div class="dropdown menu_operaciones">
-
-        <img src="images/Menu.png" alt="pass_image" class="imagenMenu btn-secondary dropdown-toggle figure-img img-fluid rounded" draggable="false" data-toggle="dropdown" aria-expanded="false">
-        <ul class="dropdown-menu barra_operaciones" >
-          <li>
-            <a href="./info_materiales.html" class="dropdown-item">
-              <p>
-              Inicio
-            </p>
-          </a>
-          </li>
-          <li>
-            <a href="./Gestor_usuarios.html" class="dropdown-item">
-              <p>
-              Gestor de usuarios
-            </p>
-          </a>
-          </li>
-        <li>
-          <a href="./salidas.html" class="dropdown-item">
-            <p>
-            Salidas
-          </p>
-        </a>
-        </li>
-        <li>
-          <a href="./ajustes_inv.html" class="dropdown-item">
-            <p>
-            Ajuste de inventario
-          </p>
-        </a>
-        </li>
-        <li>
-          <a href="./entradas.html" class="dropdown-item">
-            <p>
-            Entradas
-          </p>
-        </a>
-        </li>
-        <li>
-          <a href="./graficas.html" class="dropdown-item">
-            <p>
-            Reportes
-          </p>
-        </a>
-        </li>
-        <li>
-          <a href="./historial_ajust.html" class="dropdown-item">
-            <p style="z-index: 2;">
-            Historial ajustes
-          </p>
-        </a>
-        </li>
-        <li id="salir_s">
-          <a  onclick="salir_ventana()" class="salir dropdown-item">
-            <p>
-            Salir
-          </p>
-        </a>
-        </li>
-    </ul>
-  </div>
-  <figure class="figure">
-    <img src="images/Pass_automative.jpg" class="figure-img img-fluid rounded imagenPrincipal" alt="pass_image">
-  </figure>
-    <h1 class="display-6 pestaña">Salidas de inventario</h1>
-    <div class="ayuda"> 
-      <button type="button" class="btn btn-outline-info ayuda_button" data-toggle="modal" data-target="#ayuda_dialog">?</button>
-    </div>
-   
-</div>
+  <menu-personalizado></menu-personalizado>
+<div class="contenedor_titulo">
+            <div class="form_titulo">
+                <h5 class="display-5">Salidas de material</h5>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-cart-dash tamaño_img_icon" viewBox="0 0 16 16">
+                      <path d="M6.5 7a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1z"/>
+                      <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1zm3.915 10L3.102 4h10.796l-1.313 7zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0m7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
+                </svg>
+            </div>
+        </div>
     <div class="tabla">
       
         <table>
@@ -105,8 +57,9 @@
                 <th scope="col">Linea</th>
                 <th scope="col">Proyecto</th>
                 <th scope="col">Area Solicitante</th>
-                <th scope="col" colspan="2">Unidades</th>
-             
+                 <th scope="col">Razon salida</th>
+                <th scope="col" colspan="1">Unidades</th>
+                <th scope="col">X</th>
               </tr>
             </thead>
             <tbody class="tabla_cuerpo">
@@ -122,10 +75,10 @@
     </div>
 
     <div class="botonesAccion">
-        <button class="btn btn-outline-info añadirProduct" data-toggle="modal" data-target="#añadirDialog">
+        <button class="btn btn-outline-info añadirProduct" data-bs-toggle="modal" data-bs-target="#añadirDialog">
             <p>Añadir</p>
         </button>
-        <button class="confirmarSalida btn btn-outline-info" data-toggle="modal" data-target="#favDialog">
+        <button class="confirmarSalida btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#favDialog">
             <p>Confirmar</p>
         </button>
     </div>
@@ -144,32 +97,47 @@
               </div>
                 <ul id="resultados_user" class="resultados_busqueda_user"></ul>
               </div>
+                <div class="custom-file" style="align-self: center; padding-top: 5px;">
+                  <button class="btn btn-outline-success button_imagen" ><img src="./images/icon_download.png">
+                  Agregar imagen? </button>
+                  <div class="Subir_archivos" hidden>
+                    <label for="customFileLang" id="selec_archivo" class="form-label">Seleccionar Archivo</label>
+                    <input class="form-control" type="file" id="customFileLang">
+                    <label class="custom-label" for="file-input">
+                  </div>
+  <!-- <img src="images/Logo pass.png"  alt="Subir archivo">
+</label>
+<input id="file-input" type="file" class="custom-file-input"> -->
+                        <!-- <input type="file" class="custom-file-input" id="customFileLang" lang="es"> -->
+                        <!-- <label id="selec_archivo" class="custom-file-label" for="customFileLang">Seleccionar Archivo</label> -->
+                </div>
+
         </div>
           <menu class="button_form modal-footer">
-            <button id="cancel" data-dismiss="modal" type="reset">Cancel</button>
-            <button id="conf_S" data-dismiss="modal" type="submit">Confirmar</button>
+            <button id="cancel" data-bs-dismiss="modal" type="reset">Cancel</button>
+            <button id="conf_S" data-bs-dismiss="modal" type="submit">Confirmar</button>
           </menu>
         
       </div>
     </div>
 </div>
 
-
-<div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1">
+<!-- tabindex="-1" -->
+<div class="modal fade" id="añadirDialog" role="dialog" >
 
   <div class="dialogo_añadir modal-dialog">
     <div class="modal-content">
       
    <div class="user_salida_d modal-body user_salida">
               <div class="input_busqueda">
-                <input type="text"id="adir_input"  autocomplete="off" class="input_actualizar" placeholder="Escriba modelo o nombre de refaccion"  >
+                <input type="text"id="adir_input"  autocomplete="off" class="input_actualizar" placeholder="Escriba modelo o nombre de refaccion" autofocus  >
               </div>
                 <ul id="resultados" class="resultados_busqueda"></ul>
               
         </div>
           <menu class="button_form" style="padding-left: 20px;">
-            <button id="cancel_añadir" type="reset" data-dismiss="modal">Cancel</button>
-            <button id="conf_Prod"type="submit" data-dismiss="modal">Añadir</button>
+            <button id="cancel_añadir" type="reset" data-bs-dismiss="modal">Cancel</button>
+            <button id="conf_Prod"type="submit" data-bs-dismiss="modal">Añadir</button>
           </menu>
           
       </div>
@@ -205,15 +173,39 @@
                   Si se registra una salida que pase por debajo del punto de reorden, notificara que la salida
                   ha alcanzado el mínimo, si no, solo anunciara una salida exitosa.
               </p>  
+              <p>
+                Se pueden leer los qr de las tarjetas de la empresa para cargar más rápido la persona que realizara la salida,
+                para ello, se tiene que tocar dentro del recuadro para cargar nominas.
+
+            </p>  
+            <p>
+              Se pueden rellenar los datos de la refacción principal y que de esta todas las demás que se agreguen contengan 
+              los mismos datos, o modificar el primero y este afectara todas las filas ya cargadas.
+        </p>  
             </div>
           </div>
           </div>
       
       
 </div>
+ <script src="./js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
+  <script src="./js/js_modulos.js"></script>
+<script src="./js/js_principal.js"></script>
 <script src="./js/menu_Operaciones.js"></script>
-<script src="./js/jquery.js"></script>
-<script src="./js/bootstrap.bundle.min.js"></script>
+<script src="./js/jquery.js">
+</script>
 <script src="./js/bootstrap_funciones.js"></script>
+<script >
+  $('#añadirDialog').on('shown.bs.modal', function () { $('#adir_input').trigger('focus') })
+  $('#favDialog').on('shown.bs.modal', function () { $('#user_input').trigger('focus') })
+</script>
+<script src="./js/js_final.js"></script>
 </body>
+<div class="container">
+    <footer class="align-items-center py-3 my-4 border-top">
+        <p class="text-center text-muted">
+            Pass Automotive Mexico S.A de C.V @2025
+        </p>
+    </footer>
+</div>
 </html>

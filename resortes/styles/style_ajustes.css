@@ -1,0 +1,296 @@
+/* body{
+    font-family: "Roboto", serif;
+  } */
+  body{
+    font-family: 'Eurostile LT Pro Unicode' !important;
+}
+  .selector-for-some-widget {
+    box-sizing: content-box;
+  }
+  .imagenPrincipal{
+    margin-top: 10px;
+    width:200px; 
+    height:65px;
+    margin-left: 2rem; 
+    max-width: 175px;
+  }
+  .imagenMenu{
+    padding: 1vh;
+    width:7vh; 
+    height:7vh;
+    margin-top: 25%;
+    cursor: pointer;
+  }
+  .encabezado{
+      display: flex;
+      flex-direction: row;
+      background-color: #1F4675;
+      font-size: 14px;
+      color:#eee;
+      border-radius: 15px;
+    }
+  
+    .barra_operaciones{
+      display:none ;
+      list-style: none;
+  position: absolute;
+  top: 100%;
+  z-index: 2;
+  padding: 0px;
+  left: 0%;
+  background-color: #1F4675;
+     }
+  
+  .menu_operaciones{
+
+    display: flex;
+    margin-left: 2%;
+    align-items: center;
+    cursor: pointer;
+    background-color: #1F4675;
+
+    border-radius: 15px;
+  position: relative;
+    
+    /* position: absolute; */
+  
+  }
+  a{
+    cursor: pointer;
+    color: black;
+   text-decoration: none;
+  }
+  .barra_operaciones li{
+    float:none;
+    width:100%;
+    background-color: #5779A3;
+    margin: 0px;
+  }
+  .barra_operaciones li p{
+    margin-top: 0px;
+    margin-bottom: 0px;
+    padding: 8px;
+    text-decoration: none;
+  }
+  
+  .menu_operaciones:hover{
+    cursor: pointer;
+    filter: brightness(90%);
+  }
+  
+  .barra_operaciones :hover{
+  
+    background-color: rgb(231, 231, 231);
+    }
+  .pestaña{
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding-right: 10%;
+  }
+
+  .formulario_ajus{
+    width: 60%;
+    margin-left: 20%;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* border: 4px solid #2b96c8; */
+    background-color:#1F4675;
+    border-radius: 40px;
+    border: 3px solid #1F4675;
+    box-shadow: 0px 0px 25px #d8d5d5;
+    
+    
+  }
+  .formulario_ajus div{
+    margin: 50px 0px;
+  }
+
+  .cantidad, .movimiento{
+    width: 80%;
+    margin-left: 10%;
+    display: flex;
+    justify-content: space-between;
+
+  }
+  .user_salida{
+    width: 60%;
+    
+  }
+ 
+  .observaciones{
+    width: 80%;
+    height: 130px;
+    border-radius: 10px;
+    font-size: 14px;
+    padding: 5px;
+  }
+  .dropdown-item {
+    padding: 0.25rem 0.5rem;
+  }
+  #cancel_añadir{
+    cursor: pointer;
+    background-color: rgb(236, 92, 92);
+    margin-right: 25px;
+    border-radius: 5px;
+  }
+  #conf_Prod{
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  .movimiento{
+    justify-content: flex-end;
+  }
+
+  .cantidad label, .movimiento label{
+   color: #eee;
+   font-size: 18px;
+    
+  }
+  .numero_ajus, .select_aumentar{
+    border-radius: 10px;
+    font-size: 14px;
+    padding: 5px;
+  }
+  .btn_ajuste{
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: 14px;
+    padding: 5px;
+    cursor: pointer;
+    color: #eee;
+    background-color:#5779A3;
+    border-color:#5779A3;
+  }
+  .label_obs{
+    padding: 5px;
+    margin: 20px 0px;
+    color: #eee;
+    font-size: 18px;
+
+  }
+  .dialogo_añadir {
+    margin-top: 100px;
+  }
+  .btn_ajuste:hover{
+    background-color: #a8bdd5;
+
+  }
+  .btn_ajuste:active{
+    background-color: #e4e3e3;
+    box-shadow: 0 5px #002855;
+  }
+
+  #cancel_añadir:hover{
+    background-color: rgb(199, 65, 65) ;
+  }
+  #conf_Prod:hover{
+    background-color:#5b92d0;
+  
+  }
+  .salir p:hover{
+    background-color: rgb(239, 134, 134);
+  }
+  .salir:hover{
+    background-color: rgb(239, 134, 134);
+  }
+  .input_busqueda{
+    display: flex;
+    flex-direction: row;
+  
+  }
+  #resultados{
+    cursor: pointer;
+    margin-left: 10px;
+    /* width: 410px; */
+    list-style: none;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding-left: 5px;
+    /* margin-right: 100px; */
+    }
+    #resultados li{
+      
+      padding: 5px;
+      box-shadow: 0px 0px 10px #c3c2c2;
+      background-color:#eee;
+      border-radius: 5px;
+      width: 95%;
+      }
+    
+    #resultados li:hover{
+      
+      background-color:#d0cbcb;
+      
+      }
+
+    #adir_input{
+      margin-left: 10px;
+      width: 80%;
+      border-radius: 10px;
+      height: 25px;
+    }
+
+    .ayuda{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-right: 3%;
+    
+    }
+    .ayuda button{
+      width: 40px;
+      height: 40px;
+    border-radius: 20px;
+    line-height:0px;
+    background-color: #5779A3;
+    color: #eee;
+    cursor: pointer;
+    font-size: 20px;
+    border: 3px solid rgb(8, 8, 8);
+    
+    }
+    .ayuda button:hover{
+      background-color: #4e92b2;
+    }
+    .dialogo_ayuda{
+      min-height: 150px;
+   
+     }
+     .user_salida_d{
+      display: flex;
+      flex-direction: column;
+    
+    
+    }
+    #ayuda_dialog{
+      border-radius: 20px;
+      /* background-color: #002855; */
+      /* color: #eee; */
+      border: 2px solid#000000;
+    }
+    #ayuda_dialog::backdrop {background: #0011253d;}
+    .modal-header{
+      background-color: #3B82D9;
+    }
+    .menu_contenedor{
+      display: flex;
+      justify-content: space-around;
+  align-content: space-around;
+  flex-direction: column;
+  width: 45px;
+  height: 45px;
+    }
+    .linea_b{
+      background-color: #eee;
+      border-radius: 20px;
+      width: 100%;
+      height: 10px;
+
+      margin: 0px;
+      border: 1px solid #1F4675;
+    }

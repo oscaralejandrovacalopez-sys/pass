@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vista general de herramientas ocupadas: quién las tiene, en qué área y en qué ubicación.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Herramientas en uso · SIAM Herramientas</title>
+    <link rel="icon" href="img/herramientas.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="herr-body">
+
+<header class="herr-header">
+    <div class="herr-topbar">
+        <div class="herr-topbar-inner">
+            <div class="herr-brand">
+                <a class="herr-brand-siam" href="../menu_principal.html" title="Ir al menú principal de SIAM">
+                    <span class="herr-brand-title">SIAM</span>
+                    <span class="herr-brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/></svg>
+                    </span>
+                </a>
+                <span class="herr-brand-divider"></span>
+                <span class="herr-brand-module">Herramientas</span>
+            </div>
+            <span class="herr-pass">
+                <img src="../images/pass-logo.png" alt="Pass Automotive" class="herr-pass-logo"
+                     onerror="this.closest('.herr-pass').classList.add('herr-pass--texto'); this.remove();">
+                <span class="herr-pass-texto">PASS</span>
+            </span>
+        </div>
+    </div>
+    <div class="herr-subbar">
+        <div class="herr-subbar-inner">
+            <nav class="herr-nav" aria-label="Vista general">
+                <span class="herr-nav-link is-active hidden sm:flex">Vista general</span>
+                <a class="herr-nav-link" href="index.html">Ir al panel</a>
+            </nav>
+            <div class="herr-user">
+                <span class="herr-live" id="tablero-actualizado">Cargando…</span>
+                <button type="button" class="herr-icon-btn" id="tablero-refrescar" title="Actualizar ahora" aria-label="Actualizar ahora">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+                </button>
+                <button type="button" class="herr-icon-btn" id="tablero-pantalla" title="Pantalla completa" aria-label="Pantalla completa">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="herr-main">
+    <div class="herr-page-head">
+        <div>
+            <h1>Herramientas en uso</h1>
+            <p>Consulta rápida de quién tiene cada herramienta, en qué área y en qué ubicación. Vista de solo lectura, sin necesidad de iniciar sesión.</p>
+        </div>
+        <div class="herr-tablero-reloj">
+            <span class="herr-live"><span id="tablero-reloj">—</span></span>
+        </div>
+    </div>
+
+    <section class="herr-kpis herr-kpis--4" aria-label="Resumen del pañol">
+        <button type="button" class="herr-kpi herr-kpi--boton herr-kpi--azul" data-vista="uso" aria-pressed="false">
+            <div>
+                <span class="herr-kpi-label">En uso</span>
+                <span class="herr-kpi-value" id="tablero-ocupadas" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+            </span>
+        </button>
+        <button type="button" class="herr-kpi herr-kpi--boton herr-kpi--rojo" data-vista="vencidas" aria-pressed="false">
+            <div>
+                <span class="herr-kpi-label">Vencidas</span>
+                <span class="herr-kpi-value" id="tablero-vencidas-total" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5"/><path d="M12 17.5h.01"/></svg>
+            </span>
+        </button>
+        <button type="button" class="herr-kpi herr-kpi--boton herr-kpi--verde" data-vista="disponibles" aria-pressed="false">
+            <div>
+                <span class="herr-kpi-label">Disponibles</span>
+                <span class="herr-kpi-value" id="tablero-disponibles" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+            </span>
+        </button>
+        <button type="button" class="herr-kpi herr-kpi--boton herr-kpi--ambar" data-vista="mantenimiento" aria-pressed="false">
+            <div>
+                <span class="herr-kpi-label">En mantenimiento</span>
+                <span class="herr-kpi-value" id="tablero-mantenimiento" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/></svg>
+            </span>
+        </button>
+    </section>
+
+    <section class="herr-toolbar" aria-label="Filtros del tablero">
+        <div class="herr-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input type="search" id="tablero-buscar" placeholder="Buscar por herramienta, persona, nómina, área o ubicación" autocomplete="off" aria-label="Buscar en el tablero">
+        </div>
+        <button type="button" class="herr-btn herr-btn--ghost herr-btn--sm" id="tablero-vencidas" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5"/><path d="M12 17.5h.01"/></svg>
+            Solo vencidas
+        </button>
+        <span class="herr-toolbar-count" id="tablero-contador"></span>
+    </section>
+
+    <p class="herr-alerta herr-alerta--error" id="tablero-nota" hidden></p>
+
+    <section aria-label="Lista de herramientas en uso">
+        <div class="herr-grid" id="tablero-lista"></div>
+        <div class="herr-vacio" id="tablero-vacio" hidden></div>
+    </section>
+</main>
+
+<footer class="herr-footer">
+    SIAM Herramientas · Vista de solo lectura · Pass Automotive Mexico S.A. de C.V. @2025
+</footer>
+
+<script src="js/tablero.js"></script>
+</body>
+</html>

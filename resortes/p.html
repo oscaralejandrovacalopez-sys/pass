@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Descargar Excel con Headers/Footer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+</body>
+<script>
+    let datos = {
+  nombres: ["Ana", "Carlos", "Beatriz"],
+  edades: [30, 25, 28],
+  ciudades: ["Lima", "Bogotá", "Quito"]
+};
+// Paso 1: Obtener los índices originales
+let indices = datos.nombres.map((_, i) => i);
+
+// Paso 2: Ordenar los índices por la lista 'nombres'
+indices.sort((a, b) => 
+{
+  const valA = datos.nombres[a];
+  const valB = datos.nombres[b];
+
+  // Si ambos son números, usar resta directa
+  if (typeof valA === 'number' && typeof valB === 'number') {
+    return valA - valB;
+  }
+
+  // Comparar como texto por defecto (localeCompare es seguro para strings)
+  return String(valA).localeCompare(String(valB));
+}
+);
+console.log(indices)
+// Paso 3: Reordenar todas las listas según los índices ordenados
+let datosOrdenados = {};
+for (let key in datos) {
+  datosOrdenados[key] = indices.map(i => datos[key][i]);
+}
+
+console.log(datosOrdenados);
+</script>
+</html>

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="../images/icon.webp">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/bootstrap_5_3_7/bootstrap.min.css">
+    <link rel="stylesheet" href="../styles/preventivos/style_principal_prev.css">
+    <link rel="stylesheet" href="../styles/preventivos/style_prev_info.css">
+
+    <script src="../js/exceljs_library.js"></script>
+<title>SIAM</title>
+
+</head>  
+<body class="body_hidden">
+<div class="contenedor">
+  <div class="modal fade" id="Entrada_form" role="dialog" tabindex="-1" aria-hidden="true">
+    <div class="dialogo_añadir modal-dialog">
+      <div class="modal-content">     
+        <div class="modal-header header_modal_aceptar p-3 mb-2 text-white">
+          <h2 class="titulo_form">Formulario para actualizar material </h2>
+        </div>
+        <div class="user_salida_d modal-body ">
+          <div class="Material_formulario mb-2" style=" margin: 0px 10px;" >
+            <div class="Descripcion" style="margin-bottom: 0px;">
+              <label class="form-label">Descripcion: </label>
+              <input type="text" placeholder="Descripcion de el material" class="Input_fomulario form-control" required>
+            </div>
+            <div class="Marca mb-2" style="margin-bottom: 0px;">
+                <label class="form-label">Marca: </label>
+              <input type="text" placeholder="Marca de el material" class="Input_fomulario form-control" required>
+            </div>    
+                <div class="Modelo mb-2" style="margin-bottom: 0px;">
+                    <label class="form-label">Modelo: </label>
+                    <input type="text" placeholder="Modelo de el material" class="Input_fomulario form-control" required>
+                  </div>
+                   <div class="Sobrenombre mb-2" style="margin-bottom: 0px;">
+                    <label class="form-label">Sobrenombre: </label>
+                    <input type="text" placeholder="Sobrenombre de el material" class="Input_fomulario form-control" required>
+                  </div>
+                  <div class="Tipo_refaccion mb-2">
+                    <label class="form-label">Tipo de material: </label>
+                    <div class="dropdown" style="width: 100%;">
+                            
+                      <button id="Refaccion" class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false">MECANICA</button>
+                      <ul class="dropdown-menu lista_puestos p-0 select_aumentar refaccion_lista">
+                        <li class="dropdown-item" >MECANICA</li>
+                        <li class="dropdown-item" >EPP</li>
+                        <li class="dropdown-item" >OFICINAS</li>
+                        <li class="dropdown-item" >ELECTRICA</li>  
+                        <li class="dropdown-item" >HIDRAULICA</li>      
+                        <li class="dropdown-item" >EDIFICIOS</li>  
+                        <li class="dropdown-item" >MECANICA / ELECTRICA</li>
+                        <li class="dropdown-item" >S/N</li>    
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="Ubicacion mb-2">
+                    <label class="form-label">Ubicacion: </label>
+                    <select class="Input_fomulario select_ubicacion"  placeholder="En que estante se ubica" required >
+                    
+                    </select>
+                  </div>
+                  <div class="Cliente mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Cliente: </label>
+                      <input type="text" placeholder="Cliente de el material" class="Input_fomulario form-control" required>
+                  </div>
+                  <div class="Tiempo_entrega mb-2" style="margin-bottom: 0px;">
+                    <label class="form-label">Tiempo de entrega: </label>
+                    <input type="number" value="14" min="1" class="Input_fomulario form-control"  placeholder="Cuantos dias tardan en surtir material" required>
+                  </div>
+                  <div class="Cricticidad mb-2">
+                      <label class="form-label" >Cricticidad: </label>
+
+                      <div class="dropdown" style="width: 100%;">
+                            
+                        <button id="Cricticidad" class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: rgb(86, 255, 86);">Bajo</button>
+                        <ul class="dropdown-menu lista_puestos p-0 select_aumentar cricticidad_lista">
+                          <li class="dropdown-item" style="background-color: rgb(86, 255, 86);">Bajo</li>
+                          <li class="dropdown-item" style="background-color: rgb(255, 252, 97);">Medio</li>  
+                          <li class="dropdown-item" style="background-color: rgb(247, 107, 107);">Alto</li>      
+                          
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="Stock_minimo mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Stock minimo: </label>
+                        <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Stock minimo" required>
+                      </div>
+                      <div class="Punto_reorden mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Punto de reorden: </label>
+                        <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Punto de reorden" required>
+                      </div>
+                      <div class="Stock_optimo mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Stock optimo: </label>
+                        <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Stock optimo" required>
+                    </div>
+                      <div class="Stock_maximo mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Stock maximo: </label>
+                          <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Stock maximo" required>
+                    </div>
+                    <div class="Tipo_unidad mb-2">
+                      <label class="form-label">Tipo de unidad: </label>
+
+                      <div class="dropdown" style="width: 100%;">
+                            
+                        <button id="Unidad" class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false">Piezas</button>
+                        <ul class="dropdown-menu lista_puestos p-0 select_aumentar unidad_lista">
+                          <li class="dropdown-item" >Piezas</li>
+                          <li class="dropdown-item" >Litros</li>  
+                          <li class="dropdown-item" >Metros</li>   
+                          <li class="dropdown-item" >Kilogramos</li>  
+                           <li class="dropdown-item" >Paquete</li>  
+                           <li class="dropdown-item" >Bolsa</li>
+                           <li class="dropdown-item" >Caja</li>     
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="Costo_unitario mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Costo unitario: </label>
+                        <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Costo unitario del material" required>
+                    </div>
+                    <div class="Consumo_mes mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Consumo: </label>
+                      <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Consumo por mes" required>
+                    </div>
+                    <div class="Tiempo_consumo mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Tiempo de consumo (dias): </label>
+                      <input type="number" value="0" min="0" class="Input_fomulario form-control"  placeholder="Tiempo del consumo" required>
+                    </div>
+                    <div class="Almacen_propietario mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Almacen en el que se guarda: </label>
+                      <button class="btn btn-secondary dropdown-toggle button_drop_almacen button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false"></button>
+                          <ul class="dropdown-menu lista_drop_almacen p-0">
+                       </ul>
+                    </div>
+
+                    <div class="consumibles mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label" >Consumibles/Refacciones: </label>
+                        <button id="consumibles" class="btn btn-secondary dropdown-toggle button_drop_cons button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false">CONSUMIBLE</button>
+                        <ul class="dropdown-menu lista_puestos p-0 select_aumentar consumibles_lista">
+                          <li class="dropdown-item">CONSUMIBLE</li>
+                          <li class="dropdown-item" >REFACCION</li>  
+                        </ul>
+                      </div>
+                      <div class="RFQ mb-2" style="margin-bottom: 0px;">
+                <label class="form-label">RFQ: </label>
+              <input type="text" placeholder="RFQ del material generado" class="Input_fomulario form-control" required>
+                      </div> 
+                      <div class="modificacion_tiempo mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label" >Calculo automatico de stocks (tiempo): </label>
+                        <button id="modificacion_tiempo" class="btn btn-secondary dropdown-toggle button_actu_stock button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false">Activado</button>
+                        <ul class="dropdown-menu lista_puestos p-0 select_aumentar calculo_stocks">
+                          <li class="dropdown-item">Activado</li>
+                          <li class="dropdown-item">Desactivado</li>  
+                        </ul>
+                      </div>
+                    <!-- </div> -->
+                  </div>
+                  
+                  <menu class="button_nuevo" style="padding-left: 20px;">
+                    <button id="cancel_nuevo" class="btn btn-default"  type="reset" data-bs-dismiss="modal">Cancel</button>
+                    <button id="anadir_nuevo"type="btn btn-default" data-bs-dismiss="modal">Añadir</button>
+                  </menu>
+                </div>
+              </div>
+    </div>
+  </div>
+    <menu-personalizado></menu-personalizado>
+    <div class="contenedor_titulo">
+            <div class="form_titulo">
+                <h5 class="display-5">Preventivos por persona</h5>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-hammer tamaño_img_icon" viewBox="0 0 16 16">
+                    <path d="M9.972 2.508a.5.5 0 0 0-.16-.556l-.178-.129a5 5 0 0 0-2.076-.783C6.215.862 4.504 1.229 2.84 3.133H1.786a.5.5 0 0 0-.354.147L.146 4.567a.5.5 0 0 0 0 .706l2.571 2.579a.5.5 0 0 0 .708 0l1.286-1.29a.5.5 0 0 0 .146-.353V5.57l8.387 8.873A.5.5 0 0 0 14 14.5l1.5-1.5a.5.5 0 0 0 .017-.689l-9.129-8.63c.747-.456 1.772-.839 3.112-.839a.5.5 0 0 0 .472-.334"/>
+                </svg>
+            </div>
+        </div>
+     <p>Línea Automática OPAL</p>
+<p>Prueba: á é í ó ú ñ Ñ ¿ ¡</p>
+  <div class="Tareas">
+<div class="kanban-container">
+
+    <!-- ===================================== -->
+    <!-- ACTIVE -->
+    <!-- ===================================== -->
+
+    <div class="kanban-column preventivo_activo">
+
+        <div class="kanban-header header-active">
+            <span>Preventivos en ejecucion</span>
+            <span class="header-menu">•••</span>
+        </div>
+
+        <div class="kanban-body">
+
+            <div class="task-card">
+
+                <div class="task-title">
+                    Had brand guidelines from client
+                </div>
+
+                <div class="task-description">
+                    Design for event advert
+                </div>
+
+                <span class="task-status status-active">
+                    Active
+                </span>
+
+                <div class="task-date">
+                    <strong>Date:</strong> 18/04/2022
+                </div>
+
+                <div class="task-footer">
+
+                    <img
+                        src="https://i.pravatar.cc/80?img=12"
+                        class="avatar"
+                    >
+
+                    <button class="task-options">
+                        ...
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="task-card">
+
+                <div class="task-title">
+                    Video Delivery
+                </div>
+
+                <div class="task-description">
+                    Homepage explainer video
+                </div>
+
+                <span class="task-status status-active">
+                    Active
+                </span>
+
+                <div class="task-date">
+                    <strong>Date:</strong> 20/05/2022
+                </div>
+
+                <div class="task-footer">
+
+                    <img
+                        src="https://i.pravatar.cc/80?img=5"
+                        class="avatar"
+                    >
+
+                    <button class="task-options">
+                        ...
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="task-card">
+
+                <div class="task-title">
+                    Storyboard sign off (expected)
+                </div>
+
+                <div class="task-description">
+                    Homepage explainer video
+                </div>
+
+                <span class="task-status status-active">
+                    Active
+                </span>
+
+                <div class="task-date">
+                    <strong>Date:</strong> 13/05/2022
+                </div>
+
+                <div class="task-footer">
+
+                    <img
+                        src="https://i.pravatar.cc/80?img=11"
+                        class="avatar"
+                    >
+
+                    <button class="task-options">
+                        ...
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- IN PROGRESS -->
+    <!-- ===================================== -->
+
+    <div class="kanban-column preventivos_pendientes">
+
+        <div class="kanban-header header-progress">
+            <span>Pendiente de realizar</span>
+            <span class="header-menu">•••</span>
+        </div>
+
+        <div class="kanban-body">
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- STRUGGLING -->
+    <!-- ===================================== -->
+
+    <div class="kanban-column preventivos_proximos">
+
+        <div class="kanban-header header-struggling">
+            <span>Proximos preventivos</span>
+            <span class="header-menu">•••</span>
+        </div>
+
+        <div class="kanban-body">
+
+            <div class="task-card">
+
+                <div class="task-title">
+                    Concepts and style frames
+                </div>
+
+                <div class="task-description">
+                    Homepage explainer video
+                </div>
+
+                <span class="task-status status-struggling">
+                    Struggling
+                </span>
+
+                <div class="task-date">
+                    <strong>Date:</strong> 03/05/2022
+                </div>
+
+                <div class="task-footer">
+
+                    <img
+                        src="https://i.pravatar.cc/80?img=48"
+                        class="avatar"
+                    >
+
+                    <button class="task-options">
+                        ...
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="task-card">
+
+                <div class="task-title">
+                    Create copy for wireframe
+                </div>
+
+                <div class="task-description">
+                    New Connect Local site wireframe
+                </div>
+
+                <span class="task-status status-struggling">
+                    Struggling
+                </span>
+
+                <div class="task-date">
+                    <strong>Date:</strong> 04/04/2022
+                </div>
+
+                <div class="task-footer">
+
+                    <img
+                        src="https://i.pravatar.cc/80?img=25"
+                        class="avatar"
+                    >
+
+                    <button class="task-options">
+                        ...
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="task-card">
+
+                <div class="task-title">
+                    Work on updated demo video
+                </div>
+
+                <div class="task-description">
+                    Website layout and video demo
+                </div>
+
+                <span class="task-status status-struggling">
+                    Struggling
+                </span>
+
+                <div class="task-date">
+                    <strong>Date:</strong> 04/04/2022 → 05/04/2022
+                </div>
+
+                <div class="task-footer">
+
+                    <img
+                        src="https://i.pravatar.cc/80?img=11"
+                        class="avatar"
+                    >
+
+                    <button class="task-options">
+                        ...
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- COMPLETED -->
+    <!-- ===================================== -->
+
+    <div class="kanban-column preventivo_completado">
+
+        <div class="kanban-header header-completed">
+            <span>Completados</span>
+            <span class="header-menu">•••</span>
+        </div>
+
+        <div class="kanban-body">
+
+            <div class="task-card">
+
+                <div class="task-title">
+                    Kickoff Call
+                </div>
+
+                <div class="task-description">
+                    Homepage explainer video
+                </div>
+
+                <span class="task-status status-completed">
+                    Completed
+                </span>
+
+                <div class="task-date">
+                    <strong>Date:</strong> 07/09/2020
+                </div>
+
+                <div class="task-footer">
+
+                    <img
+                        src="https://i.pravatar.cc/80?img=13"
+                        class="avatar"
+                    >
+
+                    <button class="task-options">
+                        ...
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="task-card">
+
+                <div class="task-title">
+                    Had script sign off?
+                </div>
+
+                <div class="task-description">
+                    Craft Brewery Explainer Video
+                </div>
+
+                <span class="task-status status-completed">
+                    Completed
+                </span>
+
+                <div class="task-date">
+                    <strong>Date:</strong> 02/05/2022
+                </div>
+
+                <div class="task-footer">
+
+                    <img
+                        src="https://i.pravatar.cc/80?img=25"
+                        class="avatar"
+                    >
+
+                    <button class="task-options">
+                        ...
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="task-card">
+
+                <div class="task-title">
+                    Initial research
+                </div>
+
+                <div class="task-description">
+                    Homepage explainer video
+                </div>
+
+                <span class="task-status status-completed">
+                    Completed
+                </span>
+
+                <div class="task-date">
+                    <strong>Date:</strong> 04/04/2022
+                </div>
+
+                <div class="task-footer">
+
+                    <div class="avatars">
+
+                        <img
+                            src="https://i.pravatar.cc/80?img=25"
+                            class="avatar"
+                        >
+
+                        <img
+                            src="https://i.pravatar.cc/80?img=44"
+                            class="avatar"
+                        >
+
+                        <img
+                            src="https://i.pravatar.cc/80?img=11"
+                            class="avatar"
+                        >
+
+                    </div>
+
+                    <button class="task-options">
+                        ...
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+  </div>
+   
+</div>
+<!-- <div id="ayuda_dialog" class="modal fade"  role="dialog" tabindex="-1">
+   <div class="modal-dialog"> -->
+  <!-- <form  class="dialogo_ayuda modal-dialog"> -->
+    <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1">
+  <div class=" dialogo_ayuda modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header p-3 mb-2 text-white">
+        <h3 class="modal-title fs-5">Informacion adicional</h3>
+      </div>
+   <div class="user_salida_d modal-footer">
+
+       <p>
+         En este apartado se cargan todas las refacciones que hay en Stock,
+         se cuentan los ítems, el número de stock total y su costo total.
+       </p>
+       <p>
+         En color rojo están todas las refacciones por debajo del punto de
+         reorden, en color azul las que están por encima del punto máximo.
+       </p>
+       <p>
+         En el campo de búsqueda se selecciona el campo por el cual se quiera buscar y se actualiza
+         la tabla según todos los elementos que coincidan con el texto que se añada en el cuadro.
+       </p>
+       <p>
+        Ademas de otro boton que delimita el cliente por el cual se realizara la busqueda, donde se 
+        tiene que guardar por su nombre o VW para volkswagen
+      </p>
+       <p>
+        Además, en la columna final de la tabla se encuentra un botón para editar y borrar
+        todos los elementos de la refacción a como sea necesario.
+       </p>
+
+     </div>
+     </div>
+     </div>
+  <!-- </form> -->
+</div> 
+<div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1" aria-hidden="true">
+      <!-- <form method="dialog" class="dialogo_añadir">
+        <div class="confirmacion_delete">
+          <label>Esta accion no puede desacerse</label>
+          <label>¿Esta seguro que desea continuar?</label>
+        </div> -->
+        <div class="dialogo_añadir modal-dialog">
+          <div class="modal-content">
+            
+         <div class="modal-header confirmacion_delete">
+          <label>Esta accion no puede desacerse</label>
+          <!-- <label for="colFormLabelSm" class="row-sm-2 row-form-label row-form-label-sm">Esta accion no puede desacerse</label> -->
+          <label>¿Esta seguro que desea continuar?</label>
+         
+        </div>
+      <div class="modal-footer">
+      <menu class="button_form" style="padding-left: 20px;">
+        <button id="cancel_anadir" class="btn btn-default" data-bs-dismiss="modal" type="reset">Cancel</button>
+        <button id="conf_Prod" class="btn btn-default" type="submit" data-bs-dismiss="modal">Eliminar material</button>
+        </menu>
+      </div>
+      </div>
+    </div>
+    </div>
+   <div class="modal fade" id="spinner" role="dialog" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog">
+        <div class='spinner_d' id="spinner_d">
+  </div>
+
+</div>
+</div>
+<div class="modal fade" id="modal_iniciar_actividad" role="dialog" tabindex="-1">
+  <div class="dialogo_añadir modal-dialog">
+    <div class="modal-content">     
+       <div class="user_salida_ayuda modal-body ">
+        <label>¿Esta seguro que desea inciar la actividad?</label>
+      </div>
+      <menu class="button_form" style="padding-left: 20px;">
+        <button id="cancel_iniciar" data-bs-dismiss="modal" type="reset">Cancel</button>
+        <button id="conf_Iniciar" type="submit" data-bs-dismiss="modal">Iniciar actividad</button>
+      </menu>
+      
+    </div>
+  </div>
+</div>
+ <script src="../js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
+ <script src="../js/preventivos/js_modulos.js"> </script>
+<script src="../js/preventivos/js_principal.js"> </script>
+<script src="../js/preventivos/js_prev_info.js"></script>
+
+<!-- <script src="../js/info_inv.js"></script>
+<script src="../js/jquery.js"></script>
+
+<script src="../js/bootstrap_funciones.js"></script>
+<script src="../js/js_final.js"></script>
+<script src="../js/covertidor_tabla_excel.js"></script> -->
+</body>
+
+<div class="container">
+    <footer class="align-items-center py-3 my-4 border-top">
+        <p class="text-center text-muted">
+            Pass Automotive Mexico S.A de C.V @2025
+        </p>
+    </footer>
+</div>
+</html>

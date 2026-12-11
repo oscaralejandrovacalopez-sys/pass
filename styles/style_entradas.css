@@ -1,85 +1,11 @@
-body{
+/* body{
     font-family: "Roboto", serif;
-  }
-  .imagenPrincipal{
-    margin-top: 5px;
-    width:80px; 
-    height:80px;
-    margin-left: 100px;
-  
-  }
-  .imagenMenu{
-    padding: 25px;
-    width:40px; 
-    height:40px;
-  
-  }
-  .encabezado{
-      display: flex;
-      flex-direction: row;
-      background-color: #002855;
-      font-size: 14px;
-      color:#eee;
-      border-radius: 15px;
-    }
-  
-    .barra_operaciones{
-      z-index: 2;
-      display:none ;
-      list-style: none;
-  position: absolute;
-  top: 100%;
-  padding: 0px;
-  left: 0%;
-  background-color: #002855;
-     }
-  
-  .menu_operaciones{
-    border-radius: 15px;
-    background-color: #002855;
-    cursor: pointer;
-  position: relative;
-    
-    /* position: absolute; */
-  
-  }
-  a{
-    cursor: pointer;
-    color: black;
-   text-decoration: none;
-  }
-  .barra_operaciones li{
-      float:none;
-      width:120px;
-      background-color: #6aa9c7;
-      
-      margin: 0px;
-  }
-  .barra_operaciones li p{
-    margin-top: 0px;
-    margin-bottom: 0px;
-    padding: 12px;
-    text-decoration: none;
-  }
-  
-  .menu_operaciones:hover{
-    cursor: pointer;
-    filter: brightness(80%);
-  }
-  
-  .barra_operaciones :hover{
-  
-    background-color: rgb(231, 231, 231);
-    }
-  .pestaña{
-    display: flex;
-    flex-grow: 1;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding-right: 10%;
-  }
+  } */
+  .tabla{
 
+    height: 30vh;
+    
+  }
   .formulario_ajus{
     width: 80%;
     margin-left: 10%;
@@ -105,7 +31,7 @@ body{
   }
   .btn_ajuste{
     width: 20%;
-    background-color:#003470;
+    background-color:#1F4675;
     border-radius: 10px;
     cursor:pointer;
     color: #eee;
@@ -116,13 +42,21 @@ body{
     #Agregar :hover{
       background-color:#394d64;
     }
-  .cantidad, .movimiento{
+    .movimiento{
+      display: flex;
+      justify-content: space-between;
+      /* width: 70%; */
+    }
+  .cantidad{
     width: 70%;
     margin-left: 10%;
     display: flex;
     justify-content: space-between;
     /* flex-wrap: wrap;
     flex-direction: row; */
+  }
+  .modal-dialog{
+    margin: 5.75rem auto;
   }
  
   .user_salida{
@@ -131,7 +65,7 @@ body{
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #004189;
+    background-color: #1F4675;
     border-radius: 20px;
   
    padding-bottom: 30px;
@@ -154,19 +88,9 @@ body{
     margin-right: 25px;
     border-radius: 5px;
   }
-  .button_form{
-    margin-top: 40px;
-  }
-
 
   /*  */
-  .tabla{
-    overflow: auto;
-    width: 100%;
-    align-items: center;
-    padding: 10px;
-    padding-top: 30px;
-  }
+  
   table {
   
     width: 100%;
@@ -176,15 +100,15 @@ body{
   }
   
   thead th:nth-child(1) {
-    width: 20%;
+    width: 22%;
   }
   
   thead th:nth-child(2) {
-    width: 15%;
+    width: 12%;
   }
   
   thead th:nth-child(3) {
-    width: 15%;
+    width: 12%;
   }
   
   thead th:nth-child(4) {
@@ -205,10 +129,15 @@ body{
   thead th:nth-child(9) {
     width: 10%;
   }
+    thead th:nth-child(10) {
+    width: 4%;
+  }
   
   th,
   td {
     padding: 20px;
+    word-wrap: normal;
+    width: auto;
   }
   .titulos_tabla th{
     border:2px  solid black;
@@ -241,7 +170,7 @@ body{
     width: 30%;
     margin: 5px;
     font-size: 18px;
-    max-height: 30px;
+    max-height: 40px;
     font-style: italic;
     padding: 5px;
   }
@@ -250,7 +179,7 @@ body{
     width: 30%;
     margin: 5px;
     font-size: 18px;
-    max-height: 30px;
+    max-height: 40px;
     padding: 5px;
   }
   .button_eliminar{
@@ -278,8 +207,8 @@ body{
     background-color: rgb(192, 50, 50);
   }
   .numero_unidad{
-    min-width: 20px;
-    max-width: 20px;
+    min-width: 40px;
+    max-width: 40px;
     padding: 5px;
     margin: 5px;
   }
@@ -287,10 +216,12 @@ body{
   .button_mas p{
     margin: 0px;
     margin-bottom: 5px;
+    line-height:0px;
   }
   .button_menos p{
     margin: 0px;
     margin-bottom: 5px;
+    line-height:0px
   }
   .button_eliminar p{
     margin: 0px;
@@ -301,15 +232,19 @@ body{
     
   }
   .eliminar_P button{
+    max-height: 30px;
     width: 100%;
     font-size: 12px;
     background-color: rgb(165, 0, 0);
-    margin-bottom: 20px;
+    
   }
   .eliminar_P button p{
     margin: 0;
     margin-bottom: 10px;
     color: white;
+  }
+  .botonesAccion p{
+    text-wrap: auto;
   }
   .botonesAccion{
     display: flex;
@@ -352,29 +287,28 @@ body{
     margin-top: 10px;
     margin-right: 20px;
   }
-  
-  .button_form{
-    margin-top: 40px;
-  }
+
   .numero_ajus{
   border-radius: 10px;
-  height: 30px;
-  width: 40px;
+  height: 35px;
+  width: 50px;
 }
 .cantidad label{
   color: #eee;
   padding-top: 10px;
 }
 #Agregar{
- background-color:#003470;
+ background-color:#1F4675;
 border-radius: 10px;
 color: #eee;
 cursor:pointer;
 padding: 0px;
 }
+
 .inputs_datos{
-min-width: 80px;
-max-width: 80px;
+  background-color: #eee;
+min-width: 65px;
+max-width: 65px;
 padding: 5px;
 margin: 5px;
 border-style: none;
@@ -394,32 +328,21 @@ border-bottom: 2px solid #000000;
 
 /* Modal salida */
 
-.modal {
-  display: none; /* No se muestra */
-  position: fixed; /* no se mueve */
-  z-index: 1; /* Mantenerse arriba */
-  left: 0;
-  top: 0;
-  width: 100%; 
-  height: 100%; 
-  overflow: auto; /* Habilitar el scrool */
-  background-color: rgb(0,0,0); /* color de fondo */
-  background-color: rgba(0,0,0,0.4); /* Opacidad  */
-  }
 
-  .modal-content {
+
+  /* .modal-content {
   background-color: #004189;
-  margin:5% auto; /* 15% de separacion con la parte superior */
+  margin:5% auto; 
   padding: 20px;
   border: 1px solid #888;
   width: 45%;
   border-radius: 40px;
-  }
+  } */
   .Material_formulario  div{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    width: 70%;
+    width: 30%;
     padding-bottom: 20px;
     color: #cccccc;
     }
@@ -439,14 +362,13 @@ border-bottom: 2px solid #000000;
   }
 
   .Material_formulario{
-    width: 48%;
     display: flex;
     flex-direction: column;
     justify-content:space-around;
     flex-wrap: wrap;
-    height: 555px;
+    height: 700px;
     align-items: center;
-    background-color: #004189;
+    background-color: #1F4675;
     border-radius: 20px;
    padding: 10px 0px;
    
@@ -483,10 +405,15 @@ border-bottom: 2px solid #000000;
 
       #Moneda_u{
         display: flex;
+        flex-wrap: wrap;
         flex-direction: row;
         
-          margin: 15% 0px;
+          margin:20% 0px;
         
+      }
+      .valorp{
+        margin-top: 1rem;
+
       }
       .valores_moneda{
         /* border-right: 0px; */
@@ -507,12 +434,12 @@ border-bottom: 2px solid #000000;
       
       }
       .Input_fomulario{
-        width: 80%;
+        width: 90%;
         border-radius: 10px;
         height: 30px;
       }
       .titulo_form{
-        color: #013A7F;
+        color: #1F4675;
     background-color: white;
     text-align: center;
     border-radius: 10px;
@@ -534,7 +461,7 @@ border-bottom: 2px solid #000000;
        cursor:pointer;
       }
       #anadir_nuevo{
-        background-color:#5b92d0;
+        background-color:#5779A3;
                
       }
       #cancel_nuevo{
@@ -548,50 +475,52 @@ border-bottom: 2px solid #000000;
         background-color: rgb(234, 123, 123);
       }
 
-      .ayuda{
+    
+      .menu_contenedor{
         display: flex;
-        justify-content: center;
-        align-items: center;
-        margin-right: 3%;
-      
+        justify-content: space-around;
+    align-content: space-around;
+    flex-direction: column;
+    width: 45px;
+    height: 45px;
       }
-      .ayuda button{
-        width: 40px;
-        height: 40px;
-      border-radius: 20px;
-      background-color: #6aa9c7;
-      color: #eee;
-      cursor: pointer;
-      font-size: 20px;
-      border: 3px solid rgb(8, 8, 8);
-      
-      }
-      .ayuda button:hover{
-        background-color: #4e92b2;
-      }
-      .dialogo_ayuda{
-        min-height: 150px;
-         width: 550px;
+       .user_salida_ayuda{
+        display: flex;
+        flex-direction: column;
        }
        .user_salida_d{
         display: flex;
-        width: 500px;
         flex-direction: column;
+        background-color: #1F4675;
       
-      
-      }
-      #ayuda_dialog{
-        border-radius: 20px;
-        background-color: #002855;
-        color: #eee;
-        border: 2px solid#000000;
-      }
-      #ayuda_dialog::backdrop {background: #0011253d;}
-      .user_salida_d a{
-        color: #c5c4c4;
-        text-decoration: underline;
-        
       }
       .user_salida_d a:hover{
         color: #afabab;
+      }
+      .modal-header{
+        background-color: #1F4675;
+      }
+      .dropdown-item {
+        padding: 0.25rem 0.5rem;
+      }
+      .dialogo_añadir{
+        width: 100vh;
+        max-width: 700px;
+      }
+      .button_puesto{
+        width: 90%;
+        overflow: hidden;
+        word-break: break-all;
+      }
+      #Cricticidad{
+        color: #000000;
+      }
+      #Entrada_form input{
+        text-transform: uppercase;
+      }
+      #decidir_valor{
+        display: flex;
+        width: 95%;
+        flex-direction: row;
+        align-items: stretch;
       }

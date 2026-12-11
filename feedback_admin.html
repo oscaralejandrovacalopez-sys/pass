@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" href="images/icon.webp">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAM · Buzón de mejoras</title>
+
+    <link rel="stylesheet" type="text/css" href="./styles/style_principal.css">
+    <link rel="stylesheet" href="./styles/bootstrap_5_3_7/bootstrap.min.css">
+    <link rel="stylesheet" href="./styles/style_menu.css">
+    <link rel="stylesheet" href="./styles/preventivos/style_principal_prev.css">
+
+    <style>
+        /* --- Buzón de mejoras: mismo sistema de diseño que el chat flotante --- */
+        :root{
+            --si-navy:#1f4675; --si-navy-oscuro:#17395f;
+            --si-tinta:#1c2430; --si-suave:#5f6b7a;
+            --si-linea:#dce3eb; --si-palido:#eef3f9; --si-blanco:#fff;
+            --si-azul:#3b82d9; --si-verde:#1e7d45; --si-ambar:#a85b00; --si-rojo:#c62828;
+        }
+        body{ background:#f7f9fc; }
+        .fa-envoltura{
+            max-width:1120px; margin:0 auto; padding:26px 18px 70px;
+            font-family:"Eurostar","Segoe UI",Tahoma,sans-serif; color:var(--si-tinta);
+        }
+        .fa-micro{
+            font-size:11px; font-weight:600; letter-spacing:.1em;
+            text-transform:uppercase; color:var(--si-suave);
+        }
+        .fa-cabecera{ display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+        .fa-cabecera h1{ font-size:30px; margin:2px 0 0; color:var(--si-navy); font-weight:600; letter-spacing:-.2px; }
+        .fa-cabecera p{ margin:4px 0 0; color:var(--si-suave); font-size:14px; }
+
+        .fa-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px; }
+        .fa-stat{ background:var(--si-blanco); border:1px solid var(--si-linea); padding:13px 16px; }
+        .fa-stat .fa-num{ font-size:27px; font-weight:600; color:var(--si-navy); line-height:1.1; }
+        .fa-stat .fa-lbl{ margin-top:3px; }
+        .fa-stat.es-nuevo .fa-num{ color:var(--si-azul); }
+        .fa-stat.es-abierto .fa-num{ color:var(--si-ambar); }
+        .fa-stat.es-cerrado .fa-num{ color:var(--si-verde); }
+
+        .fa-barra{
+            display:flex; align-items:center; justify-content:space-between; gap:12px;
+            flex-wrap:wrap; margin-bottom:14px;
+            border-bottom:1px solid var(--si-linea); padding-bottom:0;
+        }
+        .fa-pestanas{ display:flex; gap:2px; flex-wrap:wrap; }
+        .fa-pestana{
+            background:none; border:0; cursor:pointer;
+            padding:9px 13px 10px; font-family:inherit; font-size:13px;
+            color:var(--si-suave); border-bottom:2px solid transparent;
+        }
+        .fa-pestana:hover{ color:var(--si-navy); }
+        .fa-pestana.activa{ color:var(--si-navy); font-weight:600; border-bottom-color:var(--si-navy); }
+        .fa-pestana .fa-conteo{ font-size:11px; color:var(--si-suave); margin-left:4px; }
+        .fa-pestana.activa .fa-conteo{ color:var(--si-navy); }
+        .fa-filtro{
+            height:34px; border:1px solid var(--si-linea); border-radius:0; background:#fff;
+            font-family:inherit; font-size:13px; color:var(--si-tinta); padding:0 8px; cursor:pointer;
+        }
+        .fa-filtro:focus{ outline:2px solid var(--si-azul); }
+
+        .fa-lista{ display:flex; flex-direction:column; gap:14px; }
+        .fa-tarjeta{ background:var(--si-blanco); border:1px solid var(--si-linea); }
+        .fa-tarjeta-cabecera{ display:flex; align-items:center; gap:10px; padding:13px 16px; border-bottom:1px solid var(--si-linea); flex-wrap:wrap; }
+        .fa-avatar{
+            width:34px; height:34px; flex:0 0 34px; background:var(--si-navy); color:#fff;
+            display:flex; align-items:center; justify-content:center;
+            font-size:13px; font-weight:600; letter-spacing:.02em;
+        }
+        .fa-autor{ font-size:14px; font-weight:600; color:var(--si-tinta); }
+        .fa-sep{ flex:1 1 auto; }
+        .fa-fecha{ font-size:12px; color:var(--si-suave); white-space:nowrap; }
+
+        .fa-chip{
+            display:inline-block; padding:1px 7px; font-size:10.5px; font-weight:700;
+            letter-spacing:.09em; text-transform:uppercase; border:1px solid var(--si-linea);
+            background:#f4f7fb; color:var(--si-suave); white-space:nowrap;
+        }
+        .fa-chip.rol{ background:var(--si-palido); color:var(--si-navy); border-color:#cfe0f5; }
+        .fa-chip.rol[data-nivel="1"]{ background:var(--si-navy); color:#fff; border-color:var(--si-navy); }
+        .fa-chip.tipo-comentario{ background:#f4f7fb; color:#475569; }
+        .fa-chip.tipo-mejora{ background:#eaf1fa; color:#1565c0; border-color:#cfe0f5; }
+        .fa-chip.tipo-error{ background:#fcecec; color:var(--si-rojo); border-color:#f3cfcf; }
+        .fa-chip.tipo-idea{ background:#fff3e0; color:var(--si-ambar); border-color:#f2ddbc; }
+        .fa-chip.estado-nuevo{ background:#eaf1fa; color:#1565c0; border-color:#cfe0f5; }
+        .fa-chip.estado-respondido{ background:#eaf6ef; color:var(--si-verde); border-color:#cbe7d7; }
+        .fa-chip.estado-leido{ background:#fff3e0; color:var(--si-ambar); border-color:#f2ddbc; }
+        .fa-chip.estado-cerrado{ background:#eef1f5; color:#5f6b7a; }
+
+        .fa-tarjeta-cuerpo{ padding:13px 16px 15px; }
+        .fa-mensaje{ font-size:14px; line-height:1.5; color:#26303d; white-space:pre-wrap; word-wrap:break-word; }
+        .fa-origen{ margin-top:8px; font-size:11.5px; color:#8a94a6; }
+        .fa-origen code{ background:#f4f7fb; padding:1px 5px; color:#5f6b7a; font-size:11px; }
+
+        .fa-respuestas{ margin:12px 0 0 12px; padding-left:14px; border-left:2px solid var(--si-palido); display:flex; flex-direction:column; gap:9px; }
+        .fa-respuesta .fa-r-cab{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+        .fa-respuesta .fa-r-autor{ font-size:12.5px; font-weight:600; color:var(--si-navy); }
+        .fa-respuesta .fa-r-txt{ font-size:13px; color:#374151; white-space:pre-wrap; word-wrap:break-word; margin-top:2px; }
+
+        .fa-acciones{ margin-top:13px; display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap; }
+        .fa-respuesta-caja{
+            flex:1 1 260px; min-height:38px; max-height:120px; resize:vertical;
+            border:1px solid var(--si-linea); border-radius:0; padding:7px 9px;
+            font-family:inherit; font-size:13px; color:var(--si-tinta);
+        }
+        .fa-respuesta-caja:focus{ outline:2px solid var(--si-azul); border-color:var(--si-azul); }
+        .fa-boton{
+            height:36px; padding:0 15px; border:1px solid var(--si-navy); border-radius:0;
+            background:var(--si-navy); color:#fff; font-family:inherit; font-size:13px;
+            cursor:pointer; white-space:nowrap;
+        }
+        .fa-boton:hover{ background:var(--si-navy-oscuro); }
+        .fa-boton:disabled{ opacity:.55; cursor:default; }
+        .fa-boton.secundario{ background:#fff; color:var(--si-navy); }
+        .fa-boton.secundario:hover{ background:var(--si-palido); }
+        .fa-boton.peligro{ background:#fff; color:var(--si-rojo); border-color:#e6c3c3; }
+        .fa-boton.peligro:hover{ background:#fcecec; }
+
+        .fa-vacio{
+            background:#fff; border:1px dashed var(--si-linea); padding:44px 20px; text-align:center; color:var(--si-suave);
+        }
+        .fa-vacio strong{ display:block; color:var(--si-navy); font-size:16px; margin-bottom:4px; }
+        .fa-error{ background:#fcecec; border:1px solid #f3cfcf; color:var(--si-rojo); padding:12px 14px; font-size:13px; display:none; }
+
+        @media (max-width: 760px){
+            .fa-stats{ grid-template-columns:repeat(2,1fr); }
+            .fa-envoltura{ padding:18px 10px 60px; }
+            .fa-cabecera h1{ font-size:24px; }
+        }
+    </style>
+</head>
+<body>
+    <menu-personalizado></menu-personalizado>
+
+    <main class="fa-envoltura" id="fa_raiz" hidden>
+        <div class="fa-cabecera">
+            <div>
+                <span class="fa-micro">Administración · SIAM</span>
+                <h1>Buzón de mejoras</h1>
+                <p>Comentarios, sugerencias y errores que reporta el personal desde el sistema.</p>
+            </div>
+            <button type="button" class="fa-boton secundario" id="fa_recargar">Actualizar</button>
+        </div>
+
+        <div class="fa-error" id="fa_error"></div>
+
+        <div class="fa-stats" id="fa_stats">
+            <div class="fa-stat"><div class="fa-num" data-stat="total">0</div><div class="fa-lbl fa-micro">Total</div></div>
+            <div class="fa-stat es-nuevo"><div class="fa-num" data-stat="nuevo">0</div><div class="fa-lbl fa-micro">Nuevos</div></div>
+            <div class="fa-stat es-abierto"><div class="fa-num" data-stat="respondido">0</div><div class="fa-lbl fa-micro">Respondidos</div></div>
+            <div class="fa-stat es-cerrado"><div class="fa-num" data-stat="cerrado">0</div><div class="fa-lbl fa-micro">Cerrados</div></div>
+        </div>
+
+        <div class="fa-barra">
+            <div class="fa-pestanas" id="fa_pestanas">
+                <button type="button" class="fa-pestana activa" data-estado="todos">Todos <span class="fa-conteo" data-ct="todos"></span></button>
+                <button type="button" class="fa-pestana" data-estado="nuevo">Nuevos <span class="fa-conteo" data-ct="nuevo"></span></button>
+                <button type="button" class="fa-pestana" data-estado="respondido">Respondidos <span class="fa-conteo" data-ct="respondido"></span></button>
+                <button type="button" class="fa-pestana" data-estado="cerrado">Cerrados <span class="fa-conteo" data-ct="cerrado"></span></button>
+            </div>
+            <select class="fa-filtro" id="fa_tipo" title="Filtrar por tipo">
+                <option value="">Todos los tipos</option>
+                <option value="comentario">Comentario</option>
+                <option value="mejora">Mejora</option>
+                <option value="error">Error</option>
+                <option value="idea">Idea</option>
+            </select>
+        </div>
+
+        <div class="fa-lista" id="fa_lista">
+            <div class="fa-vacio">Cargando…</div>
+        </div>
+    </main>
+
+    <script src="./js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
+    <script src="./js/js_modulos.js"></script>
+    <script src="./js/js_principal.js"></script>
+    <script src="./js/jquery.js"></script>
+    <script src="./js/js_final.js"></script>
+    <script src="./js/feedback_admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAM</title>
+    <link rel="stylesheet" href="./styles/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_descargas.css"></link>
+    <link rel="icon" href="images/icon.webp">
+    <script src="./js/exceljs_library.js"></script>
+</head>
+<body onload="inicio_muestra('','')">
+<div class="contenedor">
+   <div class="modal fade" id="mod_tabla_form" role="dialog" tabindex="-1">
+    <div class="dialogo_añadir modal-dialog">
+      <div class="modal-content">     
+        <div class="modal-header p-3 mb-2 text-white">
+          <h2 class="titulo_form">Formulario para visualizar salidas</h2>
+        </div>
+      
+         <div class="user_salida_d modal-body ">
+     
+                <div class="Material_formulario mb-2" style=" margin: 0px 10px;" >
+                 
+                  </div>
+                  <menu class="button_nuevo" style="padding-left: 20px;">
+                    <button id="cancel_nuevo" class="btn btn-default"  type="reset" data-dismiss="modal">Cancel</button>
+                    <button id="anadir_nuevo"type="btn btn-default" data-dismiss="modal">Añadir</button>
+                  </menu>
+                </div>
+              </div>
+    </div>
+  </div>
+  <div class="encabezado">
+        
+      <div class="dropdown menu_operaciones">
+        <div class="menu_contenedor dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+          <div class="linea_b"></div>
+          <div class="linea_b"></div>
+          <div class="linea_b"></div>
+        </div>
+        <!-- <img src="images/Menu.png" alt="pass_image" class="imagenMenu btn-secondary dropdown-toggle figure-img img-fluid rounded" draggable="false" data-toggle="dropdown" aria-expanded="false"> -->
+        <ul class="dropdown-menu barra_operaciones" >
+          <li>
+            <a href="./info_materiales.html" class="dropdown-item">
+              <p>
+              Inicio
+            </p>
+          </a>
+          </li>
+          <li>
+            <a href="./Gestor_usuarios.html" class="dropdown-item">
+              <p>
+              Gestor de usuarios
+            </p>
+          </a>
+          </li>
+        <li>
+          <a href="./salidas.html" class="dropdown-item">
+            <p>
+            Salidas
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./ajustes_inv.html" class="dropdown-item">
+            <p>
+            Ajuste de inventario
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./entradas.html" class="dropdown-item">
+            <p>
+            Entradas
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./graficas.html" class="dropdown-item">
+            <p>
+            Reportes
+          </p>
+        </a>
+        </li>
+        <li>
+            <a href="./descarga_info.html" class="dropdown-item">
+                <p>
+                 Informacion salidas
+              </p>
+            </a>
+            </li>
+        <li>
+          <a href="./historial_ajust.html" class="dropdown-item">
+            <p style="z-index: 2;">
+            Historial ajustes
+          </p>
+        </a>
+        </li>
+        <li>
+          <a href="./visualizacion_reportes.html" class="dropdown-item">
+            <p style="z-index: 2;">
+            Mantenimientos
+          </p>
+        </a>
+        </li>
+        <li id="salir_s">
+          <a  onclick="salir_ventana()" class="salir dropdown-item">
+            <p>
+            Salir
+          </p>
+        </a>
+        </li>
+        </ul>
+      </div>
+  <figure class="figure">
+    <img src="images/Logo pass.png" class="figure-img img-fluid rounded imagenPrincipal" alt="pass_image">
+  </figure>
+        <h1 class="display-6 pestaña">Descarga de salidas</h1>
+        <div class="ayuda"> 
+          <button type="button" class="btn btn-outline-info ayuda_button" data-toggle="modal" data-target="#ayuda_dialog">?</button>
+        </div>
+    
+  </div>
+  <div class="mb-2 mr-2">
+      <a href="../info_materiales.html" style="    width: 12vw;
+          height: 20px;" class="badge badge-success">Refacciones</a>
+        </div>
+  <div class="Formato_busqueda">
+      <div class="fechas_mod">
+        <div class="contenedor_fecha" style="margin-bottom: 0; min-height: 20px;">
+            <label for="fecha_in">Fecha inicial:</label>
+            <input type="date" id="fecha_in" name="fecha_inicio" value="2025-01-23">
+          </div>
+          <div class="contenedor_fecha" style="margin-bottom: 0; min-height: 20px;" >
+            <label for="fecha_fin">Fecha final:</label>
+            <input type="date" id="fecha_fin" name="fecha_final" value="2025-01-23">
+          </div>
+        </div>
+         <div class="Btn_Buscar">
+             <button class="btn btn-secondary" onclick="reiniciar_tabla()">
+                <p>Reset</p>
+         </button>
+      </div>
+  </div>
+
+        
+  <div class="mb-3 buscador">
+    <div class="input_busqueda" style="margin-bottom: 0; min-height: 20px;" >
+      <!-- <input type="text"id="adir_input" autocomplete="off" class="input_actualizar" placeholder="Selecc. o escriba la refaccion o modelo"  > -->
+      <input
+      type="text"
+      class="form-control input_actualizar"
+      name=""
+      id="adir_input"
+      autocomplete="off"
+      aria-describedby="helpId"
+      placeholder="Ingrese campo para iniciar busqueda..."
+    />
+       <div class="selector_busqueda dropdown">
+                        <button class="btn btn-secondary dropdown-toggle button_drop_busq" type="button" data-toggle="dropdown" aria-expanded="false">Seleccione busqueda</button>
+                                      <ul class="dropdown-menu lista_drop_busq p-0">
+                                      </ul>
+          </div>
+           <div class="Btn_descargar">
+                    <button class="btn btn-success">
+                        <img src="./images/icon_download.png">
+                        Descargar Excel
+                    </button>
+                </div>
+    </div>
+</div >
+     <div class="titulo_salidas">
+        <label>Salidas de: NA hasta: NA</label>
+      </div>
+    <!-- <label class="numero"></label> -->
+    <div class="tabla table-responsive">
+        <table>
+            <thead>
+              <tr class="titulos_tabla" style="width: 200px">
+                <th scope="col" onclick="Actualizar_tabla(this)"><div class="Titulo_mover">
+                  <label >CANTIDAD</label>
+                  <button class="triangulo-abajo"></button>
+                </div></th>
+                <th scope="col" onclick="Actualizar_tabla(this)"><div class="Titulo_mover">
+                  <label >PRECIO</label>
+                  <button class="triangulo_arriba"></button>
+                </div></th>
+              </tr>
+            </thead>
+            <tbody class="tabla_cuerpo">
+            </tbody>
+             <tfoot>
+              <!-- <tr class="Contenedor_eliminar_i"> -->
+                 <th scope="row">
+                  <div class="nueva_fila">
+                    <label>Añadir nueva columna</label>
+                  <!-- <button class="btn nueva_insp" data-toggle="modal" data-target="#mod_tabla_form">+</button> -->
+
+                  <div class="Opciones_salidas_1">
+          
+                <div class="selector_Columna_1 dropdown">
+                    <button class="btn btn-secondary dropdown-toggle button_drop_selector" type="button" data-toggle="dropdown" aria-expanded="false">Añadir columna</button>
+                      <ul class="dropdown-menu lista_drop_Col1 p-0" onclick="cerrar_dropdown()">                
+                      
+                      </ul>
+                    </div>
+                    </div>
+              </div>
+                </th>
+                <div class="nueva_fila"> 
+                 </div>
+                <th>
+
+                </th>
+              <!-- <th scope="row">
+                      <div class="nueva_fila"> 
+                        <button class="btn Delete_insp" onclick="eliminar_inspeccion()">X</button>
+                          <label>Eliminar eliminar columna</label>
+                      
+                      </div>
+              </th> -->
+             
+            <!-- </tr> -->
+      </tfoot>
+    </table>
+          
+    </div> 
+    <!-- <div class="paginacion">
+        <nav aria-label="Page navigation example">
+            <ul class="pagination">
+                <li class="page-item"><button class="page-link" >Previous</button></li>
+                <li class="page-item"><button class="page-link" >1</button></li>
+                <li class="page-item"><button class="page-link" >2</button></li>
+                <li class="page-item"><button class="page-link" >3</button></li>
+                <li class="page-item"><button class="page-link" >Next</button></li>
+            </ul>
+            </nav>
+    </div>   -->
+</div>
+  <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1">
+  <div class=" dialogo_ayuda modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header p-3 mb-2 text-white">
+        <h3 class="modal-title fs-5">Informacion adicional</h3>
+      </div>
+        <div class="user_salida_d modal-footer">
+           <p>
+           Aqui se podran ver todas las salidas registradas dentro del rango de fechas especificado;
+          principalmente se visualiza la suma de ellas y el total de salidas.
+       </p>
+        <p>
+           En la parte mas baja se encuentra un boton para agregar nuevas columnas de visualizacion a la
+           tabla de los datos registrados en las salidas.
+       </p>
+        <p>
+          Una vez cargados los datos se añadira al campo de busqueda la posibilidad de filtrar los datos
+          segun la seleccion de dicho campo.
+       </p>
+       <p>
+          En la parte superior de la tabla se pueden filtrar los elementos por orden asendente y arriba de eso, 
+          se encuentra un texto con el rango de fechas de los datos cargados.
+       </p>
+       <p>
+          Finalmente hay 2 botones mas, uno "Reset" para regresar todo a la carga inicial, y otro para descargar 
+          la tabla actualmente cargada en la vista como en un excel.
+       </p>
+      </div>
+    </div>
+  </div>
+  <!-- </form> -->
+</div> 
+<!--  -->
+<script src="js/covertidor_tabla_excel.js"></script>
+<script src="./js/descarga_info.js"></script>
+
+<script src="./js/jquery.js"></script>
+
+<script src="./js/bootstrap.bundle.min.js"></script>
+<script src="./js/bootstrap_funciones.js"></script>
+</body>
+</html>

@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    
-    
+        
     <!-- <link
   href="https://fonts.googleapis.com/css?family=Rock+Salt"
   rel="stylesheet"
@@ -13,90 +11,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"> -->
-<link rel="stylesheet" href="./styles/bootstrap.min.css">
+<link rel="stylesheet" href="./styles/bootstrap_5_3_7/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_principal.css"></link>
 <link rel="stylesheet" type="text/css" href="./styles/style_gestion_users.css"></link>
+    <link rel="stylesheet" href="./styles/preventivos/style_principal_prev.css">
+<script src ="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.3.2/html2canvas.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 </head>
+<title>SIAM</title>
+<link rel="icon" href="images/icon.webp">
 
 
-
-<body>
- 
-<div class="contenedor">
-    <div class="encabezado" >
-        
-      <div class="dropdown">
-        <!-- menu_operaciones -->
-        <img src="images/Menu.png" alt="pass_image" class="imagenMenu btn-secondary dropdown-toggle figure-img img-fluid rounded" draggable="false" data-toggle="dropdown" aria-expanded="false">
-        <ul class="dropdown-menu barra_operaciones" >
-          <!-- barra_operaciones  -->
-            <li>
-                <a href="./info_materiales.html" class="dropdown-item">
-                  <p>
-                  Inicio
-                </p>
-              </a>
-              </li>
-              <li>
-                <a href="./Gestor_usuarios.html" class="dropdown-item">
-                  <p>
-                  Gestor de usuarios
-                </p>
-              </a>
-              </li>
-            <li>
-              <a href="./salidas.html" class="dropdown-item">
-                <p>
-                Salidas
-              </p>
-            </a>
-            </li>
-            <li>
-              <a href="./ajustes_inv.html" class="dropdown-item">
-                <p>
-                Ajuste de inventario
-              </p>
-            </a>
-            </li>
-            <li>
-              <a href="./entradas.html" class="dropdown-item">
-                <p>
-                Entradas
-              </p>
-            </a>
-            </li>
-            <li>
-              <a href="./graficas.html" class="dropdown-item">
-                <p>
-                Reportes
-              </p>
-            </a>
-            </li>
-            <li>
-              <a href="./historial_ajust.html" class="dropdown-item">
-                <p style="z-index: 2;">
-                Historial ajustes
-              </p>
-            </a>
-            </li>
-            <li id="salir_s">
-              <a  onclick="salir_ventana()" class="salir dropdown-item">
-                <p>
-                Salir
-              </p>
-            </a>
-            </li>
-        </ul>
-      </div>
-      <figure class="figure">
-        <img src="images/Pass_automative.jpg" class="figure-img img-fluid rounded imagenPrincipal" alt="pass_image">
-      </figure>
-        <h1 class="display-6 pestaña">Gestor de usuarios</h1>
-        <div class="ayuda"> 
-          <!-- data-bs-toggle="modal" data-bs-target="#exampleModal"> -->
-          <button type="button" class="btn btn-outline-info ayuda_button" data-toggle="modal" data-target="#ayuda_dialog">?</button>
+<body class="body_hidden">
+  <!-- data-bs-spy="scroll" data-bs-target="#navbar-example2" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true" class="scrollspy-example bg-body-tertiary p-3 rounded-2" tabindex="0"> -->
+<div class="contenedor" >
+  <menu-personalizado></menu-personalizado>
+    <div class="contenedor_titulo">
+            <div class="form_titulo">
+                <h5 class="display-5">Gestor de usuarios</h5>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-person-up tamaño_img_icon" viewBox="0 0 16 16">
+                                            <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m.354-5.854 1.5 1.5a.5.5 0 0 1-.708.708L13 11.707V14.5a.5.5 0 0 1-1 0v-2.793l-.646.647a.5.5 0 0 1-.708-.708l1.5-1.5a.5.5 0 0 1 .708 0M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/>
+                                            <path d="M8.256 14a4.5 4.5 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10q.39 0 .74.025c.226-.341.496-.65.804-.918Q8.844 9.002 8 9c-5 0-6 3-6 4s1 1 1 1z"/>
+                                        </svg>
+            </div>
         </div>
-       
-    </div>
     <div class="informacion_salidas">
         <div class="fechas_mod">
         <div class="contenedor_fecha" style="margin-bottom: 0; min-height: 20px;">
@@ -172,6 +111,46 @@
           <canvas id="grafica_salidas" width="950px" height="500px" style="max-width: 100%;  max-height: 500px;"></canvas>
         </div>
       </div>
+      <div class="titulo_entradas">
+        <label>Entradas realizadas (300 segun la fecha)</label>
+      </div>
+      <div class="row g-3 " style="align-items: center; justify-content: center;">
+  <div class="col-auto ">
+    <label for="adir_inputs" class="col-form-label">Busqueda por RFQ, Modelo y Descripcion:</label>
+  </div>
+  <div class="col-auto input_busqueda rfq_buscador" style="margin-bottom: 0; min-height: 20px;">
+    <input
+          type="text"
+          class="form-control input_rfq"
+          name=""
+          id="adir_inputs"
+          autocomplete="off"
+          aria-describedby="helpId"
+          placeholder="Busqueda por RFQ, Modelo y Descripcion"
+        />
+    </div>
+  </div>
+      <div class="tabla_entradas_fechas">
+        <table>
+        <thead>
+          <tr class="titulos_tabla" style="width: 200px">
+             <th scope="col">Fecha</th>
+            <th scope="col" style="width: 200px;">Descripcion</th>
+            <th scope="col">Marca</th>
+            <th scope="col">Modelo</th>
+            <th scope="col">Unidades nuevas</th>
+            <th scope="col" style="width: 200px;">Valor unitario entrada</th>
+            <th scope="col" style="width: 200px;">Autorizo</th>
+            <th scope="col">RFQ</th>
+            <th scope="col">Concepto</th>
+          </tr>
+        </thead>
+        <tbody class="tabla_cuerpo_entrada_fecha">
+        </tbody>
+        <tfoot>
+        </tfoot>
+      </table>
+      </div>  
     <div class="mb-3 buscador">
       <div class="input_busqueda" style="margin-bottom: 0; min-height: 20px;" >
       <input type="text"id="adir_input" autocomplete="off" class="form-control input_actualizar" placeholder="Escriba el numero de nomina" 
@@ -205,19 +184,25 @@
        
             <thead>
               <tr class="titulos_tabla" style="width: 200px">
-                <th scope="col">N. nomina</th>
+                <th style="max-width:20px" scope="col">QR</th>
+                <th style="max-width:50px" scope="col">N. nomina</th>
                 <th scope="col">Nombre de Usuario</th>
+                <th scope="col" class="priv_2 priv_3">Puesto de trabajo</th>
+                <th scope="col" class="priv_2 priv_3">Departamento</th>
                 <th style="max-width:50px" scope="col">Salidas</th>
-                <th  style="max-width:50px"scope="col">Borrar</th>
+                <th  style="max-width:50px"scope="col" class="priv_2 priv_3">Borrar</th>
               </tr>
             </thead>
             <tbody class="tabla_cuerpo">
             </tbody>
             <tfoot>
               <tr class="foot_user">
-                <td colspan="4"> 
+                <td class="priv_2 priv_3"> 
+          
+                <button class="btn total_qr btn-success">QR total</button></td>
+                <td colspan="6" class="priv_2 priv_3"> 
                   <label class="texto_usuario_n">Nuevo Usuario</label>
-                <button class="btn nuevo_user" data-toggle="modal" data-target="#Entrada_form">+</button></td>
+                <button class="btn nuevo_user" data-bs-toggle="modal" data-bs-target="#Entrada_form">+</button></td>
               </tr>
             </tfoot>
           </table>
@@ -230,7 +215,7 @@
     <div class="tabla_entradas">
       <table>
       <thead>
-        <tr class="titulos_tabla" style="width: 200px">
+        <tr class="titulos_tabla" id="a" style="width: 200px">
            <th scope="col">Fecha</th>
           <th scope="col" style="width: 200px;">Descripcion</th>
           <th scope="col">Cantidad solicitada</th>
@@ -238,6 +223,7 @@
           <th scope="col">Area solicitante</th>
             <th scope="col">Linea</th>
             <th scope="col">Proyecto</th>
+            <th scope="col">Imagen</th>
         </tr>
       </thead>
       <tbody class="tabla_cuerpo_entrada">
@@ -246,7 +232,6 @@
       </tfoot>
     </table>
     </div>  
-
     <div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1">
       <!-- <form method="dialog" class="dialogo_añadir">
         <div class="confirmacion_delete">
@@ -264,12 +249,27 @@
         </div>
       <div class="modal-footer">
       <menu class="button_form" style="padding-left: 20px;">
-        <button id="cancel_anadir" class="btn btn-default" data-dismiss="modal" type="reset">Cancel</button>
-        <button id="conf_Prod" class="btn btn-default" type="submit" data-dismiss="modal" >Eliminar usuario</button>
+        <button id="cancel_anadir" class="btn btn-default" data-bs-dismiss="modal" type="reset">Cancel</button>
+        <button id="conf_Prod" class="btn btn-default" type="submit" data-bs-dismiss="modal" >Eliminar usuario</button>
         </menu>
       </div>
       </div>
     </div>
+    </div>
+    <div class="modal fade" id="ImagenCargada" role="dialog" tabindex="-1">
+      <div class="modal-dialog" style="max-width: 800px;">
+        <div class="modal-content" style="width: 700px;"> 
+          <div class="modal-header titulo_modal">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <h3 class="modal-title fs-5 imagen_titulo"></h3>
+          </div>   
+          <div class="modal-body contenedor_imagen">
+     
+          </div>
+          <div class="modal-footer footer_modal">
+          </div>
+        </div>
+      </div>
     </div>
     <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1">
       <div class="dialogo_ayuda modal-dialog">
@@ -302,6 +302,10 @@
            Se pueden añadir nuevos usuarios con el botón en la parte inferior de la tabla, solo
            debe tener un numero de nómina diferente a uno ya existente.
             </p>
+            <p>
+             Tambien, se cargan todas las entradas que se hayan realizado dentro de las fechas 
+             estipuladas en la parte de arriba
+               </p>
             </div>
           </div>
         </div>
@@ -331,19 +335,38 @@
                                      <!-- Example single danger button -->
                                      <div class="dropdown">
                                       <label>Puesto de trabajo</label>
-                                      <button class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-toggle="dropdown" aria-expanded="false">Puesto de trabajo</button>
+                                      <button class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false">Puesto de trabajo</button>
                                       <ul class="dropdown-menu lista_puestos p-0">
                                         <li class="dropdown-item" >Tecnico</li>
+                                        <li class="dropdown-item" >Robotico</li>
+                                        <li class="dropdown-item" >Lider Tecnico</li>
                                         <li class="dropdown-item" >Herramental</li>
-                                        <li class="dropdown-item">Ayudante de mantenimiento</li>
-                                        <li class="dropdown-item">Ingeniero de Facilities</li>
+                                        <li class="dropdown-item">Ayudante De Mantenimiento</li>
+                                        <li class="dropdown-item">Ingeniero De Facilities</li>
+                                        <li class="dropdown-item">Vacaciones/enfermedad</li>
                                         <li class="dropdown-item">Otro</li>
                                       </ul>
                                     </div>
-                                     <div class="QR" style="margin-bottom: 0px;">
+                                    <div class="dropdown">
+                                      <label>Departamento</label>
+                                      <button class="btn btn-secondary dropdown-toggle button_depa" type="button" data-bs-toggle="dropdown" aria-expanded="false">Departamento</button>
+                                      <ul class="dropdown-menu lista_depa p-0">
+                                        <li class="dropdown-item" >Ingenieria</li>
+                                        <li class="dropdown-item" >Recursos H.</li>
+                                        <li class="dropdown-item" >Mantenimiento</li>
+                                        <li class="dropdown-item" >Compras</li>
+                                        <li class="dropdown-item" >Finanzas</li>
+                                        <li class="dropdown-item" >Produccion</li>
+                                        <li class="dropdown-item" >IT</li>
+                                        <li class="dropdown-item" >Gerencia</li>
+                                        <li class="dropdown-item" >Proyectos</li>
+
+                                      </ul>
+                                    </div>
+                                     <!-- <div class="QR" style="margin-bottom: 0px;">
                                       <label>Codigo QR</label>
                                       <input type="text" placeholder="Lea la tarjeta de nomina con el escaner" class="Input_fomulario form-control" required>
-                                     </div>
+                                     </div> -->
                           </div>
                           
                 
@@ -351,20 +374,54 @@
                           
                           <div class="modal-footer">
                           <menu class="button_nuevo" style="padding-left: 20px;">
-                             <button id="cancel_nuevo" type="reset" data-dismiss="modal" class="btn btn-default">Cancel</button>
-                            <button id="anadir_nuevo"type="submit"  class="btn btn-default" data-dismiss="modal" >Añadir</button>
+                             <button id="cancel_nuevo" type="reset" data-bs-dismiss="modal" class="btn btn-default">Cancel</button>
+                            <button id="anadir_nuevo"type="submit"  class="btn btn-default" data-bs-dismiss="modal" >Añadir</button>
                           </menu>
                           </div>
                         </div>
           </div>
         </div>
+ <div class="modal fade" id="modal_codigo_qr" role="dialog" tabindex="-1">
+        <div class="dialogo_añadir modal-dialog">
+          <div class="modal-content">
+         <div class="user_salida_d modal-header confirmacion_delete">
+            <img id="codigo">
+            <label class="num_nomina_qr style_texto"></label>
+        </div>
+      <div class="modal-footer">
+      <menu class="button_form" style="padding-left: 20px;">
+        <button id="imprimir_qr" class="btn btn-success" type="submit" data-bs-dismiss="modal" >Imprimir QR</button>
+        </menu>
+      </div>
+      </div>
     </div>
+    </div>
+ <div class="modal fade" id="spinner" role="dialog" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog">
+        <div class='spinner_d' id="spinner_d">
+  </div>
+
+</div>
+</div>
+    </div>
+
+    <script src="./js/qrious.js"></script>
+<script src="./js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
+ <script src="./js/js_modulos.js"> </script>
+<script src="./js/js_principal.js"> </script>
 <script src="./js/gestor_users.js"></script>
 <script src="./js/chart.js">
 </script>
 <script src="./js/jquery.js"></script>
-<script src="./js/bootstrap.bundle.min.js"></script>
+<script src="./js/js_final.js"></script>
 </body>
+<div class="container">
+    <footer class="align-items-center py-3 my-4 border-top">
+        <p class="text-center text-muted">
+            Pass Automotive Mexico S.A de C.V @2025
+        </p>
+    </footer>
+</div>
 </html>
 <!-- WITH recursive fechas as (
     select '2023-05-01' as fecha from tb_mes

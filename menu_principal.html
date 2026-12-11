@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" href="images/icon.webp">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" type="text/css" href="./styles/style_principal.css"></link>
+    <link rel="stylesheet" href="./styles/bootstrap_5_3_7/bootstrap.min.css">
+    <link rel="stylesheet" href="./styles/style_menu.css">
+    <link rel="stylesheet" href="./styles/preventivos/style_principal_prev.css">
+    <title>SIAM</title>
+</head>
+<body onload="obtener_almacenes()" class="body_hidden" >
+    <div class="contenedor">
+    <div class="modal fade" id="almacen_form" role="dialog" tabindex="-1" aria-hidden="true">
+        <div class="dialogo_añadir modal-dialog">
+            <div class="modal-content">     
+                <div class="modal-header p-3 mb-2 text-white">
+                    <h2 class="titulo_form">Formulario para actualizar la muestra de los almacenes</h2>
+                </div>
+                        <div class="user_salida_d modal-body ">
+                            <div class="Formulario_almacenes mb-2" style=" margin: 0px 10px;" >
+                                <div class="list-group lista_almacenes">
+                                </div>
+                            </div>
+                            <menu class="button_nuevo" style="padding-left: 20px;">
+                                <button id="cancel_anadir" class="btn btn-default"  type="reset" data-bs-dismiss="modal">Cancel</button>
+                                <button id="actualizar_almacen"type="btn btn-default" data-bs-dismiss="modal">Actualizar</button>
+                            </menu>
+                        </div>
+                
+            </div>
+        </div>
+    </div>
+        <menu-personalizado></menu-personalizado>
+        <div class="contenedor_titulo">
+            <div class="form_titulo">
+                <h5 class="display-5">Menu principal</h5>
+            </div>
+        </div>
+        <section>
+            <div class="contenedor_cards">
+                <ul class="list-group">
+                    <!-- Manejo de inventario -->
+                     <li class="list-group-item">
+                        <h6 class="display-6">Manejo de inventario</h6>
+                     </li>
+                     <li class="list-group-item">
+                        <div class="row row-cols-1 row-cols-md-4 g-4">
+                            <div class="col" >
+                                <a class="nav-link link_salida" href="./info_materiales.html">
+                                    <div class="card card_top h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg"  fill="currentColor" class="bi bi-basket tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M5.757 1.071a.5.5 0 0 1 .172.686L3.383 6h9.234L10.07 1.757a.5.5 0 1 1 .858-.514L13.783 6H15a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1v4.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 1 13.5V9a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h1.217L5.07 1.243a.5.5 0 0 1 .686-.172zM2 9v4.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V9zM1 7v1h14V7zm3 3a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0v-3A.5.5 0 0 1 4 10m2 0a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0v-3A.5.5 0 0 1 6 10m2 0a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0v-3A.5.5 0 0 1 8 10m2 0a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 1 .5-.5m2 0a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 1 .5-.5"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Informacion de inventarios</h5>
+                                            <p class="card-text">Stock, Visualizacion de datos de inventario, Buscador</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col priv_2 priv_3">
+                                <a class="nav-link link_salida" href="./entradas.html">
+                                    <div class="card card_top h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-cart-plus tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M9 5.5a.5.5 0 0 0-1 0V7H6.5a.5.5 0 0 0 0 1H8v1.5a.5.5 0 0 0 1 0V8h1.5a.5.5 0 0 0 0-1H9z"/>
+                                            <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1zm3.915 10L3.102 4h10.796l-1.313 7zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0m7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Entradas de material</h5>
+                                            <p class="card-text">Realizar entrada de nuevas refacciones, ingresar mas material</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="nav-link link_salida" href="./salidas.html">
+                                    <div class="card card_top h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-cart-dash tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M6.5 7a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1z"/>
+                                            <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1zm3.915 10L3.102 4h10.796l-1.313 7zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0m7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Salidas de material</h5>
+                                            <p class="card-text">Realizar salidas de refacciones</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col priv_2 priv_3">
+                                <a class="nav-link link_salida" href="./ajustes_inv.html">
+                                    <div class="card card_top h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg"  fill="currentColor" class="bi bi-patch-exclamation tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M7.001 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.553.553 0 0 1-1.1 0z"/>
+                                            <path d="m10.273 2.513-.921-.944.715-.698.622.637.89-.011a2.89 2.89 0 0 1 2.924 2.924l-.01.89.636.622a2.89 2.89 0 0 1 0 4.134l-.637.622.011.89a2.89 2.89 0 0 1-2.924 2.924l-.89-.01-.622.636a2.89 2.89 0 0 1-4.134 0l-.622-.637-.89.011a2.89 2.89 0 0 1-2.924-2.924l.01-.89-.636-.622a2.89 2.89 0 0 1 0-4.134l.637-.622-.011-.89a2.89 2.89 0 0 1 2.924-2.924l.89.01.622-.636a2.89 2.89 0 0 1 4.134 0l-.715.698a1.89 1.89 0 0 0-2.704 0l-.92.944-1.32-.016a1.89 1.89 0 0 0-1.911 1.912l.016 1.318-.944.921a1.89 1.89 0 0 0 0 2.704l.944.92-.016 1.32a1.89 1.89 0 0 0 1.912 1.911l1.318-.016.921.944a1.89 1.89 0 0 0 2.704 0l.92-.944 1.32.016a1.89 1.89 0 0 0 1.911-1.912l-.016-1.318.944-.921a1.89 1.89 0 0 0 0-2.704l-.944-.92.016-1.32a1.89 1.89 0 0 0-1.912-1.911z"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Ajuste de inventarios</h5>
+                                            <p class="card-text">Hacer el ajuste de material faltante en el inventario</p>
+                                        </div>
+                                    </div>
+                                </a>
+                                <!-- <div class="col">
+                                <a class="nav-link link_salida" href="./ajustes_inv.html">
+                                    <div class="card card_top h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg"  fill="currentColor" class="bi bi-patch-exclamation tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M7.001 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.553.553 0 0 1-1.1 0z"/>
+                                            <path d="m10.273 2.513-.921-.944.715-.698.622.637.89-.011a2.89 2.89 0 0 1 2.924 2.924l-.01.89.636.622a2.89 2.89 0 0 1 0 4.134l-.637.622.011.89a2.89 2.89 0 0 1-2.924 2.924l-.89-.01-.622.636a2.89 2.89 0 0 1-4.134 0l-.622-.637-.89.011a2.89 2.89 0 0 1-2.924-2.924l.01-.89-.636-.622a2.89 2.89 0 0 1 0-4.134l.637-.622-.011-.89a2.89 2.89 0 0 1 2.924-2.924l.89.01.622-.636a2.89 2.89 0 0 1 4.134 0l-.715.698a1.89 1.89 0 0 0-2.704 0l-.92.944-1.32-.016a1.89 1.89 0 0 0-1.911 1.912l.016 1.318-.944.921a1.89 1.89 0 0 0 0 2.704l.944.92-.016 1.32a1.89 1.89 0 0 0 1.912 1.911l1.318-.016.921.944a1.89 1.89 0 0 0 2.704 0l.92-.944 1.32.016a1.89 1.89 0 0 0 1.911-1.912l-.016-1.318.944-.921a1.89 1.89 0 0 0 0-2.704l-.944-.92.016-1.32a1.89 1.89 0 0 0-1.912-1.911z"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Ajuste de inventarios</h5>
+                                            <p class="card-text">Hacer el ajuste de material faltante en el inventario</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div> -->
+                            </div>
+                            <div class="col priv_2 priv_3">
+                                <a class="nav-link link_salida" href="./herramientas/index.html">
+                                    <div class="card card_top h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-tools tamaño_img_cards" viewBox="0 0 16 16">
+                                        <path d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708M3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026z"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Prestamo de Herramientas</h5>
+                                            <p class="card-text">Realizar entrada de nuevas herramientas, prestamo y seguimiento</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <!-- <div class="col VENTANA_LOG_MANT" >
+                                <a class="nav-link link_salida" href="./despacho_rapido.html">
+                                    <div class="card card_top h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-tags tamaño_img_cards" viewBox="0 0 16 16">
+                                        <path d="M3 2v4.586l7 7L14.586 9l-7-7zM2 2a1 1 0 0 1 1-1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 2 6.586z"/>
+                                        <path d="M5.5 5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1m0 1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M1 7.086a1 1 0 0 0 .293.707L8.75 15.25l-.043.043a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 0 7.586V3a1 1 0 0 1 1-1z"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Movimientos con RFQ</h5>
+                                            <p class="card-text">Modificacion de datos de entrega y recepcion de materiales</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div> -->
+                             <!-- <div class="col priv_2 priv_3" >
+                                <a class="nav-link link_salida" href="./reglas_salida.html">
+                                    <div class="card card_top h-100">   
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-file-ruled tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v4h10V2a1 1 0 0 0-1-1zm9 6H6v2h7zm0 3H6v2h7zm0 3H6v2h6a1 1 0 0 0 1-1zm-8 2v-2H3v1a1 1 0 0 0 1 1zm-2-3h2v-2H3zm0-3h2V7H3z"/>
+                                            </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Reglas salidas</h5>
+                                            <p class="card-text">Reglas para solo permitir un numero especifico de salidas por usuario</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div> -->
+                            
+                        </div>
+                     </li>
+                     <!-- Reportes -->
+                     <li class="list-group-item">
+                        <h6 class="display-6">Reportes e informacion</h6>
+                     </li>
+                     <li class="list-group-item">
+                        <div class="row row-cols-1 row-cols-md-4 g-4">
+                            <div class="col">
+                                <a class="nav-link link_salida" href="./Gestor_usuarios.html">
+                                    <div class="card card_right h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-person-up tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m.354-5.854 1.5 1.5a.5.5 0 0 1-.708.708L13 11.707V14.5a.5.5 0 0 1-1 0v-2.793l-.646.647a.5.5 0 0 1-.708-.708l1.5-1.5a.5.5 0 0 1 .708 0M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/>
+                                            <path d="M8.256 14a4.5 4.5 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10q.39 0 .74.025c.226-.341.496-.65.804-.918Q8.844 9.002 8 9c-5 0-6 3-6 4s1 1 1 1z"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Gestor de usuarios</h5>
+                                            <p class="card-text">Agregar nuevos usuarios, recuento de salidas por usuario, recuento de entradas</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="nav-link link_salida" href="./graficas.html">
+                                    <div class="card card_right h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-bar-chart tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Reportes</h5>
+                                            <p class="card-text">Cantidad mensual de las refacciones que salen, busqueda por pieza</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="nav-link link_salida" href="./reportes_sem.html">
+                                    <div class="card card_right h-100">
+                        
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-calendar-week tamaño_img_cards" viewBox="0 0 16 16">
+                                        <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-5 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/>
+                                        <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
+                                        </svg>
+
+                                        <div class="card-body">
+                                            <h5 class="card-title">Reportes semanales</h5>
+                                            <p class="card-text">Cantidad semanal de las piezas que se procesan</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="nav-link link_salida" href="./descarga_info.html">
+                                    <div class="card card_right h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-filetype-xlsx tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd" d="M14 4.5V11h-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM7.86 14.841a1.13 1.13 0 0 0 .401.823q.195.162.479.252.284.091.665.091.507 0 .858-.158.355-.158.54-.44a1.17 1.17 0 0 0 .187-.656q0-.336-.135-.56a1 1 0 0 0-.375-.357 2 2 0 0 0-.565-.21l-.621-.144a1 1 0 0 1-.405-.176.37.37 0 0 1-.143-.299q0-.234.184-.384.188-.152.513-.152.214 0 .37.068a.6.6 0 0 1 .245.181.56.56 0 0 1 .12.258h.75a1.1 1.1 0 0 0-.199-.566 1.2 1.2 0 0 0-.5-.41 1.8 1.8 0 0 0-.78-.152q-.44 0-.777.15-.336.149-.527.421-.19.273-.19.639 0 .302.123.524t.351.367q.229.143.54.213l.618.144q.31.073.462.193a.39.39 0 0 1 .153.326.5.5 0 0 1-.085.29.56.56 0 0 1-.255.193q-.168.07-.413.07-.176 0-.32-.04a.8.8 0 0 1-.249-.115.58.58 0 0 1-.255-.384zm-3.726-2.909h.893l-1.274 2.007 1.254 1.992h-.908l-.85-1.415h-.035l-.853 1.415H1.5l1.24-2.016-1.228-1.983h.931l.832 1.438h.036zm1.923 3.325h1.697v.674H5.266v-3.999h.791zm7.636-3.325h.893l-1.274 2.007 1.254 1.992h-.908l-.85-1.415h-.035l-.853 1.415h-.861l1.24-2.016-1.228-1.983h.931l.832 1.438h.036z"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Informacion de las salidas</h5>
+                                            <p class="card-text">Informacion del numero de salidas que se han realizado.</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <!-- <div class="col">
+                                <a class="nav-link link_salida" href="./historial_ajust.html">
+                                    <div class="card card_right h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-clock-history tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342zm1.37.71a7 7 0 0 0-.439-.27l.493-.87a8 8 0 0 1 .979.654l-.615.789a7 7 0 0 0-.418-.302zm1.834 1.79a7 7 0 0 0-.653-.796l.724-.69q.406.429.747.91zm.744 1.352a7 7 0 0 0-.214-.468l.893-.45a8 8 0 0 1 .45 1.088l-.95.313a7 7 0 0 0-.179-.483m.53 2.507a7 7 0 0 0-.1-1.025l.985-.17q.1.58.116 1.17zm-.131 1.538q.05-.254.081-.51l.993.123a8 8 0 0 1-.23 1.155l-.964-.267q.069-.247.12-.501m-.952 2.379q.276-.436.486-.908l.914.405q-.24.54-.555 1.038zm-.964 1.205q.183-.183.35-.378l.758.653a8 8 0 0 1-.401.432z"/>
+                                            <path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z"/>
+                                            <path d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Historial de ajustes</h5>
+                                            <p class="card-text">Informacion de los ajustes realizados</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div> -->
+                                <!-- <div class="col">
+                                <a class="nav-link link_salida" href="./centro_costos.html">
+                                    <div class="card card_right h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-cash-coin tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd" d="M11 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8m5-4a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/>
+                                            <path d="M9.438 11.944c.047.596.518 1.06 1.363 1.116v.44h.375v-.443c.875-.061 1.386-.529 1.386-1.207 0-.618-.39-.936-1.09-1.1l-.296-.07v-1.2c.376.043.614.248.671.532h.658c-.047-.575-.54-1.024-1.329-1.073V8.5h-.375v.45c-.747.073-1.255.522-1.255 1.158 0 .562.378.92 1.007 1.066l.248.061v1.272c-.384-.058-.639-.27-.696-.563h-.668zm1.36-1.354c-.369-.085-.569-.26-.569-.522 0-.294.216-.514.572-.578v1.1zm.432.746c.449.104.655.272.655.569 0 .339-.257.571-.709.614v-1.195z"/>
+                                            <path d="M1 0a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h4.083q.088-.517.258-1H3a2 2 0 0 0-2-2V3a2 2 0 0 0 2-2h10a2 2 0 0 0 2 2v3.528c.38.34.717.728 1 1.154V1a1 1 0 0 0-1-1z"/>
+                                            <path d="M9.998 5.083 10 5a2 2 0 1 0-3.132 1.65 6 6 0 0 1 3.13-1.567"/>
+                                            </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Centro de costos</h5>
+                                            <p class="card-text">Informacion de cuanto gasta cada area</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div> -->
+                        </div>
+                     </li>
+                     <!-- Mantenimientos -->
+                     <li class="list-group-item MANTENIMIENTO_ADMIN">
+                        <h6 class="display-6">Mantenimientos</h6>
+                     </li>
+                      <li class="list-group-item MANTENIMIENTO_ADMIN">
+                        <div class="row row-cols-1 row-cols-md-4 g-4">
+                            <div class="col">
+                                <a class="nav-link link_salida" href="./visualizacion_reportes.html">
+                                    <div class="card card_left h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-wrench-adjustable tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M16 4.5a4.5 4.5 0 0 1-1.703 3.526L13 5l2.959-1.11q.04.3.041.61"/>
+                                            <path d="M11.5 9c.653 0 1.273-.139 1.833-.39L12 5.5 11 3l3.826-1.53A4.5 4.5 0 0 0 7.29 6.092l-6.116 5.096a2.583 2.583 0 1 0 3.638 3.638L9.908 8.71A4.5 4.5 0 0 0 11.5 9m-1.292-4.361-.596.893.809-.27a.25.25 0 0 1 .287.377l-.596.893.809-.27.158.475-1.5.5a.25.25 0 0 1-.287-.376l.596-.893-.809.27a.25.25 0 0 1-.287-.377l.596-.893-.809.27-.158-.475 1.5-.5a.25.25 0 0 1 .287.376M3 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Mantenimientos</h5>
+                                            <p class="card-text">Manejo de maquinas, generacion de reportes</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col ">
+                                <a class="nav-link link_salida" href="./comparativa_mantto.html">
+                                    <div class="card card_left h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-bar-chart-steps tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M.5 0a.5.5 0 0 1 .5.5v15a.5.5 0 0 1-1 0V.5A.5.5 0 0 1 .5 0M2 1.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-4a.5.5 0 0 1-.5-.5zm2 4a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5zm2 4a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1-.5-.5zm2 4a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Datos mantenimientos</h5>
+                                            <p class="card-text">Graficas y comparaciones</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                     </li>
+                     <li class="list-group-item">
+                        <h6 class="display-6">Administracion</h6>
+                     </li>
+                      <li class="list-group-item">
+                        <div class="row row-cols-1 row-cols-md-4 g-4">
+                            <!-- Buzón de mejoras: la tarjeta nace oculta y solo la muestra
+                                 el código cuando el servidor confirma nivel 1 o 2. -->
+                            <div class="col" id="card_feedback_admin" hidden>
+                                <a class="nav-link link_salida" href="./feedback_admin.html">
+                                    <div class="card card_bottom h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-chat-left-text tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4.518L2.81 12.743A.5.5 0 0 1 2 12.38V10H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h.5v2.38a1.5 1.5 0 0 0 2.432.87L6.5 14H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/>
+                                            <path d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">
+                                                Buzón de mejoras
+                                                <span class="badge bg-danger" id="card_feedback_badge" hidden>0</span>
+                                            </h5>
+                                            <p class="card-text">Comentarios, sugerencias y errores reportados por el personal</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col priv_2 priv_3" >
+                                <a class="nav-link link_salida" href="./php/sesion/subir_usuario.php">
+                                    <div class="card card_bottom h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-person-bounding-box tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M1.5 1a.5.5 0 0 0-.5.5v3a.5.5 0 0 1-1 0v-3A1.5 1.5 0 0 1 1.5 0h3a.5.5 0 0 1 0 1zM11 .5a.5.5 0 0 1 .5-.5h3A1.5 1.5 0 0 1 16 1.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 1-.5-.5M.5 11a.5.5 0 0 1 .5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 1 0 1h-3A1.5 1.5 0 0 1 0 14.5v-3a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a.5.5 0 0 1 0-1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 1 .5-.5"/>
+                                            <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Nuevo administrador</h5>
+                                            <p class="card-text">Crear nueva sesion de almacen</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="nav-link link_salida" data-bs-toggle="modal" data-bs-target="#almacen_form">
+                                    <div class="card card_bottom h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-arrow-repeat tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41m-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9"/>
+                                            <path fill-rule="evenodd" d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5 5 0 0 0 8 3M3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9z"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Cambiar almacen</h5>
+                                            <p class="card-text">Cambiar inventarios que se manejan</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="nav-link link_salida" onclick="salir_ventana()">
+                                    <div class="card card_bottom h-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-box-arrow-right tamaño_img_cards" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"/>
+                                            <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/>
+                                        </svg>
+                                        <div class="card-body">
+                                            <h5 class="card-title">Cerrar sesion</h5>
+                                            <p class="card-text">Salir del sistema</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                     </li>
+                </ul>
+            </div>
+        </section>
+    </div>
+   
+    <script src="./js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
+ <script src="./js/js_modulos.js"> </script>
+    <script src="./js/js_principal.js"> </script>
+    <script src="./js/jquery.js">
+    </script>
+    <script src="./js/js_final.js"></script>
+    <!-- Buzón de mejoras (chat flotante) -->
+    <script src="./js/feedback.js"></script>
+
+</body>
+<div class="container">
+    <footer class="align-items-center py-3 my-4 border-top">
+        <p class="text-center text-muted">
+            Pass Automotive Mexico S.A de C.V @2025
+        </p>
+    </footer>
+</div>
+</html>

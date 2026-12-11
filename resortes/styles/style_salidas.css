@@ -1,0 +1,507 @@
+body{
+  font-family: 'Eurostile LT Pro Unicode' !important;
+}
+html{
+  Scroll-behavior: smooth
+}
+.selector-for-some-widget {
+  box-sizing: content-box;
+}
+.imagenPrincipal{
+  margin-top: 10px;
+  width:200px; 
+  height:65px;
+  margin-left: 2rem; 
+  max-width: 175px;
+}
+.imagenMenu{
+  padding: 1vh;
+  width:7vh; 
+    height:7vh;
+  margin-top: 25%;
+  cursor: pointer;
+
+}
+.encabezado{
+  display: flex;
+  flex-direction: row;
+  background-color: #1F4675;
+  font-size: 14px;
+  color:#eee;
+  border-radius: 15px;
+  }
+
+  .barra_operaciones{
+    display:none ;
+    list-style: none;
+position: absolute;
+z-index: 10;
+top: 100%;
+padding: 0px;
+left: 0%;
+
+   }
+
+.menu_operaciones{
+  display: flex;
+    margin-left: 2%;
+    align-items: center;
+  cursor: pointer;
+    z-index: 10;
+    border-radius: 15px;
+    background-color: #1F4675;
+    
+  position: relative;
+  
+  /* position: absolute; */
+
+}
+a{
+  cursor: pointer;
+  z-index: 2;
+  color: black;
+ text-decoration: none;
+}
+.barra_operaciones li{
+  z-index: 2;
+  float:none;
+  width:100%;
+  background-color: #5779A3;
+  margin: 0px;
+  
+}
+.barra_operaciones li p{
+  z-index: 2;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  padding: 8px;
+  text-decoration: none;
+}
+
+.menu_operaciones:hover{
+  cursor: pointer;
+  z-index: 2;
+  filter: brightness(90%);
+}
+
+
+.barra_operaciones :hover{
+  z-index: 2;
+  background-color: rgb(231, 231, 231);
+  }
+  .valorp{
+    margin-top: 1rem;
+
+  }
+  .dropdown-item {
+    padding: 0.25rem 0.5rem;
+  }
+.pestaña{
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding-right: 10%;
+}
+/* ----- */
+.tabla{
+  overflow: auto;
+  align-items: center;
+  padding: 10px;
+  padding-top: 30px;
+  padding-left: 80px;
+  padding-right: 80px;
+}
+table {
+
+  width: 100%;
+  border-collapse: collapse;
+  border: 3px solid rgb(8, 8, 8);
+  
+}
+
+thead th:nth-child(1) {
+  width: 20%;
+}
+
+thead th:nth-child(2) {
+  width: 15%;
+}
+
+thead th:nth-child(3) {
+  width: 15%;
+}
+
+thead th:nth-child(4) {
+  width: 8%;
+}
+thead th:nth-child(5) {
+  width: 8%;
+}
+thead th:nth-child(6) {
+  width: 8%;
+}
+thead th:nth-child(7) {
+  width: 8%;
+}
+thead th:nth-child(8) {
+  width: 8%;
+}
+thead th:nth-child(9) {
+  width: 10%;
+}
+
+th,
+td {
+  padding: 20px;
+}
+.titulos_tabla th{
+  border:2px  solid black;
+}
+/* ----- */
+
+
+tbody td {
+  text-align: center;
+}
+
+tfoot th {
+  text-align: right;
+ 
+}
+tfoot{
+  border:2px  solid black;
+}
+
+.Unidades{
+display: flex;
+flex-direction: row;
+padding: 10px;
+/* padding-top: 20px; */
+margin: 25% 0px;
+
+}
+.button_menos{
+  background-color: rgb(221, 68, 68);
+
+  width: 30%;
+  margin: 5px;
+  font-size: 18px;
+  max-height: 40px;
+  font-style: italic;
+  padding: 5px;
+}
+.button_mas{
+  background-color: #2b96c8;
+  width: 30%;
+  margin: 5px;
+  font-size: 18px;
+  max-height: 40px;
+  padding: 5px;
+}
+.button_eliminar{
+  background-color: rgb(221, 68, 68);
+  width: 40%;
+  margin: 5px;
+  font-size: 18px;
+  max-height: 20px;
+  
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.button_mas:hover{
+  background-color: #4aaddb;
+  
+}
+.button_menos:hover{
+  background-color: rgb(192, 50, 50);
+}
+.button_eliminar:hover{
+  background-color: rgb(192, 50, 50);
+}
+.numero_unidad{
+  min-width: 40px;
+  max-width: 40px;
+  padding: 5px;
+  margin: 5px;
+}
+
+.button_mas p{
+  margin: 0px;
+  margin-bottom: 5px;
+  line-height:0px
+}
+.button_menos p{
+  margin: 0px;
+  line-height:0px;
+  margin-bottom: 5px;
+}
+.button_eliminar p{
+  margin: 0px;
+  margin-bottom: 10px;
+}
+.eliminar_P{
+  padding: 10px;
+  
+}
+.eliminar_P button{
+  max-height: 30px;
+  width: 100%;
+  font-size: 12px;
+  background-color: rgb(165, 0, 0);
+}
+.eliminar_P button p{
+  margin: 0;
+  margin-bottom: 10px;
+  color: white;
+}
+.botonesAccion{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 50px;
+  width: 90%;
+}
+.botonesAccion :hover{
+  background-color:#394d64;
+}
+.añadirProduct{
+width: 20%;
+background-color:#5779A3;
+border-radius: 10px;
+cursor:pointer;
+}
+
+.confirmarSalida{
+  width: 20%;
+  background-color:#5779A3;
+  border-radius: 10px;
+  cursor:pointer;
+}
+.botonesAccion p{
+  color:  #fff;
+}
+
+#cancel{
+  background-color: rgb(236, 92, 92);
+  margin-right: 15px;
+  border-radius: 5px;
+}
+#conf_S:hover{
+  background-color:#5b92d0;
+
+}
+.button_form button{
+  border-radius: 5px;
+  width: 120px;
+  height: 40px;
+  cursor: pointer;
+}
+#cancel:hover{
+  background-color: rgb(199, 65, 65) ;
+
+}
+#cancel_añadir{
+  background-color: rgb(236, 92, 92);
+  margin-right: 15px;
+  border-radius: 5px;
+}
+#cancel_añadir:hover{
+  background-color: rgb(199, 65, 65) ;
+}
+#conf_Prod:hover{
+  background-color:#5b92d0;
+
+}
+#adir_input{
+  margin-left: 10px;
+  width: 95%;
+  border-radius: 5px;
+}
+
+.dialogo_user{
+  margin-top: 100px;
+
+
+}
+
+.imagenUser{
+  width: 30px;
+  height: 30px;
+  margin-top: 5px;
+  margin-right:5px;
+}
+
+.button_form{
+  display: flex;
+  justify-content: space-around;
+  margin-top: 40px;
+  padding-right: 10px;
+
+}
+#user_input{
+  border-radius: 5px;
+}
+.inputs_datos{
+  min-width: 90px;
+  max-width: 90px;
+  padding: 5px;
+  margin: 5px;
+  border-style: none;
+  border-bottom: 2px solid #000000;
+  }
+
+#resultados{
+cursor: pointer;
+margin-left: 10px;
+width: 440px;
+list-style: none;
+margin-top: 5px;
+margin-bottom: 5px;
+padding-left: 5px;
+}
+#resultados li{
+  
+  padding: 5px;
+  box-shadow: 0px 0px 10px #c3c2c2;
+  background-color:#eee;
+  border-radius: 5px;
+  width: 440px;
+  }
+
+#resultados li:hover{
+  
+  background-color:#d0cbcb;
+  
+  }
+.dialogo_añadir{
+ min-height: 150px;
+  width: 550px;
+}
+.user_salida{
+  display: flex;
+  flex-direction: column;
+
+
+}
+.input_actualizar{
+  list-style: none;
+  width: 500px;
+  padding: 10px;
+}
+.input_actualizar_user{
+  list-style: none;
+ width: 100%;
+  padding: 10px;
+  padding-bottom: 0px;
+}
+
+.input_busqueda_user{
+  display: flex;
+
+}
+
+#resultados_user{
+  cursor: pointer;
+  margin-left: 10px;
+  width: 420px;
+  list-style: none;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  padding-left: 20px;
+  }
+  #resultados_user li{
+    
+    padding: 5px;
+    box-shadow: 0px 0px 10px #c3c2c2;
+    background-color:#eee;
+    border-radius: 5px;
+    width: 420px;
+    }
+  
+  #resultados_user li:hover{
+    
+    background-color:#d0cbcb;
+    
+    }
+    .ayuda{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-right: 3%;
+    
+    }
+    .ayuda button{
+      width: 40px;
+      height: 40px;
+    border-radius: 20px;
+    background-color: #5779A3;
+    color: #eee;
+    cursor: pointer;
+    font-size: 20px;
+    border: 3px solid rgb(8, 8, 8);
+    line-height:0px;
+    
+    }
+    .ayuda button:hover{
+      background-color: #4e92b2;
+    }
+    .dialogo_ayuda{
+      min-height: 150px;
+       /* width: 550px; */
+       background-color: #3B82D9;
+     }
+     .user_salida_d{
+      display: flex;
+      /* width: 500px; */
+      flex-direction: column;
+    
+    
+    }
+    .user_salida_datos{
+padding-bottom: 0px;
+
+    }
+    #ayuda_dialog{
+      border-radius: 20px;
+  
+      border: 2px solid#000000;
+    }
+    #ayuda_dialog::backdrop {background: #0011253d;}
+
+    .user_salida_d a{
+      color: #c5c4c4;
+      text-decoration: underline;
+      
+    }
+    .user_salida_d a:hover{
+      color: #afabab;
+    }
+    .tabla_cuerpo input[type="text"] {
+      text-transform: uppercase;
+  }
+  .modal-header{
+    background-color: #3B82D9;
+  }
+  .menu_contenedor{
+    display: flex;
+    justify-content: space-around;
+align-content: space-around;
+flex-direction: column;
+width: 45px;
+height: 45px;
+  }
+  .linea_b{
+    background-color: #eee;
+    border-radius: 20px;
+    width: 100%;
+    height: 10px;
+
+    margin: 0px;
+    border: 1px solid #1F4675;
+  }

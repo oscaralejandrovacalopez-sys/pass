@@ -1,44 +1,37 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" href="images/icon.webp">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<link rel="stylesheet" href="./styles/preventivos/style.css">
     
     <link rel="stylesheet" type="text/css" href="./styles/style.css"></link>
-    <link rel="stylesheet" href="./styles/bootstrap.min.css">
-    <!-- <link rel="link"   type= href=""> -->
+    <link rel="stylesheet" href="./styles/bootstrap_5_3_7/bootstrap.min.css">
+    <title>SIAM</title>
 </head>
 <body>
+    <!-- Sistema Integral de Actividades de Mantenimiento -->
+     <menu-personalizado></menu-personalizado>
     <div class="contenedor">
-        
-        <div class="encabezado">
-            <h1>
-                <p>
-                    <!-- sistema integral de actividades de mantenimiento -->
-                    SIAM
-                </p>
-            </h1>
-        </div>
-        
-        <form class="formularioIn" method="post" action="./php/iniciar_sesion.php">
-            <div class="imagenPrincipal"> 
-                <img class="img_imagen"  src="images/Pass_automative.jpg" alt="user">
+           <p style="font-size: 25px;">Sistema Integral de Actividades de Mantenimiento</p>
+    
+        <form class="formularioIn formulario_ajus form mb-3" method="post" action="./php/sesion/iniciar_sesion.php">
+            <div class="imagenPrincipal mb-3">
+                <img class="img_imagen img-fluid max-width: 100%; and height: auto; " src="images/pass-logo.png" alt="user">
             </div>
-            <div class="inputs">
-                <div class="usuario_in">
-                    <img src="images/avatar.svg" draggable="false" alt="user" class="imagen_input">
-                    <input type="text" name="username" placeholder="Usuario" required >
+            <div class="inputs mb-3">
+                <div class="usuario_in mb-3">
+                    <img src="images/avatar.svg" draggable="false" alt="user"   class="imagen_input img-fluid">
+                    <input type="text" name="username" class="form-control" placeholder="Usuario" required >
                    
                 </div>
-                <div class="usuario_in">
-                    <img src="images/padlock.svg" draggable="false" alt="password" class="imagen_input"> 
-                    <input type="password" name="password" placeholder="Contraseña" required >
-                    
+                <div class="usuario_in mb-3">
+                    <img src="images/padlock.svg" draggable="false" alt="password" class="imagen_input img-fluid max-width: 100%; and height: auto;"> 
+                    <input type="password" class="form-control" name="password" placeholder="Contraseña" required >
                 </div>
-                
             </div>
-            <div class="buttonInicio">
+            <div class="buttonInicio btn">
                 <button class="botonIniciarSesion" name="iniciar_sesion" value="iniciar_sesion"> 
                     <p>
                         Iniciar sesion
@@ -48,18 +41,26 @@
         </form>
     </div>
     <script src="./js/jquery.js"></script>
-    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/bootstrap_5_3_7_js/bootstrap.min.js"></script>
+ <script src="./js/preventivos/js_modulos.js"> </script>
     
 </body>
+<script type="text/javascript">
+        let header_personalizado = document.querySelector("menu-personalizado");
+          header_personalizado.setAttribute("ruta","./componentes/headers/header_mantenimiento.html")
+        customElements.define("menu-personalizado", classMenuPersonalizado)
+        
+</script>
 <Script> 
-// document.querySelector(".botonIniciarSesion").addEventListener("click",()=>{
-//     // document.querySelectorAll("input").value="";
-   
-// })
-
 window.addEventListener('pageshow', (event) => {
    if (event.persisted || localStorage.length === 0) {
     document.querySelector(".formularioIn").reset();
    }})
-console.log("hola")</Script>
+</Script>
 </html>
+<!-- Codigo de color:
+    --bg-color: #1F4675;
+    --second-color: #5779A3;
+    --btn-color: #3B82D9;
+Tipo de letra Pass!
+font-family: 'Eurostile LT Pro Unicode', -->

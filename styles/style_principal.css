@@ -1,0 +1,220 @@
+:root {
+  --main-color: #1F4675; /* Azul principal */
+    --second-color: #5779A3;
+    --btn-color: #3B82D9;
+    --thirt-color:#729dd1;
+    --logistica-color:#ae6d49;
+}
+.body_hidden{
+  visibility: hidden;
+  opacity: 0;
+}
+.body_show{
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+body{
+
+  font-family: 'Eurostile LT Pro Unicode' !important;
+}
+  .selector-for-some-widget {
+    box-sizing: content-box;
+  }
+  
+
+  .imagenMenu{
+    padding: 1vh;
+    width:7vh; 
+    height:7vh;
+    margin-top: 25%;
+    cursor: pointer;
+  }
+
+  
+    .barra_operaciones{
+      display:none ;
+      list-style: none;
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  padding: 0px;
+  left: 0%;
+  /* background-color: #002855; */
+     }
+  
+
+  a{
+
+  font-size: 10px;
+      color:#eee !important;
+  }
+  .barra_operaciones li{
+      float:none;
+      width:100%;
+      background-color: #5779A3;
+      margin: 0px;
+      
+  }
+  .barra_operaciones li p{
+    margin-top: 0px;
+    margin-bottom: 0px;
+    padding: 8px;
+    text-decoration: none;
+
+  }
+  .barra_operaciones :hover{
+    z-index: 10;
+    background-color: rgb(231, 231, 231);
+    }
+    .dropdown-item {
+      padding: 0.25rem 0.5rem;
+    }
+    
+  
+   .tabla{
+    overflow: auto;
+    /* overflow-y:visible; */
+    /* white-space: nowrap; */
+    align-items: center;
+    padding: 10px;
+    padding-top: 0px;
+    padding-left: 5px;
+    padding-right: 5px;
+    width: 90%;
+    height: 70vh;
+    margin-top: 30px;
+    margin-left: 3%;
+    margin-right: 3%;
+
+  }
+  table {
+  box-sizing: border-box;
+  table-layout: fixed;
+  width: 250px;
+    width: 100%;
+    border-collapse: collapse;
+    border: 3px solid rgb(8, 8, 8);
+   
+  }
+
+   thead th {
+   
+    background-color: #1F4675;
+    color: #eee;
+    /* position: fixed; */
+  
+    /* position: -webkit-sticky;
+    position: sticky; */
+  }
+  tbody {
+    background-color: #eee;
+    overflow: hidden;
+  }
+   .titulos_tabla th{
+    border:2px  solid black;
+  }
+  /* ----- */
+  
+  tbody td {
+    text-align: center;
+  }
+  .texto_con_espacios{
+
+    white-space: pre-wrap;
+  }
+  
+  tfoot th {
+    text-align: right;
+   
+  }
+  tfoot{
+    border:2px  solid black;
+  }
+  .titulos_tabla {
+    padding: 2px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 2px;
+    z-index: 1;
+    /* box-sizing:initial; */
+  }
+    th,
+  td {
+    padding: 20px;
+    width: 170px;
+    word-wrap: break-word;
+
+  }
+/* .encabezado #Salir_sistema:hover {
+    cursor: pointer;
+    z-index: 10;
+    background-color: var(--second-color);
+  } */
+  .ayuda button:hover {
+    background-color: #4e92b2 !important; 
+}
+
+.dialogo_ayuda{
+  min-height: 150px;
+  background-color: #3B82D9;
+  
+ }
+ #ayuda_dialog{
+  border-radius: 20px;
+  border: 2px solid#000000;
+}
+#ayuda_dialog::backdrop {background: #0011253d;}
+.modal-header{
+  background-color: var(--main-color);
+}
+
+.form_titulo{
+    display: flex ;
+    margin: auto;
+    justify-content: center;
+    
+    align-items: center;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.tamaño_img_icon{
+  width: 6vw;
+    height: 6vh;
+    display: block ;
+    align-items: center;
+}
+#cancel_anadir{
+    background-color: rgb(236, 92, 92);
+    margin-right: 25px;
+    border-radius: 5px;
+  }
+  #cancel_anadir:hover{
+  background-color: rgb(199, 65, 65) ;
+}
+#actualizar_almacen{
+  margin-right: 25px;
+    border-radius: 5px;
+}
+#actualizar_almacen:hover{
+  background-color:#5b92d0;
+
+}
+.divisor_div{
+  display: flex;
+      height: 70px;
+    justify-content: center;
+    flex-direction: row;
+    padding: 0px;
+        /* border: 20px; */
+}
+.divisor_div div{
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  padding: 10px;
+  width: 100%; 
+  /* justify-items: center; */
+align-items: center;
+  border: 0.1px solid rgb(8, 8, 8);
+}

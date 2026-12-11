@@ -1,0 +1,250 @@
+@font-face {
+	font-family: "Eurostar";
+	src: url("Eurostar Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root{
+    --logistica-color:#ae6d49;
+}
+.navbar,
+.navbar .nav-link,
+.navbar .dropdown-item,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6,
+.modal-title,
+.swal2-title {
+	font-family: "Eurostar", var(--bs-font-sans-serif);
+}
+
+.linea_separacion{
+	border-width:0;
+	color:#1F4675;
+	background-color:#1F4675;
+	height: 10px;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	opacity: 1;
+}
+.imagenPrincipal_prev{
+	overflow: hidden;
+    height: 10rem;
+    background-color: #eee;
+    border-radius: 1rem;
+    position: relative;
+    width: 9rem;
+    margin-bottom: 5px;
+    margin-left: 4.7rem;
+    margin-right: 4.7rem;
+}
+.titulo_header{
+	
+	color: #eee;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    border-radius: 15px;
+    padding: 5px !important;
+    position: relative;
+    background-color: #1F4675;
+}
+.link_salida{
+	padding: 0px;
+}
+.titulo_app{
+	color: #eee;
+    width: 23vw;
+    display: flex;
+    align-items: center;
+    border-radius: 15px;
+    padding: 5px !important;
+    position: relative;
+    background-color: #1F4675;
+}
+.cards_style{
+	width: 50%;
+	
+}
+.kpi-number{
+	font-size: 8vw !important; 
+}
+.metric-title_edit,.metric-sub_edit{
+	font-size: 28px;
+    color: black;
+    text-transform: uppercase;
+}
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+
+
+.contenido{
+    padding:40px;
+}
+
+/* Fondo oscuro transparente */
+.modal-fondo{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,.6);
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:999;
+}
+
+/* Ventana */
+.modal-contenido{
+
+    width:50%;
+    min-width:450px;
+    max-width:900px;
+
+    height:50%;
+
+    background:white;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    box-shadow:0px 10px 30px rgba(0,0,0,.5);
+
+    animation:aparecer .25s ease;
+}
+
+/* Cabecera */
+.modal-header{
+
+    background:#0d6efd;
+
+    color:white;
+
+    padding:18px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.modal-header h2{
+    font-size:24px;
+}
+
+/* X */
+.cerrar{
+
+    font-size:30px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.cerrar:hover{
+    color:black;
+}
+
+/* Contenido */
+.modal-body{
+    padding:30px;
+	/* font-size: 60%; */
+    height:calc(100% - 65px);
+	opacity: 60%;
+    background:white;
+	/* width:100%; */
+	font-size: 15vw;
+    text-align:justify;
+    color:black;
+
+}
+
+.modal-body button{
+
+    margin-top:20px;
+
+    background:#0d6efd;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.modal-body button:hover{
+
+    background:#084298;
+
+}
+body {
+    background-image: url('../../images/Pass_fondo.jpg');
+    background-size: cover; /* La imagen cubre todo el fondo */
+    background-position: center; /* Centra la imagen */
+    background-repeat: no-repeat; /* No repite la imagen */
+    position: relative;
+    /* background: rgba(255, 255, 255, 0.5);  */
+    backdrop-filter: blur(5px); /* Aplica el desenfoque */
+    -webkit-backdrop-filter: blur(5px); /* Compatibilidad con navegadores WebKit */
+    
+    border-radius: 10px;
+}
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.8);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+.contenedor{
+    height: 82vh !important; 
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Descargar Excel con Headers/Footer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Generador de Excel con Headers y Footers</h1>
+  <button onclick="generarExcel()">Descargar Excel</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+  <script>
+    async function generarExcel() {
+      const workbook = new ExcelJS.Workbook();
+      const worksheet = workbook.addWorksheet('Hoja 1', {
+        headerFooter: {
+            oddFooter:"&R FO-M-02 \n Rev.2\n&R &D",
+            evenFooter:	"&R FO-M-02 \n Rev.2\n&R &D",
+        }
+      });
+
+      // Ejemplo de contenido
+      worksheet.addRow(['Nombre', 'Apellido', 'Edad']);
+      worksheet.addRow(['Juan', 'Pérez', 28]);
+      worksheet.addRow(['Ana', 'García', 34]);
+
+    //   worksheet.headerFooter.firstFooter="Hello sksksk"
+      // Header y footer adicionales
+    //   worksheet.headerFooter.oddFooter = "&Lexceljs&C&F&RPage &P of &N";
+    //   worksheet.headerFooter.oddHeader = "&C&KCCCCCC&\"Arial\"52 exceljs";
+
+      // Crear el archivo Blob y descargarlo
+      const buffer = await workbook.xlsx.writeBuffer();
+      const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "demo.xlsx";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

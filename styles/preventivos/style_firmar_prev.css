@@ -1,0 +1,80 @@
+.checkmark {
+  position: relative;
+  top: 0;
+  left: 0;
+  height: 1.3em;
+  width: 1.3em;
+  border-radius: 1rem;
+  background-color: #00de00;
+  box-shadow: 0 0 10px #00ff00;
+  
+  transition: 0.1s;
+}
+
+.container_check input:checked ~ .checkmark {
+   background-color: #004000;
+}
+.container_check input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.container_check {
+  width: 34px;
+  display: block;
+  position: relative;
+  cursor: pointer;
+  font-size: 20px;
+  user-select: none;
+  background-color: #676767;
+  padding: 4px;
+  border-radius: 25px;
+}
+.btn_finalizar_actividad{
+  /* background-color: #ff0000; */
+  margin: 10px 0px;
+  margin-right: 10px;
+}
+ .titulos_tabla_secondary {
+    padding: 2px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 52px;
+    z-index: 1;
+    /* box-sizing:initial; */
+  }
+     .titulos_tabla_secondary th{
+    border:2px  solid black;
+  }
+.titulos_tabla{
+  height: 50px;
+}
+
+.modal-header{
+  background-color: #1F4675;
+  color: #eee;
+}
+
+#cancel_nuevo_firma{
+  background-color: rgb(209, 92, 92) ;
+  border-radius: 5px;
+}
+#cancel_nuevo_firma:hover{
+  background-color: rgb(199, 65, 65) ;
+}
+#anadir_nuevo_firma{
+  background-color:#84abd8;
+  border-radius: 5px;
+}
+#anadir_nuevo_firma:hover{
+  background-color:#5b92d0;
+}
+#miCanvas{
+  border: 2px solid #000;
+  border-radius: 5px;
+  width: 100%;
+  height: 200px;
+}

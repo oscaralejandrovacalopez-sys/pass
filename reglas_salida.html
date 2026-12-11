@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="./styles/style_principal.css"></link>
+    <link rel="stylesheet" href="./styles/bootstrap_5_3_7/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./styles/style_entradas.css"></link>
+    <link rel="stylesheet" href="./styles/preventivos/style_principal_prev.css">
+
+    <title>SIAM</title>
+    <link rel="icon" href="images/icon.webp">
+</head>
+
+
+
+<body class="body_hidden">
+<div class="contenedor">
+  <div class="modal fade" id="Entrada_form" role="dialog" tabindex="-1">
+    <div class="dialogo_añadir modal-dialog">
+      <div class="modal-content">     
+        <div class="modal-header p-3 mb-2 text-white">
+          <h2 class="titulo_form">Formulario para nuevo material</h2>
+        </div>
+      
+         <div class="user_salida_d modal-body ">
+     
+                <div class="Material_formulario mb-2" style=" margin: 0px 10px;" >
+                  <div class="Descripcion" style="margin-bottom: 0px;">
+                    <label class="form-label">Descripcion: </label>
+                    <input type="text" placeholder="Descripcion de el material" class="Input_fomulario form-control" required>
+                  </div>
+                <div class="Marca mb-2" style="margin-bottom: 0px;">
+                    <label class="form-label">Marca: </label>
+                    <input type="text" placeholder="Marca de el material" class="Input_fomulario form-control" required>
+                </div>
+                <div class="Modelo mb-2" style="margin-bottom: 0px;">
+                    <label class="form-label">Modelo: </label>
+                    <input type="text" placeholder="Modelo de el material" class="Input_fomulario form-control" required>
+                  </div>
+                  <div class="Proveedor mb-2" style="margin-bottom: 0px;">
+                    <label class="form-label">Proveedor: </label>
+                    <input type="text" placeholder="Proveedor de el material" class="Input_fomulario form-control" required>
+                  </div>
+                  <div class="Tipo_refaccion mb-2">
+                    <label class="form-label">Tipo de material: </label>
+                    <!-- <select  class="Input_fomulario"  placeholder="Tipo de la refaccion" required>
+                        <option>Mecanica</option>
+                        <option>Electrica</option>
+                        <option>Hidraulica</option>
+                        <option>Edificios</option>
+                        <option>Mecanica / Electrica</option>
+                        <option>S/N</option>
+                    </select> -->
+                    <div class="dropdown" style="width: 100%;">
+                            
+                      <button id="Refaccion" class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false">MECANICA</button>
+                      <ul class="dropdown-menu lista_puestos p-0 select_aumentar refaccion_lista">
+                        <li class="dropdown-item" >MECANICA</li>
+                        <li class="dropdown-item" >EPP</li>
+                        <li class="dropdown-item" >OFICINAS</li>
+                        <li class="dropdown-item" >ELECTRICA</li>  
+                        <li class="dropdown-item" >HIDRAULICA</li>      
+                        <li class="dropdown-item" >EDIFICIOS</li>  
+                        <li class="dropdown-item" >MECANICA / ELECTRICA</li>
+                        <li class="dropdown-item" >S/N</li>    
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="Ubicacion mb-2">
+                    <label class="form-label">Ubicacion: </label>
+                    <select class="Input_fomulario select_ubicacion"  placeholder="En que estante se ubica" required >
+                    
+                    </select>
+                  </div>
+                  <div class="Cliente mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Cliente: </label>
+                      <input type="text" placeholder="Cliente de el material" class="Input_fomulario form-control" required>
+                  </div>
+                  <div class="Tiempo_entrega mb-2" style="margin-bottom: 0px;">
+                    <label class="form-label">Tiempo de entrega: </label>
+                    <input type="number" value="1" min="1" class="Input_fomulario form-control"  placeholder="Cuantos dias tardan en surtir material" required>
+                  </div>
+                  <div class="Cricticidad mb-2">
+                      <label class="form-label" >Cricticidad: </label>
+                      <!-- <select class="Input_fomulario"  placeholder="Que tipo de cricticidad tiene" required>
+                          <option style="background-color: rgb(86, 255, 86);">Bajo</option>
+                          <option  style="background-color: rgb(255, 252, 97);">Medio</option>
+                          <option  style="background-color: rgb(247, 107, 107);">Alto</option>
+                      </select> -->
+
+                      <div class="dropdown" style="width: 100%;">
+                            
+                        <button id="Cricticidad" class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: rgb(86, 255, 86);">Bajo</button>
+                        <ul class="dropdown-menu lista_puestos p-0 select_aumentar cricticidad_lista">
+                          <li class="dropdown-item" style="background-color: rgb(86, 255, 86);">Bajo</li>
+                          <li class="dropdown-item" style="background-color: rgb(255, 252, 97);">Medio</li>  
+                          <li class="dropdown-item" style="background-color: rgb(247, 107, 107);">Alto</li>      
+                          
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="Stock_inicial mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Stock inicial: </label>
+                        <input type="number" value="1" min="1" class="Input_fomulario form-control"  placeholder="Stock inicial" required>
+                    </div>
+                    <div class="Stock_minimo mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Stock minimo: </label>
+                        <input type="number" value="1" min="1" class="Input_fomulario form-control"  placeholder="Stock minimo" required>
+                      </div>
+                      <div class="Punto_reorden mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Punto de reorden: </label>
+                        <input type="number" value="1" min="1" class="Input_fomulario form-control"  placeholder="Punto de reorden" required>
+                      </div>
+                      <div class="Stock_optimo mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Stock optimo: </label>
+                        <input type="number" value="1" min="1" class="Input_fomulario form-control"  placeholder="Stock optimo" required>
+                    </div>
+                      <div class="Stock_maximo mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Stock maximo: </label>
+                          <input type="number" value="1" min="1" class="Input_fomulario form-control"  placeholder="Stock maximo" required>
+                    </div>
+                    <div class="Tipo_unidad mb-2">
+                      <label class="form-label">Tipo de unidad: </label>
+                      <!-- <select class="Input_fomulario"  placeholder="Tipo de la unidad" required>
+                          <option>Piezas</option>
+                          <option>Litros</option>
+                          <option>Metros</option>
+                          <option>Kilogramos</option>
+                      </select> -->
+                      <div class="dropdown" style="width: 100%;">
+                            
+                        <button id="Unidad" class="btn btn-secondary dropdown-toggle button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false">Piezas</button>
+                        <ul class="dropdown-menu lista_puestos p-0 select_aumentar unidad_lista">
+                          <li class="dropdown-item" >Piezas</li>
+                          <li class="dropdown-item" >Litros</li>  
+                          <li class="dropdown-item" >Metros</li>   
+                          <li class="dropdown-item" >Kilogramos</li>       
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="Costo_unitario mb-2" style="margin-bottom: 0px;">
+                        <label class="form-label">Costo unitario: </label>
+                        <div id="decidir_valor">
+                          <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Costo unitario del material" required>
+                          <select class="valores_moneda_entrada" title="Cambio">
+                            <option value="">MXN</option>
+                            <option value="">EUR</option>
+                            <option value="">USD</option>
+                          </select>
+                        </div>
+                       
+                    </div>
+                    <div class="Consumo_mes mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Consumo/mes: </label>
+                      <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Consumo por mes" required>
+                    </div>
+                    <div class="Tiempo_consumo mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Tiempo de consumo (dias): </label>
+                      <input type="number" value="1" min="0" class="Input_fomulario form-control"  placeholder="Tiempo del consumo" required>
+                    </div>
+                    <div class="RFQ mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">RFQ ligado: </label>
+                      <input type="text"class="Input_fomulario form-control" placeholder="Ingrese el RFQ ligado" required>
+                    </div>
+                    <div class="Almacen_propietario mb-2" style="margin-bottom: 0px;">
+                      <label class="form-label">Almacen en el que se guarda: </label>
+                      <button class="btn btn-secondary  dropdown-toggle button_drop_almacen button_puesto" type="button" data-bs-toggle="dropdown" aria-expanded="false"></button>
+                          <ul class="dropdown-menu lista_drop_almacen p-0">
+                        </ul>
+                    </div>
+                  </div>
+
+                  <menu class="button_nuevo" style="padding-left: 20px;">
+                    <button id="cancel_nuevo" type="reset" data-bs-dismiss="modal">Cancel</button>
+                    <button id="anadir_nuevo" type="submit" data-bs-dismiss="modal">Añadir</button>
+                  </menu>
+                </div>
+              </div>
+    </div>
+  </div>
+  <menu-personalizado></menu-personalizado>
+    <div class="contenedor_titulo">
+            <div class="form_titulo">
+                <h5 class="display-5">Entradas de material</h5>
+                
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-cart-plus tamaño_img_icon" viewBox="0 0 16 16">
+                  <path d="M9 5.5a.5.5 0 0 0-1 0V7H6.5a.5.5 0 0 0 0 1H8v1.5a.5.5 0 0 0 1 0V8h1.5a.5.5 0 0 0 0-1H9z"/>
+                  <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1zm3.915 10L3.102 4h10.796l-1.313 7zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0m7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
+                </svg>
+            </div>
+        </div>
+    <div class="form">
+         <div class="formulario_ajus mb-3">
+
+            <div class="user_salida" style=" margin: 0px 10px;" >
+              <div class="input_busqueda mb-3" style="margin-bottom: 0; min-height: 20px;" >
+                <input type="text"id="adir_input" autocomplete="off" class="input_actualizar form-control" placeholder="Escriba la refaccion o el modelo"  >
+                <select class="valores_moneda_in" title="Moneda">
+                  <option value="">MXN</option>
+                  <option value="">EUR</option>
+                  <option value="">USD</option>
+                </select>
+              </div>
+                <ul id="resultados" class="resultados_busqueda"></ul>
+            <div class="cantidad" style="margin-bottom: 0px;">
+                <label class="form-label">Piezas a añadir: </label>
+                <input type="number" value="20" min="1" class="numero_ajus form-control">
+                <button id="Agregar">
+                  <p  style="padding: 10px 10px; margin: 0px; border-radius: 10px;">Agregar</p>
+                </button>
+            </div>
+            <div class="cantidad mb-2" style="margin-bottom: 0px;     flex-wrap: wrap;">
+              <label class="form-label">Un peso ($1) equivale = </label>
+              <input type="number" value="" min="0" class="Moneda EUR form-control" style="width: 11vh;" placeholder="00.00">
+              <label class="form-label">Euros</label>
+              <input type="number" value="" min="0" class="Moneda USD form-control" style="width: 11vh;" placeholder="00.00">
+              <label class="form-label">Dolares</label>
+          </div>
+        </div>
+        </div>
+      </div>
+        <div class="tabla" style="margin-top: 0px;">
+      
+          <table>
+         
+              <thead>
+                <tr class="titulos_tabla">
+                  <th scope="col">Descripcion</th>
+                  <th scope="col">Marca</th>
+                  <th scope="col">Modelo</th>
+                  <th scope="col">Ubicacion</th>
+                  <th scope="col">Stock</th>
+                  
+                  <th scope="col">Proveedor</th>
+                  <th scope="col">Costo unitario</th>
+                  <th scope="col">RFQ ligado</th>
+                  <th scope="col" colspan="1">Unidades</th>
+                  <th scope="col" colspan="1">X</th>
+               
+                </tr>
+              </thead>
+              <tbody class="tabla_cuerpo">
+               
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" colspan="4">Número total de piezas</th>
+                  <td colspan="4"><p class="valorp"></p></td>
+                </tr>
+              </tfoot>
+            </table>
+            
+      </div>
+      <div class="botonesAccion" style="margin-top: 10px;">
+        <button class="btn_ajuste btn btn-outline-info" id="Nuevo_producto" data-bs-toggle="modal" data-bs-target="#Entrada_form">
+          <p>Registrar nuevo producto</p>
+      </button>
+        <button class="btn_ajuste btn btn-outline-info"  id="Entrada" data-bs-toggle="modal" data-bs-target="#añadirDialog">
+         <p>Registrar entrada</p>
+            
+        </button>
+      </a>
+        
+    </div>
+  </div>
+
+
+
+<div class="modal fade" id="añadirDialog" role="dialog" tabindex="-1">
+  <div class="dialogo_añadir modal-dialog">
+    <div class="modal-content">     
+       <div class=".user_salida_ayuda modal-body ">
+        <label>¿Esta seguro que desea continuar?</label>
+      </div>
+      <menu class="button_form" style="padding-left: 20px;">
+        <button id="cancel_anadir" data-bs-dismiss="modal" type="reset">Cancel</button>
+        <button id="conf_Prod" type="submit" data-bs-dismiss="modal">Generar entrada</button>
+      </menu>
+      
+    </div>
+  </div>
+</div>
+      
+  <div class="modal fade" id="ayuda_dialog" role="dialog" tabindex="-1" aria-hidden="true">
+    <div class="dialogo_ayuda modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header p-3 mb-2 text-white">
+          <h3 class="modal-title fs-5">Informacion adicional</h3>
+        </div>
+     <div class="user_salida_ayuda modal-body">
+        <p>
+           En este apartado se cargarán los ítems o elementos que se quieran añadir al 
+           inventario, se pueden agregar desde el botón agregar o leer un código de barras de esta página: 
+           <a href="./codigo.html" target="_blank" rel="noopener noreferrer"> Codigos de barras</a>
+           Es importante clickear dentro de esta página para que la lectura del código se cargue correctamente.
+         </p>
+         <p>
+              Para agregar desde el buscador, primero se escribe el artículo que se planea introducir,
+              después el tipo de moneda en la cual se hará la subida y finalmente el número de piezas que
+              se introducirán.
+         </p>
+         <p>
+              Para realizar la carga se contempla que existan los valores de conversión de pesos 
+              a dólares y euros, en caso de no poderse obtener de internet, se deberá introducir 
+              manualmente.
+         </p>
+         <p>
+              Si se requiere ingresar una nueva refacción, también está el botón registrar nuevo producto
+              que mostrara un formulario para generar un nuevo registro de producto, este generara el registro 
+              de la entrada según su stock inicial.
+         </p>
+         <p>
+              Cuando se confirme el RFQ, Proveedor, Costo y Numero de unidades, se puede confirmar 
+              al presionar registrar entrada y generara una alerta si el stock inicial pasa el máximo.
+         </p>
+     </div>
+    </div>
+    </div>
+
+
+</div>
+ <script src="./js/bootstrap_5_3_7_js/bootstrap.bundle.min.js"></script>
+<script src="./js/js_modulos.js"> </script>
+ <script src="./js/js_principal.js"> </script>
+   
+<script src="./js/entradas_inv.js"></script>
+<script src="./js/jquery.js"></script>
+
+<script src="./js/bootstrap_funciones.js">
+</script>
+<script src="./js/js_final.js"></script>
+</body>
+<div class="container">
+    <footer class="align-items-center py-3 my-4 border-top">
+        <p class="text-center text-muted">
+            Pass Automotive Mexico S.A de C.V @2025
+        </p>
+    </footer>
+</div>
+</html>

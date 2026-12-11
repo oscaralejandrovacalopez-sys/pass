@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reportes de uso de herramientas por usuario, departamento y tiempo de préstamo en SIAM Herramientas.">
+    <title>SIAM Herramientas · Reportes</title>
+    <link rel="icon" href="img/herramientas.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="herr-body" data-pagina="reportes">
+
+<header class="herr-header">
+    <div class="herr-topbar">
+        <div class="herr-topbar-inner">
+            <div class="herr-brand">
+                <a class="herr-brand-siam" href="../menu_principal.html" title="Volver al menú principal de SIAM">
+                    <span class="herr-brand-title">SIAM</span>
+                    <span class="herr-brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/>
+                        </svg>
+                    </span>
+                </a>
+                <span class="herr-brand-divider"></span>
+                <span class="herr-brand-module">Herramientas</span>
+            </div>
+            <span class="herr-pass">
+                <img src="../images/pass-logo.png" alt="Pass Automotive" class="herr-pass-logo"
+                     onerror="this.closest('.herr-pass').classList.add('herr-pass--texto'); this.remove();">
+                <span class="herr-pass-texto">PASS</span>
+            </span>
+        </div>
+    </div>
+    <div class="herr-subbar">
+        <div class="herr-subbar-inner">
+            <nav class="herr-nav" aria-label="Secciones de SIAM Herramientas">
+                <a class="herr-nav-link" href="index.html">Estado</a>
+                <a class="herr-nav-link" href="tablero.html" title="Vista general de solo lectura">Vista general</a>
+                <a class="herr-nav-link" href="historial.html">Historial</a>
+                <a class="herr-nav-link is-active" href="reportes.html">Reportes</a>
+                <a class="herr-nav-link" href="flash.html" title="Prestar y devolver escaneando QR">Modo flash</a>
+                <a class="herr-nav-link" href="administracion.html" data-solo-admin hidden>Administración</a>
+            </nav>
+            <div class="herr-user">
+                <span class="herr-user-name" data-usuario>—</span>
+                <a class="herr-icon-btn" href="../php/sesion/salir_sesion.php" title="Cerrar sesión en SIAM" aria-label="Cerrar sesión en SIAM">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="herr-main animate-fade-in">
+    <div class="herr-page-head">
+        <div>
+            <h1>Reportes de uso</h1>
+            <p>Quién usa más las herramientas, qué departamentos las retienen y cuánto tardan en regresarlas.</p>
+        </div>
+        <div class="herr-head-actions">
+            <a class="herr-btn herr-btn--ghost" href="ayuda/index.html" title="Abrir la ayuda: manuales y video">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.6"/><path d="M12 17.2h.01"/></svg>
+                Ayuda
+            </a>
+            <a class="herr-btn herr-btn--ghost" href="index.html">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                Volver al estado
+            </a>
+            <button type="button" class="herr-btn herr-btn--primary" id="btn-exportar-reporte">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+                Exportar CSV
+            </button>
+        </div>
+    </div>
+
+    <section class="herr-filtros" aria-label="Filtros del reporte">
+        <div class="herr-filtro">
+            <label for="rep-dias" data-ayuda="Periodo hacia atrás que se analiza. Los préstamos activos se cuentan con los días transcurridos hasta hoy." data-ayuda-titulo="Periodo">Periodo</label>
+            <select id="rep-dias">
+                <option value="30">Últimos 30 días</option>
+                <option value="90" selected>Últimos 90 días</option>
+                <option value="180">Últimos 6 meses</option>
+                <option value="365">Último año</option>
+            </select>
+        </div>
+        <div class="herr-filtro herr-filtro--buscar">
+            <label for="rep-q" data-ayuda="Filtra las tablas por nombre, nómina, departamento, código o nombre de herramienta." data-ayuda-titulo="Buscar">Buscar</label>
+            <input type="search" id="rep-q" placeholder="Nombre, nómina, área o herramienta" autocomplete="off">
+        </div>
+        <div class="herr-filtro">
+            <label>&nbsp;</label>
+            <button type="button" class="herr-btn herr-btn--ghost" id="btn-limpiar-reporte">Limpiar</button>
+        </div>
+        <div class="herr-filtro">
+            <label>&nbsp;</label>
+            <span class="herr-muted" id="rep-rango">—</span>
+        </div>
+    </section>
+
+    <section class="herr-kpis herr-kpis--4" aria-label="Indicadores del periodo">
+        <article class="herr-kpi herr-kpi--azul">
+            <div>
+                <span class="herr-kpi-label" data-ayuda="Total de préstamos registrados en el periodo, sin contar renovaciones." data-ayuda-titulo="Préstamos">Préstamos</span>
+                <span class="herr-kpi-value" id="rep-prestamos" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z"/></svg>
+            </span>
+        </article>
+        <article class="herr-kpi herr-kpi--ambar">
+            <div>
+                <span class="herr-kpi-label" data-ayuda="Préstamos que siguen abiertos al momento de generar el reporte." data-ayuda-titulo="Activos">Siguen activos</span>
+                <span class="herr-kpi-value" id="rep-activos" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+        </article>
+        <article class="herr-kpi herr-kpi--rojo">
+            <div>
+                <span class="herr-kpi-label" data-ayuda="Préstamos devueltos después de la fecha límite o que ya la pasaron sin devolverse." data-ayuda-titulo="Retrasos">Retrasos</span>
+                <span class="herr-kpi-value" id="rep-retrasos" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>
+            </span>
+        </article>
+        <article class="herr-kpi herr-kpi--verde">
+            <div>
+                <span class="herr-kpi-label" data-ayuda="Días promedio que una herramienta permanece prestada, y porcentaje de préstamos devueltos a tiempo." data-ayuda-titulo="Tiempo de uso">Días promedio</span>
+                <span class="herr-kpi-value" id="rep-dias-promedio" data-valor="0">0</span>
+            </div>
+            <span class="herr-kpi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 5-6 4 4"/><path d="M3 21h18"/></svg>
+            </span>
+        </article>
+    </section>
+
+    <section class="herr-card" aria-label="Reportes por usuario, departamento y herramienta">
+        <div class="herr-card-head">
+            <div class="herr-tabs" role="tablist" aria-label="Tipo de reporte">
+                <button type="button" class="herr-tab is-active" role="tab" aria-selected="true" data-tab="usuarios">Por usuario</button>
+                <button type="button" class="herr-tab" role="tab" aria-selected="false" data-tab="departamentos">Por departamento</button>
+                <button type="button" class="herr-tab" role="tab" aria-selected="false" data-tab="herramientas">Por herramienta</button>
+            </div>
+            <span class="herr-muted" id="rep-resumen"></span>
+        </div>
+        <div class="herr-table-wrap">
+            <table class="herr-table herr-table--historial">
+                <thead id="rep-encabezado"></thead>
+                <tbody id="rep-cuerpo"></tbody>
+            </table>
+        </div>
+        <p class="herr-alerta herr-alerta--error" id="rep-error" hidden></p>
+    </section>
+</main>
+
+<div class="herr-toast-wrap" id="herr-toasts" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/comun.js"></script>
+<script src="js/api.js"></script>
+<script src="js/reportes.js"></script>
+</body>
+</html>

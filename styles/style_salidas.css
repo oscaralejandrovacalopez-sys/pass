@@ -1,19 +1,23 @@
-
+body{
+  font-family: 'Eurostile LT Pro Unicode' !important;
+}
+html{
+  Scroll-behavior: smooth
+}
 .selector-for-some-widget {
   box-sizing: content-box;
 }
 .imagenPrincipal{
-
   margin-top: 10px;
-  width:80px; 
-  height:80px;
-  margin-left: 3rem;
-  max-width: 80px;
+  width:200px; 
+  height:65px;
+  margin-left: 2rem; 
+  max-width: 175px;
 }
 .imagenMenu{
   padding: 1vh;
-  width:12vh; 
-  height:12vh;
+  width:7vh; 
+    height:7vh;
   margin-top: 25%;
   cursor: pointer;
 
@@ -21,7 +25,7 @@
 .encabezado{
   display: flex;
   flex-direction: row;
-  background-color: #002855;
+  background-color: #1F4675;
   font-size: 14px;
   color:#eee;
   border-radius: 15px;
@@ -35,19 +39,10 @@ z-index: 10;
 top: 100%;
 padding: 0px;
 left: 0%;
+
    }
 
-.menu_operaciones{
-  cursor: pointer;
-    z-index: 10;
-    border-radius: 15px;
-    background-color: #002855;
-    
-  position: relative;
-  
-  /* position: absolute; */
 
-}
 a{
   cursor: pointer;
   z-index: 2;
@@ -58,7 +53,7 @@ a{
   z-index: 2;
   float:none;
   width:100%;
-  background-color: #6aa9c7;
+  background-color: #5779A3;
   margin: 0px;
   
 }
@@ -73,13 +68,17 @@ a{
 .menu_operaciones:hover{
   cursor: pointer;
   z-index: 2;
-  filter: brightness(80%);
+  filter: brightness(90%);
 }
 
 
 .barra_operaciones :hover{
   z-index: 2;
   background-color: rgb(231, 231, 231);
+  }
+  .valorp{
+    margin-top: 1rem;
+
   }
   .dropdown-item {
     padding: 0.25rem 0.5rem;
@@ -98,8 +97,12 @@ a{
   align-items: center;
   padding: 10px;
   padding-top: 30px;
-  padding-left: 80px;
-  padding-right: 80px;
+  padding-left: 40px;
+  padding-right: 40px;
+  margin-left: 0px;
+  margin-right: 0px;
+  width: 100%;
+  height: 30vh;
 }
 table {
 
@@ -110,39 +113,47 @@ table {
 }
 
 thead th:nth-child(1) {
-  width: 20%;
-}
-
-thead th:nth-child(2) {
-  width: 15%;
-}
-
-thead th:nth-child(3) {
-  width: 15%;
-}
-
-thead th:nth-child(4) {
-  width: 8%;
-}
-thead th:nth-child(5) {
-  width: 8%;
-}
-thead th:nth-child(6) {
-  width: 8%;
-}
-thead th:nth-child(7) {
-  width: 8%;
-}
-thead th:nth-child(8) {
-  width: 8%;
-}
-thead th:nth-child(9) {
-  width: 10%;
-}
+    width: 19%;
+  }
+  
+  thead th:nth-child(2) {
+    width: 10%;
+  }
+  
+  thead th:nth-child(3) {
+    width: 10%;
+  }
+  
+  thead th:nth-child(4) {
+    width: 8%;
+  }
+  thead th:nth-child(5) {
+    width: 8%;
+  }
+  thead th:nth-child(6) {
+    width: 8%;
+  }
+  thead th:nth-child(7) {
+    width: 8%;
+  }
+  thead th:nth-child(8) {
+    width: 8%;
+  }
+  thead th:nth-child(9) {
+    width: 7%;
+  }
+    thead th:nth-child(10) {
+    width: 10%;
+  }
+  thead th:nth-child(11) {
+    width: 4%;
+  }
 
 th,
 td {
   padding: 20px;
+   word-wrap: normal;
+    width: auto;
 }
 .titulos_tabla th{
   border:2px  solid black;
@@ -260,14 +271,14 @@ input::-webkit-inner-spin-button {
 }
 .añadirProduct{
 width: 20%;
-background-color:#003470;
+background-color:#5779A3;
 border-radius: 10px;
 cursor:pointer;
 }
 
 .confirmarSalida{
   width: 20%;
-  background-color:#003470;
+  background-color:#5779A3;
   border-radius: 10px;
   cursor:pointer;
 }
@@ -336,8 +347,8 @@ cursor:pointer;
   border-radius: 5px;
 }
 .inputs_datos{
-  min-width: 90px;
-  max-width: 90px;
+  min-width: 80px;
+  max-width: 80px;
   padding: 5px;
   margin: 5px;
   border-style: none;
@@ -428,7 +439,7 @@ padding-left: 5px;
       width: 40px;
       height: 40px;
     border-radius: 20px;
-    background-color: #007cb6;
+    background-color: #5779A3;
     color: #eee;
     cursor: pointer;
     font-size: 20px;
@@ -442,7 +453,7 @@ padding-left: 5px;
     .dialogo_ayuda{
       min-height: 150px;
        /* width: 550px; */
-       background-color: #002855;
+       background-color: #3B82D9;
      }
      .user_salida_d{
       display: flex;
@@ -474,5 +485,31 @@ padding-bottom: 0px;
       text-transform: uppercase;
   }
   .modal-header{
-    background-color: #002855;
+    background-color: #3B82D9;
+  }
+  .menu_contenedor{
+    display: flex;
+    justify-content: space-around;
+align-content: space-around;
+flex-direction: column;
+width: 45px;
+height: 45px;
+  }
+  .linea_b{
+    background-color: #eee;
+    border-radius: 20px;
+    width: 100%;
+    height: 10px;
+
+    margin: 0px;
+    border: 1px solid #1F4675;
+  }
+
+  .dropdown-toggle{    
+    /* overflow-wrap: break-word; */
+    overflow-wrap:ellipsis;
+    white-space: nowrap;
+    width: 100%;
+  overflow: hidden; /* Oculta el contenido que se desborda */
+  /* text-overflow: ellipsis; */
   }
